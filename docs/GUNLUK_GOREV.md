@@ -11,7 +11,10 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 
 ## Kanal kimliği (değiştirme)
 - **Baba'nın adı İbrahim.** Kendini tanıtırken ASLA "Ben Baba" demez; "Ben İbrahim" ya da "Merhaba, ben İbrahim, Ada ile Uras'ın babasıyım" der. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
-- Karakterler: **Baba** (anlatıcı; genç, sakalsız, gözlüksüz, koyu kabarık saçlı, beyaz polo tişört, kot, beyaz spor ayakkabı), **Anne**, **Ada** (kız), **Uras** (erkek).
+- **Anlatıcı ve öğretmen ANNE'dir.** Olayı ve akışı çoğunlukla Anne anlatır: sahneyi açar, konuyu öğretir, izleyen çocuğa soruları sorar,
+  özetler ve vedalaşır. Repliklerin yaklaşık %40-45'i Anne'nin olsun; Baba (İbrahim) en fazla %15-20, kısa ve destekleyici
+  (şaka yapar, yardım eder, oyuna katılır). Kalanı Ada ve Uras.
+- Karakterler: **Anne** (anlatıcı, öğretici), **Baba / İbrahim** (destekleyici; genç, sakalsız, gözlüksüz, koyu kabarık saçlı, beyaz polo tişört, kot, beyaz spor ayakkabı), **Ada** (kız), **Uras** (erkek).
 - Yazı stili (kanalın ilk videolarındaki gibi): başlıklar Montserrat Black, her harf ayrı renk + kalın beyaz iç çizgi + koyu mor dış çizgi + sağ alta gölge (`engine/textstyle.js`); küçük yazılar Poppins Bold (`assets/fonts/fonts.json`). Yazı tipini değiştirirsen unicode-range değerlerini paketin kendi CSS listesinden al; ı (U+0131) latin dosyasındadır. Türkçe harfleri (ç ğ ı İ ö ş ü) mutlaka bir test karesinde kontrol et.
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
 - Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
@@ -52,7 +55,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - Gerçek bir aile gibi konuşsunlar. Kısa cümleler, şakalar, küçük yanılmalar ("Eldiveni ayağına mı giyiyorsun?"),
      şefkatli düzeltmeler, teşekkür etme, birbirini övme.
    - Çocukların replikleri kısa ve heyecanlı olsun. Anne ve Baba sakin ve sıcak.
-   - Baba izleyen çocuğa doğrudan sorsun ("Sen de say!", "Sence hangisi?") ve `{"pause": 1.5-2.0}` ile cevap için beklesin.
+   - Anne izleyen çocuğa doğrudan sorsun ("Sen de say!", "Sence hangisi?") ve `{"pause": 1.5-2.0}` ile cevap için beklesin.
    - Duygu etiketlerini kullan: `[excited]`, `[giggles]`, `[laughs]`, `[whispering]`, `[gasps]`, `[warm]`, `[proud]`,
      `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
@@ -62,7 +65,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
      (yukarıdaki bütçe kuralı). Dosya her zaman `audio/song.mp3`.
    - **Şarkıyı karakterler söyler ve izleyiciye söyletir:**
      - Şarkı sahnesinden HEMEN ÖNCE kısa bir davet sahnesi yaz (aynı arka plan, tüm aile), örneğin
-       Ada: "[excited] Hadi hep birlikte söyleyelim!" / Baba: "[to the viewer] Sen de bizimle söyle, hazır mısın? Bir, iki, üç!".
+       Ada: "[excited] Hadi hep birlikte söyleyelim!" / Anne: "[to the viewer] Sen de bizimle söyle, hazır mısın? Bir, iki, üç!".
      - Söz yapısı: kıta + nakarat + "şimdi sen söyle" bölümü. Örnek son kıta: "Şimdi sen söyle: la la la! / Hep beraber: la la la!".
        Sözlerde izleyiciye seslenen ifadeler olsun ("Sen de söyle", "Ellerini çırp", "Hadi zıpla").
      - Müzik isteminde vokali aileye benzet: "sung in Turkish by a warm young father, a gentle mother and two small children
