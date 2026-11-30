@@ -18,15 +18,15 @@ const ROOT = path.join(__dirname, '..');
 const COLORS = ['#E8457B', '#2FB86B', '#3A8EEB', '#F28C28', '#9B5DE5', '#14B8A6', '#F2B321'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rainbow = (txt, o = 0) => [...txt].map((ch, i) => `<tspan fill="${COLORS[(i + o) % COLORS.length]}">${esc(ch)}</tspan>`).join('');
-const bubble = (x, y, txt, size, stroke = '#3B1F7A', o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" stroke="${stroke}" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
+const bubble = (x, y, txt, size, stroke = '#3B1F7A', o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" stroke="${stroke}" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
 const emoji = (x, y, e, size) => `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
   const w = Math.max(size * 2.2, [...txt].length * size * 0.58 + size * 1.4);
   return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="${size * 0.95}" fill="${fill}" stroke="#fff" stroke-width="${size * 0.13}"/>
-    <text y="${size * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" fill="${color}">${esc(txt)}</text></g>`;
+    <text y="${size * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" fill="${color}">${esc(txt)}</text></g>`;
 };
 const logo = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/>
-  <text x="150" y="64" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
+  <text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
 const ease = k => 1 - Math.pow(1 - clamp(k), 3);
 const wrap = (txt, n) => { const out = []; let cur = ''; for (const w of txt.split(' ')) { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; };
 
@@ -94,7 +94,7 @@ function drawShow(seg, t) {
     }
     const fxLine = seg.lines.find(l => l.fx && t >= l.start && t < l.end);
     if (fxLine) s += `<g transform="translate(${x + (VERT ? 250 : 300)},${y - 230}) rotate(-8) scale(${0.9 + 0.1 * Math.sin(t * 14)})"><path d="M -150 -60 Q 0 -110 150 -60 Q 190 0 150 60 Q 0 100 -150 60 Q -190 0 -150 -60 Z" fill="#FFE27A" stroke="#3B1F7A" stroke-width="8"/>
-      <text y="18" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="54" fill="#E8457B">${esc(fxLine.fx)}</text></g>`;
+      <text y="18" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" fill="#E8457B">${esc(fxLine.fx)}</text></g>`;
   } else if (sh.type === 'items') {
     const n = sh.items.length, times = revealTimes(seg, n);
     const per = VERT ? (n <= 4 ? 2 : 3) : (n <= 4 ? n : Math.ceil(n / 2));
@@ -106,7 +106,7 @@ function drawShow(seg, t) {
       const cx = x + (c - (inRow - 1) / 2) * cell, cy = y - (rows - 1) * cell / 2 + r * cell - 20;
       const hot = i === curIdx;
       s += `<g transform="translate(${cx},${cy}) scale(${k * (hot ? 1.08 + 0.04 * Math.sin(t * 8) : 0.92)})"><circle r="${cell * 0.36}" fill="#fff" stroke="${hot ? COLORS[i % 7] : '#fff'}" stroke-width="10" opacity=".95"/>${emoji(0, -8, it.emoji, cell * 0.4)}
-        ${it.label ? `<text y="${cell * 0.36 + 36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${Math.min(46, cell * 0.17)}" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(it.label)}</text>` : ''}</g>`;
+        ${it.label ? `<text y="${cell * 0.36 + 36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${Math.min(46, cell * 0.17)}" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(it.label)}</text>` : ''}</g>`;
     });
   } else if (sh.type === 'count') {
     const n = sh.n, times = revealTimes(seg, n);
@@ -130,7 +130,7 @@ function drawShow(seg, t) {
       const big = t >= tAns && correct ? 1.18 + 0.05 * Math.sin(t * 9) : 1;
       const cx = x + (i - (n - 1) / 2) * cell;
       s += `<g transform="translate(${cx},${y - 30}) scale(${k * big})" opacity="${t >= tAns && !correct ? 0.45 : 1}"><circle r="${cell * 0.42}" fill="#fff" stroke="${t >= tAns && correct ? '#2FB86B' : '#9B5DE5'}" stroke-width="${t >= tAns && correct ? 16 : 10}"/>${emoji(0, -6, o.emoji, cell * 0.46)}
-        ${o.label ? `<text y="${cell * 0.42 + 44}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(o.label)}</text>` : ''}</g>`;
+        ${o.label ? `<text y="${cell * 0.42 + 44}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="46" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(o.label)}</text>` : ''}</g>`;
     });
     if (sh.countdown !== false && ans) [3, 2, 1].forEach((num, i) => {
       const tc = tAns - 2.4 + i * 0.8;
@@ -167,7 +167,7 @@ function drawScene(seg, t) {
     if (sc.show.float) for (let j = 0; j < 8; j++) s += emoji(((j * 0.13 + t * 0.04 + rnd(j)) % 1) * W, H * (VERT ? 0.42 : 0.4) + Math.sin(t * 2 + j) * 60 + (j % 3) * 60, sc.show.float[j % sc.show.float.length], 90);
     const bw = VERT ? W * 0.9 : W * 0.74, bx = VERT ? W / 2 : W / 2 + 110;
     s += `<g transform="translate(${bx},${VERT ? 560 : 120})"><rect x="${-bw / 2}" y="-66" width="${bw}" height="132" rx="66" fill="#fff" opacity=".93" stroke="#E8457B" stroke-width="8"/>
-      ${emoji(-bw / 2 + 70, 0, '🎵', 60)}<text y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${VERT ? 50 : 60}" fill="#3B1F7A">${esc(lyr[i] || '')}</text></g>`;
+      ${emoji(-bw / 2 + 70, 0, '🎵', 60)}<text y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${VERT ? 50 : 60}" fill="#3B1F7A">${esc(lyr[i] || '')}</text></g>`;
   }
   return s;
 }
@@ -214,8 +214,8 @@ function frameSVG(t) {
       const txt = cur.text.length > 62 ? cur.text.slice(0, 61) + '…' : cur.text;
       const fsz = Math.min(38, Math.floor(800 / (txt.length * 0.52)));
       s += `<g transform="translate(540,${230 + hk.length * 120})"><rect x="-505" y="-50" width="1010" height="100" rx="50" fill="#fff" opacity=".95" stroke="${nm[1]}" stroke-width="7"/>
-        <rect x="-495" y="-40" width="160" height="80" rx="40" fill="${nm[1]}"/><text x="-415" y="15" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#fff">${nm[0]}</text>
-        <text x="-315" y="15" font-family="Fredoka" font-weight="600" font-size="${fsz}" fill="#3B1F7A">${esc(txt)}</text></g>`;
+        <rect x="-495" y="-40" width="160" height="80" rx="40" fill="${nm[1]}"/><text x="-415" y="15" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="40" fill="#fff">${nm[0]}</text>
+        <text x="-315" y="15" font-family="Pitis" font-weight="600" font-size="${fsz}" fill="#3B1F7A">${esc(txt)}</text></g>`;
     }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
@@ -223,12 +223,12 @@ function frameSVG(t) {
 
 const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
 const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-700-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-ext-700-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
-@font-face{font-family:Fredoka;font-weight:600;src:url(${font('fredoka-latin-600-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Fredoka;font-weight:600;src:url(${font('fredoka-latin-ext-600-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-800-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
+@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-ext-800-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Pitis;font-weight:600;src:url(${font('baloo-2-latin-700-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
+@font-face{font-family:Pitis;font-weight:600;src:url(${font('baloo-2-latin-ext-700-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
 body{margin:0;overflow:hidden;background:#000}</style></head><body><div id="r"></div>
-<span style="font-family:Fredoka;font-weight:600;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:Fredoka;font-weight:700;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
+<span style="font-family:Pitis;font-weight:600;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:Pitis;font-weight:700;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
 
 async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: W, height: H } });

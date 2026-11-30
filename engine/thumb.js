@@ -12,7 +12,7 @@ const W = 1920, H = 1080, ROOT = path.join(__dirname, '..');
 const COLORS = ['#E8457B', '#2FB86B', '#3A8EEB', '#F28C28', '#9B5DE5', '#14B8A6', '#F2B321'];
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const rainbow = (txt, o = 0) => [...txt].map((ch, i) => `<tspan fill="${COLORS[(i + o) % 7]}">${esc(ch)}</tspan>`).join('');
-const big = (x, y, txt, size, o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" stroke="#3B1F7A" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
+const big = (x, y, txt, size, o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" stroke="#3B1F7A" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
 const emoji = (x, y, e, size, rot = 0) => `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.62));
 const winter = th.winter || ep.chapters.some(c => c.scenes.some(s => s.bg === 'winter'));
@@ -33,20 +33,20 @@ s += big(cx, 250, th.line1, fit(th.line1, 200, 820));
 if (th.line2) s += big(cx, 460, th.line2, fit(th.line2, 190, 820), 3);
 if (th.pill) {
   const fs_ = Math.min(58, 760 / ([...th.pill].length * 0.56));
-  s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
+  s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
 }
 if (th.badge) { // örn. "20 DAKİKA • 15 HAYVAN"
   const fs_ = Math.min(70, 770 / ([...th.badge].length * 0.52));
-  s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
+  s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
 }
-s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
+s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
 
 const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-700-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-ext-700-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-800-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
+@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-ext-800-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
 body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>
-<span style="font-family:Fredoka;font-weight:700;opacity:0;position:absolute">ĞİŞÜÖÇ</span></body></html>`;
+<span style="font-family:Pitis;font-weight:700;opacity:0;position:absolute">ĞİŞÜÖÇ</span></body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);

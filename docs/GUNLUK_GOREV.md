@@ -1,9 +1,11 @@
 # Pitişler — Günlük Bölüm Görevi
 
-Bu görev her sabah otomatik çalışır. Amaç: o günün tarihli (Türkiye saati) **15-20 dakikalık** yeni bölümünü
-ve ondan bir **Shorts**'u hazırlayıp depoya göndermek. Gönderim yapılınca GitHub Actions videoyu oluşturur ve
-**uzun videoyu 11:00'de, Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da
-gönderilmiş olmalı (render yaklaşık 1-1,5 saat sürer).
+Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
+Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
+
+- **Pazartesi-Cuma ve Pazar:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
+- **Cumartesi:** YALNIZCA **haftanın derlemesi** (~20 dakika). Yeni senaryo, seslendirme, şarkı ve Shorts YOK.
+  Aşağıdaki "Cumartesi: Haftanın Derlemesi" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
 - Karakterler: **Baba** (anlatıcı; genç, siyah saçlı, hafif kirli sakallı), **Anne**, **Ada** (kız), **Uras** (erkek).
@@ -24,10 +26,9 @@ gönderilmiş olmalı (render yaklaşık 1-1,5 saat sürer).
    - Duygu etiketlerini kullan: `[excited]`, `[giggles]`, `[laughs]`, `[whispering]`, `[gasps]`, `[warm]`, `[proud]`,
      `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
-3. **Yapı (15-20 dk):**
-   - 10-13 bölüm (chapter). Toplam 140-170 replik, 1.100-1.400 kelime.
-   - **Her gün 1 yeni özgün şarkı**, sözleri sana ait (`audio/song.mp3`). Kapanışta aynı şarkının tekrarı serbest
-     (ek maliyet yok). İstersen 2. yeni şarkı da ekle (`song2.mp3`).
+3. **Yapı (7-8 dk; 7:00-8:30 arası kabul):**
+   - 6-8 bölüm (chapter). Toplam 65-85 replik, 520-680 kelime.
+   - **Her gün 1 yeni özgün şarkı** (60-80 saniye), sözleri sana ait (`audio/song.mp3`). İkinci şarkı ya da tekrar yok.
    - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
      (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
    - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
@@ -66,8 +67,17 @@ gönderilmiş olmalı (render yaklaşık 1-1,5 saat sürer).
    Son kontrol: her replik dosyasının süresi metin uzunluğuyla uyumlu olmalı (çok kısa ya da çok uzun olan yok).
 7. **Şarkı:** `creative_generate_in_flow` → `node_type="music"`, `model_id="eleven_music_v2_5"`, `generations_count=1`.
    Prompt'ta türü, tempoyu, enstrümanları, Türkçe çocuk sesini ve sözleri yaz. İndir: `episodes/$D/audio/song.mp3`.
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 15-20 dk değilse sahne ekle ya da çıkar, eksik sesleri üret.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 7:00-8:30 değilse sahne ekle ya da çıkar, eksik sesleri üret.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.
 10. **Rapor:** Konu ve gerekçesi, başlık, süre, Shorts başlığı, harcanan yaklaşık kredi ve sorunlar (kısa, Türkçe).
+
+## Cumartesi: Haftanın Derlemesi
+Cumartesi günü yeni bölüm ÜRETME. Sadece şunları yap:
+1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
+2. `python3 tools/make_compilation.py $D` — son 7 günün bölümlerinden (derlemeler hariç) ~20 dakikalık derleme kurar.
+   Kısımlar bölümlerden sırayla seçilir; giriş, özet ve şarkı tekrarı bölümleri alınmaz. Sesler kopyalanır, ElevenLabs kredisi harcanmaz.
+3. `python3 tools/build.py episodes/$D` → süre 18-22 dk olmalı. Kısaysa `--hedef 21` ile yeniden kur; uzunsa `--hedef 19`.
+4. `episode.json` içindeki başlığı ve açıklamayı gözden geçir (haftanın konuları doğru mu). Shorts yok.
+5. `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
