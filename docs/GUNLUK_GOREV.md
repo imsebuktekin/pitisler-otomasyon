@@ -10,6 +10,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   Aşağıdaki "Cumartesi: Haftanın Derlemesi" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
+- **Baba'nın adı İbrahim.** Kendini tanıtırken ASLA "Ben Baba" demez; "Ben İbrahim" ya da "Merhaba, ben İbrahim, Ada ile Uras'ın babasıyım" der. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
 - Karakterler: **Baba** (anlatıcı; genç, sakalsız, gözlüksüz, koyu kabarık saçlı, beyaz polo tişört, kot, beyaz spor ayakkabı), **Anne**, **Ada** (kız), **Uras** (erkek).
 - Yazı stili (kanalın ilk videolarındaki gibi): başlıklar Montserrat Black, her harf ayrı renk + kalın beyaz iç çizgi + koyu mor dış çizgi + sağ alta gölge (`engine/textstyle.js`); küçük yazılar Poppins Bold (`assets/fonts/fonts.json`). Yazı tipini değiştirirsen unicode-range değerlerini paketin kendi CSS listesinden al; ı (U+0131) latin dosyasındadır. Türkçe harfleri (ç ğ ı İ ö ş ü) mutlaka bir test karesinde kontrol et.
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
