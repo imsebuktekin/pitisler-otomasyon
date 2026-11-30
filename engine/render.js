@@ -211,10 +211,11 @@ function frameSVG(t) {
     const cur = seg.lines.find(l => t >= l.start && t < l.end);
     if (cur) {
       const nm = { baba: ['Baba', '#F28C28'], anne: ['Anne', '#1FB5A6'], ada: ['Ada', '#E24E8E'], uras: ['Uras', '#2F7BD6'] }[cur.who];
-      const txt = cur.text.length > 34 ? cur.text.slice(0, 33) + '…' : cur.text;
+      const txt = cur.text.length > 62 ? cur.text.slice(0, 61) + '…' : cur.text;
+      const fsz = Math.min(38, Math.floor(800 / (txt.length * 0.52)));
       s += `<g transform="translate(540,${230 + hk.length * 120})"><rect x="-505" y="-50" width="1010" height="100" rx="50" fill="#fff" opacity=".95" stroke="${nm[1]}" stroke-width="7"/>
         <rect x="-495" y="-40" width="160" height="80" rx="40" fill="${nm[1]}"/><text x="-415" y="15" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#fff">${nm[0]}</text>
-        <text x="-315" y="15" font-family="Fredoka" font-weight="600" font-size="38" fill="#3B1F7A">${esc(txt)}</text></g>`;
+        <text x="-315" y="15" font-family="Fredoka" font-weight="600" font-size="${fsz}" fill="#3B1F7A">${esc(txt)}</text></g>`;
     }
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
