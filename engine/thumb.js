@@ -9,12 +9,13 @@ const th = ep.thumbnail;
 const tlf = path.join(path.dirname(process.argv[2]), 'build', 'timeline_long.json');
 if (th.badge && th.badge.includes('{DK}') && fs.existsSync(tlf)) th.badge = th.badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
 const W = 1920, H = 1080, ROOT = path.join(__dirname, '..');
-const COLORS = ['#E8457B', '#2FB86B', '#3A8EEB', '#F28C28', '#9B5DE5', '#14B8A6', '#F2B321'];
+const TS = require('./textstyle.js');
+const COLORS = TS.COLORS;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const rainbow = (txt, o = 0) => [...txt].map((ch, i) => `<tspan fill="${COLORS[(i + o) % 7]}">${esc(ch)}</tspan>`).join('');
-const big = (x, y, txt, size, o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" stroke="#3B1F7A" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
+const rainbow = TS.rainbow;
+const big = (x, y, txt, size, o = 0) => TS.title(x, y, txt, size, o);
 const emoji = (x, y, e, size, rot = 0) => `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
-const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.62));
+const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.8));
 const winter = th.winter || ep.chapters.some(c => c.scenes.some(s => s.bg === 'winter'));
 
 let s = C.sunburst(W, H, 620, 470);
@@ -32,12 +33,12 @@ const cx = 1480;
 s += big(cx, 250, th.line1, fit(th.line1, 200, 820));
 if (th.line2) s += big(cx, 460, th.line2, fit(th.line2, 190, 820), 3);
 if (th.pill) {
-  const fs_ = Math.min(58, 760 / ([...th.pill].length * 0.56));
-  s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
+  const fs_ = Math.min(56, 700 / ([...th.pill].length * 0.64));
+  s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
 }
 if (th.badge) { // örn. "20 DAKİKA • 15 HAYVAN"
-  const fs_ = Math.min(70, 770 / ([...th.badge].length * 0.52));
-  s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
+  const fs_ = Math.min(64, 710 / ([...th.badge].length * 0.66));
+  s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
 }
 s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
 

@@ -15,15 +15,16 @@ const VERT = TL.mode === 'short';
 const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = TL.fps || 25;
 const ROOT = path.join(__dirname, '..');
 
-const COLORS = ['#E8457B', '#2FB86B', '#3A8EEB', '#F28C28', '#9B5DE5', '#14B8A6', '#F2B321'];
+const TS = require('./textstyle.js');
+const COLORS = TS.COLORS;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const rainbow = (txt, o = 0) => [...txt].map((ch, i) => `<tspan fill="${COLORS[(i + o) % COLORS.length]}">${esc(ch)}</tspan>`).join('');
-const bubble = (x, y, txt, size, stroke = '#3B1F7A', o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" stroke="${stroke}" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
+const rainbow = TS.rainbow;
+const bubble = (x, y, txt, size, stroke, o = 0) => TS.title(x, y, txt, size, o);
 const emoji = (x, y, e, size) => `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
-  const w = Math.max(size * 2.2, [...txt].length * size * 0.58 + size * 1.4);
+  const w = Math.max(size * 2.2, [...txt].length * size * 0.64 + size * 1.4);
   return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="${size * 0.95}" fill="${fill}" stroke="#fff" stroke-width="${size * 0.13}"/>
-    <text y="${size * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${size}" fill="${color}">${esc(txt)}</text></g>`;
+    <text y="${size * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${size}" fill="${color}">${esc(txt)}</text></g>`;
 };
 const logo = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/>
   <text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
@@ -105,7 +106,7 @@ function drawShow(seg, t) {
       const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per);
       const cx = x + (c - (inRow - 1) / 2) * cell, cy = y - (rows - 1) * cell / 2 + r * cell - 20;
       const hot = i === curIdx;
-      s += `<g transform="translate(${cx},${cy}) scale(${k * (hot ? 1.08 + 0.04 * Math.sin(t * 8) : 0.92)})"><circle r="${cell * 0.36}" fill="#fff" stroke="${hot ? COLORS[i % 7] : '#fff'}" stroke-width="10" opacity=".95"/>${emoji(0, -8, it.emoji, cell * 0.4)}
+      s += `<g transform="translate(${cx},${cy}) scale(${k * (hot ? 1.08 + 0.04 * Math.sin(t * 8) : 0.92)})"><circle r="${cell * 0.36}" fill="#fff" stroke="${hot ? COLORS[i % COLORS.length] : '#fff'}" stroke-width="10" opacity=".95"/>${emoji(0, -8, it.emoji, cell * 0.4)}
         ${it.label ? `<text y="${cell * 0.36 + 36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${Math.min(46, cell * 0.17)}" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(it.label)}</text>` : ''}</g>`;
     });
   } else if (sh.type === 'count') {
