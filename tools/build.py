@@ -60,6 +60,70 @@ def mix(clips, sfx, total, out, music_off=(), bg=True):
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex_script", script, "-map", "[out]", "-ar", "44100", "-ac", "2", out])
 
 
+def song_timing(ep_dir, scene, t0):
+    """audio/<şarkı>.words.json varsa: sözlerin satır satır zamanları ve vokal aralıkları (mutlak zaman)."""
+    import difflib, re
+    wf = os.path.join(ep_dir, "audio", os.path.splitext(scene["audio"])[0] + ".words.json")
+    if not os.path.exists(wf):
+        return None
+    raw = json.load(open(wf))
+    raw = raw["words"] if isinstance(raw, dict) else raw
+    words = [w for w in raw if w.get("type", "word") == "word"]
+    tr = str.maketrans("İIÂÎÛ", "iıaiu")
+    norm = lambda w: re.sub(r"[^a-zçğıöşü0-9]", "", w.translate(tr).lower())
+    lyrics = (scene.get("show") or {}).get("lyrics", [])
+    script, owner = [], []
+    for k, ln in enumerate(lyrics):
+        for w in ln.split():
+            if norm(w):
+                script.append(norm(w)); owner.append(k)
+    heard = [norm(w["text"]) for w in words]
+    # Ekranda yazım hatası olmasın: duyulan kelimeyi, eşleştiği şarkı sözü kelimesiyle değiştir
+    orig = [w for ln in lyrics for w in ln.split() if norm(w)]
+    sm0 = difflib.SequenceMatcher(None, script, heard, autojunk=False)
+    wowner = [None] * len(words)
+    for tag, i1, i2, j1, j2 in sm0.get_opcodes():
+        if tag == "equal" or (tag == "replace" and i2 - i1 == j2 - j1):
+            for x in range(j2 - j1):
+                words[j1 + x] = {**words[j1 + x], "text": orig[i1 + x]}
+                wowner[j1 + x] = owner[i1 + x]
+    first, last = {}, {}
+    for a, b, n in difflib.SequenceMatcher(None, script, heard, autojunk=False).get_matching_blocks():
+        for x in range(n):
+            first.setdefault(owner[a + x], b + x); last[owner[a + x]] = b + x
+    # Bir söz satırı şarkıda birden çok kez geçebilir; eşleşmeyenler en yakın eşleşenlerden kestirilir
+    times = []
+    for k in range(len(lyrics)):
+        if k in first:
+            times.append([round(t0 + words[first[k]]["start"], 2), round(t0 + words[last[k]]["end"], 2)])
+        else:
+            times.append(None)
+    vocal, cur = [], None
+    for w in words:
+        a, b = t0 + w["start"], t0 + w["end"]
+        if cur and a - cur[1] < 0.6:
+            cur[1] = b
+        else:
+            if cur: vocal.append(cur)
+            cur = [a, b]
+    if cur: vocal.append(cur)
+    # Ekranda gösterilecek satırlar: şarkı sözü satırlarına göre (tekrarlar dahil), kelime kelime zamanlı
+    flow, buf, bown = [], [], None
+    def push():
+        if buf:
+            flow.append({"text": " ".join(x["text"] for x in buf), "start": round(t0 + buf[0]["start"], 2), "end": round(t0 + buf[-1]["end"], 2),
+                         "words": [[round(t0 + x["start"], 2), x["text"].strip(".,!?")] for x in buf]})
+    for w, ow in zip(words, wowner):
+        new_line = buf and ((ow is not None and bown is not None and ow != bown) or w["start"] - buf[-1]["end"] > 1.2 or len(buf) >= 8)
+        if new_line:
+            push(); buf = []
+        buf.append(w)
+        if ow is not None:
+            bown = ow
+    push()
+    return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
+
+
 def scene_lines(ep_dir, scene, t, tempo=1.0):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
@@ -99,7 +163,10 @@ def build_long(ep_dir, ep):
             lines, cl, t, o = scene_lines(ep_dir, sc, t)
             clips += cl
             off += o
-            segs.append({"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines, "chapter": ci})
+            seg = {"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines, "chapter": ci}
+            if sc.get("audio"):
+                seg["song"] = song_timing(ep_dir, sc, st)
+            segs.append(seg)
             show = sc.get("show") or {}
             if show.get("type") in ("items", "count"):
                 n = len(show.get("items", [])) or show.get("n", 0)
@@ -134,7 +201,10 @@ def build_short(ep_dir, ep):
         lines, cl, t, o = scene_lines(ep_dir, sc, t, tempo)
         clips += cl
         off += o
-        segs.append({"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines})
+        seg = {"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines}
+        if sc.get("audio"):
+            seg["song"] = song_timing(ep_dir, sc, st)
+        segs.append(seg)
         show = sc.get("show") or {}
         if show.get("type") == "choice":
             ans = next((l for l in lines if l.get("answer")), None)

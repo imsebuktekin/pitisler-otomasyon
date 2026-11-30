@@ -31,6 +31,15 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 3. **Yapı (7-8 dk; 7:00-8:30 arası kabul):**
    - 6-8 bölüm (chapter). Toplam 65-85 replik, 520-680 kelime.
    - **Her gün 1 yeni özgün şarkı** (60-80 saniye), sözleri sana ait (`audio/song.mp3`). İkinci şarkı ya da tekrar yok.
+   - **Şarkıyı karakterler söyler ve izleyiciye söyletir:**
+     - Şarkı sahnesinden HEMEN ÖNCE kısa bir davet sahnesi yaz (aynı arka plan, tüm aile), örneğin
+       Ada: "[excited] Hadi hep birlikte söyleyelim!" / Baba: "[to the viewer] Sen de bizimle söyle, hazır mısın? Bir, iki, üç!".
+     - Söz yapısı: kıta + nakarat + "şimdi sen söyle" bölümü. Örnek son kıta: "Şimdi sen söyle: la la la! / Hep beraber: la la la!".
+       Sözlerde izleyiciye seslenen ifadeler olsun ("Sen de söyle", "Ellerini çırp", "Hadi zıpla").
+     - Müzik isteminde vokali aileye benzet: "sung in Turkish by a warm young father, a gentle mother and two small children
+       (a boy and a girl) taking turns line by line, all together on the chorus, with a playful call-and-response part where
+       they invite the listener to sing along".
+     - Şarkının `show.lyrics` listesi, istemdeki sözlerle birebir aynı olsun (karaoke bunları eşleştirir).
    - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
      (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
    - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
@@ -68,7 +77,10 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
    Bu da başarısız olursa yalnızca bulunamayan replikleri tek tek üret (`voice_jobs.json`'daki `prompt`).
    Son kontrol: her replik dosyasının süresi metin uzunluğuyla uyumlu olmalı (çok kısa ya da çok uzun olan yok).
 7. **Şarkı:** `creative_generate_in_flow` → `node_type="music"`, `model_id="eleven_music_v2_5"`, `generations_count=1`.
-   Prompt'ta türü, tempoyu, enstrümanları, Türkçe çocuk sesini ve sözleri yaz. İndir: `episodes/$D/audio/song.mp3`.
+   Prompt'ta türü, tempoyu, enstrümanları, aile vokalini (yukarıdaki kural) ve sözleri yaz. İndir: `episodes/$D/audio/song.mp3`.
+   **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
+   ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
+   `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
 8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 7:00-8:30 değilse sahne ekle ya da çıkar, eksik sesleri üret.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.

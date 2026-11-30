@@ -48,7 +48,7 @@ function drawCast(cast, t, speaker, opts = {}) {
     const talking = speaker === p.who;
     const blink = ((t + i * 1.37) % 3.4) < 0.13;
     let mood = ADULT[p.who] ? 'smile' : 'happy';
-    if (talking) mood = Math.floor(t * 9 + i) % 2 ? 'talk' : (ADULT[p.who] ? 'smile' : 'happy');
+    if (talking || opts.sing) mood = Math.floor(t * (opts.sing ? 7 : 9) + i * 1.7) % 2 ? 'talk' : (ADULT[p.who] ? 'smile' : 'happy');
     else if (blink && ADULT[p.who]) mood = 'happy';
     const dance = opts.dance;
     const by = talking ? -Math.abs(Math.sin(t * 10)) * 10 : dance ? -Math.abs(Math.sin(t * 5 + i)) * 26 : Math.sin(t * 2 + i) * 3;
@@ -160,14 +160,38 @@ function drawScene(seg, t) {
   if (sc.snow) s += P.snowfall(W, H, t, 40, 1);
   if (!song) s += drawShow(seg, t);
   const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
-  s += drawCast(sc.cast || ['baba', 'anne', 'ada', 'uras'], t, cur && cur.who, { winter: sc.bg === 'winter' || sc.winter, dance: song, cheer });
+  const singNow = song && (seg.song && seg.song.vocal ? seg.song.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2));
+  s += drawCast(sc.cast || ['baba', 'anne', 'ada', 'uras'], t, cur && cur.who, { winter: sc.bg === 'winter' || sc.winter, dance: song, sing: singNow, cheer });
   if (song) {
-    const lyr = sc.show.lyrics || [], n = lyr.length, d = (seg.end - seg.start) / Math.max(1, n);
-    const i = Math.min(n - 1, Math.floor((t - seg.start) / d));
+    const sg = seg.song || {};
+    const singing = sg.vocal ? sg.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2);
+    // Karakterlerin ağzından yükselen notalar
+    if (singing) slots(sc.cast || ['baba', 'anne', 'ada', 'uras']).forEach((p2, j) => {
+      const headY = p2.y - (ADULT[p2.who] ? 760 : 560) * p2.s;
+      for (let q = 0; q < 2; q++) {
+        const k = ((t * 0.9 + j * 0.37 + q * 0.5) % 1);
+        s += `<g opacity="${1 - k}">${emoji(p2.x + (p2.x < W / 2 ? 1 : -1) * (60 + 70 * k) + Math.sin(t * 5 + q) * 12, headY - 40 - 200 * k, q ? '🎶' : '🎵', 52)}</g>`;
+      }
+    });
     if (sc.show.float) for (let j = 0; j < 8; j++) s += emoji(((j * 0.13 + t * 0.04 + rnd(j)) % 1) * W, H * (VERT ? 0.42 : 0.4) + Math.sin(t * 2 + j) * 60 + (j % 3) * 60, sc.show.float[j % sc.show.float.length], 90);
-    const bw = VERT ? W * 0.9 : W * 0.74, bx = VERT ? W / 2 : W / 2 + 110;
-    s += `<g transform="translate(${bx},${VERT ? 560 : 120})"><rect x="${-bw / 2}" y="-66" width="${bw}" height="132" rx="66" fill="#fff" opacity=".93" stroke="#E8457B" stroke-width="8"/>
-      ${emoji(-bw / 2 + 70, 0, '🎵', 60)}<text y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${VERT ? 50 : 60}" fill="#3B1F7A">${esc(lyr[i] || '')}</text></g>`;
+    // Karaoke: duyulan sözler (kelime kelime renklenir); zamanlama yoksa sözler eşit aralıkla
+    let words = null, line = '';
+    if (sg.flow && sg.flow.length) {
+      const f = sg.flow.find(x => t >= x.start - 0.4 && t <= x.end + 0.8) || null;
+      if (f) words = f.words;
+    } else {
+      const lyr = sc.show.lyrics || [], n = lyr.length, d = (seg.end - seg.start) / Math.max(1, n);
+      line = lyr[Math.min(n - 1, Math.floor((t - seg.start) / d))] || '';
+    }
+    const bw = VERT ? W * 0.92 : W * 0.74, bx = VERT ? W / 2 : W / 2 + 110, by = VERT ? 560 : 120, fz = VERT ? 50 : 60;
+    let txt = '';
+    if (words) txt = words.map(([wt, w]) => `<tspan fill="${t >= wt ? '#E8457B' : '#3B1F7A'}">${esc(w)} </tspan>`).join('');
+    else txt = esc(line || (sg.flow ? '🎶 Hadi dans et! 🎶' : ''));
+    s += `<g transform="translate(${bx},${by})"><rect x="${-bw / 2}" y="-66" width="${bw}" height="132" rx="66" fill="#fff" opacity=".95" stroke="#E8457B" stroke-width="8"/>
+      ${emoji(-bw / 2 + 70, 0, '🎤', 60)}<text y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${txt}</text></g>`;
+    // İzleyiciye çağrı
+    const pk = 1 + 0.06 * Math.sin(t * 6);
+    s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, '🎤 Sen de söyle!', VERT ? 46 : 44, '#2FB86B')}</g>`;
   }
   return s;
 }
@@ -221,14 +245,11 @@ function frameSVG(t) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
 }
 
-const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
+const FONTS = require('./fonts.js');
 const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-800-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-ext-800-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
-@font-face{font-family:Pitis;font-weight:600;src:url(${font('baloo-2-latin-700-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Pitis;font-weight:600;src:url(${font('baloo-2-latin-ext-700-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+${FONTS.fontCSS()}
 body{margin:0;overflow:hidden;background:#000}</style></head><body><div id="r"></div>
-<span style="font-family:Pitis;font-weight:600;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:Pitis;font-weight:700;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
+${FONTS.PRELOAD}<span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
 
 async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: W, height: H } });

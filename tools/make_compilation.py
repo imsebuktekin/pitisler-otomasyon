@@ -72,6 +72,9 @@ def main():
             if sc.get("audio"):
                 new = f"{d}_{sc['audio']}"
                 shutil.copy(os.path.join(EP, d, "audio", sc["audio"]), os.path.join(out_dir, "audio", new))
+                wsrc = os.path.join(EP, d, "audio", os.path.splitext(sc["audio"])[0] + ".words.json")
+                if os.path.exists(wsrc):  # şarkı kelime zamanları (ağız hareketi ve karaoke)
+                    shutil.copy(wsrc, os.path.join(out_dir, "audio", os.path.splitext(new)[0] + ".words.json"))
                 sc["audio"] = new
             for l in sc.get("lines", []):
                 new = f"{d.replace('-', '')}_{l['id']}"

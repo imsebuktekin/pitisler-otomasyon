@@ -41,12 +41,11 @@ if (th.badge) { // örn. "20 DAKİKA • 15 HAYVAN"
 }
 s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
 
-const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
+const FONTS = require('./fonts.js');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-800-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
-@font-face{font-family:Pitis;font-weight:700;src:url(${font('baloo-2-latin-ext-800-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+${FONTS.fontCSS()}
 body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>
-<span style="font-family:Pitis;font-weight:700;opacity:0;position:absolute">ĞİŞÜÖÇ</span></body></html>`;
+${FONTS.PRELOAD}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);

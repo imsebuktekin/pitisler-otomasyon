@@ -35,9 +35,9 @@ function arm(x, y, len, angle, sleeveColor, w) {
     <line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}" stroke="${sleeveColor}" stroke-width="${w * 1.35}" stroke-linecap="round"/>`;
 }
 
-function legs(x, top, len, w, shoe, gap) {
+function legs(x, top, len, w, shoe, gap, shoeStroke) {
   return [-1, 1].map(s => `<line x1="${x + s * gap}" y1="${top}" x2="${x + s * gap}" y2="${top + len}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>
-    <ellipse cx="${x + s * gap + s * w * 0.35}" cy="${top + len + w * 0.15}" rx="${w * 1.05}" ry="${w * 0.6}" fill="${shoe}"/>
+    <ellipse cx="${x + s * gap + s * w * 0.35}" cy="${top + len + w * 0.15}" rx="${w * 1.05}" ry="${w * 0.6}" fill="${shoe}"${shoeStroke ? ` stroke="${shoeStroke}" stroke-width="${w * 0.18}"` : ''}/>
 `).join('');
 }
 
@@ -129,29 +129,35 @@ function anne({ mood = 'smile', armL = 15, armR = 15 } = {}) {
 }
 
 function baba({ mood = 'smile', armL = 15, armR = 15 } = {}) {
-  // Baba (anlatıcı): genç, siyah kabarık saç, hafif kirli sakal, turuncu gömlek, lacivert kot
+  // Baba (anlatıcı): genç, sakalsız, gözlüksüz; koyu kabarık saç, beyaz polo tişört, mavi kot, beyaz spor ayakkabı
   const r = 88, hy = -665;
-  const hair = `<path d="M ${-r * 1.02} ${hy + r * 0.05} Q ${-r * 1.12} ${hy - r * 0.95} ${-r * 0.35} ${hy - r * 1.22}
-      Q ${r * 0.15} ${hy - r * 1.45} ${r * 0.75} ${hy - r * 1.15} Q ${r * 1.15} ${hy - r * 0.85} ${r * 1.02} ${hy + r * 0.05}
-      Q ${r * 0.95} ${hy - r * 0.42} ${r * 0.55} ${hy - r * 0.55} Q ${r * 0.1} ${hy - r * 0.7} ${-r * 0.35} ${hy - r * 0.58}
-      Q ${-r * 0.8} ${hy - r * 0.45} ${-r * 1.02} ${hy + r * 0.05} Z" fill="#1E1A1A"/>
-      <path d="M ${-r * 0.3} ${hy - r * 1.18} Q ${r * 0.2} ${hy - r * 1.36} ${r * 0.62} ${hy - r * 1.08}" stroke="#3A3434" stroke-width="9" fill="none" stroke-linecap="round"/>`;
-  const stubble = `<path d="M ${-r * 0.95} ${hy + r * 0.12} Q ${-r * 0.9} ${hy + r * 0.95} 0 ${hy + r * 1.0} Q ${r * 0.9} ${hy + r * 0.95} ${r * 0.95} ${hy + r * 0.12}
-      Q ${r * 0.75} ${hy + r * 0.55} ${r * 0.4} ${hy + r * 0.52} Q 0 ${hy + r * 0.3} ${-r * 0.4} ${hy + r * 0.52} Q ${-r * 0.75} ${hy + r * 0.55} ${-r * 0.95} ${hy + r * 0.12} Z" fill="#2B2424" opacity=".22"/>
-      <path d="M ${-r * 0.32} ${hy + r * 0.34} Q 0 ${hy + r * 0.24} ${r * 0.32} ${hy + r * 0.34} Q 0 ${hy + r * 0.3} ${-r * 0.32} ${hy + r * 0.34} Z" fill="#2B2424" opacity=".35"/>`;
+  const HAIR = '#2A1E1A';
+  const hair = `<path d="M ${-r * 1.02} ${hy + r * 0.15} Q ${-r * 1.12} ${hy - r * 0.7} ${-r * 0.7} ${hy - r * 1.0}
+      Q ${-r * 0.75} ${hy - r * 1.45} ${-r * 0.2} ${hy - r * 1.5} L ${-r * 0.05} ${hy - r * 1.78} L ${r * 0.2} ${hy - r * 1.52}
+      L ${r * 0.45} ${hy - r * 1.85} L ${r * 0.6} ${hy - r * 1.48} L ${r * 0.98} ${hy - r * 1.62} Q ${r * 0.95} ${hy - r * 1.25} ${r * 1.08} ${hy - r * 0.95}
+      Q ${r * 1.12} ${hy - r * 0.4} ${r * 1.0} ${hy + r * 0.12}
+      Q ${r * 0.92} ${hy - r * 0.42} ${r * 0.62} ${hy - r * 0.58} Q ${r * 0.15} ${hy - r * 0.46} ${-r * 0.3} ${hy - r * 0.64}
+      Q ${-r * 0.8} ${hy - r * 0.48} ${-r * 1.02} ${hy + r * 0.15} Z" fill="${HAIR}"/>
+      <path d="M ${-r * 0.55} ${hy - r * 1.05} Q ${-r * 0.1} ${hy - r * 1.45} ${r * 0.4} ${hy - r * 1.45}" stroke="#4A3A34" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M ${-r * 0.3} ${hy - r * 0.85} Q ${r * 0.2} ${hy - r * 1.2} ${r * 0.8} ${hy - r * 1.2}" stroke="#4A3A34" stroke-width="7" fill="none" stroke-linecap="round" opacity=".75"/>
+      <path d="M ${r * 0.05} ${hy - r * 0.7} Q ${r * 0.5} ${hy - r * 0.95} ${r * 0.95} ${hy - r * 0.8}" stroke="#4A3A34" stroke-width="6" fill="none" stroke-linecap="round" opacity=".6"/>`;
+  const brows = [-1, 1].map(sd => `<path d="M ${sd * r * 0.5} ${hy - r * 0.3} Q ${sd * r * 0.36} ${hy - r * 0.4} ${sd * r * 0.2} ${hy - r * 0.32}" stroke="${HAIR}" stroke-width="${r * 0.09}" fill="none" stroke-linecap="round"/>`).join('');
+  const SHIRT = '#FAFAFC', SH_LINE = '#DCDDE6';
   return `<g>
-    ${legs(0, -200, 165, 32, '#3A3A4A', 28)}
-    <path d="M -84 -260 L 84 -260 L 88 -60 Q 88 -45 74 -45 L 12 -45 L 0 -200 L -12 -45 L -74 -45 Q -88 -45 -88 -60 Z" fill="#2E4F8C"/>
-    ${arm(-96, -515, 185, -armL, '#F28C28', 34)}
-    ${arm(96, -515, 185, armR, '#F28C28', 34)}
+    ${legs(0, -205, 160, 32, '#FFFFFF', 28, '#C9CED8')}
+    <path d="M -84 -262 L 84 -262 L 82 -70 Q 82 -55 68 -55 L 12 -55 L 0 -200 L -12 -55 L -68 -55 Q -82 -55 -82 -70 Z" fill="#4A6FA5"/>
+    <rect x="-82" y="-82" width="70" height="20" rx="6" fill="#6E8FC0"/><rect x="12" y="-82" width="70" height="20" rx="6" fill="#6E8FC0"/>
+    <path d="M 0 -255 L 0 -200" stroke="#3B5C8F" stroke-width="5"/>
+    ${arm(-96, -515, 185, -armL, SHIRT, 34)}
+    ${arm(96, -515, 185, armR, SHIRT, 34)}
     <rect x="-24" y="${hy + r * 0.8}" width="48" height="70" fill="${SKIN_SHADE}"/>
-    <path d="M -98 -500 Q -98 -535 -70 -535 L 70 -535 Q 98 -535 98 -500 L 92 -250 L -92 -250 Z" fill="#F28C28"/>
-    <path d="M -32 -535 L 0 -495 L 32 -535 Z" fill="#FFF3E0"/>
-    <line x1="0" y1="-495" x2="0" y2="-255" stroke="#D9741A" stroke-width="5"/>
-    ${[-460, -400, -340, -280].map(y => `<circle cx="10" cy="${y}" r="6" fill="#FFF3E0"/>`).join('')}
+    <path d="M -98 -500 Q -98 -535 -70 -535 L 70 -535 Q 98 -535 98 -500 L 94 -262 Q 94 -248 80 -248 L -80 -248 Q -94 -248 -94 -262 Z" fill="${SHIRT}" stroke="${SH_LINE}" stroke-width="4"/>
+    <path d="M -36 -540 L 0 -505 L -16 -470 L -58 -515 Z" fill="#FFFFFF" stroke="${SH_LINE}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 36 -540 L 0 -505 L 16 -470 L 58 -515 Z" fill="#FFFFFF" stroke="${SH_LINE}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M 0 -505 L 0 -420" stroke="${SH_LINE}" stroke-width="5"/>
+    ${[-485, -455, -428].map(y => `<circle cx="9" cy="${y}" r="5" fill="#C9CED8"/>`).join('')}
     <circle cx="${-r * 0.98}" cy="${hy + 10}" r="19" fill="${SKIN}"/><circle cx="${r * 0.98}" cy="${hy + 10}" r="19" fill="${SKIN}"/>
     <circle cx="0" cy="${hy}" r="${r}" fill="${SKIN}"/>
-    ${stubble}
     ${hair}
     ${face(0, hy + 8, r, mood)}
   </g>`;
