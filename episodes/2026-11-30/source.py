@@ -1,7 +1,7 @@
 # Bölüm kaynağı: python3 tools/make_episode.py episodes/2026-12-01  -> episode.json
 # Satır biçimi: (kim, "söylenecek metin [duygu etiketleri ile]", {isteğe bağlı bayraklar})
 EP = dict(
-  date="2026-12-01",
+  date="2026-11-30",
   title="Kar Yağdı! Kardan Adam ve Kar Küreme Aracı ⛄🚜 | Taşıtlar, Hayvanlar, Sayılar | Eğitici Çizgi Film",
   intro_title="Kar Yağdı! Kardan Adam ve Kar Küreme Aracı",
   thumbnail=dict(line1="KAR YAĞDI!", line2="KARDAN ADAM", pill="Kar Küreme Aracı Yardımda!", badge="{DK} DAKİKA • 5 TAŞIT • 5 HAYVAN", emoji=["⛄", "🚜", "🐧", "❄️"], winter=True),
