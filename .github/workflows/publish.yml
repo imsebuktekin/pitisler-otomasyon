@@ -1,0 +1,92 @@
+name: Bölümü üret ve yayınla
+
+on:
+  push:
+    branches: [main]
+    paths: ["episodes/*/READY"]
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Bölüm tarihi (YYYY-MM-DD). Boşsa en yeni READY bölüm."
+        required: false
+      now:
+        description: "Zamanlamadan hemen yayınla"
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bölümü bul
+        id: ep
+        run: |
+          if [ -n "${{ github.event.inputs.date }}" ]; then D="${{ github.event.inputs.date }}";
+          else D=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && [ ! -f "episodes/$d/published.json" ] && echo "$d"; done | tail -1); fi
+          if [ -z "$D" ]; then echo "Yayınlanacak bölüm yok"; exit 0; fi
+          echo "dir=episodes/$D" >> "$GITHUB_OUTPUT"
+          echo "Bölüm: $D"
+
+      - uses: actions/setup-node@v4
+        if: steps.ep.outputs.dir
+        with: { node-version: "22" }
+
+      - name: Araçları kur
+        if: steps.ep.outputs.dir
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Ses zaman çizelgesi ve miksaj
+        if: steps.ep.outputs.dir
+        run: python3 tools/build.py "${{ steps.ep.outputs.dir }}"
+
+      - name: Uzun videoyu oluştur
+        if: steps.ep.outputs.dir
+        run: node engine/render.js "${{ steps.ep.outputs.dir }}/build/timeline_long.json" "${{ steps.ep.outputs.dir }}/build/long.mp4"
+
+      - name: Shorts ve kapak
+        if: steps.ep.outputs.dir
+        run: |
+          D="${{ steps.ep.outputs.dir }}"
+          [ -f "$D/build/timeline_short.json" ] && node engine/render.js "$D/build/timeline_short.json" "$D/build/short.mp4"
+          node engine/thumb.js "$D/episode.json" "$D/build/thumbnail.jpg"
+
+      - name: YouTube'a yükle
+        if: steps.ep.outputs.dir
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/publish.py "${{ steps.ep.outputs.dir }}" ${{ github.event.inputs.now == 'true' && '--now' || '' }}
+
+      - name: Kapak ve Shorts önizlemesini sakla
+        if: always() && steps.ep.outputs.dir
+        uses: actions/upload-artifact@v4
+        with:
+          name: onizleme
+          path: |
+            ${{ steps.ep.outputs.dir }}/build/thumbnail.jpg
+            ${{ steps.ep.outputs.dir }}/build/short.mp4
+          retention-days: 7
+
+      - name: Yayın kaydını depoya yaz
+        if: always() && steps.ep.outputs.dir
+        run: |
+          D="${{ steps.ep.outputs.dir }}"
+          [ -f "$D/published.json" ] || exit 0
+          git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
+          git add "$D/published.json"; git commit -m "Yayınlandı: $D" || exit 0
+          git pull --rebase -q && git push

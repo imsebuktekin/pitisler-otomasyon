@@ -1,0 +1,171 @@
+// Pitişler karakter kütüphanesi — düz vektör (flat) stil, SVG üretir.
+// Her karakter ayak tabanı ortası (0,0) olacak şekilde çizilir; yukarı doğru negatif y.
+
+const SKIN = '#F6CDA8', SKIN_SHADE = '#E9B48C', CHEEK = '#F4A3A3', LINE = '#5A3A2E';
+const MOUTH = '#B3263E', TONGUE = '#F27C8C';
+
+function face(cx, cy, r, mood = 'happy', extra = '') {
+  const ex = r * 0.36, ey = cy - r * 0.05;
+  let eyes, mouth;
+  if (mood === 'happy') {
+    eyes = [-1, 1].map(s => `<path d="M ${cx + s * ex - r * 0.16} ${ey} Q ${cx + s * ex} ${ey - r * 0.2} ${cx + s * ex + r * 0.16} ${ey}" stroke="${LINE}" stroke-width="${r * 0.07}" fill="none" stroke-linecap="round"/>`).join('');
+    mouth = `<path d="M ${cx - r * 0.3} ${cy + r * 0.28} Q ${cx} ${cy + r * 0.78} ${cx + r * 0.3} ${cy + r * 0.28} Z" fill="${MOUTH}"/>
+      <path d="M ${cx - r * 0.15} ${cy + r * 0.55} Q ${cx} ${cy + r * 0.42} ${cx + r * 0.15} ${cy + r * 0.55} Q ${cx} ${cy + r * 0.66} ${cx - r * 0.15} ${cy + r * 0.55} Z" fill="${TONGUE}"/>
+      <path d="M ${cx - r * 0.26} ${cy + r * 0.3} L ${cx + r * 0.26} ${cy + r * 0.3} L ${cx + r * 0.22} ${cy + r * 0.38} L ${cx - r * 0.22} ${cy + r * 0.38} Z" fill="#fff"/>`;
+  } else if (mood === 'talk') {
+    eyes = [-1, 1].map(s => `<ellipse cx="${cx + s * ex}" cy="${ey}" rx="${r * 0.08}" ry="${r * 0.11}" fill="${LINE}"/><circle cx="${cx + s * ex + r * 0.03}" cy="${ey - r * 0.04}" r="${r * 0.03}" fill="#fff"/>`).join('');
+    mouth = `<ellipse cx="${cx}" cy="${cy + r * 0.42}" rx="${r * 0.16}" ry="${r * 0.13}" fill="${MOUTH}"/><ellipse cx="${cx}" cy="${cy + r * 0.48}" rx="${r * 0.09}" ry="${r * 0.05}" fill="${TONGUE}"/>`;
+  } else { // smile (kapalı ağız, açık göz)
+    eyes = [-1, 1].map(s => `<ellipse cx="${cx + s * ex}" cy="${ey}" rx="${r * 0.08}" ry="${r * 0.11}" fill="${LINE}"/><circle cx="${cx + s * ex + r * 0.03}" cy="${ey - r * 0.04}" r="${r * 0.03}" fill="#fff"/>`).join('');
+    mouth = `<path d="M ${cx - r * 0.22} ${cy + r * 0.35} Q ${cx} ${cy + r * 0.58} ${cx + r * 0.22} ${cy + r * 0.35}" stroke="${MOUTH}" stroke-width="${r * 0.07}" fill="none" stroke-linecap="round"/>`;
+  }
+  const brows = [-1, 1].map(s => `<path d="M ${cx + s * ex - r * 0.13} ${ey - r * 0.3} Q ${cx + s * ex} ${ey - r * 0.37} ${cx + s * ex + r * 0.13} ${ey - r * 0.3}" stroke="${LINE}" stroke-width="${r * 0.045}" fill="none" stroke-linecap="round" opacity=".8"/>`).join('');
+  const cheeks = [-1, 1].map(s => `<ellipse cx="${cx + s * r * 0.58}" cy="${cy + r * 0.25}" rx="${r * 0.15}" ry="${r * 0.1}" fill="${CHEEK}" opacity=".85"/>`).join('');
+  const nose = `<path d="M ${cx - r * 0.05} ${cy + r * 0.14} Q ${cx} ${cy + r * 0.2} ${cx + r * 0.05} ${cy + r * 0.14}" stroke="${SKIN_SHADE}" stroke-width="${r * 0.05}" fill="none" stroke-linecap="round"/>`;
+  return brows + eyes + cheeks + nose + mouth + extra;
+}
+
+function arm(x, y, len, angle, sleeveColor, w) {
+  // angle derece: 0 = aşağı, 90 = yana, 150 = yukarı
+  const a = angle * Math.PI / 180;
+  const ex = x + Math.sin(a) * len, ey = y + Math.cos(a) * len;
+  const sx = x + Math.sin(a) * len * 0.35, sy = y + Math.cos(a) * len * 0.35;
+  return `<line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>
+    <circle cx="${ex}" cy="${ey}" r="${w * 0.62}" fill="${SKIN}"/>
+    <line x1="${x}" y1="${y}" x2="${sx}" y2="${sy}" stroke="${sleeveColor}" stroke-width="${w * 1.35}" stroke-linecap="round"/>`;
+}
+
+function legs(x, top, len, w, shoe, gap) {
+  return [-1, 1].map(s => `<line x1="${x + s * gap}" y1="${top}" x2="${x + s * gap}" y2="${top + len}" stroke="${SKIN}" stroke-width="${w}" stroke-linecap="round"/>
+    <ellipse cx="${x + s * gap + s * w * 0.35}" cy="${top + len + w * 0.15}" rx="${w * 1.05}" ry="${w * 0.6}" fill="${shoe}"/>
+`).join('');
+}
+
+function star(cx, cy, r, fill) {
+  let p = '';
+  for (let i = 0; i < 10; i++) {
+    const rr = i % 2 ? r * 0.45 : r, a = Math.PI / 5 * i - Math.PI / 2;
+    p += `${cx + rr * Math.cos(a)},${cy + rr * Math.sin(a)} `;
+  }
+  return `<polygon points="${p}" fill="${fill}" stroke="${fill}" stroke-width="${r * 0.15}" stroke-linejoin="round"/>`;
+}
+const heart = (cx, cy, s, fill) => `<path d="M ${cx} ${cy + s * 0.9} C ${cx - s * 1.4} ${cy} ${cx - s * 0.9} ${cy - s} ${cx} ${cy - s * 0.35} C ${cx + s * 0.9} ${cy - s} ${cx + s * 1.4} ${cy} ${cx} ${cy + s * 0.9} Z" fill="${fill}"/>`;
+
+// ---------------- Karakterler ----------------
+
+function uras({ mood = 'happy', armL = 20, armR = 20 } = {}) {
+  // Uras: sarı dikenli saç, mavi yıldızlı tişört, lacivert şort
+  const r = 92, hy = -470;
+  const hair = `<path d="M ${-r * 1.03} ${hy + 8} Q ${-r * 1.08} ${hy - r * 0.9} ${-r * 0.6} ${hy - r * 1.0}
+      L ${-r * 0.5} ${hy - r * 1.45} L ${-r * 0.2} ${hy - r * 1.05} L 0 ${hy - r * 1.6} L ${r * 0.2} ${hy - r * 1.05}
+      L ${r * 0.5} ${hy - r * 1.45} L ${r * 0.6} ${hy - r * 0.98} Q ${r * 1.08} ${hy - r * 0.9} ${r * 1.03} ${hy + 8}
+      Q ${r * 0.9} ${hy - r * 0.45} ${r * 0.45} ${hy - r * 0.5} L ${r * 0.25} ${hy - r * 0.3} L 0 ${hy - r * 0.52}
+      L ${-r * 0.3} ${hy - r * 0.32} L ${-r * 0.5} ${hy - r * 0.5} Q ${-r * 0.92} ${hy - r * 0.45} ${-r * 1.03} ${hy + 8} Z" fill="#F7D55A"/>`;
+  return `<g>
+    ${legs(0, -175, 120, 30, '#E8524A', 26)}
+    <path d="M -78 -215 L 78 -215 L 82 -150 Q 82 -140 72 -140 L 8 -140 L 0 -165 L -8 -140 L -72 -140 Q -82 -140 -82 -150 Z" fill="#2E4A8C"/>
+    ${arm(-85, -330, 125, -armL, '#2F7BD6', 34)}
+    ${arm(85, -330, 125, armR, '#2F7BD6', 34)}
+    <rect x="-24" y="${hy + r * 0.8}" width="48" height="50" fill="${SKIN_SHADE}"/>
+    <path d="M -88 -345 Q -88 -362 -70 -362 L 70 -362 Q 88 -362 88 -345 L 80 -210 L -80 -210 Z" fill="#2F7BD6"/>
+    <path d="M -30 -362 Q 0 -335 30 -362" fill="${SKIN_SHADE}"/>
+    ${star(0, -282, 40, '#F7C93A')}
+    <circle cx="${-r * 0.98}" cy="${hy + 8}" r="20" fill="${SKIN}"/><circle cx="${r * 0.98}" cy="${hy + 8}" r="20" fill="${SKIN}"/>
+    <circle cx="0" cy="${hy}" r="${r}" fill="${SKIN}"/>
+    ${hair}
+    ${face(0, hy + 8, r, mood)}
+  </g>`;
+}
+
+function ada({ mood = 'happy', armL = 20, armR = 20 } = {}) {
+  // Ada: kahverengi saç, iki yandan toplu (sarı tokalı), pembe kalpli elbise
+  const r = 84, hy = -420;
+  const pig = s => `<path d="M ${s * r * 0.85} ${hy - r * 0.1} Q ${s * r * 1.75} ${hy + r * 0.1} ${s * r * 1.45} ${hy + r * 1.15} Q ${s * r * 1.15} ${hy + r * 1.4} ${s * r * 0.95} ${hy + r * 0.9} Q ${s * r * 1.15} ${hy + r * 0.4} ${s * r * 0.8} ${hy + r * 0.25} Z" fill="#8A5530"/>
+      <path d="M ${s * r * 0.98} ${hy - r * 0.06} L ${s * r * 1.32} ${hy - r * 0.3} L ${s * r * 1.32} ${hy + r * 0.2} Z" fill="#F7C93A"/>
+      <path d="M ${s * r * 0.98} ${hy - r * 0.06} L ${s * r * 0.75} ${hy - r * 0.36} L ${s * r * 0.75} ${hy + r * 0.2} Z" fill="#F2B321"/>`;
+  const hair = `${pig(-1)}${pig(1)}
+      <path d="M ${-r * 1.02} ${hy + r * 0.2} Q ${-r * 1.08} ${hy - r * 1.12} ${0} ${hy - r * 1.08} Q ${r * 1.08} ${hy - r * 1.12} ${r * 1.02} ${hy + r * 0.2}
+      Q ${r * 0.9} ${hy - r * 0.45} ${r * 0.35} ${hy - r * 0.6} Q ${r * 0.1} ${hy - r * 0.35} ${-r * 0.15} ${hy - r * 0.62} Q ${-r * 0.85} ${hy - r * 0.5} ${-r * 1.02} ${hy + r * 0.2} Z" fill="#8A5530"/>`;
+  return `<g>
+    ${legs(0, -150, 105, 26, '#D6336C', 22)}
+    ${arm(-72, -295, 108, -armL, '#E24E8E', 30)}
+    ${arm(72, -295, 108, armR, '#E24E8E', 30)}
+    <rect x="-20" y="${hy + r * 0.8}" width="40" height="45" fill="${SKIN_SHADE}"/>
+    <path d="M -62 -320 Q -62 -330 -50 -330 L 50 -330 Q 62 -330 62 -320 L 98 -145 Q 98 -132 85 -132 L -85 -132 Q -98 -132 -98 -145 Z" fill="#F06AA6"/>
+    <path d="M -26 -330 Q 0 -306 26 -330" fill="${SKIN_SHADE}"/>
+    <rect x="-94" y="-160" width="188" height="16" rx="6" fill="#D94E8C"/>
+    ${heart(0, -245, 32, '#FFFFFF')}
+    <circle cx="${-r * 0.98}" cy="${hy + 10}" r="17" fill="${SKIN}"/><circle cx="${r * 0.98}" cy="${hy + 10}" r="17" fill="${SKIN}"/>
+    <circle cx="0" cy="${hy}" r="${r}" fill="${SKIN}"/>
+    ${hair}
+    ${face(0, hy + 10, r, mood)}
+  </g>`;
+}
+
+function anne({ mood = 'smile', armL = 15, armR = 15 } = {}) {
+  // Anne: koyu kestane uzun dalgalı saç, turkuaz elbise, sarı çiçek broş
+  const r = 86, hy = -640;
+  const backHair = `<path d="M ${-r * 1.05} ${hy - r * 0.2} Q ${-r * 1.25} ${hy + r * 1.2} ${-r * 1.1} ${hy + r * 2.0} Q ${-r * 0.6} ${hy + r * 2.15} ${-r * 0.5} ${hy + r * 1.3}
+      L ${r * 0.5} ${hy + r * 1.3} Q ${r * 0.6} ${hy + r * 2.15} ${r * 1.1} ${hy + r * 2.0} Q ${r * 1.25} ${hy + r * 1.2} ${r * 1.05} ${hy - r * 0.2} Z" fill="#5B3420"/>`;
+  const frontHair = `<path d="M ${-r * 1.05} ${hy + r * 0.3} Q ${-r * 1.15} ${hy - r * 1.15} ${r * 0.1} ${hy - r * 1.1} Q ${r * 1.15} ${hy - r * 1.05} ${r * 1.05} ${hy + r * 0.3}
+      Q ${r * 0.95} ${hy - r * 0.5} ${r * 0.45} ${hy - r * 0.62} Q ${-r * 0.2} ${hy - r * 0.8} ${-r * 0.7} ${hy - r * 0.2} Q ${-r * 0.9} ${hy + r * 0.05} ${-r * 1.05} ${hy + r * 0.3} Z" fill="#6B3E26"/>`;
+  const flower = (cx, cy) => [0, 72, 144, 216, 288].map(a => `<circle cx="${cx + 13 * Math.cos(a * Math.PI / 180)}" cy="${cy + 13 * Math.sin(a * Math.PI / 180)}" r="10" fill="#FFD54A"/>`).join('') + `<circle cx="${cx}" cy="${cy}" r="8" fill="#F28C28"/>`;
+  return `<g>
+    ${backHair}
+    ${legs(0, -170, 150, 26, '#7A3E9D', 26)}
+    ${arm(-80, -505, 175, -armL, '#1FB5A6', 30)}
+    ${arm(80, -505, 175, armR, '#1FB5A6', 30)}
+    <rect x="-20" y="${hy + r * 0.8}" width="40" height="70" fill="${SKIN_SHADE}"/>
+    <path d="M -72 -500 Q -72 -525 -50 -525 L 50 -525 Q 72 -525 72 -500 L 74 -360 L 135 -170 Q 138 -155 122 -155 L -122 -155 Q -138 -155 -135 -170 L -74 -360 Z" fill="#1FB5A6"/>
+    <path d="M -28 -525 Q 0 -488 28 -525" fill="${SKIN_SHADE}"/>
+    <rect x="-76" y="-372" width="152" height="18" rx="8" fill="#178F84"/>
+    ${flower(-36, -460)}
+    <circle cx="0" cy="${hy}" r="${r}" fill="${SKIN}"/>
+    <circle cx="${-r * 0.98}" cy="${hy + 12}" r="17" fill="${SKIN}"/><circle cx="${r * 0.98}" cy="${hy + 12}" r="17" fill="${SKIN}"/>
+    <circle cx="${-r * 0.98}" cy="${hy + 34}" r="7" fill="#F7C93A"/><circle cx="${r * 0.98}" cy="${hy + 34}" r="7" fill="#F7C93A"/>
+    ${frontHair}
+    ${face(0, hy + 10, r, mood)}
+  </g>`;
+}
+
+function baba({ mood = 'smile', armL = 15, armR = 15 } = {}) {
+  // Baba (anlatıcı): genç, siyah kabarık saç, hafif kirli sakal, turuncu gömlek, lacivert kot
+  const r = 88, hy = -665;
+  const hair = `<path d="M ${-r * 1.02} ${hy + r * 0.05} Q ${-r * 1.12} ${hy - r * 0.95} ${-r * 0.35} ${hy - r * 1.22}
+      Q ${r * 0.15} ${hy - r * 1.45} ${r * 0.75} ${hy - r * 1.15} Q ${r * 1.15} ${hy - r * 0.85} ${r * 1.02} ${hy + r * 0.05}
+      Q ${r * 0.95} ${hy - r * 0.42} ${r * 0.55} ${hy - r * 0.55} Q ${r * 0.1} ${hy - r * 0.7} ${-r * 0.35} ${hy - r * 0.58}
+      Q ${-r * 0.8} ${hy - r * 0.45} ${-r * 1.02} ${hy + r * 0.05} Z" fill="#1E1A1A"/>
+      <path d="M ${-r * 0.3} ${hy - r * 1.18} Q ${r * 0.2} ${hy - r * 1.36} ${r * 0.62} ${hy - r * 1.08}" stroke="#3A3434" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const stubble = `<path d="M ${-r * 0.95} ${hy + r * 0.12} Q ${-r * 0.9} ${hy + r * 0.95} 0 ${hy + r * 1.0} Q ${r * 0.9} ${hy + r * 0.95} ${r * 0.95} ${hy + r * 0.12}
+      Q ${r * 0.75} ${hy + r * 0.55} ${r * 0.4} ${hy + r * 0.52} Q 0 ${hy + r * 0.3} ${-r * 0.4} ${hy + r * 0.52} Q ${-r * 0.75} ${hy + r * 0.55} ${-r * 0.95} ${hy + r * 0.12} Z" fill="#2B2424" opacity=".22"/>
+      <path d="M ${-r * 0.32} ${hy + r * 0.34} Q 0 ${hy + r * 0.24} ${r * 0.32} ${hy + r * 0.34} Q 0 ${hy + r * 0.3} ${-r * 0.32} ${hy + r * 0.34} Z" fill="#2B2424" opacity=".35"/>`;
+  return `<g>
+    ${legs(0, -200, 165, 32, '#3A3A4A', 28)}
+    <path d="M -84 -260 L 84 -260 L 88 -60 Q 88 -45 74 -45 L 12 -45 L 0 -200 L -12 -45 L -74 -45 Q -88 -45 -88 -60 Z" fill="#2E4F8C"/>
+    ${arm(-96, -515, 185, -armL, '#F28C28', 34)}
+    ${arm(96, -515, 185, armR, '#F28C28', 34)}
+    <rect x="-24" y="${hy + r * 0.8}" width="48" height="70" fill="${SKIN_SHADE}"/>
+    <path d="M -98 -500 Q -98 -535 -70 -535 L 70 -535 Q 98 -535 98 -500 L 92 -250 L -92 -250 Z" fill="#F28C28"/>
+    <path d="M -32 -535 L 0 -495 L 32 -535 Z" fill="#FFF3E0"/>
+    <line x1="0" y1="-495" x2="0" y2="-255" stroke="#D9741A" stroke-width="5"/>
+    ${[-460, -400, -340, -280].map(y => `<circle cx="10" cy="${y}" r="6" fill="#FFF3E0"/>`).join('')}
+    <circle cx="${-r * 0.98}" cy="${hy + 10}" r="19" fill="${SKIN}"/><circle cx="${r * 0.98}" cy="${hy + 10}" r="19" fill="${SKIN}"/>
+    <circle cx="0" cy="${hy}" r="${r}" fill="${SKIN}"/>
+    ${stubble}
+    ${hair}
+    ${face(0, hy + 8, r, mood)}
+  </g>`;
+}
+
+function sunburst(w, h, cx, cy, c1 = '#FFB43A', c2 = '#FFC85C') {
+  let rays = '';
+  const n = 24, R = Math.hypot(w, h);
+  for (let i = 0; i < n; i += 2) {
+    const a1 = (i / n) * 2 * Math.PI, a2 = ((i + 1) / n) * 2 * Math.PI;
+    rays += `<path d="M ${cx} ${cy} L ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} L ${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)} Z" fill="${c2}" opacity=".55"/>`;
+  }
+  return `<defs><radialGradient id="sb" cx="${cx / w}" cy="${cy / h}" r="0.9"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="${c1}"/><stop offset="1" stop-color="#F7902A"/></radialGradient></defs>
+    <rect width="${w}" height="${h}" fill="url(#sb)"/>${rays}`;
+}
+
+if (typeof module !== 'undefined') module.exports = { uras, ada, anne, baba, sunburst, star, heart };

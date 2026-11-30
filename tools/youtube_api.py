@@ -1,0 +1,113 @@
+"""Pitişler YouTube yardımcıları: token yenileme, video yükleme, kapak, açıklama ve kanal güncelleme.
+
+Kimlik bilgileri ortam değişkenlerinden (GitHub Actions secrets) ya da yerel dosyalardan okunur:
+  YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
+"""
+import json, os, sys, urllib.parse, urllib.request, urllib.error
+
+API = "https://www.googleapis.com/youtube/v3"
+
+
+def _creds():
+    cid, sec, rt = os.environ.get("YT_CLIENT_ID"), os.environ.get("YT_CLIENT_SECRET"), os.environ.get("YT_REFRESH_TOKEN")
+    if not (cid and sec and rt):
+        base = os.environ.get("YT_CRED_DIR", ".")
+        c = json.load(open(os.path.join(base, ".oauth_client.json")))
+        c = c.get("web") or c.get("installed")
+        cid, sec = c["client_id"], c["client_secret"]
+        rt = json.load(open(os.path.join(base, ".yt_refresh.json")))["refresh_token"]
+    return cid, sec, rt
+
+
+def access_token():
+    cid, sec, rt = _creds()
+    data = urllib.parse.urlencode(dict(client_id=cid, client_secret=sec, refresh_token=rt, grant_type="refresh_token")).encode()
+    return json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data))["access_token"]
+
+
+def _req(method, url, token, body=None, headers=None, raw=None):
+    h = {"Authorization": "Bearer " + token}
+    h.update(headers or {})
+    data = raw
+    if body is not None:
+        data = json.dumps(body).encode()
+        h["Content-Type"] = "application/json; charset=UTF-8"
+    r = urllib.request.Request(url, data=data, headers=h, method=method)
+    try:
+        resp = urllib.request.urlopen(r)
+        txt = resp.read()
+        return resp, (json.loads(txt) if txt else {})
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"YouTube API hatası {e.code}: {e.read().decode()[:800]}")
+
+
+def upload_video(path, title, description, tags, privacy="public", publish_at=None, category="27", made_for_kids=True):
+    tok = access_token()
+    status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids, "embeddable": True, "license": "youtube"}
+    if publish_at:  # zamanlanmış yayın: private + publishAt
+        status.update(privacyStatus="private", publishAt=publish_at)
+    meta = {"snippet": {"title": title[:100], "description": description[:5000], "tags": tags, "categoryId": category,
+                        "defaultLanguage": "tr", "defaultAudioLanguage": "tr"}, "status": status}
+    size = os.path.getsize(path)
+    resp, _ = _req("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
+                   {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})
+    loc = resp.headers["Location"]
+    with open(path, "rb") as f:
+        _, v = _req("PUT", loc, tok, headers={"Content-Type": "video/mp4", "Content-Length": str(size)}, raw=f.read())
+    return v
+
+
+def set_thumbnail(video_id, jpg):
+    tok = access_token()
+    with open(jpg, "rb") as f:
+        _, r = _req("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={video_id}", tok,
+                    headers={"Content-Type": "image/jpeg"}, raw=f.read())
+    return r
+
+
+def get_video(video_id):
+    tok = access_token()
+    _, r = _req("GET", f"{API}/videos?part=snippet,status,contentDetails,processingDetails&id={video_id}", tok)
+    return (r.get("items") or [None])[0]
+
+
+def update_description(video_id, description):
+    """Mevcut başlık/etiket/kategoriyi koruyarak yalnızca açıklamayı değiştirir."""
+    tok = access_token()
+    v = get_video(video_id)
+    sn = v["snippet"]
+    body = {"id": video_id, "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "description": description[:5000],
+                                         "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+    _, r = _req("PUT", f"{API}/videos?part=snippet", tok, body)
+    return r
+
+
+def my_videos():
+    tok = access_token()
+    _, ch = _req("GET", f"{API}/channels?part=contentDetails,brandingSettings&mine=true", tok)
+    up = ch["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    _, pl = _req("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={up}", tok)
+    ids = [i["contentDetails"]["videoId"] for i in pl.get("items", [])]
+    if not ids:
+        return []
+    _, vs = _req("GET", f"{API}/videos?part=snippet,status,contentDetails&id={','.join(ids)}", tok)
+    return sorted(vs["items"], key=lambda v: v["snippet"]["publishedAt"], reverse=True)
+
+
+def update_channel(description=None, keywords=None):
+    tok = access_token()
+    _, ch = _req("GET", f"{API}/channels?part=brandingSettings&mine=true", tok)
+    item = ch["items"][0]
+    bs = item["brandingSettings"]
+    if description is not None:
+        bs["channel"]["description"] = description
+    if keywords is not None:
+        bs["channel"]["keywords"] = keywords
+    bs["channel"]["defaultLanguage"] = "tr"
+    bs["channel"]["country"] = bs["channel"].get("country", "TR")
+    _, r = _req("PUT", f"{API}/channels?part=brandingSettings", tok, {"id": item["id"], "brandingSettings": {"channel": bs["channel"]}})
+    return r
+
+
+if __name__ == "__main__":
+    print(json.dumps([{"id": v["id"], "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"]} for v in my_videos()], ensure_ascii=False, indent=1))

@@ -1,0 +1,8 @@
+{
+  "name": "pitisler-otomasyon",
+  "private": true,
+  "description": "Pitişler YouTube kanalı video motoru",
+  "dependencies": {
+    "playwright": "1.63.0"
+  }
+}

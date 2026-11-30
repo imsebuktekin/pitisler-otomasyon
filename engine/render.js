@@ -1,0 +1,272 @@
+// Pitişler video motoru: timeline.json -> mp4 (16:9 uzun video ya da 9:16 Shorts)
+// Kullanım: node engine/render.js <timeline.json> <out.mp4> [--frame <sn> --png <out.jpg>] [--workers N]
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path'), os = require('os');
+const { spawn, execFileSync } = require('child_process');
+const C = require('./characters.js');
+const P = require('./props.js');
+const { pop, clamp, lerp, rnd } = P;
+
+const args = process.argv.slice(2);
+const TL = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+const OUT = args[1];
+const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
+const VERT = TL.mode === 'short';
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = TL.fps || 25;
+const ROOT = path.join(__dirname, '..');
+
+const COLORS = ['#E8457B', '#2FB86B', '#3A8EEB', '#F28C28', '#9B5DE5', '#14B8A6', '#F2B321'];
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const rainbow = (txt, o = 0) => [...txt].map((ch, i) => `<tspan fill="${COLORS[(i + o) % COLORS.length]}">${esc(ch)}</tspan>`).join('');
+const bubble = (x, y, txt, size, stroke = '#3B1F7A', o = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" stroke="${stroke}" stroke-width="${size * 0.2}" paint-order="stroke" stroke-linejoin="round">${rainbow(txt, o)}</text>`;
+const emoji = (x, y, e, size) => `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
+const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
+  const w = Math.max(size * 2.2, [...txt].length * size * 0.58 + size * 1.4);
+  return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="${size * 0.95}" fill="${fill}" stroke="#fff" stroke-width="${size * 0.13}"/>
+    <text y="${size * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${size}" fill="${color}">${esc(txt)}</text></g>`;
+};
+const logo = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/>
+  <text x="150" y="64" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
+const ease = k => 1 - Math.pow(1 - clamp(k), 3);
+const wrap = (txt, n) => { const out = []; let cur = ''; for (const w of txt.split(' ')) { if ((cur + ' ' + w).trim().length > n && cur) { out.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); } if (cur) out.push(cur); return out; };
+
+// ---------------- Karakter yerleşimi ----------------
+const ADULT = { baba: 1, anne: 1 };
+const DRAW = { baba: C.baba, anne: C.anne, ada: C.ada, uras: C.uras };
+function slots(cast) {
+  const order = ['baba', 'ada', 'uras', 'anne'].filter(c => cast.includes(c));
+  if (VERT) {
+    const xs = { 1: [540], 2: [300, 780], 3: [190, 540, 890], 4: [150, 400, 680, 930] }[order.length] || [];
+    return order.map((c, i) => ({ who: c, x: xs[i], y: 1690, s: ADULT[c] ? 0.62 : 0.68 }));
+  }
+  const xs = { 1: [330], 2: [300, 1620], 3: [220, 470, 1640], 4: [200, 450, 1470, 1720] }[order.length] || [];
+  return order.map((c, i) => ({ who: c, x: xs[i], y: 1060, s: ADULT[c] ? 0.66 : 0.72 }));
+}
+function drawCast(cast, t, speaker, opts = {}) {
+  let s = '';
+  slots(cast).forEach((p, i) => {
+    const talking = speaker === p.who;
+    const blink = ((t + i * 1.37) % 3.4) < 0.13;
+    let mood = ADULT[p.who] ? 'smile' : 'happy';
+    if (talking) mood = Math.floor(t * 9 + i) % 2 ? 'talk' : (ADULT[p.who] ? 'smile' : 'happy');
+    else if (blink && ADULT[p.who]) mood = 'happy';
+    const dance = opts.dance;
+    const by = talking ? -Math.abs(Math.sin(t * 10)) * 10 : dance ? -Math.abs(Math.sin(t * 5 + i)) * 26 : Math.sin(t * 2 + i) * 3;
+    let aL = 20, aR = 20;
+    if (dance) { aL = 90 + Math.sin(t * 5 + i) * 60; aR = 90 + Math.cos(t * 5 + i) * 60; }
+    else if (opts.cheer) { aL = 150; aR = 150; }
+    else if (talking) { aR = 55 + Math.sin(t * 4 + i) * 25; }
+    const inner = p.x < W / 2;
+    const ch = DRAW[p.who]({ mood, armL: inner ? aL : aR, armR: inner ? aR : aL });
+    let wear = '';
+    if (opts.winter) {
+      const neck = { baba: -547, anne: -537, ada: -342, uras: -372 }[p.who], hw = { baba: 150, anne: 130, ada: 120, uras: 140 }[p.who];
+      const sc = { baba: '#2F7BD6', anne: '#F2B321', ada: '#2FB86B', uras: '#E8457B' }[p.who];
+      wear = P.scarfNeck(0, neck, hw, sc);
+      if (p.who === 'uras') wear += P.beanie(0, -470, 100, '#E8457B', '#FFD54A');
+      if (p.who === 'ada') wear += P.beanie(0, -420, 90, '#9B5DE5', '#FFFFFF');
+    }
+    s += `<g transform="translate(${p.x},${p.y + by}) scale(${p.s})">${ch}${wear}</g>`;
+  });
+  return s;
+}
+
+// ---------------- Gösterim alanı (sahnenin ortası) ----------------
+const STAGE = VERT ? { x: 540, y: 820, w: 960, h: 620 } : { x: 960, y: 470, w: 900, h: 640 };
+function revealTimes(seg, n) {
+  const L = seg.lines;
+  const flagged = L.filter(l => l.reveal);
+  if (flagged.length >= n) return flagged.slice(0, n).map(l => l.start);
+  if (L.length >= n + 1) return L.slice(1, n + 1).map(l => l.start); // ilk replik giriş, sonra her replik bir öğe
+  return Array.from({ length: n }, (_, i) => seg.start + 0.6 + i * (seg.end - seg.start - 1.2) / Math.max(1, n));
+}
+function drawShow(seg, t) {
+  const sh = seg.scene.show; if (!sh) return '';
+  const { x, y } = STAGE;
+  let s = '';
+  if (sh.type === 'item') {
+    const t0 = revealTimes(seg, 1)[0] ?? seg.start;
+    const k = pop(t, Math.min(t0, seg.start + 0.4), 0.45);
+    if (k > 0) {
+      const wob = Math.sin(t * 3) * 4;
+      s += `<g transform="translate(${x},${y - 40}) scale(${k}) rotate(${wob})"><circle r="${VERT ? 230 : 210}" fill="#fff" opacity=".92" stroke="#FFE27A" stroke-width="14"/>${emoji(0, 0, sh.emoji, VERT ? 260 : 240)}</g>`;
+      if (sh.label) s += `<g transform="translate(0,${0})" opacity="${clamp(k)}">${pill(x, y + (VERT ? 260 : 240), sh.label, VERT ? 62 : 56)}</g>`;
+    }
+    const fxLine = seg.lines.find(l => l.fx && t >= l.start && t < l.end);
+    if (fxLine) s += `<g transform="translate(${x + (VERT ? 250 : 300)},${y - 230}) rotate(-8) scale(${0.9 + 0.1 * Math.sin(t * 14)})"><path d="M -150 -60 Q 0 -110 150 -60 Q 190 0 150 60 Q 0 100 -150 60 Q -190 0 -150 -60 Z" fill="#FFE27A" stroke="#3B1F7A" stroke-width="8"/>
+      <text y="18" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="54" fill="#E8457B">${esc(fxLine.fx)}</text></g>`;
+  } else if (sh.type === 'items') {
+    const n = sh.items.length, times = revealTimes(seg, n);
+    const per = VERT ? (n <= 4 ? 2 : 3) : (n <= 4 ? n : Math.ceil(n / 2));
+    const rows = Math.ceil(n / per), cell = Math.min(STAGE.w / per, (STAGE.h + 40) / rows);
+    const curIdx = times.reduce((a, tt, i) => t >= tt ? i : a, -1);
+    sh.items.forEach((it, i) => {
+      const k = pop(t, times[i], 0.4); if (k <= 0) return;
+      const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per);
+      const cx = x + (c - (inRow - 1) / 2) * cell, cy = y - (rows - 1) * cell / 2 + r * cell - 20;
+      const hot = i === curIdx;
+      s += `<g transform="translate(${cx},${cy}) scale(${k * (hot ? 1.08 + 0.04 * Math.sin(t * 8) : 0.92)})"><circle r="${cell * 0.36}" fill="#fff" stroke="${hot ? COLORS[i % 7] : '#fff'}" stroke-width="10" opacity=".95"/>${emoji(0, -8, it.emoji, cell * 0.4)}
+        ${it.label ? `<text y="${cell * 0.36 + 36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${Math.min(46, cell * 0.17)}" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(it.label)}</text>` : ''}</g>`;
+    });
+  } else if (sh.type === 'count') {
+    const n = sh.n, times = revealTimes(seg, n);
+    const per = Math.min(n, VERT ? 4 : 5), rows = Math.ceil(n / per), cell = Math.min(STAGE.w / per, STAGE.h / (rows + 0.6));
+    let shown = 0;
+    for (let i = 0; i < n; i++) {
+      const k = pop(t, times[i], 0.35); if (k <= 0) continue; shown = i + 1;
+      const r = Math.floor(i / per), c = i % per, inRow = Math.min(per, n - r * per);
+      const cx = x + (c - (inRow - 1) / 2) * cell, cy = y - (rows - 1) * cell / 2 + r * cell + 30;
+      s += `<g transform="translate(${cx},${cy}) scale(${k})">${emoji(0, 0, sh.emoji, cell * 0.62)}</g>`;
+    }
+    if (shown) s += `<g transform="translate(${x},${y - STAGE.h / 2 - 10}) scale(${0.9 + 0.1 * Math.sin(t * 6)})"><circle r="70" fill="#7B4DE0" stroke="#fff" stroke-width="10"/>${bubble(0, 34, String(shown), 100, '#3B1F7A')}</g>`;
+  } else if (sh.type === 'choice') {
+    const opts = sh.options, n = opts.length, ans = seg.lines.find(l => l.answer);
+    const tAns = ans ? ans.start : seg.end;
+    const cell = Math.min(STAGE.w / n, VERT ? 330 : 300);
+    opts.forEach((o, i) => {
+      let k = pop(t, seg.start + 0.3 + i * 0.45, 0.4); if (k <= 0) return;
+      const correct = i === sh.answer;
+      if (t >= tAns && !correct) k *= 1 - 0.55 * clamp((t - tAns) / 0.3);
+      const big = t >= tAns && correct ? 1.18 + 0.05 * Math.sin(t * 9) : 1;
+      const cx = x + (i - (n - 1) / 2) * cell;
+      s += `<g transform="translate(${cx},${y - 30}) scale(${k * big})" opacity="${t >= tAns && !correct ? 0.45 : 1}"><circle r="${cell * 0.42}" fill="#fff" stroke="${t >= tAns && correct ? '#2FB86B' : '#9B5DE5'}" stroke-width="${t >= tAns && correct ? 16 : 10}"/>${emoji(0, -6, o.emoji, cell * 0.46)}
+        ${o.label ? `<text y="${cell * 0.42 + 44}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="46" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(o.label)}</text>` : ''}</g>`;
+    });
+    if (sh.countdown !== false && ans) [3, 2, 1].forEach((num, i) => {
+      const tc = tAns - 2.4 + i * 0.8;
+      if (t >= tc && t < tc + 0.75) {
+        const k = (t - tc) / 0.75;
+        s += `<g transform="translate(${x},${y - (VERT ? 330 : 300)}) scale(${0.6 + ease(k) * 0.5})" opacity="${1 - Math.max(0, k - 0.6) / 0.4}"><circle r="90" fill="#7B4DE0" stroke="#fff" stroke-width="10"/>${bubble(0, 46, String(num), 130, '#3B1F7A')}</g>`;
+      }
+    });
+    if (t >= tAns) s += P.confetti(W, H, t, tAns, 50);
+  } else if (sh.type === 'text') {
+    const k = pop(t, seg.start + 0.2, 0.4);
+    wrap(sh.text, VERT ? 12 : 16).forEach((ln, i, a) => { s += `<g transform="translate(${x},${y - (a.length - 1) * 70 + i * 140}) scale(${k})">${bubble(0, 40, ln, VERT ? 110 : 120)}</g>`; });
+  } else if (sh.type === 'snowman') {
+    const st = sh.state || {};
+    s += `<g transform="translate(${x},${y + 330}) scale(${VERT ? 0.8 : 0.72}) translate(${-x},${-(y + 330)})">${P.snowman(x, y + 330, { buttons: [1, 1, 1].map((v, i) => st.buttons > i ? 1 : 0), nose: st.nose ? 1 : 0, scarf: st.scarf ? 1 : 0, happy: !!st.happy, question: !st.nose })}</g>`;
+  }
+  if (sh.float) for (let i = 0; i < 6; i++) s += `<g opacity=".85">${emoji(((i * 0.17 + t * 0.03 + rnd(i)) % 1) * W, H * 0.12 + Math.sin(t + i) * 30 + (i % 2) * 80, sh.float[i % sh.float.length], 70)}</g>`;
+  return s;
+}
+
+// ---------------- Segment çizimleri ----------------
+function drawScene(seg, t) {
+  const sc = seg.scene;
+  const cur = seg.lines.find(l => t >= l.start && t < l.end);
+  const song = sc.show && sc.show.type === 'song';
+  let s = P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
+  if (sc.snow) s += P.snowfall(W, H, t, 40, 1);
+  if (!song) s += drawShow(seg, t);
+  const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
+  s += drawCast(sc.cast || ['baba', 'anne', 'ada', 'uras'], t, cur && cur.who, { winter: sc.bg === 'winter' || sc.winter, dance: song, cheer });
+  if (song) {
+    const lyr = sc.show.lyrics || [], n = lyr.length, d = (seg.end - seg.start) / Math.max(1, n);
+    const i = Math.min(n - 1, Math.floor((t - seg.start) / d));
+    if (sc.show.float) for (let j = 0; j < 8; j++) s += emoji(((j * 0.13 + t * 0.04 + rnd(j)) % 1) * W, H * (VERT ? 0.42 : 0.4) + Math.sin(t * 2 + j) * 60 + (j % 3) * 60, sc.show.float[j % sc.show.float.length], 90);
+    const bw = VERT ? W * 0.9 : W * 0.74, bx = VERT ? W / 2 : W / 2 + 110;
+    s += `<g transform="translate(${bx},${VERT ? 560 : 120})"><rect x="${-bw / 2}" y="-66" width="${bw}" height="132" rx="66" fill="#fff" opacity=".93" stroke="#E8457B" stroke-width="8"/>
+      ${emoji(-bw / 2 + 70, 0, '🎵', 60)}<text y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${VERT ? 50 : 60}" fill="#3B1F7A">${esc(lyr[i] || '')}</text></g>`;
+  }
+  return s;
+}
+function drawChapter(seg, t) {
+  const k = pop(t, seg.start + 0.1, 0.5);
+  let s = C.sunburst(W, H, W / 2, H / 2);
+  const lines = wrap(seg.title, VERT ? 12 : 18);
+  s += `<g transform="translate(${W / 2},${H / 2 - (lines.length - 1) * 65}) scale(${k})">`;
+  if (seg.emoji) s += `<g transform="translate(0,${-(VERT ? 300 : 230)}) rotate(${Math.sin(t * 4) * 8})">${emoji(0, 0, seg.emoji, 170)}</g>`;
+  lines.forEach((ln, i) => { s += bubble(0, 45 + i * 140, ln, VERT ? 120 : 130); });
+  s += `</g>${logo(40, 34)}`;
+  return s;
+}
+function drawIntro(seg, t) {
+  let s = C.sunburst(W, H, W / 2, H * 0.45);
+  s += drawCast(['baba', 'anne', 'ada', 'uras'], t, null, { cheer: t - seg.start > 0.8 });
+  const k = pop(t, seg.start + 0.3, 0.6);
+  s += `<g transform="translate(${W / 2},${VERT ? 520 : 300}) scale(${k * (VERT ? 1.6 : 1.9)})">${logo(-150, -46)}</g>`;
+  const k2 = pop(t, seg.start + 1.6, 0.5);
+  const tl = wrap(seg.title || '', VERT ? 18 : 30).slice(0, 2);
+  tl.forEach((ln, i) => { s += `<g transform="translate(${W / 2},${(VERT ? 760 : 500) + i * 90}) scale(${k2})">${bubble(0, 0, ln, VERT ? 70 : 76)}</g>`; });
+  return s;
+}
+function drawOutro(seg, t) {
+  let s = C.sunburst(W, H, W / 2, H * 0.45);
+  s += drawCast(['baba', 'anne', 'ada', 'uras'], t, null, { cheer: true });
+  const k = pop(t, seg.start + 0.2, 0.5);
+  s += `<g transform="translate(${W / 2},${VERT ? 600 : 260}) scale(${k})">${bubble(0, 0, VERT ? 'Devamı uzun' : 'Abone olmayı unutma!', VERT ? 100 : 110)}${VERT ? bubble(0, 120, 'videoda!', 100) : ''}</g>`;
+  s += `<g transform="scale(${k})" transform-origin="${W / 2} ${VERT ? 860 : 430}">${pill(W / 2, VERT ? 860 : 430, VERT ? "▶ Pitişler'de izle" : 'Yarın 11:00\'de yeni bölüm! 🎈', VERT ? 54 : 50, '#E8457B')}</g>`;
+  return s + logo(40, 34);
+}
+
+function frameSVG(t) {
+  const seg = TL.segments.find(sg => t >= sg.start && t < sg.end) || TL.segments[TL.segments.length - 1];
+  let s = seg.type === 'scene' ? drawScene(seg, t) : seg.type === 'chapter' ? drawChapter(seg, t) : seg.type === 'intro' ? drawIntro(seg, t) : drawOutro(seg, t);
+  if (seg.type === 'scene') s += logo(VERT ? 30 : 40, VERT ? 32 : 34, VERT ? 0.85 : 0.8);
+  // Shorts: kanca başlığı + altyazı
+  if (VERT && TL.hook && seg.type === 'scene') {
+    const hk = TL.hook.split('|');
+    s += `<g transform="translate(0,${-8 * Math.abs(Math.sin(t * 3))})">${hk.map((h, i) => bubble(540, 230 + i * 120, h, 100, '#3B1F7A', i * 2)).join('')}</g>`;
+    const cur = seg.lines.find(l => t >= l.start && t < l.end);
+    if (cur) {
+      const nm = { baba: ['Baba', '#F28C28'], anne: ['Anne', '#1FB5A6'], ada: ['Ada', '#E24E8E'], uras: ['Uras', '#2F7BD6'] }[cur.who];
+      const txt = cur.text.length > 34 ? cur.text.slice(0, 33) + '…' : cur.text;
+      s += `<g transform="translate(540,${230 + hk.length * 120})"><rect x="-505" y="-50" width="1010" height="100" rx="50" fill="#fff" opacity=".95" stroke="${nm[1]}" stroke-width="7"/>
+        <rect x="-495" y="-40" width="160" height="80" rx="40" fill="${nm[1]}"/><text x="-415" y="15" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="40" fill="#fff">${nm[0]}</text>
+        <text x="-315" y="15" font-family="Fredoka" font-weight="600" font-size="38" fill="#3B1F7A">${esc(txt)}</text></g>`;
+    }
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+}
+
+const font = f => 'data:font/woff2;base64,' + fs.readFileSync(path.join(ROOT, 'assets/fonts', f)).toString('base64');
+const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-700-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
+@font-face{font-family:Fredoka;font-weight:700;src:url(${font('fredoka-latin-ext-700-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+@font-face{font-family:Fredoka;font-weight:600;src:url(${font('fredoka-latin-600-normal.woff2')}) format('woff2');unicode-range:U+0000-00FF,U+2000-27FF}
+@font-face{font-family:Fredoka;font-weight:600;src:url(${font('fredoka-latin-ext-600-normal.woff2')}) format('woff2');unicode-range:U+0100-024F}
+body{margin:0;overflow:hidden;background:#000}</style></head><body><div id="r"></div>
+<span style="font-family:Fredoka;font-weight:600;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:Fredoka;font-weight:700;position:absolute;opacity:0">ğüşıöçĞÜŞİÖÇ</span><span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
+
+async function openPage(browser) {
+  const p = await browser.newPage({ viewport: { width: W, height: H } });
+  await p.setContent(HTML); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  return p;
+}
+async function shot(p, t) { await p.evaluate(svg => { document.getElementById('r').innerHTML = svg; }, frameSVG(t)); return p.screenshot({ type: 'jpeg', quality: 90 }); }
+
+async function renderChunk(browser, f0, f1, file) {
+  const p = await openPage(browser);
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '20', file], { stdio: ['pipe', 'inherit', 'inherit'] });
+  for (let i = f0; i < f1; i++) {
+    const buf = await shot(p, i / FPS);
+    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    if ((i - f0) % 500 === 0) process.stderr.write(`[${path.basename(file)}] ${i - f0}/${f1 - f0}\n`);
+  }
+  ff.stdin.end(); await new Promise(r => ff.on('close', r)); await p.close();
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  if (opt('--frame') !== null) {
+    const p = await openPage(browser);
+    fs.writeFileSync(opt('--png'), await shot(p, parseFloat(opt('--frame'))));
+    await browser.close(); return;
+  }
+  const n = Math.ceil(TL.duration * FPS);
+  const K = parseInt(opt('--workers') || Math.max(1, Math.min(6, os.cpus().length)));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pit-'));
+  const parts = [];
+  const per = Math.ceil(n / K);
+  await Promise.all(Array.from({ length: K }, (_, k) => {
+    const f0 = k * per, f1 = Math.min(n, f0 + per); if (f0 >= f1) return null;
+    const file = path.join(tmp, `p${k}.mp4`); parts[k] = file;
+    return renderChunk(browser, f0, f1, file);
+  }));
+  await browser.close();
+  fs.writeFileSync(path.join(tmp, 'list.txt'), parts.filter(Boolean).map(f => `file '${f}'`).join('\n'));
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'list.txt'), '-i', TL.audio, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], { stdio: 'inherit' });
+  fs.rmSync(tmp, { recursive: true, force: true });
+  console.log('Bitti:', OUT);
+})();

@@ -1,0 +1,8 @@
+node_modules/
+episodes/*/build/
+!episodes/*/build/.keep
+*.mp4
+.oauth_client.json
+.yt_refresh.json
+.ytkey
+__pycache__/

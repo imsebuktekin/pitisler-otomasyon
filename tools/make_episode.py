@@ -1,0 +1,34 @@
+"""source.py -> episode.json (+ seslendirme listesi voice_jobs.json)
+
+Kullanım: python3 tools/make_episode.py episodes/2026-12-01
+"""
+import json, os, re, runpy, sys
+
+VOICES = {  # ElevenLabs ses kimlikleri (kullanıcının hesabındaki klonlanmış sesler)
+    "baba": "QG2dlTaN5Au1WtLEakzw",   # Ibrahim
+    "anne": "dUbpJ5qw9ZFmjWPvD77r",   # Demet
+    "ada": "4eZZ5m2F3HA9ZeaqY4Md",    # Ada
+    "uras": "infmjrqsJ6jAKPB7HATT",   # Uras
+}
+MODEL = "eleven_v4"
+
+ep_dir = sys.argv[1].rstrip("/")
+EP = runpy.run_path(os.path.join(ep_dir, "source.py"))["EP"]
+jobs = []
+for ci, ch in enumerate(EP["chapters"]):
+    for si, sc in enumerate(ch["scenes"]):
+        out = []
+        for li, ln in enumerate(sc.get("lines", [])):
+            who, say = ln[0], ln[1]
+            flags = ln[2] if len(ln) > 2 else {}
+            lid = f"c{ci}s{si}l{li}"
+            text = re.sub(r"\[[^\]]*\]\s*", "", say).strip()
+            out.append({"id": lid, "who": who, "text": text, "say": say, **flags})
+            if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")):
+                jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": MODEL, "prompt": say})
+        sc["lines"] = out
+json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)
+n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
+words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
+print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")

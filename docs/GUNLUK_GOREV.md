@@ -1,0 +1,73 @@
+# Pitişler — Günlük Bölüm Görevi
+
+Bu görev her sabah otomatik çalışır. Amaç: o günün tarihli (Türkiye saati) **15-20 dakikalık** yeni bölümünü
+ve ondan bir **Shorts**'u hazırlayıp depoya göndermek. Gönderim yapılınca GitHub Actions videoyu oluşturur ve
+**uzun videoyu 11:00'de, Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da
+gönderilmiş olmalı (render yaklaşık 1-1,5 saat sürer).
+
+## Kanal kimliği (değiştirme)
+- Karakterler: **Baba** (anlatıcı; genç, siyah saçlı, hafif kirli sakallı), **Anne**, **Ada** (kız), **Uras** (erkek).
+- Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
+- Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
+- Hedef kitle 2-5 yaş, Türkçe. Tüm videolar "çocuklara özel" (made for kids).
+
+## İçerik kuralları
+1. **Trende göre konu seç.** Adım 2'deki araştırmaya dayan. Son 14 günün bölümleriyle aynı ana konuyu tekrarlama
+   (`ls episodes/` ve `episode.json` başlıklarına bak).
+   Konu kategorilerini döndür: taşıtlar, hayvanlar, sayılar/renkler/şekiller, güzel alışkanlıklar (diş, el yıkama,
+   uyku, paylaşma), duygular, güvenlik kuralları, meslekler, mevsim ve özel günler.
+2. **İnsan sıcaklığında yaz (humanize):**
+   - Gerçek bir aile gibi konuşsunlar. Kısa cümleler, şakalar, küçük yanılmalar ("Eldiveni ayağına mı giyiyorsun?"),
+     şefkatli düzeltmeler, teşekkür etme, birbirini övme.
+   - Çocukların replikleri kısa ve heyecanlı olsun. Anne ve Baba sakin ve sıcak.
+   - Baba izleyen çocuğa doğrudan sorsun ("Sen de say!", "Sence hangisi?") ve `{"pause": 1.5-2.0}` ile cevap için beklesin.
+   - Duygu etiketlerini kullan: `[excited]`, `[giggles]`, `[laughs]`, `[whispering]`, `[gasps]`, `[warm]`, `[proud]`,
+     `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
+   - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
+3. **Yapı (15-20 dk):**
+   - 10-13 bölüm (chapter). Toplam 140-170 replik, 1.100-1.400 kelime.
+   - **Her gün 1 yeni özgün şarkı**, sözleri sana ait (`audio/song.mp3`). Kapanışta aynı şarkının tekrarı serbest
+     (ek maliyet yok). İstersen 2. yeni şarkı da ekle (`song2.mp3`).
+   - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
+     (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
+   - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
+4. **Kapak:** `thumbnail.badge` süre ve içerik bilgisi içersin, örneğin `"{DK} DAKİKA • 15 HAYVAN"`
+   (`{DK}` otomatik doldurulur). `line1`/`line2` en fazla 12-13 karakter, büyük harf.
+5. **Başlık:** `Merak uyandıran konu + 2-3 emoji | açılım | kategori` kalıbı, en fazla 100 karakter.
+6. **Açıklama:** `description` alanlarını doldur. Şablonu `tools/publish.py` kurar: karşılama, emojili maddeler, ❓ satırı,
+   bölümler (otomatik), ebeveyn notu, abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler.
+7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
+   Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
+
+## Adımlar
+1. `cd pitisler-otomasyon && git pull`. `D=$(TZ=Europe/Istanbul date +%F)`. `episodes/$D` zaten `READY` ise dur.
+   Dünkü bölümde `published.json` yoksa raporda belirt.
+2. **Trend araştırması** (10 dakikayı geçme):
+   - `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s | %(channel)s" "ytsearch30:<sorgu>"`. Sorgular:
+     "çocuk şarkıları", "eğitici çizgi film", "okul öncesi", "taşıtlar ve sesleri", "hayvan sesleri çocuk" ve o güne özel bir konu.
+   - Gerekirse WebSearch ile yaklaşan özel günlere bak (yılbaşı, 23 Nisan, bayramlar, mevsim geçişleri).
+   - Seçtiğin konuyu ve nedenini rapora yaz.
+3. `episodes/$D/source.py` dosyasını yaz. Biçim için `episodes/2026-12-01/source.py` örneğini izle.
+   Sahne türleri: `item`, `items`, `count`, `choice`, `text`, `snowman`, `song`.
+   Arka planlar: `sunburst`, `home`, `park`, `road`, `farm`, `night`, `sea`, `winter`. `snow: True` kar ekler.
+4. `python3 tools/make_episode.py episodes/$D`, ardından `python3 tools/voice_batch.py prompts episodes/$D`.
+5. **Seslendirme (ElevenLabs bağlayıcısı):** günün adıyla bir flow aç (`creative_create_flow`). Her
+   `build/voice_<ad>.txt` için `creative_generate_speech` çağır: `model_id="eleven_v4"`, `voice_id` karaktere göre
+   (`tools/make_episode.py` → `VOICES`), `generations_count=1`, `prompt` = dosyanın içeriği. Hepsini başlat, sonra
+   `creative_get_flow_run_status` ile bekle. Her sonucu `curl -sf -o episodes/$D/build/voice_<ad>.mp3 "<content_url>"` ile indir.
+   Bir üretimi asla aynı içerikle ikinci kez başlatma (kredi harcar).
+6. `python3 tools/voice_batch.py split episodes/$D`. Sessizliklerle bölünemeyen bir grup ("TEK TEK ÜRETİLECEK") çıkarsa
+   tahmine dayalı kesme YAPMA. Yazıya dökerek böl:
+   - `creative_attach_reference_file` ile o grubun ses URL'sini aynı flow'a ekle,
+   - `creative_transcribe_audio` (`eleven_scribe_v1`, `connect_from` = eklenen düğüm) çalıştır,
+   - sonuçtaki `words_download_url`'yi `episodes/$D/build/words_<ad>.json` olarak indir,
+   - `python3 tools/split_by_transcript.py episodes/$D <ad> episodes/$D/build/words_<ad>.json`.
+   Bu da başarısız olursa yalnızca bulunamayan replikleri tek tek üret (`voice_jobs.json`'daki `prompt`).
+   Son kontrol: her replik dosyasının süresi metin uzunluğuyla uyumlu olmalı (çok kısa ya da çok uzun olan yok).
+7. **Şarkı:** `creative_generate_in_flow` → `node_type="music"`, `model_id="eleven_music_v2_5"`, `generations_count=1`.
+   Prompt'ta türü, tempoyu, enstrümanları, Türkçe çocuk sesini ve sözleri yaz. İndir: `episodes/$D/audio/song.mp3`.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 15-20 dk değilse sahne ekle ya da çıkar, eksik sesleri üret.
+   İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
+9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
+   Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.
+10. **Rapor:** Konu ve gerekçesi, başlık, süre, Shorts başlığı, harcanan yaklaşık kredi ve sorunlar (kısa, Türkçe).
