@@ -1,6 +1,6 @@
 # Pitişler otomasyonu
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu depo, Pitişler YouTube kanalı (çocuklar için Türkçe eğitici çizgi film) için günlük video üretim hattıdır.
 

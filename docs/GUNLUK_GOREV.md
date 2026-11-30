@@ -1,6 +1,6 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
@@ -28,8 +28,13 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - **acil** (`gunluk < 1.500` ya da `kalan < 3.000`): yeni seslendirme YAPMA. Son 14 günden 8 dakikalık tekrar bölümü kur:
      `python3 tools/make_compilation.py $D --hedef 8 --gun 14`, başlığı "... | Tekrar Bölümü" olacak şekilde düzenle, Shorts yok.
      Raporda kredinin bittiğini açıkça yaz.
-3. Bölüm başına seslendirme maliyeti **en fazla ~2.600 kredi** (make_episode.py tahmini yazar). Aşıyorsa replikleri kısalt.
-   7-8 dakikayı ücretsiz kısımlarla doldur: kütüphaneden şarkı, izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
+3. **Bölüm başına TOPLAM en fazla 3.000 kredi** (seslendirme + şarkı + yazıya dökme). make_episode.py tahmini yazar:
+   - Normal gün: seslendirme ≤ 2.600 kredi.
+   - Yeni şarkı günü (pazartesi, perşembe): `make_episode.py ... --yeni-sarki` → seslendirme ≤ 1.900 kredi
+     (şarkı + yazıya dökme ~1.100). Süreyi kütüphaneden İKİNCİ bir şarkıyla doldur (`use <slug> episodes/$D song2.mp3`).
+   Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
+   Süreyi ücretsiz kısımlarla doldur: kütüphaneden şarkı, izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
+   Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
 4. **Şarkılar:** Yeni şarkı (müzik + yazıya dökme ~1.000-1.300 kredi) yalnızca **pazartesi ve perşembe** üretilir.
    Diğer günler kütüphaneden kullan: `python3 tools/song_library.py list` → konuya uyan ve en uzun süredir kullanılmayanı seç →
    `python3 tools/song_library.py use <slug> episodes/$D` (şarkı ve kelime zamanları kopyalanır, sözleri yazdırır; `show.lyrics`'e aynen koy).
@@ -50,7 +55,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - Duygu etiketlerini kullan: `[excited]`, `[giggles]`, `[laughs]`, `[whispering]`, `[gasps]`, `[warm]`, `[proud]`,
      `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
-3. **Yapı (7-8 dk; 7:00-8:30 arası kabul):**
+3. **Yapı (7-8 dk hedef; bütçe yetmezse 5-6 dk kabul):**
    - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
    - Her bölümde 1 şarkı: pazartesi ve perşembe yeni özgün şarkı (60-80 saniye, sözleri sana ait), diğer günler kütüphaneden
      (yukarıdaki bütçe kuralı). Dosya her zaman `audio/song.mp3`.
@@ -104,7 +109,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
    `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 7:00-8:30 değilse sahne ekle ya da çıkar, eksik sesleri üret.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 5:00-8:30 arasında olmalı (hedef 7-8 dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.

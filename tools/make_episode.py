@@ -14,6 +14,8 @@ MODEL = "eleven_v4"          # 1 kredi / karakter, duygu etiketleri ([excited] v
 CHEAP = "eleven_flash_v2_5"  # 0,5 kredi / karakter, etiket desteklemez (etiketler silinir)
 # Tasarruf modu: --mod tasarruf  -> Baba ve Anne hızlı modele geçer (çocuklar ifadeli modelde kalır)
 MODE = sys.argv[sys.argv.index("--mod") + 1] if "--mod" in sys.argv else "normal"
+# Bölüm başına TOPLAM sınır 3.000 kredi. Yeni şarkı günü (--yeni-sarki) şarkı+yazıya dökme ~1.100 kredi tutar.
+VOICE_CAP = 1900 if "--yeni-sarki" in sys.argv else 2600
 def model_for(who):
     return CHEAP if MODE == "tasarruf" and who in ("baba", "anne") else MODEL
 
@@ -40,6 +42,6 @@ n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
 words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
 cost = sum(len(j["prompt"]) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
-print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (hedef: en fazla 2.600)")
-if cost > 2600:
+print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000)")
+if cost > VOICE_CAP:
     print("UYARI: Bütçe aşılıyor. Replikleri kısalt ya da kütüphaneden şarkı/izleyici beklemeleriyle süreyi doldur.")
