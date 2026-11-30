@@ -1,5 +1,7 @@
 # Pitişler — Günlük Bölüm Görevi
 
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
 
