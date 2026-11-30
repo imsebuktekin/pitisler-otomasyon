@@ -50,7 +50,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
      "çocuk şarkıları", "eğitici çizgi film", "okul öncesi", "taşıtlar ve sesleri", "hayvan sesleri çocuk" ve o güne özel bir konu.
    - Gerekirse WebSearch ile yaklaşan özel günlere bak (yılbaşı, 23 Nisan, bayramlar, mevsim geçişleri).
    - Seçtiğin konuyu ve nedenini rapora yaz.
-3. `episodes/$D/source.py` dosyasını yaz. Biçim için `episodes/2026-12-01/source.py` örneğini izle.
+3. `episodes/$D/source.py` dosyasını yaz. Biçim için `episodes/2026-11-30/source.py` örneğini izle (o bölüm 16 dakikaydı; yeni bölümler onun yaklaşık yarısı uzunlukta olmalı).
    Sahne türleri: `item`, `items`, `count`, `choice`, `text`, `snowman`, `song`.
    Arka planlar: `sunburst`, `home`, `park`, `road`, `farm`, `night`, `sea`, `winter`. `snow: True` kar ekler.
 4. `python3 tools/make_episode.py episodes/$D`, ardından `python3 tools/voice_batch.py prompts episodes/$D`.
