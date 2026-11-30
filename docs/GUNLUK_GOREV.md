@@ -10,7 +10,8 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   Aşağıdaki "Cumartesi: Haftanın Derlemesi" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- Karakterler: **Baba** (anlatıcı; genç, siyah saçlı, hafif kirli sakallı), **Anne**, **Ada** (kız), **Uras** (erkek).
+- Karakterler: **Baba** (anlatıcı; genç, sakalsız, gözlüksüz, koyu kabarık saçlı, beyaz polo tişört, kot, beyaz spor ayakkabı), **Anne**, **Ada** (kız), **Uras** (erkek).
+- Yazı tipi: Grandstander (`assets/fonts/fonts.json`). Yazı tipini değiştirirsen unicode-range değerlerini paketin kendi CSS listesinden al; ı (U+0131) latin dosyasındadır.
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
 - Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
 - Hedef kitle 2-5 yaş, Türkçe. Tüm videolar "çocuklara özel" (made for kids).
