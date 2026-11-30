@@ -1,0 +1,830 @@
+[
+ {
+  "id": "c0s0l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[warm, cheerful] Merhaba minik dostum! Ben Baba. Bugün Pitişler evinde çok heyecanlı bir sabah var. Hadi bakalım, çocuklar uyanmış mı?"
+ },
+ {
+  "id": "c0s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[sleepy, yawning] Günaydııın... Babacığım, neden her yer bu kadar beyaz?"
+ },
+ {
+  "id": "c0s0l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[gasps, excited] Uras! Pencereye bak! Kar yağmış! Hem de kocaman kocaman!"
+ },
+ {
+  "id": "c0s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs softly] Evet çocuklar, bütün gece lapa lapa kar yağdı. Bahçe bembeyaz oldu."
+ },
+ {
+  "id": "c0s0l4",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Yaşasın! Hemen dışarı çıkalım! Ben pijamayla çıkarım, olur mu?"
+ },
+ {
+  "id": "c0s0l5",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[amused] Pijamayla mı? Üşürsün tatlım! Önce kış kıyafetlerimizi giyeceğiz."
+ },
+ {
+  "id": "c0s0l6",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer, playful] Sen de kış kıyafetlerini biliyor musun? Hadi, Ada ile Uras'a yardım edelim!"
+ },
+ {
+  "id": "c0s1l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Ama önce kahvaltı! Karda oynamak için güçlü olmalıyız."
+ },
+ {
+  "id": "c0s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[whining playfully] Ama anneee, kar eriyecek!"
+ },
+ {
+  "id": "c0s1l2",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Merak etme Uras, kar hiçbir yere kaçmıyor. Hadi masaya bakalım, neler var?"
+ },
+ {
+  "id": "c0s1l3",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Sıcacık süt! Beyaz renkli, tıpkı kar gibi."
+ },
+ {
+  "id": "c0s1l4",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[munching] Mis gibi ekmek! Çıtır çıtır."
+ },
+ {
+  "id": "c0s1l5",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Sarı peynir!"
+ },
+ {
+  "id": "c0s1l6",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Kırmızı domates! Ben domatesi çok seviyorum."
+ },
+ {
+  "id": "c0s1l7",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Ve haşlanmış yumurta! Hepsi bizi güçlü yapar."
+ },
+ {
+  "id": "c0s1l8",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sen bu sabah kahvaltıda ne yedin? Bize söyler misin?"
+ },
+ {
+  "id": "c0s1l9",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[satisfied] Karnım doydu! Teşekkürler anneciğim, ellerine sağlık."
+ },
+ {
+  "id": "c0s1l10",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Benim de! Şimdi giyinme zamanı!"
+ },
+ {
+  "id": "c1s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Kış kıyafetlerimizi tek tek giyelim. Hazır mısınız?"
+ },
+ {
+  "id": "c1s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Önce bere! Benim berem mor renkli. Başımı sıcacık tutuyor."
+ },
+ {
+  "id": "c1s0l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Benim atkım kırmızı! Bak, boynuma sardım. Boynum hiç üşümeyecek."
+ },
+ {
+  "id": "c1s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Şimdi de eldivenler. Ellerimiz donmasın diye. Uras, eldiveni ayağına mı giyiyorsun?"
+ },
+ {
+  "id": "c1s0l4",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Şaka yaptım anneciğim! Eldiven ellere giyilir. Benimkiler yeşil!"
+ },
+ {
+  "id": "c1s0l5",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Sonra mont! Kalın ve sıcacık. Benim montum pembe, tıpkı elbisem gibi."
+ },
+ {
+  "id": "c1s0l6",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Ve en son botlar! Karda kaymamak için, ayaklarımız ıslanmasın diye."
+ },
+ {
+  "id": "c1s0l7",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Hadi sen de say bakalım: bere, atkı, eldiven, mont ve bot! Sence en çok hangisi ısıtır?"
+ },
+ {
+  "id": "c1s0l8",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[thoughtful] Bence mont! Çünkü en büyüğü o."
+ },
+ {
+  "id": "c1s0l9",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Hepsi birlikte giyince en sıcağı oluyor! Hadi artık dışarı!"
+ },
+ {
+  "id": "c1s1l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Bere, atkı, eldiven, mont ve bot! Hepsini giydik!"
+ },
+ {
+  "id": "c1s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[shouting happily] Kar macerası başlasın!"
+ },
+ {
+  "id": "c2s0l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Bahçeye çıktık! Ada ile Uras kartopu yapıyor. Hadi birlikte sayalım, sen de yüksek sesle söyle!"
+ },
+ {
+  "id": "c2s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Bir!"
+ },
+ {
+  "id": "c2s0l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] İki!"
+ },
+ {
+  "id": "c2s0l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Üç!"
+ },
+ {
+  "id": "c2s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Dört!"
+ },
+ {
+  "id": "c2s0l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Beş! Yarısına geldik!"
+ },
+ {
+  "id": "c2s0l6",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Altı!"
+ },
+ {
+  "id": "c2s0l7",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Yedi!"
+ },
+ {
+  "id": "c2s0l8",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[a little out of breath] Sekiz!"
+ },
+ {
+  "id": "c2s0l9",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Dokuz!"
+ },
+ {
+  "id": "c2s0l10",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Ve... on!"
+ },
+ {
+  "id": "c2s0l11",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Harika! Tam on tane kartopu oldu. Sen de saydın mı? Aferin sana!"
+ },
+ {
+  "id": "c2s0l12",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[mischievous] Bu kartopları ne yapacağız? Babama mı atalım?"
+ },
+ {
+  "id": "c2s0l13",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Hey! Bana değil! Bence onlardan kocaman bir kardan adam yapalım."
+ },
+ {
+  "id": "c2s1l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] Baba bak, benim kartopum küçücük. Uras'ınki ise kocaman!"
+ },
+ {
+  "id": "c2s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Benimki büyük! Yuvarladıkça büyüdü, büyüdü, büyüdü!"
+ },
+ {
+  "id": "c2s1l2",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sence hangisi büyük? Göster bakalım parmağınla!"
+ },
+ {
+  "id": "c2s1l3",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Evet! Uras'ın kartopu büyük, Ada'nınki küçük. Büyük ve küçük, zıt anlamlı kelimeler."
+ },
+ {
+  "id": "c2s1l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] O zaman ben de büyük yapacağım! Yuvarla, yuvarla, yuvarla!"
+ },
+ {
+  "id": "c3s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Kardan adam üç kocaman kar topundan oluşur. En büyüğü altta, ortancası ortada, en küçüğü de en üstte."
+ },
+ {
+  "id": "c3s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] Anne, bunlar daire şeklinde değil mi? Yuvarlak yuvarlak!"
+ },
+ {
+  "id": "c3s0l2",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[pleased] Evet Ada, aferin! Daire. Tıpkı top gibi, güneş gibi."
+ },
+ {
+  "id": "c3s0l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Ben düğme takmak istiyorum! Taşlardan düğme yapalım!"
+ },
+ {
+  "id": "c3s1l0",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[counting slowly] Bir düğme... iki düğme... üç düğme! Oldu!"
+ },
+ {
+  "id": "c3s1l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Kardan adamımızın gözleri de var, şapkası da var. Ama bir şey eksik..."
+ },
+ {
+  "id": "c3s1l2",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] Hmm, sence ne eksik olabilir? Yüzüne iyice bak!"
+ },
+ {
+  "id": "c3s1l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[gasps] Burnu yok! Kardan adamın burnu yok!"
+ },
+ {
+  "id": "c4s0l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Kardan adamın burnu kayboldu! Hadi birlikte bulalım!"
+ },
+ {
+  "id": "c4s0l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Mutfaktan üç şey getirdim. Burnu hangisi olsun çocuklar?"
+ },
+ {
+  "id": "c4s0l2",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] Muz mu? Elma mı? Yoksa havuç mu? Üç... iki... bir..."
+ },
+ {
+  "id": "c4s0l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[shouting happily] Havuç!"
+ },
+ {
+  "id": "c4s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Kardan adamımız hazır! Turuncu burnu ne kadar da yakıştı!"
+ },
+ {
+  "id": "c4s0l5",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Sen de havuç dedin mi? Bravo! Turuncu, uzun ve sivri bir havuç."
+ },
+ {
+  "id": "c4s1l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[sweetly] Ona da bir atkı takalım ki üşümesin."
+ },
+ {
+  "id": "c4s1l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs softly] Ne kadar düşüncelisin Ada. Kardan adam da çok mutlu oldu bak, gülümsüyor!"
+ },
+ {
+  "id": "c4s1l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Bu dünyanın en güzel kardan adamı! Adını da Pamuk koyalım!"
+ },
+ {
+  "id": "c5s0l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[storytelling] Tam o sırada sokaktan bir ses geldi. Bakın, okul otobüsü karda kalmış!"
+ },
+ {
+  "id": "c5s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[worried] Eyvah! Tekerlekleri kara saplanmış. Otobüs ilerleyemiyor."
+ },
+ {
+  "id": "c5s0l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[thinking] Kim yardım edebilir ki? Bu kar çok kalın!"
+ },
+ {
+  "id": "c5s0l3",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[reassuring] Merak etmeyin çocuklar, karlı günlerin kahramanı geliyor!"
+ },
+ {
+  "id": "c5s1l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] İşte kar küreme aracı! Önündeki kocaman küreğiyle yoldaki karları kenara itiyor."
+ },
+ {
+  "id": "c5s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[amazed] Vay canına! Vrrrm vrrrm! Karları itiyor, yol açılıyor!"
+ },
+ {
+  "id": "c5s1l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[relieved] Otobüs kurtuldu! Yaşasın, çocuklar okula gidebilecek!"
+ },
+ {
+  "id": "c5s1l3",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sen de kar küreme aracı gibi ses çıkarabilir misin? Hadi, vrrrm!"
+ },
+ {
+  "id": "c5s2l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[storytelling] Uzaktan bir ses geliyor... Dii-daa dii-daa! Bu hangi taşıt acaba?"
+ },
+ {
+  "id": "c5s2l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] İtfaiye! Kocaman ve kırmızı! Uzun bir merdiveni var."
+ },
+ {
+  "id": "c5s2l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] İtfaiyeciler karda ne yapıyor baba?"
+ },
+ {
+  "id": "c5s2l3",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Soğukta borular donmasın diye kontrol ediyorlar. Bir de ağaçta mahsur kalan kediyi kurtarmaya gidiyorlar!"
+ },
+ {
+  "id": "c5s2l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[relieved] Oh, kedicik kurtulacak. Teşekkürler itfaiyeciler!"
+ },
+ {
+  "id": "c5s3l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Bak, bir de beyaz bir araç var. Üstünde kırmızı çizgiler. Viyuu viyuu!"
+ },
+ {
+  "id": "c5s3l1",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "Bu ambulans. Hasta ya da yaralanan insanları hastaneye götürür."
+ },
+ {
+  "id": "c5s3l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[thoughtful] Karda kayıp düşen biri olursa ambulans gelir, değil mi?"
+ },
+ {
+  "id": "c5s3l3",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Evet oğlum. Bu yüzden karda koşmadan, dikkatli yürümeliyiz."
+ },
+ {
+  "id": "c5s4l0",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Vuu vuu! Polis arabası geldi!"
+ },
+ {
+  "id": "c5s4l1",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Polisler kaygan yollarda arabaların yavaş gitmesini sağlıyor. Herkes güvende olsun diye."
+ },
+ {
+  "id": "c5s4l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[sweetly] Polis amca bize el salladı! Merhaba polis amca!"
+ },
+ {
+  "id": "c5s4l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Ben de büyüyünce polis olacağım! Ya da kar küreme aracı şoförü. İkisi birden!"
+ },
+ {
+  "id": "c5s4l4",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] İkisi birden mi? Çok çalışkan olman gerekecek o zaman!"
+ },
+ {
+  "id": "c5s5l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Karlı günlerde başka hangi taşıtlar bize yardım eder? Hadi tanıyalım!"
+ },
+ {
+  "id": "c5s5l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Kar küreme aracı! Yolları açar."
+ },
+ {
+  "id": "c5s5l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Okul otobüsü! Çocukları okula götürür. Düt düt!"
+ },
+ {
+  "id": "c5s5l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] İtfaiye! Kırmızı renkli. Yangını söndürür. Dii-daa dii-daa!"
+ },
+ {
+  "id": "c5s5l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Ambulans! Hasta olanlara yardım eder. Viyuu viyuu!"
+ },
+ {
+  "id": "c5s5l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[serious, cute] Ve polis arabası! Bizi korur. Vuu vuu!"
+ },
+ {
+  "id": "c5s5l6",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Beş taşıt saydık! Senin en sevdiğin hangisi? Bana söyler misin?"
+ },
+ {
+  "id": "c5s5l7",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Benimki ambulans, çünkü herkese yardım ediyor."
+ },
+ {
+  "id": "c5s5l8",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Benimki kar küreme aracı! Büyüyünce onu kullanacağım!"
+ },
+ {
+  "id": "c7s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Biliyor musunuz, bazı hayvanlar karı ve soğuğu çok sever. Hadi kış hayvanlarıyla tanışalım!"
+ },
+ {
+  "id": "c7s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Penguen! Paytak paytak yürür, buzda kayar. Tıpış tıpış!"
+ },
+ {
+  "id": "c7s0l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[deep funny voice] Kutup ayısı! Bembeyaz ve kocaman. Grrr!"
+ },
+ {
+  "id": "c7s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Çok güzel taklit ettin Uras! Şimdi de tavşan. Karda zıp zıp zıplar, uzun kulakları var."
+ },
+ {
+  "id": "c7s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Sincap! Kışın yemek için fındıklarını saklar. Çok akıllı!"
+ },
+ {
+  "id": "c7s0l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Ve baykuş... Gece uyanık kalır. Huu huu!"
+ },
+ {
+  "id": "c7s0l6",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sen hangi hayvanın sesini yapabilirsin? Hadi bir dene!"
+ },
+ {
+  "id": "c7s0l7",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Ben kutup ayısı oldum! Grrr! Ada, seni yakalayacağım!"
+ },
+ {
+  "id": "c7s0l8",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Ben de penguen gibi kayarak kaçarım! Yakalayamazsın!"
+ },
+ {
+  "id": "c7s1l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[storytelling] Çok çok uzakta, buzlarla kaplı bir yerde penguenler yaşar."
+ },
+ {
+  "id": "c7s1l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Penguenler uçamaz ama çok güzel yüzer! Bir de karınlarının üstünde kayarlar. Vıjjj!"
+ },
+ {
+  "id": "c7s1l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Ben de penguen gibi yürüyorum, bak! Paytak paytak!"
+ },
+ {
+  "id": "c7s2l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Kutup ayısının tüyleri bembeyazdır. Karın içinde saklanır, görmek çok zor!"
+ },
+ {
+  "id": "c7s2l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[surprised] Bembeyaz mı? O zaman kardan adamla saklambaç oynasa kimse bulamaz!"
+ },
+ {
+  "id": "c7s2l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Ama kutup ayısının burnu siyah. Burnundan buluruz!"
+ },
+ {
+  "id": "c7s3l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Tavşanlar karda zıp zıp zıplar. Bazılarının tüyü kışın beyaza döner!"
+ },
+ {
+  "id": "c7s3l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Evet Ada. Böylece karda saklanabilirler. Ne akıllıca, değil mi?"
+ },
+ {
+  "id": "c7s3l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Hadi tavşan gibi zıplayalım! Bir, iki, üç, zıp!"
+ },
+ {
+  "id": "c7s4l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] Bir bilmece! Kışın yemek için fındık saklayan hayvan hangisi? Penguen mi, inek mi, sincap mı?"
+ },
+ {
+  "id": "c7s4l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Düşün bakalım... Üç... iki... bir..."
+ },
+ {
+  "id": "c7s4l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Sincap!"
+ },
+ {
+  "id": "c7s4l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Doğru! Sen de bildin mi? Harikasın!"
+ },
+ {
+  "id": "c8s0l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering, curious] Şşşt! Bakın, karda minik minik izler var. Biri buradan geçmiş!"
+ },
+ {
+  "id": "c8s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Kim geçmiş acaba? Hadi izleri takip edelim!"
+ },
+ {
+  "id": "c8s0l2",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[mysterious, playful] Yavaş yavaş, sessizce... İzler ağacın arkasına gidiyor."
+ },
+ {
+  "id": "c8s1l0",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Bu izler kimin olabilir? Kedi mi, kuş mu, köpek mi? Sen ne dersin?"
+ },
+ {
+  "id": "c8s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Üç... iki... bir..."
+ },
+ {
+  "id": "c8s1l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[delighted] Kedi! Miyav diyen tatlı bir kedi!"
+ },
+ {
+  "id": "c8s1l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Kedicik karda üşümüş! Hadi onu eve, sıcağa götürelim."
+ },
+ {
+  "id": "c8s1l4",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Çok güzel bir fikir. Hayvanlara yardım etmek çok güzel bir davranış."
+ },
+ {
+  "id": "c10s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Eve döndük! Herkese sıcacık bir çikolata hazırladım. Ellerimiz ısınsın."
+ },
+ {
+  "id": "c10s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[happy sigh] Mmm, çok güzel kokuyor! Teşekkürler anneciğim."
+ },
+ {
+  "id": "c10s0l2",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Bugün neler öğrendik bakalım? Önce kış kıyafetlerini giydik."
+ },
+ {
+  "id": "c10s0l3",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Sonra on tane kartopu saydık!"
+ },
+ {
+  "id": "c10s0l4",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Havuç burunlu kardan adamımız Pamuk'u yaptık!"
+ },
+ {
+  "id": "c10s0l5",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Kar küreme aracı otobüsü kurtardı, taşıtları tanıdık."
+ },
+ {
+  "id": "c10s0l6",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Ve kış hayvanlarının seslerini yaptık! Grrr!"
+ },
+ {
+  "id": "c10s0l7",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer, warm] Sen de bizimle her şeyi öğrendin. Çok teşekkür ederiz minik dostum!"
+ },
+ {
+  "id": "c10s0l8",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[softly] Dışarı çıkarken kış kıyafetlerini giymeyi unutma, tamam mı?"
+ },
+ {
+  "id": "c10s0l9",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[sweetly] Yarın yeni bir maceraya görüşmek üzere!"
+ },
+ {
+  "id": "c10s0l10",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[shouting happily] Hoşça kal! Pitişleeer!"
+ }
+]

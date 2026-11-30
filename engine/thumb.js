@@ -36,7 +36,7 @@ if (th.pill) {
   s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
 }
 if (th.badge) { // örn. "20 DAKİKA • 15 HAYVAN"
-  const fs_ = Math.min(64, 760 / ([...th.badge].length * 0.6));
+  const fs_ = Math.min(70, 770 / ([...th.badge].length * 0.52));
   s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
 }
 s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
