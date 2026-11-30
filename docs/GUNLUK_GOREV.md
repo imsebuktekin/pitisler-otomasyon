@@ -16,6 +16,27 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
 - Hedef kitle 2-5 yaş, Türkçe. Tüm videolar "çocuklara özel" (made for kids).
 
+## ElevenLabs kredi bütçesi (ÖNCE BUNU YAP)
+Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
+1. `account_get_usage` çağır. `kalan = character_limit - character_count`. Yenilemeye kalan günleri
+   `next_character_count_reset_unix`'ten hesapla, cumartesileri çıkar (cumartesi kredi harcanmaz) → `gun`.
+   `gunluk = kalan / gun`.
+2. Moda karar ver ve raporda yaz:
+   - **normal** (`gunluk ≥ 3.000`): `python3 tools/make_episode.py episodes/$D` (tüm sesler eleven_v4).
+   - **tasarruf** (`1.500 ≤ gunluk < 3.000`): `python3 tools/make_episode.py episodes/$D --mod tasarruf`
+     (Baba ve Anne `eleven_flash_v2_5`, yarı fiyat; çocuklar eleven_v4). Bu modda yeni şarkı ÜRETME.
+   - **acil** (`gunluk < 1.500` ya da `kalan < 3.000`): yeni seslendirme YAPMA. Son 14 günden 8 dakikalık tekrar bölümü kur:
+     `python3 tools/make_compilation.py $D --hedef 8 --gun 14`, başlığı "... | Tekrar Bölümü" olacak şekilde düzenle, Shorts yok.
+     Raporda kredinin bittiğini açıkça yaz.
+3. Bölüm başına seslendirme maliyeti **en fazla ~2.600 kredi** (make_episode.py tahmini yazar). Aşıyorsa replikleri kısalt.
+   7-8 dakikayı ücretsiz kısımlarla doldur: kütüphaneden şarkı, izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
+4. **Şarkılar:** Yeni şarkı (müzik + yazıya dökme ~1.000-1.300 kredi) yalnızca **pazartesi ve perşembe** üretilir.
+   Diğer günler kütüphaneden kullan: `python3 tools/song_library.py list` → konuya uyan ve en uzun süredir kullanılmayanı seç →
+   `python3 tools/song_library.py use <slug> episodes/$D` (şarkı ve kelime zamanları kopyalanır, sözleri yazdırır; `show.lyrics`'e aynen koy).
+   Yeni şarkıyı ürettiğinde kütüphaneye ekle: `python3 tools/song_library.py add <slug> "<Başlık>" "<temalar>" episodes/$D/audio/song.mp3 "<söz1|söz2|...>"`.
+5. Ücretli yazıya dökmeyi (scribe) yalnızca yeni şarkılar ve sessizlikten bölünemeyen seslendirme grupları için kullan.
+   Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
+
 ## İçerik kuralları
 1. **Trende göre konu seç.** Adım 2'deki araştırmaya dayan. Son 14 günün bölümleriyle aynı ana konuyu tekrarlama
    (`ls episodes/` ve `episode.json` başlıklarına bak).
@@ -30,8 +51,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
      `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
 3. **Yapı (7-8 dk; 7:00-8:30 arası kabul):**
-   - 6-8 bölüm (chapter). Toplam 65-85 replik, 520-680 kelime.
-   - **Her gün 1 yeni özgün şarkı** (60-80 saniye), sözleri sana ait (`audio/song.mp3`). İkinci şarkı ya da tekrar yok.
+   - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
+   - Her bölümde 1 şarkı: pazartesi ve perşembe yeni özgün şarkı (60-80 saniye, sözleri sana ait), diğer günler kütüphaneden
+     (yukarıdaki bütçe kuralı). Dosya her zaman `audio/song.mp3`.
    - **Şarkıyı karakterler söyler ve izleyiciye söyletir:**
      - Şarkı sahnesinden HEMEN ÖNCE kısa bir davet sahnesi yaz (aynı arka plan, tüm aile), örneğin
        Ada: "[excited] Hadi hep birlikte söyleyelim!" / Baba: "[to the viewer] Sen de bizimle söyle, hazır mısın? Bir, iki, üç!".
@@ -65,7 +87,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
    Arka planlar: `sunburst`, `home`, `park`, `road`, `farm`, `night`, `sea`, `winter`. `snow: True` kar ekler.
 4. `python3 tools/make_episode.py episodes/$D`, ardından `python3 tools/voice_batch.py prompts episodes/$D`.
 5. **Seslendirme (ElevenLabs bağlayıcısı):** günün adıyla bir flow aç (`creative_create_flow`). Her
-   `build/voice_<ad>.txt` için `creative_generate_speech` çağır: `model_id="eleven_v4"`, `voice_id` karaktere göre
+   `build/voice_<ad>.txt` için `creative_generate_speech` çağır: `model_id` = `build/voice_models.json`'daki değer (eleven_v4 ya da tasarrufta eleven_flash_v2_5), `voice_id` karaktere göre
    (`tools/make_episode.py` → `VOICES`), `generations_count=1`, `prompt` = dosyanın içeriği. Hepsini başlat, sonra
    `creative_get_flow_run_status` ile bekle. Her sonucu `curl -sf -o episodes/$D/build/voice_<ad>.mp3 "<content_url>"` ile indir.
    Bir üretimi asla aynı içerikle ikinci kez başlatma (kredi harcar).

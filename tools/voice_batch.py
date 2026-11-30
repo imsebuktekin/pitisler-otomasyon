@@ -9,8 +9,10 @@
 """
 import json, os, re, subprocess, sys
 
-SEP = "\n\n[long pause]\n\n"
-MAX_CHARS = 2800  # tek çağrıda güvenli uzunluk; aşarsa parçalara böler
+SEP = "\n\n[long pause]\n\n"            # eleven_v4 duraksama etiketi
+SEP_FLASH = "\n\n<break time=\"1.5s\" />\n\n"  # eleven_flash_v2_5 / multilingual_v2 duraksaması
+MAX_CHARS = 1200  # tek çağrıda güvenli uzunluk
+MAX_LINES = 10    # az replikli gruplar sessizlikten kusursuz bölünür; ücretli yazıya dökme gerekmez
 
 
 def load(ep_dir):
@@ -27,7 +29,7 @@ def load(ep_dir):
 def batches(lines):
     out, cur, n = [], [], 0
     for l in lines:
-        if cur and n + len(l["say"]) > MAX_CHARS:
+        if cur and (n + len(l["say"]) > MAX_CHARS or len(cur) >= MAX_LINES):
             out.append(cur); cur, n = [], 0
         cur.append(l); n += len(l["say"]) + len(SEP)
     if cur:
@@ -37,15 +39,22 @@ def batches(lines):
 
 def prompts(ep_dir):
     b = os.path.join(ep_dir, "build"); os.makedirs(b, exist_ok=True)
-    plan = {}
+    plan, models = {}, {}
     for who, lines in load(ep_dir).items():
-        for k, bt in enumerate(batches(lines)):
+        groups = {}
+        for l in lines:  # model başına ayrı grup (tasarruf modunda yetişkinler hızlı model)
+            groups.setdefault(l.get("model", "eleven_v4"), []).append(l)
+        bts = [bt for g in groups.values() for bt in batches(g)]
+        for k, bt in enumerate(bts):
             name = f"{who}_{k}"
-            open(os.path.join(b, f"voice_{name}.txt"), "w").write(SEP.join(l["say"] for l in bt))
+            sep = SEP if bt[0].get("model", "eleven_v4") == "eleven_v4" else SEP_FLASH
+            open(os.path.join(b, f"voice_{name}.txt"), "w").write(sep.join(l["say"] for l in bt))
             plan[name] = [l["id"] for l in bt]
+            models[name] = bt[0].get("model", "eleven_v4")
     json.dump(plan, open(os.path.join(b, "voice_plan.json"), "w"), indent=1)
+    json.dump(models, open(os.path.join(b, "voice_models.json"), "w"), indent=1)
     for k, v in plan.items():
-        print(k, len(v), "replik,", len(open(os.path.join(b, f"voice_{k}.txt")).read()), "karakter")
+        print(k, len(v), "replik,", len(open(os.path.join(b, f"voice_{k}.txt")).read()), "karakter, model:", models[k])
 
 
 def silences(f, noise, d):

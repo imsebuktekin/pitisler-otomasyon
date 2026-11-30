@@ -1,6 +1,6 @@
 """Cumartesi: haftanın derlemesi (~20 dk). Yeni seslendirme yok; haftanın bölümlerinden kısımlar alınır.
 
-Kullanım: python3 tools/make_compilation.py 2026-12-05 [--hedef 20]
+Kullanım: python3 tools/make_compilation.py 2026-12-05 [--hedef 20] [--gun 7]
 Çıktı:    episodes/<tarih>/episode.json + audio/ (kaynak bölümlerden kopyalanan sesler)
 """
 import datetime as dt, json, os, shutil, subprocess, sys
@@ -31,6 +31,7 @@ def main():
     date = sys.argv[1]
     target = float(sys.argv[sys.argv.index("--hedef") + 1]) * 60 if "--hedef" in sys.argv else 20 * 60
     day = dt.date.fromisoformat(date)
+    days = int(sys.argv[sys.argv.index("--gun") + 1]) if "--gun" in sys.argv else 7
     src = []
     for d in sorted(os.listdir(EP)):
         try:
@@ -38,7 +39,7 @@ def main():
         except ValueError:
             continue
         p = os.path.join(EP, d, "episode.json")
-        if day - dt.timedelta(days=7) <= dd < day and os.path.exists(p):
+        if day - dt.timedelta(days=days) <= dd < day and os.path.exists(p):
             e = json.load(open(p))
             if e.get("type") != "compilation":
                 src.append((d, e))

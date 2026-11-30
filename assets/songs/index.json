@@ -1,0 +1,55 @@
+[
+ {
+  "slug": "kar-yagiyor-lapa-lapa",
+  "title": "Kar Yağıyor Lapa Lapa",
+  "themes": [
+   "kış",
+   "kar",
+   "kardan adam",
+   "kıyafetler",
+   "sayılar"
+  ],
+  "lyrics": [
+   "Kar yağıyor lapa lapa",
+   "Bembeyazdır her yer bak",
+   "Bere, atkı, eldiven",
+   "Hadi çıkalım dışarı",
+   "Bir, iki, üç kartopu",
+   "Kardan adam yapalım",
+   "Havuç burnu turuncu",
+   "Hep birlikte gülelim",
+   "Kar yağıyor lapa lapa",
+   "Pitişlerle oynayalım",
+   "La la la la, lapa lapa",
+   "Kış gününü sevelim!"
+  ],
+  "duration": 100.0,
+  "uses": 2,
+  "last_used": "2026-11-30"
+ },
+ {
+  "slug": "tasitlar-karda",
+  "title": "Taşıtlar Karda",
+  "themes": [
+   "taşıtlar",
+   "araç sesleri",
+   "itfaiye",
+   "ambulans",
+   "polis",
+   "kış"
+  ],
+  "lyrics": [
+   "Kar küreme geliyor, vrrrm vrrrm",
+   "Yolları açıyor, vrrrm vrrrm",
+   "Okul otobüsü, düt düt düt",
+   "Çocukları taşıyor, düt düt düt",
+   "İtfaiye kırmızı, dii-daa dii-daa",
+   "Ambulans koşuyor, viyuu viyuu",
+   "Polis arabası, vuu vuu vuu",
+   "Hep birlikte yardım ediyoruz!"
+  ],
+  "duration": 90.0,
+  "uses": 1,
+  "last_used": "2026-11-30"
+ }
+]

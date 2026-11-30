@@ -10,7 +10,12 @@ VOICES = {  # ElevenLabs ses kimlikleri (kullanıcının hesabındaki klonlanmı
     "ada": "4eZZ5m2F3HA9ZeaqY4Md",    # Ada
     "uras": "infmjrqsJ6jAKPB7HATT",   # Uras
 }
-MODEL = "eleven_v4"
+MODEL = "eleven_v4"          # 1 kredi / karakter, duygu etiketleri ([excited] vb.) çalışır
+CHEAP = "eleven_flash_v2_5"  # 0,5 kredi / karakter, etiket desteklemez (etiketler silinir)
+# Tasarruf modu: --mod tasarruf  -> Baba ve Anne hızlı modele geçer (çocuklar ifadeli modelde kalır)
+MODE = sys.argv[sys.argv.index("--mod") + 1] if "--mod" in sys.argv else "normal"
+def model_for(who):
+    return CHEAP if MODE == "tasarruf" and who in ("baba", "anne") else MODEL
 
 ep_dir = sys.argv[1].rstrip("/")
 EP = runpy.run_path(os.path.join(ep_dir, "source.py"))["EP"]
@@ -23,12 +28,18 @@ for ci, ch in enumerate(EP["chapters"]):
             flags = ln[2] if len(ln) > 2 else {}
             lid = f"c{ci}s{si}l{li}"
             text = re.sub(r"\[[^\]]*\]\s*", "", say).strip()
-            out.append({"id": lid, "who": who, "text": text, "say": say, **flags})
+            if model_for(who) == CHEAP:
+                say = text  # hızlı model etiketleri sesli okur; çıkar
+            out.append({"id": lid, "who": who, "text": text, "say": say, "model": model_for(who), **flags})
             if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")):
-                jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": MODEL, "prompt": say})
+                jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": model_for(who), "prompt": say})
         sc["lines"] = out
 json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
 json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)
 n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
 words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
+cost = sum(len(j["prompt"]) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
+print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (hedef: en fazla 2.600)")
+if cost > 2600:
+    print("UYARI: Bütçe aşılıyor. Replikleri kısalt ya da kütüphaneden şarkı/izleyici beklemeleriyle süreyi doldur.")
