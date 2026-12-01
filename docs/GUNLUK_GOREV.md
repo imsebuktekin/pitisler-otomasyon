@@ -75,8 +75,15 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
      (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
    - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
-4. **Kapak:** `thumbnail.badge` süre ve içerik bilgisi içersin, örneğin `"{DK} DAKİKA • 15 HAYVAN"`
-   (`{DK}` otomatik doldurulur). `line1`/`line2` en fazla 12-13 karakter, büyük harf.
+4. **Kapak (tıklanma için en önemli şey):** `EP["thumbnail"]` alanları:
+   - `title`: EN FAZLA 2 kısa satır, `|` ile ayrılır, satır başına en fazla 12 karakter, büyük harf. Merak uyandıran soru ya da ünlem
+     (örnek: `"KEMİK|KİMİN?"`, `"KAR|YAĞDI!"`). Uzun cümle yok.
+   - `hero`: tek büyük ana nesne emojisi (videonun asıl merak noktası; örnek `"🐶"`). `props`: en fazla 2 yardımcı emoji.
+   - `kids`: kapakta yakın planda görünecek 1-2 karakter (varsayılan `["uras","ada"]`), `mood`: `"wow"` (şaşkın, varsayılan) ya da `"happy"`.
+   - `bg`: videonun ana sahnesinin arka planı (`farm`, `winter`, `park`, `road`, `home`, `sea`, `night`); `winter: True` ise bere/atkı.
+   - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Tek küçük etiket olarak köşede durur.
+   İlkeler: büyük ve ifadeli yüzler, tek büyük nesne, az yazı, canlı sahne. Her gün farklı hero ve farklı ifade dene.
+   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile üretip kontrol et (Türkçe harfler, taşma).
 5. **Başlık:** `Merak uyandıran konu + 2-3 emoji | açılım | kategori` kalıbı, en fazla 100 karakter.
 6. **Açıklama:** `description` alanlarını doldur. Şablonu `tools/publish.py` kurar: karşılama, emojili maddeler, ❓ satırı,
    bölümler (otomatik), ebeveyn notu, abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler.
