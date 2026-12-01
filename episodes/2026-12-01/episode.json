@@ -1,0 +1,741 @@
+{
+ "date": "2026-12-01",
+ "title": "Hayvanlar Ne Yer? 🐶🦴 Kemik Kimin, Havuç Kimin? | Çiftlik Hayvanları ve Yemekleri | Eğitici Çizgi Film",
+ "intro_title": "Hayvanlar Ne Yer? Kemik Kimin?",
+ "thumbnail": {
+  "line1": "KEMİK",
+  "line2": "KİMİN?",
+  "pill": "Hayvanlar Ne Yer?",
+  "badge": "{DK} DAKİKA • 6 HAYVAN • 5 SORU",
+  "emoji": [
+   "🐶",
+   "🦴",
+   "🐰",
+   "🥕"
+  ],
+  "winter": true
+ },
+ "description": {
+  "greeting_emoji": "🐶🦴",
+  "intro": "Karlı bir sabah Anne, Ada ve Uras'la çiftliğe gidiyoruz! Hayvanlar acıkmış: Kemik kimin, havuç kimin, ot kimin? Birlikte bulalım!",
+  "bullets": [
+   "🐶 Hayvanlar ve yemekleri: köpek, tavşan, inek, tavuk, kedi ve at",
+   "🔢 Sayılar: Tavşan için havuçları 1'den 5'e kadar sayıyoruz",
+   "❓ Bilmeceler: \"Bu yemek kimin?\" sorusunu birlikte cevaplıyoruz",
+   "🎵 Şarkı: Kar Yağıyor Lapa Lapa"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Soru anlarında videoyu durdurup \"Bu yemek kimin?\" diye sorun ve hayvan seslerini birlikte taklit edin."
+ },
+ "hashtags": [
+  "hayvanlarneyer",
+  "çocukvideoları",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çiftlikhayvanları",
+  "hayvansesleri",
+  "bilmece",
+  "çocukşarkıları"
+ ],
+ "tags": [
+  "hayvanlar ne yer",
+  "kemik kimin",
+  "çiftlik hayvanları",
+  "hayvan sesleri",
+  "çocuklar için bilmece",
+  "okul öncesi eğitim",
+  "eğitici çizgi film",
+  "çocuk şarkıları",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın Çiftlik!",
+   "emoji": "🐮",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün çok güzel bir yere geldik. Burası bir çiftlik!",
+       "say": "[warm, cheerful] Merhaba minik dostum! Bugün çok güzel bir yere geldik. Burası bir çiftlik!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Ada ile Uras'ın babasıyım. Bugün arabayı ben sürdüm!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Ada ile Uras'ın babasıyım. Bugün arabayı ben sürdüm!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l2",
+       "who": "ada",
+       "text": "Anneciğim, hayvanlar nerede?",
+       "say": "[excited] Anneciğim, hayvanlar nerede?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Hayvanlar acıkmış, çocuklar. Onlara yemeklerini götüreceğiz. Ama hangi yemek kimin, bulmamız lazım!",
+       "say": "[gentle] Hayvanlar acıkmış, çocuklar. Onlara yemeklerini götüreceğiz. Ama hangi yemek kimin, bulmamız lazım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l4",
+       "who": "uras",
+       "text": "Ben bulurum! Ben her şeyi bilirim!",
+       "say": "[giggles] Ben bulurum! Ben her şeyi bilirim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Sen de bize yardım eder misin? Hadi, birlikte bulalım!",
+       "say": "[to the viewer] Sen de bize yardım eder misin? Hadi, birlikte bulalım!",
+       "model": "eleven_v4",
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kemik Kimin?",
+   "emoji": "🦴",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐶",
+        "label": "Köpek"
+       },
+       {
+        "emoji": "🐱",
+        "label": "Kedi"
+       },
+       {
+        "emoji": "🐰",
+        "label": "Tavşan"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "İlk yemeğimiz bir kemik! Sence bu kemik kimin? Köpek mi, kedi mi, tavşan mı?",
+       "say": "[playful] İlk yemeğimiz bir kemik! Sence bu kemik kimin? Köpek mi, kedi mi, tavşan mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Düşün bakalım... Üç... iki... bir...",
+       "say": "[whispering] Düşün bakalım... Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c1s0l2",
+       "who": "uras",
+       "text": "Köpek!",
+       "say": "[shouting happily] Köpek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Bravo! Köpekler kemiği çok sever. Hav hav diye teşekkür ediyor!",
+       "say": "[proud] Bravo! Köpekler kemiği çok sever. Hav hav diye teşekkür ediyor!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l4",
+       "who": "ada",
+       "text": "Kuyruğunu da sallıyor, bak!",
+       "say": "[giggles] Kuyruğunu da sallıyor, bak!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Havuç Kimin?",
+   "emoji": "🥕",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐰",
+      "label": "Tavşan"
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Bakın, karın içinde uzun kulaklı biri var. Bu bir tavşan! Tavşanlar havucu çok sever.",
+       "say": "[warm] Bakın, karın içinde uzun kulaklı biri var. Bu bir tavşan! Tavşanlar havucu çok sever.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "ada",
+       "text": "Tavşancık, sana havuç getirdik!",
+       "say": "[sweetly] Tavşancık, sana havuç getirdik!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🥕",
+      "n": 5
+     },
+     "lines": [
+      {
+       "id": "c2s1l0",
+       "who": "anne",
+       "text": "Hadi havuçları birlikte sayalım. Sen de yüksek sesle say!",
+       "say": "[to the viewer] Hadi havuçları birlikte sayalım. Sen de yüksek sesle say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s1l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s1l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s1l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s1l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s1l5",
+       "who": "uras",
+       "text": "Beş!",
+       "say": "[excited] Beş!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c2s1l6",
+       "who": "anne",
+       "text": "Tam beş havuç! Aferin sana, çok güzel saydın.",
+       "say": "[proud] Tam beş havuç! Aferin sana, çok güzel saydın.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ot Kimin?",
+   "emoji": "🌾",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐮",
+        "label": "İnek"
+       },
+       {
+        "emoji": "🐶",
+        "label": "Köpek"
+       },
+       {
+        "emoji": "🐔",
+        "label": "Tavuk"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Şimdi de kuru ot getirdik. Bu ot kimin? İnek mi, köpek mi, tavuk mu?",
+       "say": "[playful] Şimdi de kuru ot getirdik. Bu ot kimin? İnek mi, köpek mi, tavuk mu?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c3s0l2",
+       "who": "ada",
+       "text": "İnek!",
+       "say": "[excited] İnek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Evet! İnekler otu çok sever. Bize de süt verirler. İnek nasıl ses çıkarır?",
+       "say": "[warm] Evet! İnekler otu çok sever. Bize de süt verirler. İnek nasıl ses çıkarır?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l4",
+       "who": "baba",
+       "text": "Möööö!",
+       "say": "[deep funny voice] Möööö!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l5",
+       "who": "uras",
+       "text": "Babam inek oldu!",
+       "say": "[laughs] Babam inek oldu!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mısır Kimin?",
+   "emoji": "🌽",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐔",
+      "label": "Tavuk",
+      "float": [
+       "🌽"
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Kümesten bir ses geliyor: gıdak gıdak! Tavuklar mısır taneleri yer.",
+       "say": "[storytelling] Kümesten bir ses geliyor: gıdak gıdak! Tavuklar mısır taneleri yer.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "uras",
+       "text": "Anne, tavuklar karda üşümez mi?",
+       "say": "[curious] Anne, tavuklar karda üşümez mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Kümesleri sıcacık, merak etme. Tüyleri de onları ısıtır.",
+       "say": "[gentle] Kümesleri sıcacık, merak etme. Tüyleri de onları ısıtır.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l3",
+       "who": "ada",
+       "text": "Al bakalım tavukçuk, mısırın burada!",
+       "say": "[happy] Al bakalım tavukçuk, mısırın burada!",
+       "model": "eleven_v4",
+       "fx": "Gıdak!"
+      }
+     ]
+    },
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐟",
+        "label": "Balık"
+       },
+       {
+        "emoji": "🥕",
+        "label": "Havuç"
+       },
+       {
+        "emoji": "🌾",
+        "label": "Ot"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "anne",
+       "text": "Bir kedi geldi, miyav! Kediler balığı çok sever. Hangisi kedinin yemeği?",
+       "say": "[playful] Bir kedi geldi, miyav! Kediler balığı çok sever. Hangisi kedinin yemeği?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s1l2",
+       "who": "uras",
+       "text": "Balık!",
+       "say": "[excited] Balık!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s1l3",
+       "who": "anne",
+       "text": "Doğru bildin! Kedicik çok mutlu oldu.",
+       "say": "[proud] Doğru bildin! Kedicik çok mutlu oldu.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hepsini Doyuralım!",
+   "emoji": "🐾",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🐶",
+        "label": "Kemik"
+       },
+       {
+        "emoji": "🐰",
+        "label": "Havuç"
+       },
+       {
+        "emoji": "🐮",
+        "label": "Ot"
+       },
+       {
+        "emoji": "🐔",
+        "label": "Mısır"
+       },
+       {
+        "emoji": "🐱",
+        "label": "Balık"
+       },
+       {
+        "emoji": "🐴",
+        "label": "Elma"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Hadi hepsini bir daha söyleyelim. Sen de bizimle söyle!",
+       "say": "[warm] Hadi hepsini bir daha söyleyelim. Sen de bizimle söyle!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "uras",
+       "text": "Köpek kemik yer!",
+       "say": "Köpek kemik yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l2",
+       "who": "ada",
+       "text": "Tavşan havuç yer!",
+       "say": "Tavşan havuç yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "uras",
+       "text": "İnek ot yer!",
+       "say": "İnek ot yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l4",
+       "who": "ada",
+       "text": "Tavuk mısır yer!",
+       "say": "Tavuk mısır yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l5",
+       "who": "uras",
+       "text": "Kedi balık yer!",
+       "say": "Kedi balık yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l6",
+       "who": "baba",
+       "text": "At da elmayı çok sever! Bak, kocaman ısırdı.",
+       "say": "[cheerful] At da elmayı çok sever! Bak, kocaman ısırdı.",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c5s0l7",
+       "who": "anne",
+       "text": "Sen hangi hayvanı doyurmak isterdin?",
+       "say": "[to the viewer] Sen hangi hayvanı doyurmak isterdin?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Kar Yağıyor Lapa Lapa",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "ada",
+       "text": "Hayvanlar doydu! Şimdi şarkı zamanı!",
+       "say": "[excited] Hayvanlar doydu! Şimdi şarkı zamanı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Hadi hep birlikte söyleyelim. Sen de bizimle söyle! Bir, iki, üç!",
+       "say": "[to the viewer] Hadi hep birlikte söyleyelim. Sen de bizimle söyle! Bir, iki, üç!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "❄️",
+       "🐶",
+       "🐰",
+       "🐮"
+      ],
+      "lyrics": [
+       "Kar yağıyor lapa lapa",
+       "Bembeyazdır her yer bak",
+       "Bere, atkı, eldiven",
+       "Hadi çıkalım dışarı",
+       "Bir, iki, üç kartopu",
+       "Kardan adam yapalım",
+       "Havuç burnu turuncu",
+       "Hep birlikte gülelim",
+       "Kar yağıyor lapa lapa",
+       "Pitişlerle oynayalım",
+       "La la la la, lapa lapa",
+       "Kış gününü sevelim!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Bugün çiftlikte hayvanların ne yediğini öğrendik. Kemik köpeğin, havuç tavşanın, ot ineğin.",
+       "say": "[warm] Bugün çiftlikte hayvanların ne yediğini öğrendik. Kemik köpeğin, havuç tavşanın, ot ineğin.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l1",
+       "who": "ada",
+       "text": "Mısır tavuğun, balık da kedinin!",
+       "say": "[happy] Mısır tavuğun, balık da kedinin!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l2",
+       "who": "uras",
+       "text": "Ben hepsini bildim!",
+       "say": "[proud] Ben hepsini bildim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Sen de çok güzel bildin minik dostum. Yarın yeni bir maceraya görüşmek üzere!",
+       "say": "[softly] Sen de çok güzel bildin minik dostum. Yarın yeni bir maceraya görüşmek üzere!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l4",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "hook": "BU KEMİK|KİMİN?",
+  "title": "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi, Tavşan mı? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🦴🐶",
+   "intro": "Anne soruyor: Bu kemik kimin? Köpek mi, kedi mi, tavşan mı? 3-2-1'den önce cevabını söyle!",
+   "bullets": [
+    "🐶 Hayvanlar ve yemekleri",
+    "❓ Minik bilmece: Kemik kimin?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "hayvanlarneyer",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece",
+   "köpek"
+  ]
+ }
+}

@@ -1,0 +1,296 @@
+[
+ {
+  "id": "c0s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm, cheerful] Merhaba minik dostum! Bugün çok güzel bir yere geldik. Burası bir çiftlik!"
+ },
+ {
+  "id": "c0s0l1",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] Merhaba, ben İbrahim! Ada ile Uras'ın babasıyım. Bugün arabayı ben sürdüm!"
+ },
+ {
+  "id": "c0s0l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Anneciğim, hayvanlar nerede?"
+ },
+ {
+  "id": "c0s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Hayvanlar acıkmış, çocuklar. Onlara yemeklerini götüreceğiz. Ama hangi yemek kimin, bulmamız lazım!"
+ },
+ {
+  "id": "c0s0l4",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Ben bulurum! Ben her şeyi bilirim!"
+ },
+ {
+  "id": "c0s0l5",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sen de bize yardım eder misin? Hadi, birlikte bulalım!"
+ },
+ {
+  "id": "c1s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] İlk yemeğimiz bir kemik! Sence bu kemik kimin? Köpek mi, kedi mi, tavşan mı?"
+ },
+ {
+  "id": "c1s0l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Düşün bakalım... Üç... iki... bir..."
+ },
+ {
+  "id": "c1s0l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[shouting happily] Köpek!"
+ },
+ {
+  "id": "c1s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Bravo! Köpekler kemiği çok sever. Hav hav diye teşekkür ediyor!"
+ },
+ {
+  "id": "c1s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[giggles] Kuyruğunu da sallıyor, bak!"
+ },
+ {
+  "id": "c2s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Bakın, karın içinde uzun kulaklı biri var. Bu bir tavşan! Tavşanlar havucu çok sever."
+ },
+ {
+  "id": "c2s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[sweetly] Tavşancık, sana havuç getirdik!"
+ },
+ {
+  "id": "c2s1l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Hadi havuçları birlikte sayalım. Sen de yüksek sesle say!"
+ },
+ {
+  "id": "c2s1l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Bir!"
+ },
+ {
+  "id": "c2s1l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "İki!"
+ },
+ {
+  "id": "c2s1l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Üç!"
+ },
+ {
+  "id": "c2s1l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Dört!"
+ },
+ {
+  "id": "c2s1l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Beş!"
+ },
+ {
+  "id": "c2s1l6",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Tam beş havuç! Aferin sana, çok güzel saydın."
+ },
+ {
+  "id": "c3s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] Şimdi de kuru ot getirdik. Bu ot kimin? İnek mi, köpek mi, tavuk mu?"
+ },
+ {
+  "id": "c3s0l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Üç... iki... bir..."
+ },
+ {
+  "id": "c3s0l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] İnek!"
+ },
+ {
+  "id": "c3s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Evet! İnekler otu çok sever. Bize de süt verirler. İnek nasıl ses çıkarır?"
+ },
+ {
+  "id": "c3s0l4",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[deep funny voice] Möööö!"
+ },
+ {
+  "id": "c3s0l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[laughs] Babam inek oldu!"
+ },
+ {
+  "id": "c4s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[storytelling] Kümesten bir ses geliyor: gıdak gıdak! Tavuklar mısır taneleri yer."
+ },
+ {
+  "id": "c4s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] Anne, tavuklar karda üşümez mi?"
+ },
+ {
+  "id": "c4s0l2",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[gentle] Kümesleri sıcacık, merak etme. Tüyleri de onları ısıtır."
+ },
+ {
+  "id": "c4s0l3",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Al bakalım tavukçuk, mısırın burada!"
+ },
+ {
+  "id": "c4s1l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[playful] Bir kedi geldi, miyav! Kediler balığı çok sever. Hangisi kedinin yemeği?"
+ },
+ {
+  "id": "c4s1l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[whispering] Üç... iki... bir..."
+ },
+ {
+  "id": "c4s1l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Balık!"
+ },
+ {
+  "id": "c4s1l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Doğru bildin! Kedicik çok mutlu oldu."
+ },
+ {
+  "id": "c5s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Hadi hepsini bir daha söyleyelim. Sen de bizimle söyle!"
+ },
+ {
+  "id": "c5s0l1",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Köpek kemik yer!"
+ },
+ {
+  "id": "c5s0l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Tavşan havuç yer!"
+ },
+ {
+  "id": "c5s0l3",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "İnek ot yer!"
+ },
+ {
+  "id": "c5s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "Tavuk mısır yer!"
+ },
+ {
+  "id": "c5s0l5",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "Kedi balık yer!"
+ },
+ {
+  "id": "c5s0l6",
+  "voice_id": "QG2dlTaN5Au1WtLEakzw",
+  "model_id": "eleven_v4",
+  "prompt": "[cheerful] At da elmayı çok sever! Bak, kocaman ısırdı."
+ },
+ {
+  "id": "c5s0l7",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Sen hangi hayvanı doyurmak isterdin?"
+ },
+ {
+  "id": "c6s0l0",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Hayvanlar doydu! Şimdi şarkı zamanı!"
+ },
+ {
+  "id": "c6s0l1",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[to the viewer] Hadi hep birlikte söyleyelim. Sen de bizimle söyle! Bir, iki, üç!"
+ },
+ {
+  "id": "c7s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[warm] Bugün çiftlikte hayvanların ne yediğini öğrendik. Kemik köpeğin, havuç tavşanın, ot ineğin."
+ },
+ {
+  "id": "c7s0l1",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[happy] Mısır tavuğun, balık da kedinin!"
+ },
+ {
+  "id": "c7s0l2",
+  "voice_id": "infmjrqsJ6jAKPB7HATT",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Ben hepsini bildim!"
+ },
+ {
+  "id": "c7s0l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[softly] Sen de çok güzel bildin minik dostum. Yarın yeni bir maceraya görüşmek üzere!"
+ },
+ {
+  "id": "c7s0l4",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[sweetly] Hoşça kal!"
+ }
+]
