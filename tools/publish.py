@@ -33,7 +33,11 @@ def link_block(links):
 
 
 def build_description(d, chapters, links, hashtags):
-    L = [f"Merhaba! Pitişler kanalına hoş geldin! {d.get('greeting_emoji', '🌈')}", d["intro"], ""]
+    # İlk ~150 karakter arama sonucunda görünür: "Merhaba!" + anahtar kelime ve videonun vaadi (hook), sonra karşılama
+    if d.get("hook"):
+        L = [f"Merhaba! {d['hook']} {d.get('greeting_emoji', '🌈')}", f"Pitişler kanalına hoş geldin! {d['intro']}", ""]
+    else:
+        L = [f"Merhaba! Pitişler kanalına hoş geldin! {d.get('greeting_emoji', '🌈')}", d["intro"], ""]
     L += d["bullets"]
     if d.get("question"):
         L.append(d["question"])

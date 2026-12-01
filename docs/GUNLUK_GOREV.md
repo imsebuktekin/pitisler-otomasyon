@@ -84,9 +84,15 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Tek küçük etiket olarak köşede durur.
    İlkeler: büyük ve ifadeli yüzler, tek büyük nesne, az yazı, canlı sahne. Her gün farklı hero ve farklı ifade dene.
    Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile üretip kontrol et (Türkçe harfler, taşma).
-5. **Başlık:** `Merak uyandıran konu + 2-3 emoji | açılım | kategori` kalıbı, en fazla 100 karakter.
-6. **Açıklama:** `description` alanlarını doldur. Şablonu `tools/publish.py` kurar: karşılama, emojili maddeler, ❓ satırı,
-   bölümler (otomatik), ebeveyn notu, abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler.
+5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
+   - Önce anahtar kelime araştırması (kredisiz, 2 dakika): `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s" "ytsearch20:<konu> çocuk"`
+     → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.
+   - Anahtar kelime başlığın İLK 40-45 karakterinde olsun (telefonda başlık orada kesilir). Toplam ideal ≤ 60-70 karakter, asla 100'ü aşma.
+   - Merak boşluğu açan soru ya da somut sayı işe yarar ("Kemik Kimin?", "5 Hayvan"). Vaat videoda karşılanmalı; abartı yok.
+6. **Açıklama:** `description` alanlarını doldur. YENİ: `hook` alanı = arama sonucunda görünen ilk cümle; anahtar kelime + videonun vaadi,
+   en fazla ~120 karakter (örnek: "Hayvanlar ne yer? Kemik kimin, havuç kimin? Çiftlikte 6 hayvanı doyuruyoruz!").
+   Şablonu `tools/publish.py` kurar: "Merhaba! <hook>", karşılama ve intro, emojili maddeler, ❓ satırı, bölümler (otomatik), ebeveyn notu,
+   abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler. Etiketler (`tags`): 2-3 birincil (tam arama ifadesi), 3-4 ikincil, 3-4 uzun kuyruk.
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
 
@@ -134,3 +140,12 @@ Cumartesi günü yeni bölüm ÜRETME. Sadece şunları yap:
 3. `python3 tools/build.py episodes/$D` → süre 18-22 dk olmalı. Kısaysa `--hedef 21` ile yeniden kur; uzunsa `--hedef 19`.
 4. `episode.json` içindeki başlığı ve açıklamayı gözden geçir (haftanın konuları doğru mu). Shorts yok.
 5. `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
+
+## Ölçüm disiplini ve haftalık inceleme (youtube-data-skills paketinden uyarlandı)
+- Aynı anda yalnızca TEK şeyi değiştir (ör. kapak stili ya da başlık kalıbı) ve 2-4 hafta izle. Kanalın en çok izlenen videolarının
+  başlığına ve kapağına dokunma; algoritmanın testini sıfırlar.
+- **Cumartesi**, derlemeyi gönderdikten sonra (kredisiz, 10 dakikayı geçme): son 7 günün en çok izlenen Türkçe çocuk videolarını
+  `yt-dlp` ile bul, ilk 10'unun kapağını `https://i.ytimg.com/vi/<id>/mqdefault.jpg` ile indirip incele: yüz/ifade, yazı miktarı, renk,
+  nesne, kompozisyon. Kendi son 7 günlük kapaklarımızla karşılaştır; 3 maddelik öğrenimi `docs/HAFTALIK_NOTLAR.md`'ye tarihle ekle ve
+  gelecek haftanın kapak/başlık seçimlerinde uygula. Kanal kuralları (stil, karakterler, süre, kredi) değişmez.
+- Çocuklara özel videolarda yorumlar kapalıdır; yorum analizi yapılmaz.
