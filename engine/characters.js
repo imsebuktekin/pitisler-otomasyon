@@ -15,11 +15,15 @@ function face(cx, cy, r, mood = 'happy', extra = '') {
   } else if (mood === 'talk') {
     eyes = [-1, 1].map(s => `<ellipse cx="${cx + s * ex}" cy="${ey}" rx="${r * 0.08}" ry="${r * 0.11}" fill="${LINE}"/><circle cx="${cx + s * ex + r * 0.03}" cy="${ey - r * 0.04}" r="${r * 0.03}" fill="#fff"/>`).join('');
     mouth = `<ellipse cx="${cx}" cy="${cy + r * 0.42}" rx="${r * 0.16}" ry="${r * 0.13}" fill="${MOUTH}"/><ellipse cx="${cx}" cy="${cy + r * 0.48}" rx="${r * 0.09}" ry="${r * 0.05}" fill="${TONGUE}"/>`;
+  } else if (mood === 'wow') { // şaşkın / heyecanlı (kapak için): kocaman gözler, O ağız
+    eyes = [-1, 1].map(s => `<ellipse cx="${cx + s * ex}" cy="${ey}" rx="${r * 0.15}" ry="${r * 0.19}" fill="#fff" stroke="${LINE}" stroke-width="${r * 0.035}"/><circle cx="${cx + s * ex + r * 0.02}" cy="${ey + r * 0.02}" r="${r * 0.095}" fill="${LINE}"/><circle cx="${cx + s * ex + r * 0.05}" cy="${ey - r * 0.03}" r="${r * 0.035}" fill="#fff"/>`).join('');
+    mouth = `<ellipse cx="${cx}" cy="${cy + r * 0.45}" rx="${r * 0.17}" ry="${r * 0.22}" fill="${MOUTH}"/><ellipse cx="${cx}" cy="${cy + r * 0.56}" rx="${r * 0.1}" ry="${r * 0.07}" fill="${TONGUE}"/>`;
   } else { // smile (kapalı ağız, açık göz)
     eyes = [-1, 1].map(s => `<ellipse cx="${cx + s * ex}" cy="${ey}" rx="${r * 0.08}" ry="${r * 0.11}" fill="${LINE}"/><circle cx="${cx + s * ex + r * 0.03}" cy="${ey - r * 0.04}" r="${r * 0.03}" fill="#fff"/>`).join('');
     mouth = `<path d="M ${cx - r * 0.22} ${cy + r * 0.35} Q ${cx} ${cy + r * 0.58} ${cx + r * 0.22} ${cy + r * 0.35}" stroke="${MOUTH}" stroke-width="${r * 0.07}" fill="none" stroke-linecap="round"/>`;
   }
-  const brows = [-1, 1].map(s => `<path d="M ${cx + s * ex - r * 0.13} ${ey - r * 0.3} Q ${cx + s * ex} ${ey - r * 0.37} ${cx + s * ex + r * 0.13} ${ey - r * 0.3}" stroke="${LINE}" stroke-width="${r * 0.045}" fill="none" stroke-linecap="round" opacity=".8"/>`).join('');
+  const lift = mood === 'wow' ? r * 0.1 : 0;
+  const brows = [-1, 1].map(s => `<path d="M ${cx + s * ex - r * 0.13} ${ey - r * 0.3 - lift} Q ${cx + s * ex} ${ey - r * 0.37 - lift} ${cx + s * ex + r * 0.13} ${ey - r * 0.3 - lift}" stroke="${LINE}" stroke-width="${r * 0.045}" fill="none" stroke-linecap="round" opacity=".8"/>`).join('');
   const cheeks = [-1, 1].map(s => `<ellipse cx="${cx + s * r * 0.58}" cy="${cy + r * 0.25}" rx="${r * 0.15}" ry="${r * 0.1}" fill="${CHEEK}" opacity=".85"/>`).join('');
   const nose = `<path d="M ${cx - r * 0.05} ${cy + r * 0.14} Q ${cx} ${cy + r * 0.2} ${cx + r * 0.05} ${cy + r * 0.14}" stroke="${SKIN_SHADE}" stroke-width="${r * 0.05}" fill="none" stroke-linecap="round"/>`;
   return brows + eyes + cheeks + nose + mouth + extra;

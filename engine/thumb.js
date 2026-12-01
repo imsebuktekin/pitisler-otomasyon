@@ -1,52 +1,74 @@
-// Kapak üretici: node engine/thumb.js <episode.json> <out.jpg>
+// Kapak üretici (v2, tıklanma odaklı): node engine/thumb.js <episode.json> <out.jpg>
+// İlkeler (en çok izlenen çocuk kanallarının kapaklarından): büyük, yakın planda ve ifadeli karakterler;
+// tek büyük ana nesne; en fazla 2 kısa satır yazı; dolu ve canlı sahne arka planı; tek küçük süre/içerik etiketi.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 const C = require('./characters.js'), P = require('./props.js');
+const TS = require('./textstyle.js');
+const FONTS = require('./fonts.js');
+
 const ep = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const th = ep.thumbnail;
+const th = ep.thumbnail || {};
+const W = 1920, H = 1080;
+const esc = TS.esc;
 // {DK} -> gerçek video süresi (dakika)
 const tlf = path.join(path.dirname(process.argv[2]), 'build', 'timeline_long.json');
-if (th.badge && th.badge.includes('{DK}') && fs.existsSync(tlf)) th.badge = th.badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
-const W = 1920, H = 1080, ROOT = path.join(__dirname, '..');
-const TS = require('./textstyle.js');
-const COLORS = TS.COLORS;
-const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const rainbow = TS.rainbow;
-const big = (x, y, txt, size, o = 0) => TS.title(x, y, txt, size, o);
+let badge = th.badge || '';
+if (badge.includes('{DK}') && fs.existsSync(tlf)) badge = badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
+// Geriye dönük uyum: eski alanlar (line1/line2/emoji)
+const titleLines = (th.title ? th.title.split('|') : [th.line1, th.line2]).filter(Boolean).slice(0, 2);
+const hero = th.hero || (th.emoji || [])[0] || '⭐';
+const props = th.props || (th.emoji || []).slice(1, 3);
+const firstBg = (() => { for (const c of ep.chapters || []) for (const s of c.scenes || []) if (s.bg) return s.bg; return 'sunburst'; })();
+const bg = th.bg || firstBg;
+const winter = th.winter || bg === 'winter' || (ep.chapters || []).some(c => c.scenes.some(s => s.bg === 'winter'));
+const kids = th.kids || ['uras', 'ada'];
+const mood = th.mood || 'wow';
+
 const emoji = (x, y, e, size, rot = 0) => `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.8));
-const winter = th.winter || ep.chapters.some(c => c.scenes.some(s => s.bg === 'winter'));
 
-let s = C.sunburst(W, H, 620, 470);
-if (winter) s += P.snowfall(W, H, 3.7, 50, 1) + `<path d="M 0 900 Q 500 830 1000 900 T 1920 880 L 1920 1080 L 0 1080 Z" fill="#fff"/>`;
-// Kahraman öğeler (sol orta)
-const items = th.emoji || [];
-const spots = [[560, 380, 260, -6], [350, 200, 150, 10], [800, 190, 140, -12], [880, 560, 150, 8]];
-items.slice(0, 4).forEach((e, i) => { const [x, y, sz, r] = spots[i]; s += `<circle cx="${x}" cy="${y}" r="${sz * 0.62}" fill="#fff" opacity=".9"/>` + emoji(x, y, e, sz, r); });
-// Çocuklar
-const wear = (who) => !winter ? '' : who === 'uras' ? P.scarfNeck(0, -372, 140, '#E8457B') + P.beanie(0, -470, 100, '#E8457B', '#FFD54A') : P.scarfNeck(0, -342, 120, '#2FB86B') + P.beanie(0, -420, 90, '#9B5DE5', '#FFFFFF');
-s += `<g transform="translate(200,1060) scale(.92)">${C.uras({ armL: 150, armR: 25 })}${wear('uras')}</g>`;
-s += `<g transform="translate(1000,1070) scale(.92)">${C.ada({ armL: 25, armR: 150 })}${wear('ada')}</g>`;
-// Yazılar (sağ)
-const cx = 1480;
-s += big(cx, 250, th.line1, fit(th.line1, 200, 820));
-if (th.line2) s += big(cx, 460, th.line2, fit(th.line2, 190, 820), 3);
-if (th.pill) {
-  const fs_ = Math.min(56, 700 / ([...th.pill].length * 0.64));
-  s += `<g transform="translate(${cx},600)"><rect x="-380" y="-58" width="760" height="110" rx="55" fill="#5B3FD6" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${fs_}" fill="#fff">${esc(th.pill)}</text></g>`;
+let s = P.background(bg, W, H, 2.5, C.sunburst);
+if (winter && bg !== 'winter') s += P.snowfall(W, H, 3.7, 45, 1);
+// Işık: ana nesnenin arkasında parlak bir hale, kenarlarda hafif kararma (odak)
+s += `<defs><radialGradient id="glow" cx="0.68" cy="0.55" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B0F3D" stop-opacity=".45"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#glow)"/>`;
+// Işınlar (ana nesnenin arkasından)
+for (let i = 0; i < 16; i++) {
+  const a1 = i / 16 * Math.PI * 2, a2 = a1 + Math.PI / 32, cx = 1340, cy = 600, R = 900;
+  s += `<path d="M ${cx} ${cy} L ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} L ${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)} Z" fill="#FFFFFF" opacity=".16"/>`;
 }
-if (th.badge) { // örn. "20 DAKİKA • 15 HAYVAN"
-  const fs_ = Math.min(64, 710 / ([...th.badge].length * 0.66));
-  s += `<g transform="translate(${cx},760) rotate(-2)"><rect x="-390" y="-62" width="780" height="124" rx="62" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${fs_}" fill="#fff">${esc(th.badge)}</text></g>`;
+// Ana nesne: kocaman, beyaz parlak daire içinde, hafif eğik
+s += `<g transform="translate(1340,640)"><circle r="300" fill="#fff" opacity=".9"/><circle r="300" fill="none" stroke="#FFD54A" stroke-width="22"/>${emoji(0, 0, hero, 380, -6)}</g>`;
+// Yardımcı nesneler (en fazla 2), ana nesnenin çevresinde
+[[1720, 360, 170, 12], [1640, 900, 150, -10]].forEach(([x, y, sz, r], i) => { if (props[i]) s += `<g><circle cx="${x}" cy="${y}" r="${sz * 0.66}" fill="#fff" opacity=".92"/>${emoji(x, y, props[i], sz, r)}</g>`; });
+// Soru ise kocaman bir soru balonu
+if (titleLines.join(' ').includes('?')) s += `<g transform="translate(1035,330) rotate(-12)"><circle r="95" fill="#E8457B" stroke="#fff" stroke-width="12"/>${TS.title(0, 62, '?', 170, 2)}</g>`;
+// Karakterler: büyük, yakın plan (göğüsten kesik), şaşkın/heyecanlı
+const wear = who => !winter ? '' : who === 'uras' ? P.scarfNeck(0, -372, 140, '#E8457B') + P.beanie(0, -470, 100, '#E8457B', '#FFD54A')
+  : who === 'ada' ? P.scarfNeck(0, -342, 120, '#2FB86B') + P.beanie(0, -420, 90, '#9B5DE5', '#FFFFFF') : '';
+const DRAW = { uras: C.uras, ada: C.ada, anne: C.anne, baba: C.baba };
+const spots = kids.length === 1 ? [[470, 1640, 2.2]] : [[330, 1690, 2.0], [790, 1500, 1.75]];
+kids.slice(0, 2).forEach((who, i) => {
+  const [x, y, sc] = spots[i];
+  s += `<g transform="translate(${x},${y}) scale(${sc})">${DRAW[who]({ mood, armL: 150, armR: i ? 40 : 130 })}${wear(who)}</g>`;
+});
+s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+// Başlık: en fazla 2 kısa satır, sol üstte büyük
+titleLines.forEach((ln, i) => { const sz = fit(ln, 175, 1050); s += TS.title(60, 190 + i * (sz * 1.05), ln, sz, i * 3, 'start'); });
+// Tek küçük etiket: süre ve içerik (sağ üst)
+if (badge) {
+  const fs_ = Math.min(52, 640 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 70;
+  s += `<g transform="translate(${W - 40 - bw / 2},86) rotate(2)"><rect x="${-bw / 2}" y="-50" width="${bw}" height="100" rx="50" fill="#E8457B" stroke="#fff" stroke-width="8"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="600" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
-s += `<g transform="translate(40,34)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="56" stroke="#fff" stroke-width="10" paint-order="stroke">${rainbow('Pitişler')}</text></g>`;
+// Küçük logo (sağ alt)
+s += `<g transform="translate(${W - 300},${H - 110}) scale(.85)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`;
 
-const FONTS = require('./fonts.js');
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
-body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>
-${FONTS.PRELOAD}</body></html>`;
+body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>${FONTS.PRELOAD}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
