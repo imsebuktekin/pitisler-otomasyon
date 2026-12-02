@@ -111,3 +111,52 @@ def update_channel(description=None, keywords=None):
 
 if __name__ == "__main__":
     print(json.dumps([{"id": v["id"], "title": v["snippet"]["title"], "privacy": v["status"]["privacyStatus"]} for v in my_videos()], ensure_ascii=False, indent=1))
+
+
+# ---------------- Oynatma listeleri ----------------
+def list_playlists():
+    tok = access_token()
+    _, r = _req("GET", f"{API}/playlists?part=snippet&mine=true&maxResults=50", tok)
+    return {p["snippet"]["title"]: p["id"] for p in r.get("items", [])}
+
+
+def create_playlist(title, description):
+    tok = access_token()
+    _, r = _req("POST", f"{API}/playlists?part=snippet,status", tok,
+                {"snippet": {"title": title[:150], "description": description[:5000], "defaultLanguage": "tr"},
+                 "status": {"privacyStatus": "public"}})
+    return r["id"]
+
+
+def playlist_video_ids(playlist_id):
+    tok = access_token()
+    ids, page = [], ""
+    while True:
+        try:
+            _, r = _req("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={playlist_id}{page}", tok)
+        except SystemExit as e:
+            if "playlistNotFound" in str(e) and not ids:
+                return []  # YouTube boş listeyi "bulunamadı" diye döndürüyor
+            raise
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        if not r.get("nextPageToken"):
+            return ids
+        page = "&pageToken=" + r["nextPageToken"]
+
+
+def add_to_playlist(playlist_id, video_id, position=None):
+    tok = access_token()
+    sn = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}
+    if position is not None:
+        sn["position"] = position
+    _, r = _req("POST", f"{API}/playlistItems?part=snippet", tok, {"snippet": sn})
+    return r
+
+
+def update_title(video_id, title):
+    tok = access_token()
+    sn = get_video(video_id)["snippet"]
+    body = {"id": video_id, "snippet": {"title": title[:100], "categoryId": sn["categoryId"], "description": sn.get("description", ""),
+                                         "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+    _, r = _req("PUT", f"{API}/videos?part=snippet", tok, body)
+    return r

@@ -135,6 +135,41 @@ def main():
             Y.update_description(v["id"], nd)
     print("Eski videoların bağlantıları güncellendi")
 
+    # 5) Oynatma listeleri: uzun video konu listelerine, Shorts konu listelerine + Shorts listesine, derlemeler derleme listesine
+    try:
+        import playlists as PL
+        keys = list(ep.get("playlists") or guess_playlists(ep))
+        if ep.get("type") == "compilation":
+            keys = ["derlemeler"]
+        if any(sc.get("audio") for c in ep.get("chapters", []) for sc in c["scenes"]) and ep.get("type") != "compilation":
+            keys.append("sarkilar")
+        for k in dict.fromkeys(keys):
+            PL.add(k, [state["long"]] + ([state["short"]] if state.get("short") and k != "sarkilar" else []))
+        if state.get("short"):
+            PL.add("shorts", [state["short"]])
+        print("Oynatma listeleri güncellendi:", ", ".join(dict.fromkeys(keys)))
+    except SystemExit as e:
+        print("Oynatma listesi güncellenemedi:", e)
+
+
+KEYWORDS = {
+    "hayvanlar": ["hayvan", "köpek", "kedi", "inek", "tavşan", "kuş", "çiftlik", "penguen", "ayı", "aslan"],
+    "tasitlar": ["taşıt", "araba", "itfaiye", "ambulans", "polis", "otobüs", "tren", "uçak", "gemi", "kepçe", "kamyon"],
+    "sayilar": ["sayı", "sayalım", "say ", "1'den", "rakam"],
+    "renkler": ["renk", "kırmızı", "sarı", "mavi", "yeşil"],
+    "sekiller": ["şekil", "daire", "kare", "üçgen"],
+    "vucut": ["vücud", "göz", "kulak", "burun"],
+    "meyve_sebze": ["meyve", "sebze", "elma", "muz"],
+    "aliskanliklar": ["diş", "el yıka", "uyku", "banyo", "rutin", "alışkanlık"],
+    "duygular": ["duygu", "mutlu", "üzgün", "kızgın"],
+    "kis": ["kış", "kar ", "kardan", "kar yağ"],
+}
+
+
+def guess_playlists(ep):
+    text = (ep.get("title", "") + " " + " ".join(c["title"] for c in ep.get("chapters", []))).lower()
+    return [k for k, words in KEYWORDS.items() if any(w in text for w in words)][:3]
+
 
 if __name__ == "__main__":
     main()

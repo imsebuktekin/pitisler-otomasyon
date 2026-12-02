@@ -109,6 +109,11 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
    Şablonu `tools/publish.py` kurar: "Merhaba! <hook>", karşılama ve intro, emojili maddeler, ❓ satırı, bölümler (otomatik), ebeveyn notu,
    abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler. Etiketler (`tags`): 2-3 birincil (tam arama ifadesi), 3-4 ikincil, 3-4 uzun kuyruk.
+6b. **Oynatma listesi:** `EP["playlists"]` = videonun gireceği 1-3 konu listesi anahtarı (`config/playlists.json`: hayvanlar, tasitlar,
+   sayilar, renkler, sekiller, vucut, meyve_sebze, aliskanliklar, duygular, kis). Yayın aracı uzun videoyu ve Shorts'u bu listelere,
+   Shorts'u ayrıca "shorts" listesine, şarkılı bölümü "sarkilar"a, hafta sonu derlemelerini "derlemeler"e kendisi ekler. Yeni bir konu
+   serisi başlarsa `config/playlists.json`'a yeni anahtar ekle (başlık + açıklama, `id` boş; ilk yayında oluşturulur).
+   **Shorts başlığı** konu odaklı olsun: `<Konu sorusu> <emoji> <kısa açılım> | Pitişler #shorts` (ör. "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi? | Pitişler #shorts").
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
 

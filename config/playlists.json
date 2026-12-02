@@ -1,0 +1,68 @@
+{
+ "_aciklama": "Konu oynatma listeleri. 'id' boşsa liste ilk video eklendiğinde otomatik oluşturulur. Bölümler episode.json içindeki 'playlists' anahtarlarıyla listelere girer; Shorts ayrıca 'shorts' listesine, hafta sonu derlemeleri 'derlemeler' listesine eklenir.",
+ "hayvanlar": {
+  "title": "Hayvanları Tanıyalım 🐶 Hayvan Sesleri ve Yemekleri | Pitişler",
+  "description": "Ada, Uras, Anne ve İbrahim (Baba) ile hayvanları tanıyoruz: inek, kedi, köpek, tavşan, tavuk, at ve daha fazlası. Hayvan sesleri, hayvanlar ne yer, çiftlik ve kış hayvanları. 2-5 yaş için eğitici çizgi film ve Shorts bilmeceleri.",
+  "id": "PLTEcT4Q0zQ0A"
+ },
+ "tasitlar": {
+  "title": "Taşıtlar ve Sesleri 🚒 Kara, Deniz ve Hava Taşıtları | Pitişler",
+  "description": "İtfaiye, ambulans, polis arabası, otobüs, gemi, uçak ve kar küreme aracı! Taşıtları ve seslerini Pitişler ailesiyle öğreniyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": "PLc0NdbK4TIrQ"
+ },
+ "sayilar": {
+  "title": "Sayıları Öğreniyorum 🔢 1'den 10'a Sayalım | Pitişler",
+  "description": "Bir, iki, üç... Pitişler ile saymayı öğreniyoruz! Kartopları, havuçlar ve oyuncaklarla birlikte sayıyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": "PLQLdxjYGlBAs"
+ },
+ "renkler": {
+  "title": "Renkleri Öğreniyoruz 🎨 Kırmızı, Sarı, Mavi ve Daha Fazlası | Pitişler",
+  "description": "Renkleri Pitişler ailesiyle öğreniyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": ""
+ },
+ "sekiller": {
+  "title": "Şekilleri Tanıyalım 🔺 Daire, Kare, Üçgen | Pitişler",
+  "description": "Şekilleri Pitişler ailesiyle öğreniyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": ""
+ },
+ "vucut": {
+  "title": "Vücudumuzu Tanıyalım 👃 Göz, Kulak, Burun, El, Ayak | Pitişler",
+  "description": "Vücudumuzu Pitişler ailesiyle tanıyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": ""
+ },
+ "meyve_sebze": {
+  "title": "Meyve ve Sebzeler 🍎 Elma, Muz, Havuç | Pitişler",
+  "description": "Meyve ve sebzeleri Pitişler ailesiyle öğreniyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": ""
+ },
+ "aliskanliklar": {
+  "title": "Güzel Alışkanlıklar 🦷 Diş Fırçalama ve Günlük Rutinler | Pitişler",
+  "description": "Diş fırçalama, el yıkama, uyku ve günlük rutinler. Pitişler ailesiyle güzel alışkanlıklar kazanıyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": "PLYtTOwKMmUdk"
+ },
+ "duygular": {
+  "title": "Duygularımız 😊 Mutlu, Üzgün, Şaşkın | Pitişler",
+  "description": "Duyguları Pitişler ailesiyle tanıyoruz. 2-5 yaş için eğitici çizgi film.",
+  "id": ""
+ },
+ "kis": {
+  "title": "Kış Maceraları ❄️ Kar, Kardan Adam ve Kış Hayvanları | Pitişler",
+  "description": "Kar yağdı! Kardan adam yapıyor, kartopu sayıyor, kış hayvanlarını tanıyoruz. Pitişler ailesiyle karlı kış maceraları. 2-5 yaş için eğitici çizgi film.",
+  "id": "PLGCCWvLtOrpo"
+ },
+ "sarkilar": {
+  "title": "Pitişler Şarkıları 🎵 Hep Birlikte Söyleyelim",
+  "description": "Pitişler'in neşeli çocuk şarkıları: Kar Yağıyor Lapa Lapa, Taşıtlar Karda ve daha fazlası. Sen de söyle!",
+  "id": "PLCo62mmo65nQ"
+ },
+ "shorts": {
+  "title": "Pitişler Shorts ⚡ Kısa Bilmeceler ve Sürprizler",
+  "description": "Kısa bilmeceler, 3-2-1 sürprizler ve minik oyunlar. Sence hangisi? Cevabını yüksek sesle söyle!",
+  "id": "PLbrgRclxCuIQ"
+ },
+ "derlemeler": {
+  "title": "Uzun Derlemeler 📺 Pitişler Hafta Sonu Videoları",
+  "description": "Haftanın bölümleri bir arada: 15-25 dakikalık kesintisiz Pitişler derlemeleri. Cumartesi ve pazar yeni derleme!",
+  "id": ""
+ }
+}
