@@ -24,4 +24,4 @@ Kuruluş 2026-11-07. 3,5 haftada 13 video, 127.302 izlenme, 569 abone (çocuklar
 **Pitişler'e uygulananlar (2026-12-02):** temel müfredat ve numaralı seriler, başlık formülü, açıklamada `method` paragrafı ve ekran
 süresi notu, öğretim yöntemi kuralları, kapakta `hero_label` konuşma balonu. Kanal kuralları (stil, karakterler, süre, kredi, hafta sonu
 derlemeleri) değişmedi.
-**İleride düşünülebilir:** İngilizce sürüm (ek ElevenLabs kredisi gerektirir; şimdilik yok).
+**İngilizce sürüm YAPILMAYACAK** (kullanıcı kararı, 2026-12-02). Kanal yalnızca Türkçe.
