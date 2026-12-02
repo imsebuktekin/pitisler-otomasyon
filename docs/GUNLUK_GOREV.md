@@ -1,13 +1,14 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; cumartesi günü yalnızca **haftanın ~20 dakikalık derlemesi** yapılır. Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = pazartesi + salı + çarşamba** bölümlerinin birleşimi, **pazar = perşembe + cuma** bölümlerinin birleşimi (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
 
-- **Pazartesi-Cuma ve Pazar:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
-- **Cumartesi:** YALNIZCA **haftanın derlemesi** (~20 dakika). Yeni senaryo, seslendirme, şarkı ve Shorts YOK.
-  Aşağıdaki "Cumartesi: Haftanın Derlemesi" bölümünü uygula.
+- **Pazartesi-Cuma:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
+- **Cumartesi:** YALNIZCA **pazartesi + salı + çarşamba** bölümlerinin derlemesi.
+- **Pazar:** YALNIZCA **perşembe + cuma** bölümlerinin derlemesi.
+  Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
 - **Baba'nın adı İbrahim.** Kendini tanıtırken ASLA "Ben Baba" demez; "Ben İbrahim" ya da "Merhaba, ben İbrahim, Ada ile Uras'ın babasıyım" der. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
@@ -23,7 +24,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 ## ElevenLabs kredi bütçesi (ÖNCE BUNU YAP)
 Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 1. `account_get_usage` çağır. `kalan = character_limit - character_count`. Yenilemeye kalan günleri
-   `next_character_count_reset_unix`'ten hesapla, cumartesileri çıkar (cumartesi kredi harcanmaz) → `gun`.
+   `next_character_count_reset_unix`'ten hesapla, cumartesi ve pazarları çıkar (hafta sonu kredi harcanmaz) → `gun`.
    `gunluk = kalan / gun`.
 2. Moda karar ver ve raporda yaz:
    - **normal** (`gunluk ≥ 3.000`): `python3 tools/make_episode.py episodes/$D` (tüm sesler eleven_v4).
@@ -132,13 +133,15 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.
 10. **Rapor:** Konu ve gerekçesi, başlık, süre, Shorts başlığı, harcanan yaklaşık kredi ve sorunlar (kısa, Türkçe).
 
-## Cumartesi: Haftanın Derlemesi
-Cumartesi günü yeni bölüm ÜRETME. Sadece şunları yap:
+## Hafta sonu: Derlemeler (0 kredi)
+Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — son 7 günün bölümlerinden (derlemeler hariç) ~20 dakikalık derleme kurar.
-   Kısımlar bölümlerden sırayla seçilir; giriş, özet ve şarkı tekrarı bölümleri alınmaz. Sesler kopyalanır, ElevenLabs kredisi harcanmaz.
-3. `python3 tools/build.py episodes/$D` → süre 18-22 dk olmalı. Kısaysa `--hedef 21` ile yeniden kur; uzunsa `--hedef 19`.
-4. `episode.json` içindeki başlığı ve açıklamayı gözden geçir (haftanın konuları doğru mu). Shorts yok.
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **pazartesi + salı + çarşamba**, pazarsa **perşembe + cuma**
+   bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
+   Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
+3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
+4. `episode.json`'daki başlığı ve kapağı gözden geçir: başlıkta konular emojisiz ve kısa, `{DK}` yayında gerçek süreyle dolar. Shorts yok.
+   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et.
 5. `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
 
 ## Ölçüm disiplini ve haftalık inceleme (youtube-data-skills paketinden uyarlandı)

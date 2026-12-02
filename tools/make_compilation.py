@@ -1,6 +1,11 @@
-"""Cumartesi: haftanın derlemesi (~20 dk). Yeni seslendirme yok; haftanın bölümlerinden kısımlar alınır.
+"""Hafta sonu derlemeleri (yeni seslendirme yok, 0 kredi):
+  - Cumartesi: o haftanın PAZARTESİ + SALI + ÇARŞAMBA bölümlerinin birleşimi
+  - Pazar:     o haftanın PERŞEMBE + CUMA bölümlerinin birleşimi
+Bölümler baştan sona birleştirilir; yalnızca aradaki "Bugün Neler Öğrendik" vedaları (sonuncusu hariç) ve
+tekrar eden şarkılar çıkarılır.
 
-Kullanım: python3 tools/make_compilation.py 2026-12-05 [--hedef 20] [--gun 7]
+Kullanım: python3 tools/make_compilation.py 2026-12-05            (hafta sonu modu, tarihe göre günler otomatik)
+          python3 tools/make_compilation.py 2026-12-03 --hedef 8 --gun 14   (acil mod: son N günden hedef dakikalık tekrar)
 Çıktı:    episodes/<tarih>/episode.json + audio/ (kaynak bölümlerden kopyalanan sesler)
 """
 import datetime as dt, json, os, shutil, subprocess, sys
@@ -43,12 +48,39 @@ def main():
             e = json.load(open(p))
             if e.get("type") != "compilation":
                 src.append((d, e))
+    weekend = "--hedef" not in sys.argv and day.weekday() in (5, 6)
+    if weekend:
+        offs = (5, 4, 3) if day.weekday() == 5 else (3, 2)  # Cmt: Pzt-Sal-Çar | Paz: Per-Cum
+        want = [(day - dt.timedelta(days=o)).isoformat() for o in offs]
+        src = []
+        for d in want:
+            p = os.path.join(EP, d, "episode.json")
+            if os.path.exists(p):
+                src.append((d, json.load(open(p))))
+            else:
+                print(f"UYARI: {d} bölümü yok, derlemeye alınmadı")
     if not src:
-        sys.exit("Bu hafta derlenecek bölüm yok")
-    # Her bölümden sırayla birer kısım al (çeşitlilik), hedef süreye ulaşınca dur
+        sys.exit("Derlenecek bölüm yok")
+    picked, total = [], 13.0
+    if weekend:
+        import hashlib
+        seen_songs = set()
+        for k, (d, e) in enumerate(src):
+            for ci, ch in enumerate(e["chapters"]):
+                if ch["title"].startswith("Bugün Neler Öğrendik") and k < len(src) - 1:
+                    continue  # aradaki vedalar çıkar, en sondaki kalır
+                songs = [sc["audio"] for sc in ch["scenes"] if sc.get("audio")]
+                if songs:
+                    h = hashlib.md5(open(os.path.join(EP, d, "audio", songs[0]), "rb").read()).hexdigest()
+                    if h in seen_songs:
+                        continue  # aynı şarkı ikinci kez çalmasın
+                    seen_songs.add(h)
+                sec = chapter_seconds(os.path.join(EP, d), ch)
+                picked.append((d, e, ci, ch, sec)); total += sec
+    # Acil mod: her bölümden sırayla birer kısım al (çeşitlilik), hedef süreye ulaşınca dur
     pools = [[(d, e, ci, ch) for ci, ch in enumerate(e["chapters"]) if not ch["title"].startswith(SKIP)] for d, e in reversed(src)]
-    picked, total, used_songs = [], 8.0 + 5.0, set()
-    while any(pools) and total < target - 30:
+    used_songs = set()
+    while not weekend and any(pools) and total < target - 30:
         for pool in pools:
             if not pool or total >= target - 30:
                 continue
@@ -88,7 +120,55 @@ def main():
         if t not in topics:
             topics.append(t)
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
-    head, tail = "Haftanın Derlemesi 🌟 ", " | 20 Dakika Eğitici Çizgi Film | Pitişler"
+    dk = round(total / 60)
+    heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
+    days_tr = "Pazartesi, salı ve çarşamba" if day.weekday() == 5 else "Perşembe ve cuma"
+    if weekend:
+        import re
+        def short_name(t):
+            cands = []
+            e = re.search(r"[^\w\s'’?!:,.-]", t)                # ilk emojiden önceki kısım
+            if e and e.start() > 3:
+                cands.append(t[:e.start()])
+            clean = re.sub(r"[^\w\s'’?!:,.-]", "", t)
+            m = re.match(r"^(.*?[?!])", clean)                   # ilk soru/ünlem işaretine kadar
+            cands.append(m.group(1) if m else clean.split(":")[0])
+            best = min(cands, key=len)
+            return re.sub(r"\s+", " ", best).strip(" ,:-")
+        short = [short_name(t) for t in topics]
+        joined = ""
+        for t in short:
+            cand = (joined + " + " + t) if joined else t
+            if len(cand + " | 20 Dakika Pitişler Derlemesi") > 95:
+                break
+            joined = cand
+        first_src = src[0][1]
+        ep = {
+            "type": "compilation", "date": date, "sources": [d for d, _ in src],
+            "title": joined + " | {DK} Dakika Pitişler Derlemesi",
+            "intro_title": f"{days_tr.split(' ')[0]} Derlemesi",
+            "thumbnail": {"title": "SÜPER|DERLEME!", "hero": heroes[0], "props": heroes[1:3], "mood": "wow",
+                          "bg": (first_src.get("thumbnail") or {}).get("bg") or next((sc.get("bg") for c in first_src["chapters"] for sc in c["scenes"] if sc.get("bg")), "sunburst"),
+                          "badge": "{DK} DAKİKA • " + f"{len(src)} BÖLÜM BİR ARADA"},
+            "description": {
+                "greeting_emoji": "🌟📺",
+                "hook": f"{' + '.join(short)}: {days_tr} bölümlerimiz tek videoda, " + "{DK} dakika kesintisiz eğlence!",
+                "intro": f"{days_tr} günü yayınladığımız bölümleri Ada, Uras, Anne ve İbrahim (Baba) ile bir arada izliyoruz.",
+                "bullets": [f"🎬 {t}" for t in topics],
+                "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
+                "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları bir arada tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin.",
+            },
+            "hashtags": ["pitişlerderleme", "çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
+            "tags": ["pitişler derleme", "çocuk videoları {DK} dakika", "eğitici çizgi film", "okul öncesi eğitim", "çocuk şarkıları", "ada ve uras"] + [t.lower() for t in short][:6],
+            "chapters": chapters,
+        }
+        json.dump(ep, open(os.path.join(out_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
+        print(f"Hafta sonu derlemesi ({days_tr}): {len(chapters)} bölüm, tahmini {total / 60:.1f} dk, kaynaklar: {', '.join(d for d, _ in src)}")
+        print("Başlık:", ep["title"], f"({len(ep['title'])} karakter)")
+        for d, e, ci, ch, sec in picked:
+            print(f"  {d} · {ch['title']} ({sec / 60:.1f} dk)")
+        return
+    head, tail = "Tekrar Bölümü 🌟 ", f" | {dk} Dakika Eğitici Çizgi Film | Pitişler"
     names, first_titles = list(dict.fromkeys(c["title"].replace("Şarkı: ", "") for c in chapters)), ""
     for n in names:
         cand = (first_titles + " • " + n) if first_titles else n

@@ -84,6 +84,8 @@ def main():
     ep = json.load(open(os.path.join(ep_dir, "episode.json")))
     b = os.path.join(ep_dir, "build")
     tl = json.load(open(os.path.join(b, "timeline_long.json")))
+    # {DK} yer tutucularını gerçek video süresiyle doldur (başlık, açıklama, etiketler)
+    ep = json.loads(json.dumps(ep, ensure_ascii=False).replace("{DK}", str(round(tl["duration"] / 60))))
     state_f = os.path.join(ep_dir, "published.json")
     state = json.load(open(state_f)) if os.path.exists(state_f) else {}
 
