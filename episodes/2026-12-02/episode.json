@@ -1,0 +1,1054 @@
+{
+ "date": "2026-12-02",
+ "title": "Taşıtlar ve Sesleri 🚂🚢✈️ Hangisi Uçar, Hangisi Yüzer? | Kara, Deniz, Hava Taşıtları | Eğitici Çizgi Film",
+ "intro_title": "Taşıtlar ve Sesleri: Hangisi Uçar?",
+ "thumbnail": {
+  "title": "HANGİSİ|UÇAR?",
+  "hero": "✈️",
+  "props": [
+   "🚢",
+   "🚂"
+  ],
+  "kids": [
+   "uras",
+   "ada"
+  ],
+  "mood": "wow",
+  "bg": "road",
+  "badge": "{DK} DAKİKA • 9 TAŞIT • 4 SORU"
+ },
+ "description": {
+  "greeting_emoji": "🚂🚢✈️",
+  "hook": "Taşıtlar ve sesleri! Hangisi karada gider, hangisi denizde yüzer, hangisi gökyüzünde uçar? Birlikte öğreniyoruz!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras'la büyük bir taşıt gezisine çıkıyoruz. Tren çuf çuf, gemi düüüt, uçak vıııın! Sen de seslerini taklit et!",
+  "bullets": [
+   "🚗 Kara taşıtları: araba, otobüs, tren ve bisiklet",
+   "🚢 Deniz taşıtları: gemi, tekne ve yelkenli",
+   "✈️ Hava taşıtları: uçak, helikopter ve sıcak hava balonu",
+   "🔢 Sayılar: Uçakları ve arabaları birlikte sayıyoruz",
+   "🎵 Şarkı: Taşıtlar Karda"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Soru anlarında videoyu durdurup \"Bu taşıt nerede gider?\" diye sorun ve taşıt seslerini birlikte taklit edin."
+ },
+ "hashtags": [
+  "taşıtlarvesesleri",
+  "çocukvideoları",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "arabalar",
+  "çocukşarkıları"
+ ],
+ "tags": [
+  "taşıtlar ve sesleri",
+  "kara deniz hava taşıtları",
+  "taşıtları öğreniyorum",
+  "çocuklar için taşıtlar",
+  "araç sesleri",
+  "uçak gemi tren",
+  "okul öncesi eğitim",
+  "hangisi uçar hangisi yüzer",
+  "çocuklar için eğitici çizgi film",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Taşıt Gezisi",
+   "emoji": "🚦",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün taşıtları ve seslerini öğreneceğiz!",
+       "say": "[warm, cheerful] Merhaba minik dostum! Bugün taşıtları ve seslerini öğreneceğiz!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Taşıtlara bayılırım!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Taşıtlara bayılırım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Vınnn! Ben bir yarış arabasıyım!",
+       "say": "[excited] Vınnn! Ben bir yarış arabasıyım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l3",
+       "who": "ada",
+       "text": "Uras, sen araba değilsin!",
+       "say": "[giggles] Uras, sen araba değilsin!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Kimi karada gider, kimi denizde yüzer, kimi uçar.",
+       "say": "[gentle] Kimi karada gider, kimi denizde yüzer, kimi uçar.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Sen hangi taşıtı seviyorsun?",
+       "say": "[to the viewer] Sen hangi taşıtı seviyorsun?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kara Taşıtları",
+   "emoji": "🚗",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚂",
+      "label": "Tren"
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Raylarda bir tren geliyor! Tren nasıl ses çıkarır?",
+       "say": "[storytelling] Raylarda bir tren geliyor! Tren nasıl ses çıkarır?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "uras",
+       "text": "Çuf çuf çuf!",
+       "say": "[excited] Çuf çuf çuf!",
+       "model": "eleven_v4",
+       "fx": "Çuf çuf!"
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Aferin! Tren karada, rayda gider.",
+       "say": "[proud] Aferin! Tren karada, rayda gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚗",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🚌",
+        "label": "Otobüs"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       },
+       {
+        "emoji": "🏍️",
+        "label": "Motosiklet"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s1l0",
+       "who": "anne",
+       "text": "Yolda başka taşıtlar da var. Sesleri taklit et!",
+       "say": "[warm] Yolda başka taşıtlar da var. Sesleri taklit et!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s1l1",
+       "who": "ada",
+       "text": "Araba: bip bip!",
+       "say": "Araba: bip bip!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s1l2",
+       "who": "uras",
+       "text": "Otobüs: düt düt!",
+       "say": "Otobüs: düt düt!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s1l3",
+       "who": "ada",
+       "text": "Bisiklet: zırr zırr!",
+       "say": "Bisiklet: zırr zırr!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s1l4",
+       "who": "baba",
+       "text": "Motosiklet vırım vırım!",
+       "say": "[playful] Motosiklet vırım vırım!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s1l5",
+       "who": "anne",
+       "text": "Hepsinin tekerleği var.",
+       "say": "[gentle] Hepsinin tekerleği var.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🚗",
+      "n": 5
+     },
+     "lines": [
+      {
+       "id": "c1s2l0",
+       "who": "anne",
+       "text": "Hadi arabaları sayalım. Sen de say!",
+       "say": "[to the viewer] Hadi arabaları sayalım. Sen de say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s2l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s2l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s2l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s2l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c1s2l5",
+       "who": "uras",
+       "text": "Beş!",
+       "say": "[excited] Beş!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c1s2l6",
+       "who": "anne",
+       "text": "Beş araba! Çok güzel.",
+       "say": "[proud] Beş araba! Çok güzel.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Denizde Yüzer?",
+   "emoji": "🌊",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚗",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Gemi"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Hangisi denizde yüzer? Araba mı, gemi mi, bisiklet mi?",
+       "say": "[playful] Hangisi denizde yüzer? Araba mı, gemi mi, bisiklet mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c2s0l2",
+       "who": "ada",
+       "text": "Gemi!",
+       "say": "[excited] Gemi!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Bravo! Gemi yüzer. Araba denize girerse ne olur?",
+       "say": "[proud] Bravo! Gemi yüzer. Araba denize girerse ne olur?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l4",
+       "who": "uras",
+       "text": "Islanır! Blub blub!",
+       "say": "[giggles] Islanır! Blub blub!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Deniz Taşıtları",
+   "emoji": "🚢",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚢",
+      "label": "Gemi",
+      "float": [
+       "🌊"
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bu kocaman bir gemi. Gemi düüüt diye öter.",
+       "say": "[storytelling] Bu kocaman bir gemi. Gemi düüüt diye öter.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l1",
+       "who": "baba",
+       "text": "Düüüüt! Kaptan İbrahim geldi!",
+       "say": "[deep funny voice] Düüüüt! Kaptan İbrahim geldi!",
+       "model": "eleven_v4",
+       "fx": "Düüüt!"
+      },
+      {
+       "id": "c3s0l2",
+       "who": "ada",
+       "text": "Babam kaptan oldu!",
+       "say": "[laughs] Babam kaptan oldu!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "sea",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚤",
+        "label": "Sürat Teknesi"
+       },
+       {
+        "emoji": "⛵",
+        "label": "Yelkenli"
+       },
+       {
+        "emoji": "🛶",
+        "label": "Kano"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s1l0",
+       "who": "anne",
+       "text": "Denizde küçük taşıtlar da var.",
+       "say": "[warm] Denizde küçük taşıtlar da var.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s1l1",
+       "who": "uras",
+       "text": "Sürat teknesi, vızzz!",
+       "say": "[excited] Sürat teknesi, vızzz!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c3s1l2",
+       "who": "ada",
+       "text": "Yelkenliyi rüzgar iter.",
+       "say": "[dreamy] Yelkenliyi rüzgar iter.",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c3s1l3",
+       "who": "anne",
+       "text": "Kanoda kürek çekeriz. Sen de çek!",
+       "say": "[gentle] Kanoda kürek çekeriz. Sen de çek!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hava Taşıtları",
+   "emoji": "✈️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "✈️",
+      "label": "Uçak",
+      "float": [
+       "☁️"
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Şşş, dinleyin! Vıııın!",
+       "say": "[curious] Şşş, dinleyin! Vıııın!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "ada",
+       "text": "Uçak! Gökyüzünde uçuyor!",
+       "say": "[gasps] Uçak! Gökyüzünde uçuyor!",
+       "model": "eleven_v4",
+       "fx": "Vıııın!"
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Evet, uçak bizi uzak şehirlere götürür.",
+       "say": "[warm] Evet, uçak bizi uzak şehirlere götürür.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l3",
+       "who": "uras",
+       "text": "Ben de uçağım!",
+       "say": "[excited] Ben de uçağım!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "✈️",
+      "n": 3
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "anne",
+       "text": "Kaç uçak var? Benimle say!",
+       "say": "[to the viewer] Kaç uçak var? Benimle say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s1l1",
+       "who": "ada",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s1l2",
+       "who": "uras",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s1l3",
+       "who": "ada",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c4s1l4",
+       "who": "anne",
+       "text": "Üç uçak! Harikasın.",
+       "say": "[proud] Üç uçak! Harikasın.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚁",
+        "label": "Helikopter"
+       },
+       {
+        "emoji": "🎈",
+        "label": "Sıcak Hava Balonu"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s2l0",
+       "who": "anne",
+       "text": "Helikopter pat pat pat yapar!",
+       "say": "[storytelling] Helikopter pat pat pat yapar!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s2l1",
+       "who": "ada",
+       "text": "Balon yavaşça süzülür!",
+       "say": "[sweetly] Balon yavaşça süzülür!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s2l2",
+       "who": "baba",
+       "text": "Balonda benim başım döner!",
+       "say": "[playful] Balonda benim başım döner!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s2l3",
+       "who": "anne",
+       "text": "Sen yerden izle, İbrahim.",
+       "say": "[laughs] Sen yerden izle, İbrahim.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Uçar?",
+   "emoji": "☁️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚂",
+        "label": "Tren"
+       },
+       {
+        "emoji": "⛵",
+        "label": "Yelkenli"
+       },
+       {
+        "emoji": "🚁",
+        "label": "Helikopter"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Hangisi uçar? Tren mi, yelkenli mi, helikopter mi?",
+       "say": "[playful] Hangisi uçar? Tren mi, yelkenli mi, helikopter mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Helikopter!",
+       "say": "[shouting happily] Helikopter!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Doğru! Helikopter uçar.",
+       "say": "[proud] Doğru! Helikopter uçar.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🛣️",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🌊",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "☁️",
+        "label": "Hava"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c5s1l0",
+       "who": "anne",
+       "text": "Otobüs nerede gider? Karada mı, denizde mi, havada mı?",
+       "say": "[curious] Otobüs nerede gider? Karada mı, denizde mi, havada mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s1l2",
+       "who": "ada",
+       "text": "Karada!",
+       "say": "[excited] Karada!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s1l3",
+       "who": "anne",
+       "text": "Evet! Otobüs yolda gider.",
+       "say": "[warm] Evet! Otobüs yolda gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Herkes Yerine!",
+   "emoji": "🗺️",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚗",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "✈️",
+        "label": "Hava"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Hepsini bir daha söyleyelim!",
+       "say": "[to the viewer] Hepsini bir daha söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l1",
+       "who": "uras",
+       "text": "Araba, otobüs, tren karada gider!",
+       "say": "Araba, otobüs, tren karada gider!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l2",
+       "who": "ada",
+       "text": "Gemi, tekne, yelkenli denizde yüzer!",
+       "say": "Gemi, tekne, yelkenli denizde yüzer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l3",
+       "who": "uras",
+       "text": "Uçak, helikopter, balon havada uçar!",
+       "say": "Uçak, helikopter, balon havada uçar!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l4",
+       "who": "baba",
+       "text": "Uras her yerde koşar!",
+       "say": "[cheerful] Uras her yerde koşar!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l5",
+       "who": "uras",
+       "text": "Vınnn!",
+       "say": "[giggles] Vınnn!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Taşıtlar Karda",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "ada",
+       "text": "Şarkı zamanı! Hep birlikte söyleyelim!",
+       "say": "[excited] Şarkı zamanı! Hep birlikte söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Sen de söyle, ellerini çırp! Bir, iki, üç!",
+       "say": "[to the viewer] Sen de söyle, ellerini çırp! Bir, iki, üç!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🚌",
+       "🚒",
+       "🚑",
+       "🚓"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte: Taşıtlar Karda",
+   "emoji": "🎶",
+   "scenes": [
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🚜",
+       "🚌",
+       "🚒",
+       "🚑",
+       "🚓"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚂",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "✈️",
+        "label": "Hava"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Bugün taşıtları öğrendik. Tren çuf çuf, gemi düüüt!",
+       "say": "[warm] Bugün taşıtları öğrendik. Tren çuf çuf, gemi düüüt!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c9s0l1",
+       "who": "ada",
+       "text": "Kimi karada, kimi denizde, kimi havada!",
+       "say": "[happy] Kimi karada, kimi denizde, kimi havada!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c9s0l2",
+       "who": "uras",
+       "text": "Ben helikopteri sevdim!",
+       "say": "[proud] Ben helikopteri sevdim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Sen hangisini sevdin?",
+       "say": "[to the viewer] Sen hangisini sevdin?",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Aferin minik dostum. Yarın görüşmek üzere!",
+       "say": "[softly] Aferin minik dostum. Yarın görüşmek üzere!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c9s0l5",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 2,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|YÜZER?",
+  "title": "Hangisi Denizde Yüzer? 🚢🚗 Araba mı, Gemi mi, Bisiklet mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🚢🌊",
+   "hook": "Hangisi denizde yüzer? Araba mı, gemi mi, bisiklet mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi denizde yüzer? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🚢 Deniz taşıtları",
+    "❓ Minik bilmece: Hangisi yüzer?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "taşıtlar",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece",
+   "gemi"
+  ]
+ }
+}
