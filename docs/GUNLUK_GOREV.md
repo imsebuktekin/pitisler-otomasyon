@@ -48,6 +48,13 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
 ## İçerik kuralları
+0. **Temel müfredat ve seriler (MusBaby analizi, bkz. docs/RAKIP_ANALIZ.md):** Konuların çoğu okul öncesi temel müfredattan olsun:
+   renkler, sayılar (1-3, 1-5, 1-10), hayvanlar ve sesleri, vücudumuz, şekiller, meyve-sebze, taşıtlar ve sesleri, duygular,
+   günlük rutinler (diş, el yıkama, uyku). Bunları **numaralı seriler** halinde işle: "Renkleri Öğreniyoruz 1/2/3",
+   "Hayvanları Tanıyalım 1/2"... Seri bölümleri birbirine gönderme yapsın ("Geçen sefer kırmızıyı öğrenmiştik!").
+   Trendden gelen mevsim/özel gün konuları da olabilir ama haftada en az 3 bölüm temel müfredattan olsun.
+   **Öğretim yöntemi:** önce nesne görünür, sonra Anne adını ve özelliğini söyler ("İnek möö der.", "Elma kırmızı.");
+   her kavram farklı nesnelerle EN AZ 3 kez tekrar edilir; çocuğa tekrar etmesi için `pause` bırakılır; tempo sakin.
 1. **Trende göre konu seç.** Adım 2'deki araştırmaya dayan. Son 14 günün bölümleriyle aynı ana konuyu tekrarlama
    (`ls episodes/` ve `episode.json` başlıklarına bak).
    Konu kategorilerini döndür: taşıtlar, hayvanlar, sayılar/renkler/şekiller, güzel alışkanlıklar (diş, el yıkama,
@@ -80,6 +87,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - `title`: EN FAZLA 2 kısa satır, `|` ile ayrılır, satır başına en fazla 12 karakter, büyük harf. Merak uyandıran soru ya da ünlem
      (örnek: `"KEMİK|KİMİN?"`, `"KAR|YAĞDI!"`). Uzun cümle yok.
    - `hero`: tek büyük ana nesne emojisi (videonun asıl merak noktası; örnek `"🐶"`). `props`: en fazla 2 yardımcı emoji.
+   - `hero_label`: ana nesnenin konuşma balonu; öğrenilen kelime ya da ses (ör. `"HAV HAV!"`, `"KIRMIZI!"`, `"3!"`). Uygunsa kullan.
    - `kids`: kapakta yakın planda görünecek 1-2 karakter (varsayılan `["uras","ada"]`), `mood`: `"wow"` (şaşkın, varsayılan) ya da `"happy"`.
    - `bg`: videonun ana sahnesinin arka planı (`farm`, `winter`, `park`, `road`, `home`, `sea`, `night`); `winter: True` ise bere/atkı.
    - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Tek küçük etiket olarak köşede durur.
@@ -90,8 +98,15 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
      → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.
    - Anahtar kelime başlığın İLK 40-45 karakterinde olsun (telefonda başlık orada kesilir). Toplam ideal ≤ 60-70 karakter, asla 100'ü aşma.
    - Merak boşluğu açan soru ya da somut sayı işe yarar ("Kemik Kimin?", "5 Hayvan"). Vaat videoda karşılanmalı; abartı yok.
+   - **Önerilen formül (MusBaby'nin en çok izlenen başlıklarından):** `Konu: somut kelimeler – sesler | Pitişler ile 2-5 Yaş Eğitim`
+     örnek: `Hayvanları Tanıyalım 2: Koyun, Ördek, At – Mee, Vak Vak | Pitişler ile 2-5 Yaş Eğitim`. Aranan isimleri tek tek yaz;
+     uzun başlıkta emoji en fazla 1 (ya da hiç).
 6. **Açıklama:** `description` alanlarını doldur. YENİ: `hook` alanı = arama sonucunda görünen ilk cümle; anahtar kelime + videonun vaadi,
    en fazla ~120 karakter (örnek: "Hayvanlar ne yer? Kemik kimin, havuç kimin? Çiftlikte 6 hayvanı doyuruyoruz!").
+   `method` alanı: 2-3 cümlelik "neden bu yöntem" paragrafı (ör. "Her hayvan önce görünür, sonra adı ve sesi birlikte söylenir;
+   çocuğa sesi kendisi söylemesi için zaman bırakılır. Her kavram farklı örneklerle üç kez tekrar edilir."). Bilimsel iddia uydurma; genel
+   kabul görmüş okul öncesi ilkelerini sade dille yaz. `parent_note` sonuna şu bilgiyi ekle: "Dünya Sağlık Örgütü 2-4 yaş için günde
+   en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
    Şablonu `tools/publish.py` kurar: "Merhaba! <hook>", karşılama ve intro, emojili maddeler, ❓ satırı, bölümler (otomatik), ebeveyn notu,
    abone çağrısı, diğer videolara bağlantılar (otomatik), etiketler. Etiketler (`tags`): 2-3 birincil (tam arama ifadesi), 3-4 ikincil, 3-4 uzun kuyruk.
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).

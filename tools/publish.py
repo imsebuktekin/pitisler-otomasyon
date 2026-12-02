@@ -38,6 +38,8 @@ def build_description(d, chapters, links, hashtags):
         L = [f"Merhaba! {d['hook']} {d.get('greeting_emoji', '🌈')}", f"Pitişler kanalına hoş geldin! {d['intro']}", ""]
     else:
         L = [f"Merhaba! Pitişler kanalına hoş geldin! {d.get('greeting_emoji', '🌈')}", d["intro"], ""]
+    if d.get("method"):  # "Neden bu yöntem?" — ebeveyne güven veren kısa öğretim yaklaşımı (MusBaby'den uyarlandı)
+        L += [d["method"], ""]
     L += d["bullets"]
     if d.get("question"):
         L.append(d["question"])

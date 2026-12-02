@@ -42,10 +42,16 @@ for (let i = 0; i < 16; i++) {
 }
 // Ana nesne: kocaman, beyaz parlak daire içinde, hafif eğik
 s += `<g transform="translate(1340,640)"><circle r="300" fill="#fff" opacity=".9"/><circle r="300" fill="none" stroke="#FFD54A" stroke-width="22"/>${emoji(0, 0, hero, 380, -6)}</g>`;
+// Konuşma balonu (ör. hayvan sesi "HAV HAV!"): öğrenilen kelimeyi kapakta gösterir
+if (th.hero_label) {
+  const t = th.hero_label, fz = Math.min(80, 520 / ([...t].length * 0.62)), bw = [...t].length * fz * 0.66 + 80;
+  s += `<g transform="translate(1340,270) rotate(-4)"><path d="M ${-bw / 2} -70 H ${bw / 2} Q ${bw / 2 + 30} -70 ${bw / 2 + 30} -40 V 40 Q ${bw / 2 + 30} 70 ${bw / 2} 70 H 40 L 0 120 L -20 70 H ${-bw / 2} Q ${-bw / 2 - 30} 70 ${-bw / 2 - 30} 40 V -40 Q ${-bw / 2 - 30} -70 ${-bw / 2} -70 Z" fill="#fff" stroke="#2D1B69" stroke-width="10"/>
+    <text y="${fz * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#E8457B">${esc(t)}</text></g>`;
+}
 // Yardımcı nesneler (en fazla 2), ana nesnenin çevresinde
 [[1720, 360, 170, 12], [1640, 900, 150, -10]].forEach(([x, y, sz, r], i) => { if (props[i]) s += `<g><circle cx="${x}" cy="${y}" r="${sz * 0.66}" fill="#fff" opacity=".92"/>${emoji(x, y, props[i], sz, r)}</g>`; });
 // Soru ise kocaman bir soru balonu
-if (titleLines.join(' ').includes('?')) s += `<g transform="translate(1035,330) rotate(-12)"><circle r="95" fill="#E8457B" stroke="#fff" stroke-width="12"/>${TS.title(0, 62, '?', 170, 2)}</g>`;
+if (titleLines.join(' ').includes('?')) s += `<g transform="translate(${th.hero_label ? 1010 : 1035},${th.hero_label ? 470 : 330}) rotate(-12)"><circle r="95" fill="#E8457B" stroke="#fff" stroke-width="12"/>${TS.title(0, 62, '?', 170, 2)}</g>`;
 // Karakterler: büyük, yakın plan (göğüsten kesik), şaşkın/heyecanlı
 const wear = who => !winter ? '' : who === 'uras' ? P.scarfNeck(0, -372, 140, '#E8457B') + P.beanie(0, -470, 100, '#E8457B', '#FFD54A')
   : who === 'ada' ? P.scarfNeck(0, -342, 120, '#2FB86B') + P.beanie(0, -420, 90, '#9B5DE5', '#FFFFFF') : '';
