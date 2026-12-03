@@ -24,8 +24,8 @@
    "Kış gününü sevelim!"
   ],
   "duration": 100.0,
-  "uses": 3,
-  "last_used": "2026-12-01"
+  "uses": 4,
+  "last_used": "2026-12-03"
  },
  {
   "slug": "tasitlar-karda",
@@ -51,5 +51,30 @@
   "duration": 90.0,
   "uses": 2,
   "last_used": "2026-12-02"
+ },
+ {
+  "slug": "renkler-sarkisi",
+  "title": "Renkler Şarkısı",
+  "themes": [
+   "renkler",
+   "kırmızı",
+   "sarı",
+   "mavi",
+   "meyveler",
+   "deniz"
+  ],
+  "lyrics": [
+   "Kırmızı elma, kıpkırmızı",
+   "Sarı muz, sapsarı",
+   "Mavi deniz, masmavi",
+   "Kırmızı, sarı, mavi!",
+   "Ellerini çırp, hep beraber!",
+   "Şimdi sen söyle: kırmızı!",
+   "Şimdi sen söyle: sarı, mavi!",
+   "Hep beraber: renkler, renkler!"
+  ],
+  "duration": 40.0,
+  "uses": 1,
+  "last_used": "2026-12-03"
  }
 ]

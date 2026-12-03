@@ -1,0 +1,953 @@
+{
+ "date": "2026-12-03",
+ "title": "Renkleri Öğreniyoruz 1: Kırmızı, Sarı, Mavi – Renkler Şarkısı | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Renkleri Öğreniyoruz 1",
+ "thumbnail": {
+  "title": "HANGİSİ|KIRMIZI?",
+  "hero": "🍎",
+  "hero_label": "KIRMIZI!",
+  "props": [
+   "🍌",
+   "🐳"
+  ],
+  "kids": [
+   "ada",
+   "uras"
+  ],
+  "mood": "wow",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • 3 RENK • ŞARKI"
+ },
+ "playlists": [
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🍎🍌🐳",
+  "hook": "Renkleri öğreniyoruz! Kırmızı elma, sarı muz, mavi balina. Renkler şarkısını birlikte söyleyelim!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras'la ilk üç rengi öğreniyoruz: kırmızı, sarı ve mavi. Her rengi üç farklı nesneyle görüp söylüyoruz!",
+  "bullets": [
+   "🍎 Kırmızı: elma, çilek, itfaiye",
+   "🍌 Sarı: muz, güneş, civciv",
+   "🐳 Mavi: balina, deniz, şapka",
+   "🎈 Sayılar: Kırmızı balonları sayıyoruz",
+   "🎵 Yeni şarkı: Renkler Şarkısı",
+   "⛄ Bonus şarkı: Kar Yağıyor Lapa Lapa"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Her renk önce bir nesneyle ekranda görünür, sonra Anne rengin adını söyler ve çocuğun tekrar etmesi için bekler. Her renk üç farklı nesneyle tekrar edilir; sakin tempo ve tekrar, küçük çocukların yeni kelimeleri öğrenmesini kolaylaştırır.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde kırmızı, sarı ve mavi eşyalar bulup birlikte adlarını söyleyin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "renkleriöğreniyorum",
+  "renklerşarkısı",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukşarkıları",
+  "renkler"
+ ],
+ "tags": [
+  "renkleri öğreniyoruz",
+  "renkler şarkısı",
+  "renkleri öğreniyorum",
+  "kırmızı sarı mavi",
+  "çocuklar için renkler",
+  "okul öncesi renkler",
+  "renkleri tanıyalım",
+  "2-5 yaş eğitici video",
+  "çocuklar için eğitici çizgi film",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Renk Günü",
+   "emoji": "🎨",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün renkleri öğreniyoruz.",
+       "say": "[warm] Merhaba minik dostum! Bugün renkleri öğreniyoruz.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Boyalarım hazır!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Boyalarım hazır!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Yaşasın, renkler!",
+       "say": "[excited] Yaşasın, renkler!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Sen hangi rengi seviyorsun?",
+       "say": "[to the viewer] Sen hangi rengi seviyorsun?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı",
+   "emoji": "🍎",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🍎",
+      "label": "Kırmızı Elma"
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bu bir elma. Elma kırmızı.",
+       "say": "Bu bir elma. Elma kırmızı.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "ada",
+       "text": "Kırmızı!",
+       "say": "Kırmızı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: kırmızı!",
+       "say": "[to the viewer] Sen de söyle: kırmızı!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🍓",
+        "label": "Çilek"
+       },
+       {
+        "emoji": "🚒",
+        "label": "İtfaiye"
+       },
+       {
+        "emoji": "🌹",
+        "label": "Gül"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s1l0",
+       "who": "ada",
+       "text": "Çilek kırmızı!",
+       "say": "Çilek kırmızı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c1s1l1",
+       "who": "uras",
+       "text": "İtfaiye kırmızı!",
+       "say": "İtfaiye kırmızı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c1s1l2",
+       "who": "anne",
+       "text": "Gül de kırmızı.",
+       "say": "Gül de kırmızı.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.5
+      },
+      {
+       "id": "c1s1l3",
+       "who": "baba",
+       "text": "Benim burnum da kırmızı, üşüdüm!",
+       "say": "[playful] Benim burnum da kırmızı, üşüdüm!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı",
+   "emoji": "🍌",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🍌",
+      "label": "Sarı Muz"
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Bu bir muz. Muz sarı.",
+       "say": "Bu bir muz. Muz sarı.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "uras",
+       "text": "Sarı!",
+       "say": "Sarı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: sarı!",
+       "say": "[to the viewer] Sen de söyle: sarı!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🌞",
+        "label": "Güneş"
+       },
+       {
+        "emoji": "🐥",
+        "label": "Civciv"
+       },
+       {
+        "emoji": "🍋",
+        "label": "Limon"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s1l0",
+       "who": "uras",
+       "text": "Güneş sarı!",
+       "say": "Güneş sarı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c2s1l1",
+       "who": "ada",
+       "text": "Civciv sarı!",
+       "say": "Civciv sarı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c2s1l2",
+       "who": "anne",
+       "text": "Limon da sarı.",
+       "say": "Limon da sarı.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mavi",
+   "emoji": "🐳",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐳",
+      "label": "Mavi Balina"
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bu bir balina. Balina mavi.",
+       "say": "Bu bir balina. Balina mavi.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l1",
+       "who": "ada",
+       "text": "Mavi!",
+       "say": "Mavi!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: mavi!",
+       "say": "[to the viewer] Sen de söyle: mavi!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    },
+    {
+     "bg": "sea",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🌊",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "🧢",
+        "label": "Şapka"
+       },
+       {
+        "emoji": "💧",
+        "label": "Damla"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s1l0",
+       "who": "uras",
+       "text": "Deniz mavi!",
+       "say": "Deniz mavi!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c3s1l1",
+       "who": "baba",
+       "text": "Şapkam mavi!",
+       "say": "Şapkam mavi!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c3s1l2",
+       "who": "anne",
+       "text": "Damla da mavi.",
+       "say": "Damla da mavi.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evde Renk Avı",
+   "emoji": "🔍",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🔴",
+        "label": "Kırmızı Top"
+       },
+       {
+        "emoji": "✏️",
+        "label": "Sarı Kalem"
+       },
+       {
+        "emoji": "🚙",
+        "label": "Mavi Araba"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Renk avı! Kırmızı bir şey bul!",
+       "say": "[playful] Renk avı! Kırmızı bir şey bul!",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c4s0l1",
+       "who": "uras",
+       "text": "Kırmızı topum!",
+       "say": "Kırmızı topum!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Sarı bir şey bul!",
+       "say": "Sarı bir şey bul!",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c4s0l3",
+       "who": "ada",
+       "text": "Sarı kalemim!",
+       "say": "Sarı kalemim!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Mavi bir şey?",
+       "say": "Mavi bir şey?",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c4s0l5",
+       "who": "baba",
+       "text": "Uras'ın mavi arabası!",
+       "say": "[laughs] Uras'ın mavi arabası!",
+       "model": "eleven_v4",
+       "reveal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Kırmızı?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🍌",
+        "label": "Muz"
+       },
+       {
+        "emoji": "🍎",
+        "label": "Elma"
+       },
+       {
+        "emoji": "🐳",
+        "label": "Balina"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Hangisi kırmızı? Muz mu, elma mı, balina mı?",
+       "say": "[playful] Hangisi kırmızı? Muz mu, elma mı, balina mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s0l2",
+       "who": "ada",
+       "text": "Elma!",
+       "say": "[excited] Elma!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Bravo! Elma kırmızı.",
+       "say": "[proud] Bravo! Elma kırmızı.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🌊",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "🍓",
+        "label": "Çilek"
+       },
+       {
+        "emoji": "🐥",
+        "label": "Civciv"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "c5s1l0",
+       "who": "anne",
+       "text": "Hangisi sarı?",
+       "say": "[curious] Hangisi sarı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s1l2",
+       "who": "uras",
+       "text": "Civciv!",
+       "say": "Civciv!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s1l3",
+       "who": "anne",
+       "text": "Aferin! Civciv sarı.",
+       "say": "[proud] Aferin! Civciv sarı.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı Balonları Sayalım",
+   "emoji": "🎈",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🎈",
+      "n": 3
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Kırmızı balonları sayalım!",
+       "say": "[to the viewer] Kırmızı balonları sayalım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Üç kırmızı balon!",
+       "say": "[proud] Üç kırmızı balon!",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Renkler Şarkısı",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "ada",
+       "text": "Hadi şarkı söyleyelim!",
+       "say": "[excited] Hadi şarkı söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Sen de söyle! Bir, iki, üç!",
+       "say": "[to the viewer] Sen de söyle! Bir, iki, üç!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🍎",
+       "🍌",
+       "🐳",
+       "🎈"
+      ],
+      "lyrics": [
+       "Kırmızı elma, kıpkırmızı",
+       "Sarı muz, sapsarı",
+       "Mavi deniz, masmavi",
+       "Kırmızı, sarı, mavi!",
+       "Ellerini çırp, hep beraber!",
+       "Şimdi sen söyle: kırmızı!",
+       "Şimdi sen söyle: sarı, mavi!",
+       "Hep beraber: renkler, renkler!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte: Renkler Şarkısı",
+   "emoji": "🎶",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🐳",
+       "🌊",
+       "💧",
+       "🧢"
+      ],
+      "lyrics": [
+       "Kırmızı elma, kıpkırmızı",
+       "Sarı muz, sapsarı",
+       "Mavi deniz, masmavi",
+       "Kırmızı, sarı, mavi!",
+       "Ellerini çırp, hep beraber!",
+       "Şimdi sen söyle: kırmızı!",
+       "Şimdi sen söyle: sarı, mavi!",
+       "Hep beraber: renkler, renkler!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Şimdi Sen Söyle: Renkler Şarkısı",
+   "emoji": "🌈",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🍓",
+       "🚒",
+       "🌞",
+       "🐥"
+      ],
+      "lyrics": [
+       "Kırmızı elma, kıpkırmızı",
+       "Sarı muz, sapsarı",
+       "Mavi deniz, masmavi",
+       "Kırmızı, sarı, mavi!",
+       "Ellerini çırp, hep beraber!",
+       "Şimdi sen söyle: kırmızı!",
+       "Şimdi sen söyle: sarı, mavi!",
+       "Hep beraber: renkler, renkler!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bonus Şarkı: Kar Yağıyor Lapa Lapa",
+   "emoji": "⛄",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song2.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "❄️",
+       "⛄",
+       "🧣",
+       "🎈"
+      ],
+      "lyrics": [
+       "Kar yağıyor lapa lapa",
+       "Bembeyazdır her yer bak",
+       "Bere, atkı, eldiven",
+       "Hadi çıkalım dışarı",
+       "Bir, iki, üç kartopu",
+       "Kardan adam yapalım",
+       "Havuç burnu turuncu",
+       "Hep birlikte gülelim",
+       "Kar yağıyor lapa lapa",
+       "Pitişlerle oynayalım",
+       "La la la la, lapa lapa",
+       "Kış gününü sevelim!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🍎",
+        "label": "Kırmızı"
+       },
+       {
+        "emoji": "🍌",
+        "label": "Sarı"
+       },
+       {
+        "emoji": "🐳",
+        "label": "Mavi"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c11s0l0",
+       "who": "anne",
+       "text": "Bugün üç renk öğrendik.",
+       "say": "[warm] Bugün üç renk öğrendik.",
+       "model": "eleven_v4",
+       "pause": 0.5
+      },
+      {
+       "id": "c11s0l1",
+       "who": "uras",
+       "text": "Kırmızı!",
+       "say": "Kırmızı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 0.8
+      },
+      {
+       "id": "c11s0l2",
+       "who": "ada",
+       "text": "Sarı!",
+       "say": "Sarı!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 0.8
+      },
+      {
+       "id": "c11s0l3",
+       "who": "baba",
+       "text": "Mavi!",
+       "say": "Mavi!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 0.8
+      },
+      {
+       "id": "c11s0l4",
+       "who": "anne",
+       "text": "Gelecek sefer yeşili öğreneceğiz. Hoşça kal!",
+       "say": "[softly] Gelecek sefer yeşili öğreneceğiz. Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 5,
+  "scenes": [
+   0,
+   1
+  ],
+  "hook": "HANGİSİ|KIRMIZI?",
+  "title": "Hangisi Kırmızı, Hangisi Sarı? 🍎🐥 Renk Bilmecesi | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🍎❓",
+   "hook": "Hangisi kırmızı, hangisi sarı? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi kırmızı? Hangisi sarı? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🎨 Renkleri öğreniyoruz",
+    "❓ Minik bilmece: Hangisi kırmızı, hangisi sarı?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "renkler",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece",
+   "kırmızı"
+  ]
+ }
+}
