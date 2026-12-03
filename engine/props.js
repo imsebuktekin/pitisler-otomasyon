@@ -169,4 +169,30 @@ function background(name, w, h, t = 0, sunburstFn) {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { background, cloud, winterBg, snowfall, snowman, carrot, bigCarrot, banana, apple, beanie, scarfNeck, sparkle, confetti, pop, clamp, lerp, rnd };
+// ---------- Konsepte göre başlıklar (kapak ve sahneler için) ----------
+// cx, hy: başın merkezi; r: baş yarıçapı
+function headwear(type, cx, hy, r) {
+  switch (type) {
+    case 'winter': return beanie(cx, hy, r * 1.08, '#E8457B', '#FFD54A');
+    case 'farmer': return `<ellipse cx="${cx}" cy="${hy - r * 0.62}" rx="${r * 1.55}" ry="${r * 0.32}" fill="#E9C46A" stroke="#C9A227" stroke-width="${r * 0.05}"/>
+      <path d="M ${cx - r * 0.8} ${hy - r * 0.65} Q ${cx - r * 0.75} ${hy - r * 1.35} ${cx} ${hy - r * 1.38} Q ${cx + r * 0.75} ${hy - r * 1.35} ${cx + r * 0.8} ${hy - r * 0.65} Z" fill="#F4D58D" stroke="#C9A227" stroke-width="${r * 0.05}"/>
+      <rect x="${cx - r * 0.8}" y="${hy - r * 0.85}" width="${r * 1.6}" height="${r * 0.18}" fill="#E8457B"/>`;
+    case 'firefighter': return `<path d="M ${cx - r * 1.05} ${hy - r * 0.45} Q ${cx - r * 1.0} ${hy - r * 1.45} ${cx} ${hy - r * 1.45} Q ${cx + r * 1.0} ${hy - r * 1.45} ${cx + r * 1.05} ${hy - r * 0.45} Z" fill="#E53935"/>
+      <ellipse cx="${cx}" cy="${hy - r * 0.45}" rx="${r * 1.35}" ry="${r * 0.2}" fill="#C62828"/>
+      <path d="M ${cx - r * 0.3} ${hy - r * 1.15} h ${r * 0.6} v ${r * 0.5} h ${-r * 0.6} Z" fill="#FFD54A"/>`;
+    case 'chef': return `<rect x="${cx - r * 0.75}" y="${hy - r * 1.05}" width="${r * 1.5}" height="${r * 0.42}" rx="${r * 0.08}" fill="#fff" stroke="#DDE1EA" stroke-width="${r * 0.04}"/>
+      ${[-0.55, 0, 0.55].map(dx => `<circle cx="${cx + dx * r}" cy="${hy - r * 1.35}" r="${r * 0.45}" fill="#fff" stroke="#DDE1EA" stroke-width="${r * 0.04}"/>`).join('')}`;
+    case 'sleep': return `<path d="M ${cx - r * 1.0} ${hy - r * 0.45} Q ${cx - r * 0.6} ${hy - r * 1.5} ${cx + r * 0.3} ${hy - r * 1.35} Q ${cx + r * 1.1} ${hy - r * 1.2} ${cx + r * 1.5} ${hy - r * 0.6} L ${cx + r * 1.0} ${hy - r * 0.45} Z" fill="#7E8CE0"/>
+      <circle cx="${cx + r * 1.55}" cy="${hy - r * 0.55}" r="${r * 0.2}" fill="#FFE27A"/>
+      <rect x="${cx - r * 1.05}" y="${hy - r * 0.6}" width="${r * 2.1}" height="${r * 0.25}" rx="${r * 0.12}" fill="#B6C0F5"/>`;
+    case 'builder': return `<path d="M ${cx - r * 1.0} ${hy - r * 0.5} Q ${cx - r * 0.95} ${hy - r * 1.4} ${cx} ${hy - r * 1.42} Q ${cx + r * 0.95} ${hy - r * 1.4} ${cx + r * 1.0} ${hy - r * 0.5} Z" fill="#FFC107"/>
+      <rect x="${cx - r * 1.2}" y="${hy - r * 0.58}" width="${r * 2.4}" height="${r * 0.2}" rx="${r * 0.1}" fill="#FFA000"/>
+      <rect x="${cx - r * 0.12}" y="${hy - r * 1.4}" width="${r * 0.24}" height="${r * 0.85}" fill="#FFA000"/>`;
+    case 'party': return `<path d="M ${cx - r * 0.55} ${hy - r * 0.8} L ${cx + r * 0.1} ${hy - r * 2.0} L ${cx + r * 0.6} ${hy - r * 0.8} Z" fill="#9B5DE5"/>
+      <path d="M ${cx - r * 0.42} ${hy - r * 1.05} L ${cx + r * 0.5} ${hy - r * 1.05} M ${cx - r * 0.25} ${hy - r * 1.4} L ${cx + r * 0.38} ${hy - r * 1.4}" stroke="#FFD54A" stroke-width="${r * 0.1}"/>
+      <circle cx="${cx + r * 0.1}" cy="${hy - r * 2.05}" r="${r * 0.17}" fill="#E8457B"/>`;
+    default: return '';
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { headwear, background, cloud, winterBg, snowfall, snowman, carrot, bigCarrot, banana, apple, beanie, scarfNeck, sparkle, confetti, pop, clamp, lerp, rnd };

@@ -88,9 +88,15 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
      (örnek: `"KEMİK|KİMİN?"`, `"KAR|YAĞDI!"`). Uzun cümle yok.
    - `hero`: tek büyük ana nesne emojisi (videonun asıl merak noktası; örnek `"🐶"`). `props`: en fazla 2 yardımcı emoji.
    - `hero_label`: ana nesnenin konuşma balonu; öğrenilen kelime ya da ses (ör. `"HAV HAV!"`, `"KIRMIZI!"`, `"3!"`). Uygunsa kullan.
-   - `kids`: kapakta yakın planda görünecek 1-2 karakter (varsayılan `["uras","ada"]`), `mood`: `"wow"` (şaşkın, varsayılan) ya da `"happy"`.
-   - `bg`: videonun ana sahnesinin arka planı (`farm`, `winter`, `park`, `road`, `home`, `sea`, `night`); `winter: True` ise bere/atkı.
-   - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Tek küçük etiket olarak köşede durur.
+   - `kids`: kapakta yakın planda görünecek 1-2 karakter (varsayılan `["uras","ada"]`).
+   - `mood`: karakterler kapakta YA şaşkın (`"wow"`) YA çok mutlu (`"happy"`); kişi başına liste verilebilir, ör. `["wow","happy"]`
+     (varsayılan: ilki şaşkın, ikincisi çok mutlu). Başka ifade kullanma.
+   - `outfit`: kapakta kıyafet VİDEONUN KONSEPTİNE göre: `none` (normal kıyafet, başlıksız; varsayılan), `winter` (bere + atkı; YALNIZCA
+     kış/kar konusu), `farmer` (hasır şapka; çiftlik/bahçe), `firefighter` (itfaiye kaskı), `chef` (aşçı şapkası; mutfak), `sleep`
+     (pijama başlığı; uyku/gece), `builder` (baret; inşaat/iş makineleri), `party` (parti şapkası; doğum günü/yılbaşı).
+     Verilmezse başlıktan tahmin edilir. Her kapakta bere OLMAZ.
+   - `bg`: videonun ana sahnesinin arka planı (`farm`, `winter`, `park`, `road`, `home`, `sea`, `night`).
+   - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Sağ altta BÜYÜK etiket olarak durur; kısa tut (en fazla ~28 karakter).
    İlkeler: büyük ve ifadeli yüzler, tek büyük nesne, az yazı, canlı sahne. Her gün farklı hero ve farklı ifade dene.
    Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile üretip kontrol et (Türkçe harfler, taşma).
 5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
