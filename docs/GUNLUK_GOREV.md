@@ -48,17 +48,28 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
 ## İçerik kuralları
-0. **Temel müfredat ve seriler (MusBaby analizi, bkz. docs/RAKIP_ANALIZ.md):** Konuların çoğu okul öncesi temel müfredattan olsun:
-   renkler, sayılar (1-3, 1-5, 1-10), hayvanlar ve sesleri, vücudumuz, şekiller, meyve-sebze, taşıtlar ve sesleri, duygular,
-   günlük rutinler (diş, el yıkama, uyku). Bunları **numaralı seriler** halinde işle: "Renkleri Öğreniyoruz 1/2/3",
-   "Hayvanları Tanıyalım 1/2"... Seri bölümleri birbirine gönderme yapsın ("Geçen sefer kırmızıyı öğrenmiştik!").
-   Trendden gelen mevsim/özel gün konuları da olabilir ama haftada en az 3 bölüm temel müfredattan olsun.
-   **Öğretim yöntemi:** önce nesne görünür, sonra Anne adını ve özelliğini söyler ("İnek möö der.", "Elma kırmızı.");
-   her kavram farklı nesnelerle EN AZ 3 kez tekrar edilir; çocuğa tekrar etmesi için `pause` bırakılır; tempo sakin.
-1. **Trende göre konu seç.** Adım 2'deki araştırmaya dayan. Son 14 günün bölümleriyle aynı ana konuyu tekrarlama
-   (`ls episodes/` ve `episode.json` başlıklarına bak).
-   Konu kategorilerini döndür: taşıtlar, hayvanlar, sayılar/renkler/şekiller, güzel alışkanlıklar (diş, el yıkama,
-   uyku, paylaşma), duygular, güvenlik kuralları, meslekler, mevsim ve özel günler.
+0. **SPESİFİK KONU SEÇ (kullanıcı kuralı, 2026-12-03):** "Renkler", "Sayılar", "Şekiller" gibi herkesin yaptığı genel konuları
+   **ana konu yapma**. Dar, merak uyandıran, somut konular seç. Veri: en çok izlenenler "Taşıtlar ve Sesleri" (366) ve
+   "Hayvanlar Ne Yer?" (378); genel "Renkleri Öğreniyoruz 1" ve sayma videoları çok geride. Renk, sayı ve şekil gibi kavramlar
+   spesifik konunun **içinde** öğretilir ("3 kepçeyi sayalım", "Sarı kepçe, kırmızı itfaiye").
+   **Öncelik taşıtlar ve hayvanlar** (en iyi çalışanlar); haftada en az 3 bölüm bu ikisinden olsun, aynı konu iki gün üst üste olmasın.
+   Örnek konu havuzu (kullanılınca `docs/KONU_HAVUZU.md`'de işaretle, yenilerini ekle):
+   - Taşıtlar: İş makineleri (kepçe, ekskavatör, beton mikseri, vinç, silindir) · Çöp kamyonu sabah turu · İtfaiye aracı
+     ve itfaiyeci ekipmanı · Ambulans ve polis arabası ne zaman gelir · Traktör ve çiftlik makineleri · Trenler (buharlı,
+     hızlı tren, metro) · Havaalanında bir gün (uçak, helikopter, yakıt aracı) · Limanda gemiler (römorkör, vapur, yük gemisi)
+     · Çekici araba yardıma koşuyor · Kar küreme ve tuz aracı · Otobüs durağı ve şehir otobüsü · Yarış arabaları
+   - Hayvanlar: Hayvan yavruları ve anneleri (kuzu-koyun, buzağı-inek) · Hayvanlar nerede uyur? · Gece uyanık hayvanlar
+     (baykuş, yarasa, kirpi) · Okyanus hayvanları · Böcekler bahçede (uğur böceği, arı, kelebek) · Kuşlar ve yuvaları ·
+     Kutup hayvanları · Dinozorlar (sevimli, korkutucu değil) · Orman hayvanları kışa hazırlanıyor · Hayvanat bahçesi ziyareti
+     · Evcil hayvan bakımı · Hayvan ayak izleri kimin?
+   - Diğer (haftada en fazla 2): Meslekler (veteriner, fırıncı, çiftçi) · Güvenlik (karşıdan karşıya geçme) · Mevsim/özel gün.
+   Bölüm yapısı: önce nesne görünür, sonra Anne adını ve özelliğini söyler; her kavram farklı nesnelerle EN AZ 3 kez tekrar
+   edilir; çocuğa tekrar etmesi için `pause` bırakılır; tempo sakin. Seriler spesifik olsun: "İş Makineleri 1: Kepçe",
+   "Hayvan Yavruları 2"... Seri bölümleri birbirine gönderme yapar.
+1. **Trende göre ama spesifik.** Adım 2'deki araştırmada genel aramalar yerine dar aramalara bak ("kepçe çocuk", "çöp
+   kamyonu çizgi film", "hayvan yavruları"). Son 14 günün bölümleriyle aynı **alt konuyu** tekrarlama
+   (`ls episodes/` ve `episode.json` başlıklarına bak). Her pazartesi kanalın izlenme sayılarına bak (YouTube API,
+   `videos?part=statistics`) ve en çok izlenen alt konuların yakın komşularını öne al.
 2. **İnsan sıcaklığında yaz (humanize):**
    - Gerçek bir aile gibi konuşsunlar. Kısa cümleler, şakalar, küçük yanılmalar ("Eldiveni ayağına mı giyiyorsun?"),
      şefkatli düzeltmeler, teşekkür etme, birbirini övme.
