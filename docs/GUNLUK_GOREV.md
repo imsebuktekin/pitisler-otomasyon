@@ -181,3 +181,9 @@ Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
   nesne, kompozisyon. Kendi son 7 günlük kapaklarımızla karşılaştır; 3 maddelik öğrenimi `docs/HAFTALIK_NOTLAR.md`'ye tarihle ekle ve
   gelecek haftanın kapak/başlık seçimlerinde uygula. Kanal kuralları (stil, karakterler, süre, kredi) değişmez.
 - Çocuklara özel videolarda yorumlar kapalıdır; yorum analizi yapılmaz.
+
+## Kapanış ekranı (2026-12-03'ten itibaren)
+- Her uzun video ve Shorts, Ada'nın sesiyle "Pitişler'e abone olmayı ve beğenmeyi unutmayın! Hoşça kalın!" diyerek biter.
+- Ses hazır dosyadır: `assets/outro/ada_abone.mp3` (+ `ada_abone.json` zamanlamaları). `tools/build.py` otomatik ekler; **yeniden seslendirme yapma, kredi harcama**.
+- Ekranda: büyük Ada, el sallayan aile, "ABONE OL" (basılınca "ABONE OLUNDU ✓") ve "BEĞEN" düğmeleri, el işareti, konfeti.
+- "Yarın 11:00'de yeni bölüm" yazısı/sözü **kullanılmaz** (senaryoda da kapanışa böyle bir cümle ekleme).

@@ -217,11 +217,44 @@ function drawIntro(seg, t) {
   return s;
 }
 function drawOutro(seg, t) {
+  // Kapanış: Ada "abone olmayı ve beğenmeyi unutmayın" der; el işareti önce ABONE OL'a, sonra BEĞEN'e basar
   let s = C.sunburst(W, H, W / 2, H * 0.45);
-  s += drawCast(['baba', 'anne', 'ada', 'uras'], t, null, { cheer: true });
-  const k = pop(t, seg.start + 0.2, 0.5);
-  s += `<g transform="translate(${W / 2},${VERT ? 600 : 260}) scale(${k})">${bubble(0, 0, VERT ? 'Devamı uzun' : 'Abone olmayı unutma!', VERT ? 100 : 110)}${VERT ? bubble(0, 120, 'videoda!', 100) : ''}</g>`;
-  s += `<g transform="scale(${k})" transform-origin="${W / 2} ${VERT ? 860 : 430}">${pill(W / 2, VERT ? 860 : 430, VERT ? "▶ Pitişler'de izle" : 'Yarın 11:00\'de yeni bölüm! 🎈', VERT ? 54 : 50, '#E8457B')}</g>`;
+  const adaTalk = seg.ada && t >= seg.ada[0] && t <= seg.ada[1];
+  const k = pop(t, seg.start + 0.15, 0.5);
+  // Diğer karakterler arkada el sallar, Ada önde ve büyük
+  const back = VERT ? [['baba', 170, 1720, 0.55], ['anne', 910, 1720, 0.55], ['uras', 330, 1800, 0.62]] : [['baba', 200, 1070, 0.62], ['anne', 1720, 1070, 0.62], ['uras', 430, 1080, 0.7]];
+  back.forEach(([who, x, y, sc], i) => {
+    const by = -Math.abs(Math.sin(t * 4 + i)) * 14;
+    s += `<g transform="translate(${x},${y + by}) scale(${sc})">${DRAW[who]({ mood: 'happy', armL: 150, armR: 90 + Math.sin(t * 6 + i) * 50 })}</g>`;
+  });
+  const ax = VERT ? 700 : 760, ay = VERT ? 1820 : 1120, asc = VERT ? 0.95 : 1.05;
+  const amood = adaTalk ? (Math.floor(t * 9) % 2 ? 'talk' : 'happy') : 'happy';
+  s += `<g transform="translate(${ax},${ay - (adaTalk ? Math.abs(Math.sin(t * 10)) * 10 : 0)}) scale(${asc})">${C.ada({ mood: amood, armL: 30, armR: 140 })}</g>`;
+  // Başlık
+  s += `<g transform="translate(${W / 2},${VERT ? 330 : 150}) scale(${k})">${bubble(0, 0, 'Abone olmayı ve', VERT ? 72 : 96)}${bubble(0, VERT ? 96 : 112, 'beğenmeyi unutmayın!', VERT ? 72 : 96)}</g>`;
+  // Düğmeler
+  const subDone = seg.subscribe && t >= seg.subscribe, likeDone = seg.like && t >= seg.like;
+  const bx = VERT ? W / 2 : 1300, sy = VERT ? 700 : 470, ly = VERT ? 900 : 680, bs = VERT ? 1.0 : 1.1;
+  const press = tc => (tc && t >= tc && t < tc + 0.25) ? 0.9 : 1;
+  const subK = pop(t, seg.start + 0.3, 0.45) * press(seg.subscribe), likeK = pop(t, seg.start + 0.5, 0.45) * press(seg.like);
+  s += `<g transform="translate(${bx},${sy}) scale(${subK * bs})"><rect x="${subDone ? -390 : -330}" y="-75" width="${subDone ? 780 : 660}" height="150" rx="75" fill="${subDone ? '#8E8E99' : '#E62117'}" stroke="#fff" stroke-width="10"/>
+    <g transform="translate(${subDone ? -300 : -235},0)"><rect x="-48" y="-34" width="96" height="68" rx="18" fill="#fff"/><path d="M -14 -20 L 22 0 L -14 20 Z" fill="${subDone ? '#8E8E99' : '#E62117'}"/></g>
+    <text x="${subDone ? 55 : 40}" y="20" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 54 : 64}" fill="#fff">${subDone ? 'ABONE OLUNDU ✓' : 'ABONE OL'}</text></g>`;
+  s += `<g transform="translate(${bx},${ly}) scale(${likeK * bs})"><rect x="-260" y="-70" width="520" height="140" rx="70" fill="${likeDone ? '#3A8EEB' : '#fff'}" stroke="${likeDone ? '#fff' : '#3A8EEB'}" stroke-width="10"/>
+    ${emoji(-150, 0, '👍', 80)}<text x="50" y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="64" fill="${likeDone ? '#fff' : '#3A8EEB'}">BEĞEN</text></g>`;
+  // El işareti: başlangıçtan ABONE OL'a, oradan BEĞEN'e gider ve basar
+  if (seg.subscribe) {
+    const h0 = [bx + 420, (VERT ? 1300 : 1000)], h1 = [bx + 120, sy + 40], h2 = [bx + 100, ly + 40];
+    let hx, hy;
+    if (t < seg.subscribe) { const q = ease((t - seg.start - 0.4) / Math.max(0.3, seg.subscribe - seg.start - 0.4)); hx = lerp(h0[0], h1[0], q); hy = lerp(h0[1], h1[1], q); }
+    else if (t < seg.like) { const q = ease((t - seg.subscribe - 0.3) / Math.max(0.3, seg.like - seg.subscribe - 0.3)); hx = lerp(h1[0], h2[0], q); hy = lerp(h1[1], h2[1], q); }
+    else { const q = ease((t - seg.like - 0.6) / 0.8); hx = lerp(h2[0], h0[0], q); hy = lerp(h2[1], h0[1], q); }
+    s += emoji(hx, hy + 40, '👆', 120);
+    [seg.subscribe, seg.like].forEach((tc, i) => {  // basınca halka
+      if (t >= tc && t < tc + 0.5) { const q = (t - tc) / 0.5; s += `<circle cx="${i ? h2[0] : h1[0]}" cy="${(i ? h2[1] : h1[1]) - 20}" r="${30 + q * 90}" fill="none" stroke="#FFE27A" stroke-width="${10 * (1 - q)}"/>`; }
+    });
+  }
+  if (likeDone) s += P.confetti(W, H, t, seg.like, 40);
   return s + logo(40, 34);
 }
 

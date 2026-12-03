@@ -9,7 +9,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
 GAP = 0.38          # replikler arası doğal boşluk
 CHAPTER_CARD = 2.8  # bölüm başlık kartı
-OUTRO = 5.0
 
 
 def dur(f):
@@ -31,6 +30,16 @@ SFX = {
     "tick": "aevalsrc='0.35*sin(2*PI*1200*t)*exp(-40*t)':d=0.12:s=44100",
     "ding": "aevalsrc='0.3*(sin(2*PI*1318*t)+0.6*sin(2*PI*1975*t))*exp(-5*t)':d=0.9:s=44100",
 }
+
+
+def ada_outro(t):
+    """Kapanış: Ada'nın sesiyle 'abone olmayı ve beğenmeyi unutmayın' (tek seferlik üretilmiş, her bölümde tekrar kullanılır)."""
+    f = os.path.join(ROOT, "assets/outro/ada_abone.mp3")
+    meta = json.load(open(os.path.join(ROOT, "assets/outro/ada_abone.json")))
+    d = dur(f)
+    st = t + 0.5
+    seg = {"ada": [round(st, 2), round(st + d, 2)], "subscribe": round(st + meta["subscribe_at"] + 0.15, 2), "like": round(st + meta["like_at"] + 0.15, 2)}
+    return f, st, d, seg
 
 
 def mix(clips, sfx, total, out, music_off=(), bg=True):
@@ -176,11 +185,16 @@ def build_long(ep_dir, ep):
                 ans = next((l for l in lines if l.get("answer")), None)
                 if ans:
                     sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
-    segs.append({"type": "outro", "start": t, "end": t + OUTRO})
-    if os.path.exists(jingle):
-        clips.append((jingle, t + 0.3, 1.0))
-    off.append((t, t + OUTRO))
-    total = round(t + OUTRO, 2)
+    af, ast, ad, oseg = ada_outro(t)
+    clips.append((af, ast, 1.0))
+    sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
+    jd2 = min(dur(jingle), 8.0) if os.path.exists(jingle) else 0
+    if jd2:
+        clips.append((jingle, ast + ad + 0.3, 1.0))
+    outro_len = 0.5 + ad + 0.3 + jd2 + 0.5
+    segs.append({"type": "outro", "start": t, "end": t + outro_len, **oseg})
+    off.append((t, t + outro_len))
+    total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_long.wav")
     mix(clips, sfx, total, out, off)
     tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters}
@@ -210,9 +224,12 @@ def build_short(ep_dir, ep):
             ans = next((l for l in lines if l.get("answer")), None)
             if ans:
                 sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
-    segs.append({"type": "outro", "start": t, "end": t + 3.0})
-    sfx.append(("ding", t + 0.1))
-    total = round(t + 3.0, 2)
+    af, ast, ad, oseg = ada_outro(t)
+    clips.append((af, ast, 1.0))
+    sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
+    outro_len = 0.5 + ad + 0.6
+    segs.append({"type": "outro", "start": t, "end": t + outro_len, **oseg})
+    total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
     mix(clips, sfx, total, out, off)
     tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"]}
