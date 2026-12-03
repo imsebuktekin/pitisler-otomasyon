@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import youtube_api as Y
 
 TR = dt.timezone(dt.timedelta(hours=3))
-SUB = "🔔 Yeni videoları kaçırmamak için Pitişler'e abone olun! Her gün saat 11:00'de yeni bir video yayında."
+SUB = "🔔 Yeni videoları kaçırmamak için Pitişler'e abone olun!"
 MAX_LINKS = 18
 UPDATE_OLD = 15  # her gün açıklaması güncellenecek eski video sayısı (kota dostu)
 
