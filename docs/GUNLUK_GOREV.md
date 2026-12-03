@@ -119,6 +119,9 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    sayilar, renkler, sekiller, vucut, meyve_sebze, aliskanliklar, duygular, kis). Yayın aracı uzun videoyu ve Shorts'u bu listelere,
    Shorts'u ayrıca "shorts" listesine, şarkılı bölümü "sarkilar"a, hafta sonu derlemelerini "derlemeler"e kendisi ekler. Yeni bir konu
    serisi başlarsa `config/playlists.json`'a yeni anahtar ekle (başlık + açıklama, `id` boş; ilk yayında oluşturulur).
+   **Liste kuralları:** her video alakalı en az bir listede olur (yayın aracı sonunda `playlists.py audit` ile denetler); uygun liste
+   yoksa yeni liste açılır; listeler uzun tutulur: derlemeler kaynak bölümlerin bütün konu listelerine eklenir, her uzun video ve
+   derleme "Tüm Pitişler Bölümleri" listesine girer. Çok sayıda küçük liste açma; yeni konuyu önce var olan geniş bir listeye bağla.
    **Shorts başlığı** konu odaklı olsun: `<Konu sorusu> <emoji> <kısa açılım> | Pitişler #shorts` (ör. "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi? | Pitişler #shorts").
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.

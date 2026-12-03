@@ -135,40 +135,24 @@ def main():
             Y.update_description(v["id"], nd)
     print("Eski videoların bağlantıları güncellendi")
 
-    # 5) Oynatma listeleri: uzun video konu listelerine, Shorts konu listelerine + Shorts listesine, derlemeler derleme listesine
+    # 5) Oynatma listeleri (kural: her video alakalı listede; uygun liste yoksa yeni liste; listeler mümkün olduğunca uzun)
     try:
         import playlists as PL
-        keys = list(ep.get("playlists") or guess_playlists(ep))
-        if ep.get("type") == "compilation":
-            keys = ["derlemeler"]
-        if any(sc.get("audio") for c in ep.get("chapters", []) for sc in c["scenes"]) and ep.get("type") != "compilation":
-            keys.append("sarkilar")
+        keys = PL.episode_keys(ep, os.path.dirname(ep_dir))
+        if not [k for k in keys if k != "derlemeler"]:
+            keys = [PL.new_topic(ep)] + keys
+        has_song = any(sc.get("audio") for c in ep.get("chapters", []) for sc in c["scenes"])
         for k in dict.fromkeys(keys):
-            PL.add(k, [state["long"]] + ([state["short"]] if state.get("short") and k != "sarkilar" else []))
+            PL.add(k, [state["long"]] + ([state["short"]] if state.get("short") else []))
+        PL.add("tum_bolumler", [state["long"]])                 # kanalın en uzun listesi: bütün uzun videolar ve derlemeler
+        if has_song and ep.get("type") != "compilation":
+            PL.add("sarkilar", [state["long"]])
         if state.get("short"):
             PL.add("shorts", [state["short"]])
-        print("Oynatma listeleri güncellendi:", ", ".join(dict.fromkeys(keys)))
+        print("Oynatma listeleri güncellendi:", ", ".join(dict.fromkeys(keys + ["tum_bolumler"])))
+        PL.audit()                                              # kanalda listesiz video kalmasın
     except SystemExit as e:
         print("Oynatma listesi güncellenemedi:", e)
-
-
-KEYWORDS = {
-    "hayvanlar": ["hayvan", "köpek", "kedi", "inek", "tavşan", "kuş", "çiftlik", "penguen", "ayı", "aslan"],
-    "tasitlar": ["taşıt", "araba", "itfaiye", "ambulans", "polis", "otobüs", "tren", "uçak", "gemi", "kepçe", "kamyon"],
-    "sayilar": ["sayı", "sayalım", "say ", "1'den", "rakam"],
-    "renkler": ["renk", "kırmızı", "sarı", "mavi", "yeşil"],
-    "sekiller": ["şekil", "daire", "kare", "üçgen"],
-    "vucut": ["vücud", "göz", "kulak", "burun"],
-    "meyve_sebze": ["meyve", "sebze", "elma", "muz"],
-    "aliskanliklar": ["diş", "el yıka", "uyku", "banyo", "rutin", "alışkanlık"],
-    "duygular": ["duygu", "mutlu", "üzgün", "kızgın"],
-    "kis": ["kış", "kar ", "kardan", "kar yağ"],
-}
-
-
-def guess_playlists(ep):
-    text = (ep.get("title", "") + " " + " ".join(c["title"] for c in ep.get("chapters", []))).lower()
-    return [k for k, words in KEYWORDS.items() if any(w in text for w in words)][:3]
 
 
 if __name__ == "__main__":
