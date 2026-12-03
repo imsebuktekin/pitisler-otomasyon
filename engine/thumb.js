@@ -84,7 +84,7 @@ s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 titleLines.forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 // Tek küçük etiket: süre ve içerik (sağ üst)
 if (badge) {
-  const fs_ = Math.min(84, 1000 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 100, bh = fs_ * 1.7;
+  const fs_ = Math.min(109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
   s += `<g transform="translate(${W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="10"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
 // Küçük logo (sağ alt)
