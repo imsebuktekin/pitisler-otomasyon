@@ -259,7 +259,10 @@ function drawOutro(seg, t) {
   return s + logo(40, 34);
 }
 
+const COVER = require('./cover.js');
 function frameSVG(t) {
+  // Shorts: ilk 1 saniye "tek karakter + tek kelime" kapak karesi (EP["short"]["cover"])
+  if (VERT && TL.cover && t < 1.0) return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${COVER.cover(W, H, TL.cover, t)}</svg>`;
   const seg = TL.segments.find(sg => t >= sg.start && t < sg.end) || TL.segments[TL.segments.length - 1];
   let s = seg.type === 'scene' ? drawScene(seg, t) : seg.type === 'chapter' ? drawChapter(seg, t) : seg.type === 'intro' ? drawIntro(seg, t) : drawOutro(seg, t);
   if (seg.type === 'scene') s += logo(VERT ? 30 : 40, VERT ? 32 : 34, VERT ? 0.85 : 0.8);

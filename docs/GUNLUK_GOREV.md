@@ -120,6 +120,11 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
      "🧼 Ellerim Köpük Köpük! ...", "🚨 SAĞ! SOL! ZIPLA! Hadi Yap! ..." (kanalın en çok izlenenleri: "SAĞA ESNE! SOLA ESNE!",
      "Sağ! Sol! DUR! Yapabilir misin?", "10 KÜÇÜK PENGUEN SAHNEDE!").
    - Örneğin etiketlerinde başka kanalların adları var (etiket doldurma): bunu YAPMA (Yasaklar, madde 7).
+   - **Nasıl yapılır (engine/cover.js):** Shorts'ta HER GÜN `EP["short"]["cover"] = dict(who="ada", word="KAZAR!", color="#F7941D",
+     pattern="heart", hero="@kepce")` yaz; videonun ilk 1 saniyesi bu kare olur (Shorts akışında kapak budur). `who`: ada/uras/anne/baba;
+     `color`: #F7941D turuncu, #EC5C9A pembe, #2EC4B6 turkuaz, #3AA0F0 mavi, #8E5CE6 mor; `pattern`: heart/star; `hero` isteğe bağlı
+     (emoji ya da "@ad"). Uzun videoda haftada 1 kez `thumbnail` içine `style="tek", word=..., who=..., color=..., pattern=..., hero_side=...`
+     yaz (diğer günler normal kapak) ve haftalık incelemede iki düzenin tıklanma oranını karşılaştır.
 5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
    - Önce anahtar kelime araştırması (kredisiz, 2 dakika): `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s" "ytsearch20:<konu> çocuk"`
      → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.

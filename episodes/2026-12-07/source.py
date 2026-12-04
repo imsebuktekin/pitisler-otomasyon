@@ -153,6 +153,7 @@ CH.insert(len(CH) - 1, dict(title="Hep Birlikte: İş Makineleri", emoji="🎶",
 EP["chapters"] = CH
 EP["short"] = dict(
   chapter=8, scenes=[0], hook="HANGİSİ|KAZAR?",
+  cover=dict(who="ada", word="KAZAR!", color="#F7941D", pattern="heart", hero="@kepce"),  # ilk 1 sn: tek karakter + tek kelime
   title="Hangisi Kazar? 🚜 Kepçe mi, Vinç mi, Çekici mi? | Pitişler #shorts",
   description=dict(
     greeting_emoji="🚜❓",
