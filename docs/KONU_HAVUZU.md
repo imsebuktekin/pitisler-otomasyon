@@ -30,6 +30,24 @@ Ortak özellik: tek akılda kalan söz + vücutla yapılan hareket + temizlik/ru
 - [ ] On Küçük Penguen Sahnede: Hep Birlikte Sayalım — "10 Küçük Penguen Sahnede" 937K
 - [ ] Mutluysan Zıpla! Duygular Hareket Şarkısı — "MUTLU! MUTLU! MUTLU!" 284K
 
+## Kullanıcının örneği (2026-12-04): Lion Family Türkçe "Yürüyen merdivende oynamayın" ve benzerleri
+Ortak özellik: gündelik bir yerde bir karakter kuralı bozar, komik ama zararsız bir "eyvah" yaşanır, Anne doğrusunu gösterir,
+sonunda herkes kuralı birlikte uygular. Kapak: DOĞRU ✓ / YANLIŞ ✗ bölünmüş ekran. Haftada 1 bölüm bu türden olabilir.
+Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve uzun bacaklar" 17M, "Parkta Kaza!" 4,6M,
+"Bir otobüste dört bebek" 5,5M, "Bir yavru köpeği kurtarmak" 5,3M, "Asansördeki dört unsur" 1,2M, "Okuldaki ilk gün" 3M.
+- [ ] Yürüyen Merdivende Oynamayız! Tutunur, Sırayla Bineriz (@yuruyen_merdiven çizimi gerekir)
+- [ ] Asansörde Kurallar: Düğmeye Büyükler Basar, Kapıdan Uzak Dururuz (🛗)
+- [ ] Parkta Kaydırak Sırası: İtişmeyiz, Sırayla Kayarız (🛝)
+- [ ] Otobüste Oturur, Tutunuruz: Dört Arkadaş Otobüste (🚌)
+- [ ] Karşıdan Karşıya Geçerken: Dur, Bak, Dinle, Elini Ver (🚦)
+- [ ] Havuz Kenarında Koşmayız: Kaygan Zemin (🏊)
+- [ ] Mutfakta Ocak Sıcak, Dokunmayız! (🍳)
+- [ ] Kapı Arasına Parmak Sıkışmasın (🚪)
+- [ ] Markette Kaybolursam Ne Yaparım? (🛒)
+- [ ] Kısa Bacaklar, Uzun Bacaklar: Büyük-Küçük Karşılaştırma (zıtlar hikâyesi)
+- [ ] Hastalandım: Doktora Gidiyoruz, İlacı Büyükler Verir (🩺)
+- [ ] Yavru Köpeği Kurtarıyoruz: Büyüklerden Yardım İsteriz (🐶)
+
 ## Diğer (haftada en fazla 2)
 - [ ] Gezegenlere Yolculuk: Roketle Uzaya Çıkıyoruz — "Gezegenler" 562M
 - [ ] Zıtlar Parkta: Büyük-Küçük, Hızlı-Yavaş (Türkçe) — "Zıt Kelimeler" serisi 1,2 milyar

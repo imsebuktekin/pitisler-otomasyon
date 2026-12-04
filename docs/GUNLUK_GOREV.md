@@ -125,6 +125,12 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
      `color`: #F7941D turuncu, #EC5C9A pembe, #2EC4B6 turkuaz, #3AA0F0 mavi, #8E5CE6 mor; `pattern`: heart/star; `hero` isteğe bağlı
      (emoji ya da "@ad"). Uzun videoda haftada 1 kez `thumbnail` içine `style="tek", word=..., who=..., color=..., pattern=..., hero_side=...`
      yaz (diğer günler normal kapak) ve haftalık incelemede iki düzenin tıklanma oranını karşılaştır.
+   **Kapak yöntemi "DOĞRU ✓ / YANLIŞ ✗"** (kullanıcının örneği, 2026-12-04: Lion Family Türkçe "Yürüyen merdivende oynamayın";
+   aynı kanalın güvenlik bölümleri 14M, 17M izlenme). Güvenlik ve davranış kuralı bölümlerinde KULLAN:
+   - Ekran ortadan ikiye bölünür: solda yeşil ✓ dairesi ve kuralı doğru uygulayan mutlu karakter, sağda kırmızı ✗ dairesi ve
+     yanlış yapan şaşkın/korkmuş karakter (korkutucu ya da yaralanma görüntüsü YOK, sadece "eyvah" ifadesi).
+   - Arkada iki tarafı birleştiren tek büyük sahne nesnesi (kaydırak, merdiven, asansör, yol); altta yeşil ve kırmızı oklar; yazı yok.
+   - Alanlar: `thumbnail=dict(style="dogru_yanlis", hero="🛝", bg="park", left=dict(who="uras", prop="🧍"), right=dict(who="ada", prop="💥"))`.
 5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
    - Önce anahtar kelime araştırması (kredisiz, 2 dakika): `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s" "ytsearch20:<konu> çocuk"`
      → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.
