@@ -22,6 +22,14 @@ Kullanılan konunun başına tarih yaz. Yeni taramadaki fikirleri ekle.
 - [ ] Köprüde Karşılaşan İki Keçi: Sırayla Geçmeyi Öğreniyoruz — "Bir Köprüde Karşılaşmış İki İnatçı Keçi" 371M
 - [ ] Kirpinin Ormanda Macerası — "Kirpinin Macerası" 239M
 
+## Kullanıcının örneği (2026-12-04): Defne ile Tav Tav "Ellerim Tombik Tombik" (Shorts, 24M) ve aynı kanalın en çok izlenenleri
+Ortak özellik: tek akılda kalan söz + vücutla yapılan hareket + temizlik/rutin ya da dans; 15-30 sn Shorts ve uzun videoda şarkı bölümü.
+- [ ] Ellerim Köpük Köpük! Temizlik Şarkısı: eller, dişler, saçlar, tırnaklar (kendi sözlerimiz, kendi ezgimiz) — "Ellerim Tombik Tombik" 24M
+- [ ] SAĞ! SOL! ZIPLA! DUR! Hareket Oyunu (Shorts serisi, Anne komut verir, çocuklar yapar) — "Sağa Esne! Sola Esne!" 1,6M, "Sağ! Sol! DUR!" 278K
+- [ ] Sessiz Ol, Aslan Uyuyor! Tıp! (sus oyunu) — "Aslan Baba Geliyor! Kaplan Anne Geliyor! Tıp!" 1,7M
+- [ ] On Küçük Penguen Sahnede: Hep Birlikte Sayalım — "10 Küçük Penguen Sahnede" 937K
+- [ ] Mutluysan Zıpla! Duygular Hareket Şarkısı — "MUTLU! MUTLU! MUTLU!" 284K
+
 ## Diğer (haftada en fazla 2)
 - [ ] Gezegenlere Yolculuk: Roketle Uzaya Çıkıyoruz — "Gezegenler" 562M
 - [ ] Zıtlar Parkta: Büyük-Küçük, Hızlı-Yavaş (Türkçe) — "Zıt Kelimeler" serisi 1,2 milyar

@@ -108,6 +108,18 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - `badge`: süre ve içerik bilgisi, örnek `"{DK} DAKİKA • 15 HAYVAN"` (`{DK}` otomatik). Sağ altta BÜYÜK etiket olarak durur; kısa tut (en fazla ~28 karakter).
    İlkeler: büyük ve ifadeli yüzler, tek büyük nesne, az yazı, canlı sahne. Her gün farklı hero ve farklı ifade dene.
    Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile üretip kontrol et (Türkçe harfler, taşma).
+   **Kapak yöntemi "TEK KARAKTER + TEK KELİME"** (kullanıcının örneği, 2026-12-04: Defne ile Tav Tav, "Ellerim Tombik Tombik"
+   Shorts'u, 19 sn, 24 milyon izlenme; kanalın en çok izlenen Shorts'ları da aynı düzende). Shorts'ta kapak = ilk kare, uzun videoda
+   haftada en az 1 kapakta dene ve sonucu `docs/HAFTALIK_NOTLAR.md`'de karşılaştır:
+   - Ekranın ortasında **tek karakter**, boydan, kameraya bakıyor, iki eli açık el sallıyor ya da hareketi yapıyor; kocaman gözler.
+   - Üstte **tek kelime** (en fazla 2): şarkının ya da hikâyenin akılda kalan sözcüğü ("TOMBİK", "VAH!", "FINDIK ADAM").
+     Beyaz, kalın, yuvarlak harf; kalın koyu dış çizgi. Soru işareti yerine ünlem.
+   - Arka plan **tek sıcak renk** (turuncu, pembe ya da turkuaz), üzerinde küçük tekrar eden desen (kalpler, yıldızlar) ve yumuşak bulut.
+   - Başka nesne, rozet ya da yazı yok; köşede küçük yuvarlak logo.
+   - Başlık bu kelimeyle başlar ve tekrar eden ses içerir; Shorts başlığında BÜYÜK harfli komut/nida kalıbı da olur:
+     "🧼 Ellerim Köpük Köpük! ...", "🚨 SAĞ! SOL! ZIPLA! Hadi Yap! ..." (kanalın en çok izlenenleri: "SAĞA ESNE! SOLA ESNE!",
+     "Sağ! Sol! DUR! Yapabilir misin?", "10 KÜÇÜK PENGUEN SAHNEDE!").
+   - Örneğin etiketlerinde başka kanalların adları var (etiket doldurma): bunu YAPMA (Yasaklar, madde 7).
 5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
    - Önce anahtar kelime araştırması (kredisiz, 2 dakika): `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s" "ytsearch20:<konu> çocuk"`
      → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.
