@@ -1,37 +1,31 @@
-# Konu havuzu (spesifik konular)
-Kural: genel "renkler/sayılar/şekiller" ana konu olmaz; bu kavramlar spesifik konunun içinde öğretilir.
-Kullanılan konunun başına tarih yaz. Yeni fikirleri ekle. Öncelik: taşıtlar ve hayvanlar.
+# Konu havuzu: çok izlenen çocuk videolarındaki somut olaylar/hikâyeler
+Kural (2026-12-04): konu kategori değil, olaydır. Kaynak: YouTube Data API, TR, order=viewCount (2026-12-04 taraması).
+Hikâyeler bizim karakterlerimizle ve özgün sözlerle anlatılır; başka kanalın karakteri, adı, şarkısı ya da görseli kullanılmaz.
+Kullanılan konunun başına tarih yaz. Yeni taramadaki fikirleri ekle.
 
-## Taşıtlar
-- [ ] İş Makineleri 1: Kepçe ve Ekskavatör
-- [ ] İş Makineleri 2: Beton Mikseri ve Vinç
-- [ ] İş Makineleri 3: Silindir ve Damperli Kamyon
-- [ ] Çöp Kamyonu Sabah Turunda
-- [ ] İtfaiye Aracı ve İtfaiyecinin Eşyaları
-- [ ] Ambulans, Polis Arabası, İtfaiye: Kim Ne Zaman Gelir?
-- [ ] Traktör ve Çiftlik Makineleri
-- [x] 2026-12-04 Trenler: Buharlı Tren, Hızlı Tren, Metro
-- [ ] Havaalanında Bir Gün: Uçak, Helikopter, Yakıt Aracı
-- [ ] Limanda Gemiler: Vapur, Römorkör, Yük Gemisi
-- [ ] Çekici Araba Yardıma Koşuyor
-- [ ] Şehir Otobüsü ve Otobüs Durağı
-- [ ] Yarış Arabaları ve Bayrak Renkleri
+## Taşıtlar (öncelik)
+- [x] 2026-12-07 Kamyon Çamura Saplandı! Kepçe, Vinç ve Çekici Kurtarıyor — kaynak: "Rescue the truck from the pit with excavator and crane truck" 294M, "Ekskavatör ... Şehirdeki Süper Oyunlar" 180M
+- [ ] Çöp Kamyonu Sabah Turunda: Çöpleri Ayırıyoruz (geri dönüşüm) — "Bir çöp kamyonu atıkları geri dönüştürür" 315M
+- [ ] Kepçe Kumda Saklı Oyuncakları Buluyor — "Kids Playing with JCB to Uncover Hidden Toys from Sand" 169M
+- [ ] Traktör Bahçede Hasat Yapıyor: Meyve ve Sebze Topluyoruz — "Harvesting Fruits and Vegetables with Tractors" 320M
+- [ ] Traktör Kayıp Sayıları Buluyor (sayılar hikâye içinde) — "Oliver Rides a Tractor and Finds Lost Numbers" 124M
+- [ ] Otobüs Duraktan Durağa: Kim Biniyor, Kim İniyor? — "Otobüsün Tekerleği" 463M, "Bak Otobüs Geliyor" 152M
+- [ ] Kırmızı Araba Kayboldu, Nerede? — "Kırmızı Araba Nerdesin" 149M
+- [ ] İtfaiye, Polis ve Ambulans Aynı Gün Yardıma Koşuyor — "Excavator, Tractor, Fire Trucks & Police Cars for Kids" 687M
 
-## Hayvanlar
-- [ ] Hayvan Yavruları 1: Kuzu, Buzağı, Civciv
-- [ ] Hayvan Yavruları 2: Yavru Kedi, Yavru Köpek, Tay
-- [ ] Hayvanlar Nerede Uyur?
-- [ ] Gece Uyanık Hayvanlar: Baykuş, Yarasa, Kirpi
-- [ ] Okyanus Hayvanları: Balina, Ahtapot, Yengeç
-- [ ] Bahçedeki Böcekler: Uğur Böceği, Arı, Kelebek
-- [ ] Kuşlar ve Yuvaları
-- [ ] Kutup Hayvanları: Penguen, Kutup Ayısı, Fok
-- [ ] Sevimli Dinozorlar
-- [ ] Bu Ayak İzi Kimin?
-- [ ] Hayvanat Bahçesi Ziyareti
-- [ ] Evcil Hayvan Bakımı
+## Hayvanlar (öncelik)
+- [ ] Horozumu Kaçırdılar! Çiftlikte Kayıp Horozu Arıyoruz — "Horozumu Kaçırdılar" 298M + 105M
+- [ ] Kırmızı Balık Gölde: Balık Nerede Yaşar, Ne Yer? — "Kırmızı Balık" 832M, "Kırmızı Balık Gölde" 303M
+- [ ] Çiftlikte Yavrular Kayboldu: Hangi Yavru Hangi Annenin? — "Tonton Dede'nin Çiftliği'nde hayvanlar ve yavruları" 141M
+- [ ] Beş Küçük Ördek Gezmeye Gitti (sayılar hikâye içinde) — "Beş Küçük Ördek" 125M
+- [ ] Arı Vız Vız: Arı Çiçekten Çiçeğe Bal Topluyor — "Arı Vız Vız" 300M + 216M
+- [ ] Köprüde Karşılaşan İki Keçi: Sırayla Geçmeyi Öğreniyoruz — "Bir Köprüde Karşılaşmış İki İnatçı Keçi" 371M
+- [ ] Kirpinin Ormanda Macerası — "Kirpinin Macerası" 239M
 
 ## Diğer (haftada en fazla 2)
-- [ ] Veteriner Ne Yapar?
-- [ ] Fırıncı Ekmek Yapıyor
-- [ ] Karşıdan Karşıya Güvenle Geçelim
+- [ ] Gezegenlere Yolculuk: Roketle Uzaya Çıkıyoruz — "Gezegenler" 562M
+- [ ] Zıtlar Parkta: Büyük-Küçük, Hızlı-Yavaş (Türkçe) — "Zıt Kelimeler" serisi 1,2 milyar
+- [ ] Anne Karnım Acıktı: Kahvaltıda Ne Var? — "Anne Karnım Acıktı" 160M, "Anne Bu Ne? Kahvaltı" 132M
+- [ ] Sağlıklı Dişler ve Çürük Dişler: Diş Neden Ağrır? — "Sağlıklı Dişler ve Çürük Dişler" 113M
+- [ ] Ce-ee! Saklambaç Oynuyoruz: Bebek Nerede? — "Ce-eee Şarkısı" 141M
+- [ ] Zıpla, Koş, Dön: Hareket ve Spor Günü — "ZIPLA! Spor Şarkısı" 242M

@@ -48,28 +48,26 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
 ## İçerik kuralları
-0. **SPESİFİK KONU SEÇ (kullanıcı kuralı, 2026-12-03):** "Renkler", "Sayılar", "Şekiller" gibi herkesin yaptığı genel konuları
-   **ana konu yapma**. Dar, merak uyandıran, somut konular seç. Veri: en çok izlenenler "Taşıtlar ve Sesleri" (366) ve
-   "Hayvanlar Ne Yer?" (378); genel "Renkleri Öğreniyoruz 1" ve sayma videoları çok geride. Renk, sayı ve şekil gibi kavramlar
-   spesifik konunun **içinde** öğretilir ("3 kepçeyi sayalım", "Sarı kepçe, kırmızı itfaiye").
-   **Öncelik taşıtlar ve hayvanlar** (en iyi çalışanlar); haftada en az 3 bölüm bu ikisinden olsun, aynı konu iki gün üst üste olmasın.
-   Örnek konu havuzu (kullanılınca `docs/KONU_HAVUZU.md`'de işaretle, yenilerini ekle):
-   - Taşıtlar: İş makineleri (kepçe, ekskavatör, beton mikseri, vinç, silindir) · Çöp kamyonu sabah turu · İtfaiye aracı
-     ve itfaiyeci ekipmanı · Ambulans ve polis arabası ne zaman gelir · Traktör ve çiftlik makineleri · Trenler (buharlı,
-     hızlı tren, metro) · Havaalanında bir gün (uçak, helikopter, yakıt aracı) · Limanda gemiler (römorkör, vapur, yük gemisi)
-     · Çekici araba yardıma koşuyor · Kar küreme ve tuz aracı · Otobüs durağı ve şehir otobüsü · Yarış arabaları
-   - Hayvanlar: Hayvan yavruları ve anneleri (kuzu-koyun, buzağı-inek) · Hayvanlar nerede uyur? · Gece uyanık hayvanlar
-     (baykuş, yarasa, kirpi) · Okyanus hayvanları · Böcekler bahçede (uğur böceği, arı, kelebek) · Kuşlar ve yuvaları ·
-     Kutup hayvanları · Dinozorlar (sevimli, korkutucu değil) · Orman hayvanları kışa hazırlanıyor · Hayvanat bahçesi ziyareti
-     · Evcil hayvan bakımı · Hayvan ayak izleri kimin?
-   - Diğer (haftada en fazla 2): Meslekler (veteriner, fırıncı, çiftçi) · Güvenlik (karşıdan karşıya geçme) · Mevsim/özel gün.
-   Bölüm yapısı: önce nesne görünür, sonra Anne adını ve özelliğini söyler; her kavram farklı nesnelerle EN AZ 3 kez tekrar
-   edilir; çocuğa tekrar etmesi için `pause` bırakılır; tempo sakin. Seriler spesifik olsun: "İş Makineleri 1: Kepçe",
-   "Hayvan Yavruları 2"... Seri bölümleri birbirine gönderme yapar.
-1. **Trende göre ama spesifik.** Adım 2'deki araştırmada genel aramalar yerine dar aramalara bak ("kepçe çocuk", "çöp
-   kamyonu çizgi film", "hayvan yavruları"). Son 14 günün bölümleriyle aynı **alt konuyu** tekrarlama
-   (`ls episodes/` ve `episode.json` başlıklarına bak). Her pazartesi kanalın izlenme sayılarına bak (YouTube API,
-   `videos?part=statistics`) ve en çok izlenen alt konuların yakın komşularını öne al.
+0. **SPESİFİK KONU = ÇOK İZLENEN ÇOCUK VİDEOLARINDAKİ SOMUT OLAY/HİKÂYE (kullanıcı kuralı, 2026-12-04):**
+   Kategori (renkler, sayılar, hayvanlar, taşıtlar, "tren türleri", "iş makineleri") **konu değildir**. Konu, çok izlenen çocuk
+   videolarında tutan **somut bir olay ya da hikâyedir**: "Kamyon çamura saplandı, kepçe ve vinç kurtarıyor",
+   "Çöp kamyonu sabah turunda, çöpleri ayırıyoruz", "Kepçe kumda saklı oyuncakları buluyor", "Horozumu kaçırdılar: kayıp horozu
+   arıyoruz", "Kırmızı balık gölde". Kullanıcı 2026-12-04'te "tren türleri" bölümünü bu yüzden yetersiz buldu.
+   **Nasıl bulunur (her gün, konu seçmeden önce):** YouTube Data API `search` (`order=viewCount`, `regionCode=TR`,
+   `relevanceLanguage=tr`, `safeSearch=strict`, `type=video`) ile "çocuk çizgi film", "kepçe çizgi film", "çocuk şarkıları",
+   "okul öncesi eğitici" ve o haftanın alanına uygun aramaları yap; `videos?part=statistics` ile izlenmeye göre sırala.
+   En çok izlenen 30 videonun **başlığındaki olayı** çıkar (kim, neye ne oldu, nasıl çözüldü) ve onu kendi karakterlerimizle,
+   özgün hikâye ve sözlerle anlat (başka kanalın karakterini, adını, şarkısını ya da görselini kopyalama).
+   Seçtiğin konuyu ve dayandığın videoları (izlenme sayısıyla) raporda ve `docs/KONU_HAVUZU.md`'de yaz.
+   **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı alt hikâye 14 gün içinde tekrar etmez.
+   Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
+   **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
+   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @saplanan`. Gereken nesnenin çizimi yoksa
+   önce `engine/vehicles.js`'e ekle (aynı sevimli düz stil, kabin camında yüz), kareyi çizip gözle kontrol et.
+   Bölüm yapısı: önce nesne görünür, sonra Anne adını ve **ne yaptığını tek kelimeyle** söyler ("Kepçe kazar."); her kavram
+   farklı sahnelerde EN AZ 3 kez tekrar edilir (hikâye, bilmece, şarkı); çocuğa tekrar etmesi için `pause`; tempo sakin.
+1. **Önceden yazılmış bölüm:** `episodes/$D/source.py` zaten varsa (ör. 2026-12-07) konu seçme ve senaryo yazma adımlarını
+   ATLA, senaryoyu aynen kullan; yalnızca seslendir, şarkıyı üret (varsa `EP["song_prompt"]`), kontrol et, gönder.
 2. **İnsan sıcaklığında yaz (humanize):**
    - Gerçek bir aile gibi konuşsunlar. Kısa cümleler, şakalar, küçük yanılmalar ("Eldiveni ayağına mı giyiyorsun?"),
      şefkatli düzeltmeler, teşekkür etme, birbirini övme.

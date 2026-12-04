@@ -36,7 +36,8 @@ const kids = th.kids || ['uras', 'ada'];
 // İfade: yalnızca şaşkın ('wow') ya da çok mutlu ('happy'); kişi başına liste de olabilir
 const moods = (Array.isArray(th.mood) ? th.mood : [th.mood || 'wow', th.mood || 'happy']).map(m => (m === 'happy' ? 'happy' : 'wow'));
 
-const emoji = (x, y, e, size, rot = 0) => `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
+const VEH = require('./vehicles.js');
+const emoji = (x, y, e, size, rot = 0) => VEH.draw(e, x, y, size) || `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.8));
 
 let s = P.background(bg, W, H, 2.5, C.sunburst);

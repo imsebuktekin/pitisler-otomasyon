@@ -20,7 +20,8 @@ const COLORS = TS.COLORS;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rainbow = TS.rainbow;
 const bubble = (x, y, txt, size, stroke, o = 0) => TS.title(x, y, txt, size, o);
-const emoji = (x, y, e, size) => `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
+const VEH = require('./vehicles.js');
+const emoji = (x, y, e, size) => VEH.draw(e, x, y, size) || `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
   const w = Math.max(size * 2.2, [...txt].length * size * 0.64 + size * 1.4);
   return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="${size * 0.95}" fill="${fill}" stroke="#fff" stroke-width="${size * 0.13}"/>
