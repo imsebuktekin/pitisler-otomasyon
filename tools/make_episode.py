@@ -40,7 +40,9 @@ json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=Fals
 json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)
 n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
 words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
-cost = sum(len(j["prompt"]) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
+# Gerçek üretim gruplar halinde yapılır (tools/voice_batch.py): her replik arasına ayırıcı girer ve o da ücretlidir
+SEP_LEN = {CHEAP: len("\n\n<break time=\"1.5s\" />\n\n")}
+cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
 print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000)")
 if cost > VOICE_CAP:

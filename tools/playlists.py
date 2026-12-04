@@ -110,7 +110,9 @@ def audit():
             continue
         m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"]["duration"])
         secs = int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0) if m else 0
-        is_short = secs and secs <= 180 and "#shorts" in v["snippet"]["title"].lower() or 0 < secs <= 61
+        is_short = "#shorts" in v["snippet"]["title"].lower() or 0 < secs <= 61
+        if not secs and not is_short:
+            continue  # YouTube henüz işlemedi (süre 0): yanlış listeye girmesin, sonraki denetimde ele alınır
         have = member.get(v["id"], set())
         need = set()
         if not (have & topic_keys) and not (have & {"derlemeler"}):
