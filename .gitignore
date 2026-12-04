@@ -6,3 +6,4 @@ episodes/*/build/
 .yt_refresh.json
 .ytkey
 __pycache__/
+binbirhikaye/videos/*/build/

@@ -1,0 +1,32 @@
+{
+ "sections": [
+  {"id": "s1", "chapter": "Ankara'daki gizemli kitap", "images": [["i01_baskin", 0], ["i02_kitap", 9.9]]},
+  {"id": "s2", "chapter": "Altın harfli kitap", "images": [["i03_depo", 0], ["i04_muze", 5.7], ["i05_gazeteler", 22.0]]},
+  {"id": "s3", "chapter": "Vatikan iddiası", "images": [["i06_vatikan", 0], ["i07_alimler", 13.2]]},
+  {"id": "s4", "chapter": "Barnabas kimdi?", "images": [["i08_yolcular", 0], ["i09_liste", 20.4]]},
+  {"id": "s5", "chapter": "Kitaptaki sırlar", "images": [["i10_kutuphane", 0], ["i11_isik", 14.2], ["i12_avlu", 25.5], ["i02_kitap", 49.0]]},
+  {"id": "s6", "chapter": "Uzmanlar ne diyor?", "images": [["i13_mahzen", 0], ["i07_alimler", 26.5], ["i14_laboratuvar", 41.4]]},
+  {"id": "s7", "chapter": "Sır kimde?", "images": [["i15_muze_gece", 0], ["kapak_zemin", 20.5]]}
+ ],
+ "short": {
+  "images": [["i02_kitap", 0], ["i01_baskin", 6.9], ["i05_gazeteler", 12.5], ["i06_vatikan", 15.0], ["i10_kutuphane", 18.8], ["i11_isik", 23.8], ["i15_muze_gece", 26.2]],
+  "captions": [
+   [0.05, 2.0, "Bu kitapta Hz. Muhammed'in"],
+   [2.0, 3.8, "adı AÇIKÇA geçiyor.", "Gold"],
+   [3.84, 5.6, "Ve bir kopyasının Ankara'da"],
+   [5.6, 6.9, "olduğu iddia ediliyor."],
+   [6.92, 8.8, "2000 yılında kaçakçılardan,"],
+   [8.88, 11.04, "deriye altın harflerle yazılmış"],
+   [11.04, 12.5, "eski bir kitap ele geçirildi."],
+   [12.52, 14.96, "2012'de haber dünyaya yayıldı:"],
+   [15.04, 16.96, "1500 yıllık İncil bulundu,"],
+   [17.04, 18.8, "VATİKAN görmek istiyor!", "Gold"],
+   [18.88, 20.72, "Adı: Barnabas İncili."],
+   [20.76, 23.76, "Bilinen nüshasında Hz. İsa şöyle der:"],
+   [23.9, 26.1, "“Onun mübarek adı Muhammed'dir.”", "Gold"],
+   [26.32, 29.25, "Peki Ankara'daki kitap gerçekten bu metin mi?"],
+   [29.36, 30.5, "Uzmanlar ne diyor?"],
+   [30.64, 33.4, "Hikâyenin tamamı kanalımızda.", "Gold"]
+  ]
+ }
+}
