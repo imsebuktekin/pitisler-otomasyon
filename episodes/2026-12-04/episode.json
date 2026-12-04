@@ -1,0 +1,839 @@
+{
+ "date": "2026-12-04",
+ "title": "Trenler: Buharlı Tren, Hızlı Tren, Metro – Çuf Çuf, Vınnn! | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Trenleri Tanıyalım: Çuf Çuf!",
+ "thumbnail": {
+  "title": "ÇUF ÇUF|TREN!",
+  "hero": "🚂",
+  "hero_label": "ÇUF ÇUF!",
+  "props": [
+   "🚄",
+   "🚇"
+  ],
+  "kids": [
+   "uras",
+   "ada"
+  ],
+  "mood": [
+   "wow",
+   "happy"
+  ],
+  "outfit": "none",
+  "bg": "road",
+  "badge": "{DK} DAKİKA • 3 TREN"
+ },
+ "playlists": [
+  "tasitlar"
+ ],
+ "description": {
+  "greeting_emoji": "🚂🚄🚇",
+  "hook": "Trenleri tanıyoruz! Buharlı tren çuf çuf, hızlı tren vınnn, metro yerin altında. Vagonları da sayıyoruz!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras'la tren gezisine çıkıyoruz. Üç treni ve seslerini öğreniyor, istasyonda nasıl beklediğimizi görüyoruz!",
+  "bullets": [
+   "🚂 Buharlı tren: çuf çuf, bacasından duman çıkar",
+   "🚄 Hızlı tren: vınnn, şehirden şehre çabucak gider",
+   "🚇 Metro: yerin altında, tünelde gider",
+   "🔢 Sayılar: Trenin 5 vagonunu sayıyoruz",
+   "🚉 İstasyonda güvenlik: sarı çizginin gerisinde bekleriz",
+   "🛋️ Evde tren oyunu: Sen de arkamıza geç!",
+   "🎵 Şarkı: Taşıtlar Karda"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Her tren önce ekranda görünür, sonra Anne adını ve sesini söyler ve çocuğun tekrar etmesi için bekler. Her tren farklı sahnelerde üç kez tekrar edilir; sesler ve sayma, küçük çocukların yeni kelimeleri akılda tutmasını kolaylaştırır.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra oyuncak trenle ya da sandalyeleri dizerek tren oyunu oynayın; çuf çuf ve vınnn seslerini birlikte çıkarın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "trenler",
+  "çufçuftren",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "trenler",
+  "tren çizgi film",
+  "çuf çuf tren",
+  "buharlı tren",
+  "hızlı tren",
+  "metro",
+  "taşıtlar ve sesleri",
+  "çocuklar için trenler",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Tren Gezisi",
+   "emoji": "🚉",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün trenleri tanıyacağız.",
+       "say": "[warm] Merhaba minik dostum! Bugün trenleri tanıyacağız.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Biletlerimiz hazır!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Biletlerimiz hazır!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Çuf çuf! Trene biniyoruz!",
+       "say": "[excited] Çuf çuf! Trene biniyoruz!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Sen hiç trene bindin mi?",
+       "say": "[to the viewer] Sen hiç trene bindin mi?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buharlı Tren",
+   "emoji": "🚂",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚂",
+      "label": "Buharlı Tren",
+      "float": [
+       "💨"
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bu bir buharlı tren. Buharlı tren çuf çuf der.",
+       "say": "Bu bir buharlı tren. Buharlı tren çuf çuf der.",
+       "model": "eleven_v4",
+       "fx": "Çuf çuf!"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "ada",
+       "text": "Çuf çuf!",
+       "say": "Çuf çuf!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: çuf çuf!",
+       "say": "[to the viewer] Sen de söyle: çuf çuf!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c1s0l3",
+       "who": "baba",
+       "text": "Bacasından duman çıkıyor. Puf puf!",
+       "say": "[playful] Bacasından duman çıkıyor. Puf puf!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Buharlı tren yavaş yavaş gider.",
+       "say": "Buharlı tren yavaş yavaş gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vagonları Sayalım",
+   "emoji": "🚃",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🚃",
+      "n": 5
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Trenin vagonlarını sayalım!",
+       "say": "[to the viewer] Trenin vagonlarını sayalım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s0l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s0l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s0l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c2s0l5",
+       "who": "uras",
+       "text": "Beş!",
+       "say": "[excited] Beş!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c2s0l6",
+       "who": "anne",
+       "text": "Beş vagon! Aferin.",
+       "say": "[proud] Beş vagon! Aferin.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hızlı Tren",
+   "emoji": "🚄",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚄",
+      "label": "Hızlı Tren"
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bu bir hızlı tren. Hızlı tren vınnn diye gider.",
+       "say": "Bu bir hızlı tren. Hızlı tren vınnn diye gider.",
+       "model": "eleven_v4",
+       "fx": "Vınnn!"
+      },
+      {
+       "id": "c3s0l1",
+       "who": "uras",
+       "text": "Vınnn! Çok hızlı!",
+       "say": "[excited] Vınnn! Çok hızlı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: vınnn!",
+       "say": "[to the viewer] Sen de söyle: vınnn!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c3s0l3",
+       "who": "ada",
+       "text": "Hızlı tren beyaz ve uzun!",
+       "say": "Hızlı tren beyaz ve uzun!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Hızlı tren şehirden şehre çabucak gider.",
+       "say": "Hızlı tren şehirden şehre çabucak gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi En Hızlı?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚂",
+        "label": "Buharlı Tren"
+       },
+       {
+        "emoji": "🚄",
+        "label": "Hızlı Tren"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Hangisi en hızlı? Buharlı tren mi, hızlı tren mi, bisiklet mi?",
+       "say": "[playful] Hangisi en hızlı? Buharlı tren mi, hızlı tren mi, bisiklet mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "uras",
+       "text": "Hızlı tren!",
+       "say": "[excited] Hızlı tren!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Bravo! Hızlı tren en hızlısı.",
+       "say": "[proud] Bravo! Hızlı tren en hızlısı.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Metro",
+   "emoji": "🚇",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚇",
+      "label": "Metro"
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Bu bir metro. Metro yerin altında gider.",
+       "say": "Bu bir metro. Metro yerin altında gider.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "ada",
+       "text": "Yerin altında mı?",
+       "say": "[gasps] Yerin altında mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Evet, tünelin içinde. Metro düt düt der.",
+       "say": "Evet, tünelin içinde. Metro düt düt der.",
+       "model": "eleven_v4",
+       "fx": "Düt düt!"
+      },
+      {
+       "id": "c5s0l3",
+       "who": "uras",
+       "text": "Düt düt!",
+       "say": "Düt düt!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Sen de söyle: düt düt!",
+       "say": "[to the viewer] Sen de söyle: düt düt!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚇",
+        "label": "Metro"
+       },
+       {
+        "emoji": "🚂",
+        "label": "Buharlı Tren"
+       },
+       {
+        "emoji": "🚄",
+        "label": "Hızlı Tren"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c5s1l0",
+       "who": "anne",
+       "text": "Hangisi yerin altında gider?",
+       "say": "[curious] Hangisi yerin altında gider?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s1l2",
+       "who": "ada",
+       "text": "Metro!",
+       "say": "Metro!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s1l3",
+       "who": "anne",
+       "text": "Doğru! Metro tünelde gider.",
+       "say": "[proud] Doğru! Metro tünelde gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "İstasyonda Bekliyoruz",
+   "emoji": "🚉",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🎫",
+        "label": "Bilet"
+       },
+       {
+        "emoji": "🚉",
+        "label": "İstasyon"
+       },
+       {
+        "emoji": "🛤️",
+        "label": "Raylar"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Trene binmek için bilet alırız.",
+       "say": "Trene binmek için bilet alırız.",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l1",
+       "who": "baba",
+       "text": "Biletler cebimde! Ama hangi cebimde?",
+       "say": "[playful] Biletler cebimde! Ama hangi cebimde?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "İstasyonda sarı çizginin gerisinde bekleriz.",
+       "say": "[warm] İstasyonda sarı çizginin gerisinde bekleriz.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.0
+      },
+      {
+       "id": "c6s0l3",
+       "who": "ada",
+       "text": "Raylara hiç yaklaşmayız!",
+       "say": "Raylara hiç yaklaşmayız!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c6s0l4",
+       "who": "uras",
+       "text": "Tren geldi! Bindik!",
+       "say": "[excited] Tren geldi! Bindik!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Evde Tren Oyunu",
+   "emoji": "🛋️",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚂",
+      "label": "Tren Oyunu",
+      "float": [
+       "🚃"
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "baba",
+       "text": "Hadi evde tren olalım! Ben lokomotifim!",
+       "say": "[cheerful] Hadi evde tren olalım! Ben lokomotifim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l1",
+       "who": "ada",
+       "text": "Ben vagonum!",
+       "say": "[giggles] Ben vagonum!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l2",
+       "who": "uras",
+       "text": "Ben de son vagon!",
+       "say": "Ben de son vagon!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Sen de arkamıza geç! Çuf çuf!",
+       "say": "[to the viewer] Sen de arkamıza geç! Çuf çuf!",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c7s0l4",
+       "who": "baba",
+       "text": "Tren mutfağa gidiyor!",
+       "say": "[laughs] Tren mutfağa gidiyor!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c7s0l5",
+       "who": "uras",
+       "text": "Çuf çuf, düt düt!",
+       "say": "[excited] Çuf çuf, düt düt!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Taşıtlar Karda",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "ada",
+       "text": "Hadi şarkı söyleyelim!",
+       "say": "[excited] Hadi şarkı söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Sen de söyle, ellerini çırp! Bir, iki, üç!",
+       "say": "[to the viewer] Sen de söyle, ellerini çırp! Bir, iki, üç!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🚂",
+       "🚌",
+       "🚒",
+       "🚑"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte: Taşıtlar Karda",
+   "emoji": "🎶",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🚂",
+       "🚄",
+       "🚇",
+       "🚃"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚂",
+        "label": "Çuf Çuf"
+       },
+       {
+        "emoji": "🚄",
+        "label": "Vınnn"
+       },
+       {
+        "emoji": "🚇",
+        "label": "Düt Düt"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Bugün üç tren tanıdık.",
+       "say": "[warm] Bugün üç tren tanıdık.",
+       "model": "eleven_v4",
+       "pause": 0.5
+      },
+      {
+       "id": "c10s0l1",
+       "who": "uras",
+       "text": "Buharlı tren çuf çuf!",
+       "say": "Buharlı tren çuf çuf!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c10s0l2",
+       "who": "ada",
+       "text": "Hızlı tren vınnn!",
+       "say": "Hızlı tren vınnn!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c10s0l3",
+       "who": "baba",
+       "text": "Metro düt düt!",
+       "say": "Metro düt düt!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c10s0l4",
+       "who": "anne",
+       "text": "Sen hangisine binmek isterdin?",
+       "say": "[softly] Sen hangisine binmek isterdin?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c10s0l5",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 4,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|EN HIZLI?",
+  "title": "Hangisi En Hızlı? 🚄🚂 Buharlı Tren mi, Hızlı Tren mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🚄❓",
+   "hook": "Hangisi en hızlı? Buharlı tren mi, hızlı tren mi, bisiklet mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi en hızlı? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🚂 Trenleri tanıyoruz",
+    "❓ Minik bilmece: Hangisi en hızlı?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "trenler",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece",
+   "hızlıtren"
+  ]
+ }
+}

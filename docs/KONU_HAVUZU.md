@@ -10,7 +10,7 @@ Kullanılan konunun başına tarih yaz. Yeni fikirleri ekle. Öncelik: taşıtla
 - [ ] İtfaiye Aracı ve İtfaiyecinin Eşyaları
 - [ ] Ambulans, Polis Arabası, İtfaiye: Kim Ne Zaman Gelir?
 - [ ] Traktör ve Çiftlik Makineleri
-- [ ] Trenler: Buharlı Tren, Hızlı Tren, Metro
+- [x] 2026-12-04 Trenler: Buharlı Tren, Hızlı Tren, Metro
 - [ ] Havaalanında Bir Gün: Uçak, Helikopter, Yakıt Aracı
 - [ ] Limanda Gemiler: Vapur, Römorkör, Yük Gemisi
 - [ ] Çekici Araba Yardıma Koşuyor
