@@ -1,13 +1,13 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = pazartesi + salı + çarşamba** bölümlerinin birleşimi, **pazar = perşembe + cuma** bölümlerinin birleşimi (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = pazartesi + salı + çarşamba** bölümlerinin birleşimi, **pazar = hafta içi 5 günün (pazartesi-cuma) bütün bölümlerinin birleşimi** (kullanıcı, 2026-12-05) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "pazar: perşembe + cuma" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
 
 - **Pazartesi-Cuma:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
 - **Cumartesi:** YALNIZCA **pazartesi + salı + çarşamba** bölümlerinin derlemesi.
-- **Pazar:** YALNIZCA **perşembe + cuma** bölümlerinin derlemesi.
+- **Pazar:** YALNIZCA hafta içi **5 günün (pazartesi-cuma) bütün bölümlerinin** tek videoda birleşimi.
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
@@ -201,7 +201,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **pazartesi + salı + çarşamba**, pazarsa **perşembe + cuma**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **pazartesi + salı + çarşamba**, pazarsa **pazartesiden cumaya 5 bölümün tamamını**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).

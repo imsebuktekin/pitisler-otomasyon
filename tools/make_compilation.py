@@ -50,7 +50,7 @@ def main():
                 src.append((d, e))
     weekend = "--hedef" not in sys.argv and day.weekday() in (5, 6)
     if weekend:
-        offs = (5, 4, 3) if day.weekday() == 5 else (3, 2)  # Cmt: Pzt-Sal-Çar | Paz: Per-Cum
+        offs = (5, 4, 3) if day.weekday() == 5 else (6, 5, 4, 3, 2)  # Cmt: Pzt-Sal-Çar | Paz: haftanın 5 günü (Pzt-Cum, kullanıcı 2026-12-05)
         want = [(day - dt.timedelta(days=o)).isoformat() for o in offs]
         src = []
         for d in want:
@@ -122,7 +122,7 @@ def main():
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
     dk = round(total / 60)
     heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
-    days_tr = "Pazartesi, salı ve çarşamba" if day.weekday() == 5 else "Perşembe ve cuma"
+    days_tr = "Pazartesi, salı ve çarşamba" if day.weekday() == 5 else "Pazartesiden cumaya"
     if weekend:
         import re
         def short_name(t):
@@ -138,30 +138,35 @@ def main():
         short = [short_name(t) for t in topics]
         # KURAL (kullanıcı, 2026-12-05): başlıkta, kapakta ve açıklamada "derleme" yazılmaz; yalnızca içerik yazılır.
         tail = " | {DK} Dakika Eğitici Çizgi Film | Pitişler"
-        joined = ""
-        for t in short:
-            cand = (joined + " • " + t) if joined else t
-            if len(cand + tail.replace("{DK}", "20")) > 100:
-                break
-            joined = cand
+        joined = " • ".join(short)
+        if len(joined + tail.replace("{DK}", "20")) > 100:
+            # Hepsi sığmıyorsa her konunun ilk kelimesi (ör. pazar: "Kar, Hayvanlar, Taşıtlar, Renkler ve Trenler"); hiçbir konu düşmesin
+            def kw(t):
+                w = re.sub(r"[^\w]", "", t.split()[0])
+                return w[:-1] if w.endswith(("leri", "ları")) else w
+            ks = list(dict.fromkeys(kw(t) for t in short))
+            joined = (", ".join(ks[:-1]) + " ve " + ks[-1]) if len(ks) > 1 else ks[0]
         def th_line(t):
             words = t.split()
             if len(t) <= 16:
                 return t
-            return words[0].rstrip(",:")[:16] + "!"   # uzun adı yarıda kesme: ilk kelime + ünlem ("HAYVANLAR!")
-        th_lines = [th_line(t.replace("ı", "I").replace("i", "İ").upper()) for t in short[:2]]
+            w = words[0].rstrip(",:!?")
+            w = w[:-1] if w.endswith(("LERİ", "LARI")) else w
+            return w[:16] + "!"   # uzun adı yarıda kesme: ilk kelime + ünlem ("HAYVANLAR!", "RENKLER!")
+        order = short[::-1] if day.weekday() == 6 else short   # pazar: en yeni konular kapakta
+        th_lines = [th_line(t.replace("ı", "I").replace("i", "İ").upper()) for t in order[:2]]
         first_src = src[0][1]
         ep = {
             "type": "compilation", "date": date, "sources": [d for d, _ in src],
             "title": joined + tail,
             "intro_title": short[0],
-            "thumbnail": {"title": "|".join(th_lines), "hero": heroes[0], "props": heroes[1:3], "mood": ["wow", "happy"],
+            "thumbnail": {"title": "|".join(th_lines), "hero": (heroes[::-1] if day.weekday() == 6 else heroes)[0], "props": (heroes[::-1] if day.weekday() == 6 else heroes)[1:3], "mood": ["wow", "happy"],
                           "bg": (first_src.get("thumbnail") or {}).get("bg") or next((sc.get("bg") for c in first_src["chapters"] for sc in c["scenes"] if sc.get("bg")), "sunburst"),
-                          "badge": "{DK} DAKİKA • " + f"{len(src)} KONU"},
+                          "badge": "{DK} DAKİKA • " + f"{len(src)} KONU", "outfit": "none"},
             "description": {
                 "greeting_emoji": "".join(dict.fromkeys(h for h in heroes if not h.startswith("@")))[:6] or "🌟",
-                "hook": ", ".join(t.rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
-                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.rstrip("!?") for t in short) + " konularını öğreniyor, şarkı söylüyor ve bilmeceleri çözüyoruz.",
+                "hook": ", ".join(t.split(":")[0].rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
+                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.split(":")[0].rstrip("!?") for t in short) + " konularını öğreniyor, şarkı söylüyor ve bilmeceleri çözüyoruz.",
                 "bullets": [f"🎬 {t}" for t in topics],
                 "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
                 "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor.",

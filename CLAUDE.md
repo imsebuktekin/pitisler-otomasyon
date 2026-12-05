@@ -1,6 +1,6 @@
 # Pitişler otomasyonu
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **anlatıcı ve öğretmen Anne'dir** (Baba İbrahim destekleyici); **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = pazartesi + salı + çarşamba** bölümlerinin birleşimi, **pazar = perşembe + cuma** bölümlerinin birleşimi (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **anlatıcı ve öğretmen Anne'dir** (Baba İbrahim destekleyici); **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = pazartesi + salı + çarşamba** bölümlerinin birleşimi, **pazar = hafta içi 5 günün (pazartesi-cuma) bütün bölümlerinin birleşimi** (kullanıcı, 2026-12-05) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "pazar: perşembe + cuma" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu depo, Pitişler YouTube kanalı (çocuklar için Türkçe eğitici çizgi film) için günlük video üretim hattıdır.
 
