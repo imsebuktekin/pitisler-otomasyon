@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-05T16:26:39+00:00",
+ "updated": "2026-12-05T16:28:04+00:00",
  "videos": {
   "rU1UhpVSZuI": {
    "date": "2026-11-30",
    "kind": "long",
-   "views": 78
+   "views": 75
   },
   "2W7S8rEVBYw": {
    "date": "2026-11-30",
@@ -14,7 +14,7 @@
   "J5VkjVIITbs": {
    "date": "2026-12-01",
    "kind": "long",
-   "views": 681
+   "views": 682
   },
   "8BuBDCW-ecw": {
    "date": "2026-12-01",
@@ -39,7 +39,7 @@
   "BhOkifvaIQE": {
    "date": "2026-12-03",
    "kind": "short",
-   "views": 0
+   "views": 2
   },
   "DPOEzFFIcT4": {
    "date": "2026-12-04",
@@ -49,12 +49,12 @@
   "SrGBpi-jL3c": {
    "date": "2026-12-04",
    "kind": "short",
-   "views": 4
+   "views": 3
   },
   "MlGuLI6QzKs": {
    "date": "2026-12-05",
    "kind": "long",
-   "views": 114
+   "views": 134
   }
  }
 }
