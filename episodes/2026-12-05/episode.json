@@ -1,0 +1,2890 @@
+{
+ "type": "compilation",
+ "date": "2026-12-05",
+ "sources": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02"
+ ],
+ "title": "Kar Yağdı! + Hayvanlar Ne Yer? + Taşıtlar ve Sesleri | {DK} Dakika Pitişler Derlemesi",
+ "intro_title": "Pazartesi, Derlemesi",
+ "thumbnail": {
+  "title": "SÜPER|DERLEME!",
+  "hero": "⛄",
+  "props": [
+   "🐶",
+   "✈️"
+  ],
+  "mood": "wow",
+  "bg": "home",
+  "badge": "{DK} DAKİKA • 3 BÖLÜM BİR ARADA"
+ },
+ "description": {
+  "greeting_emoji": "🌟📺",
+  "hook": "Kar Yağdı! + Hayvanlar Ne Yer? + Taşıtlar ve Sesleri: Pazartesi, salı ve çarşamba bölümlerimiz tek videoda, {DK} dakika kesintisiz eğlence!",
+  "intro": "Pazartesi, salı ve çarşamba günü yayınladığımız bölümleri Ada, Uras, Anne ve İbrahim (Baba) ile bir arada izliyoruz.",
+  "bullets": [
+   "🎬 Kar Yağdı! Kardan Adam ve Kar Küreme Aracı ⛄🚜",
+   "🎬 Hayvanlar Ne Yer? 🐶🦴 Kemik Kimin, Havuç Kimin?",
+   "🎬 Taşıtlar ve Sesleri 🚂🚢✈️ Hangisi Uçar, Hangisi Yüzer?"
+  ],
+  "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları bir arada tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin."
+ },
+ "hashtags": [
+  "pitişlerderleme",
+  "çocukvideoları",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çizgifilm",
+  "çocukşarkıları"
+ ],
+ "tags": [
+  "pitişler derleme",
+  "çocuk videoları {DK} dakika",
+  "eğitici çizgi film",
+  "okul öncesi eğitim",
+  "çocuk şarkıları",
+  "ada ve uras",
+  "kar yağdı!",
+  "hayvanlar ne yer?",
+  "taşıtlar ve sesleri"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Kar Yağmış",
+   "emoji": "❄️",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "ada",
+      "uras",
+      "anne"
+     ],
+     "lines": [
+      {
+       "id": "20261130_c0s0l0",
+       "who": "baba",
+       "text": "Merhaba minik dostum! Ben Baba. Bugün Pitişler evinde çok heyecanlı bir sabah var. Hadi bakalım, çocuklar uyanmış mı?",
+       "say": "[warm, cheerful] Merhaba minik dostum! Ben Baba. Bugün Pitişler evinde çok heyecanlı bir sabah var. Hadi bakalım, çocuklar uyanmış mı?"
+      },
+      {
+       "id": "20261130_c0s0l1",
+       "who": "uras",
+       "text": "Günaydııın... Babacığım, neden her yer bu kadar beyaz?",
+       "say": "[sleepy, yawning] Günaydııın... Babacığım, neden her yer bu kadar beyaz?"
+      },
+      {
+       "id": "20261130_c0s0l2",
+       "who": "ada",
+       "text": "Uras! Pencereye bak! Kar yağmış! Hem de kocaman kocaman!",
+       "say": "[gasps, excited] Uras! Pencereye bak! Kar yağmış! Hem de kocaman kocaman!"
+      },
+      {
+       "id": "20261130_c0s0l3",
+       "who": "anne",
+       "text": "Evet çocuklar, bütün gece lapa lapa kar yağdı. Bahçe bembeyaz oldu.",
+       "say": "[laughs softly] Evet çocuklar, bütün gece lapa lapa kar yağdı. Bahçe bembeyaz oldu."
+      },
+      {
+       "id": "20261130_c0s0l4",
+       "who": "uras",
+       "text": "Yaşasın! Hemen dışarı çıkalım! Ben pijamayla çıkarım, olur mu?",
+       "say": "[excited] Yaşasın! Hemen dışarı çıkalım! Ben pijamayla çıkarım, olur mu?"
+      },
+      {
+       "id": "20261130_c0s0l5",
+       "who": "anne",
+       "text": "Pijamayla mı? Üşürsün tatlım! Önce kış kıyafetlerimizi giyeceğiz.",
+       "say": "[amused] Pijamayla mı? Üşürsün tatlım! Önce kış kıyafetlerimizi giyeceğiz."
+      },
+      {
+       "id": "20261130_c0s0l6",
+       "who": "baba",
+       "text": "Sen de kış kıyafetlerini biliyor musun? Hadi, Ada ile Uras'a yardım edelim!",
+       "say": "[to the viewer, playful] Sen de kış kıyafetlerini biliyor musun? Hadi, Ada ile Uras'a yardım edelim!"
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "ada",
+      "uras",
+      "anne"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🥛",
+        "label": "Süt"
+       },
+       {
+        "emoji": "🍞",
+        "label": "Ekmek"
+       },
+       {
+        "emoji": "🧀",
+        "label": "Peynir"
+       },
+       {
+        "emoji": "🍅",
+        "label": "Domates"
+       },
+       {
+        "emoji": "🥚",
+        "label": "Yumurta"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261130_c0s1l0",
+       "who": "anne",
+       "text": "Ama önce kahvaltı! Karda oynamak için güçlü olmalıyız.",
+       "say": "[warm] Ama önce kahvaltı! Karda oynamak için güçlü olmalıyız."
+      },
+      {
+       "id": "20261130_c0s1l1",
+       "who": "uras",
+       "text": "Ama anneee, kar eriyecek!",
+       "say": "[whining playfully] Ama anneee, kar eriyecek!"
+      },
+      {
+       "id": "20261130_c0s1l2",
+       "who": "baba",
+       "text": "Merak etme Uras, kar hiçbir yere kaçmıyor. Hadi masaya bakalım, neler var?",
+       "say": "[laughs] Merak etme Uras, kar hiçbir yere kaçmıyor. Hadi masaya bakalım, neler var?"
+      },
+      {
+       "id": "20261130_c0s1l3",
+       "who": "ada",
+       "text": "Sıcacık süt! Beyaz renkli, tıpkı kar gibi.",
+       "say": "[happy] Sıcacık süt! Beyaz renkli, tıpkı kar gibi.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c0s1l4",
+       "who": "uras",
+       "text": "Mis gibi ekmek! Çıtır çıtır.",
+       "say": "[munching] Mis gibi ekmek! Çıtır çıtır.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c0s1l5",
+       "who": "ada",
+       "text": "Sarı peynir!",
+       "say": "Sarı peynir!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c0s1l6",
+       "who": "uras",
+       "text": "Kırmızı domates! Ben domatesi çok seviyorum.",
+       "say": "[giggles] Kırmızı domates! Ben domatesi çok seviyorum.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c0s1l7",
+       "who": "anne",
+       "text": "Ve haşlanmış yumurta! Hepsi bizi güçlü yapar.",
+       "say": "[proud] Ve haşlanmış yumurta! Hepsi bizi güçlü yapar.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c0s1l8",
+       "who": "baba",
+       "text": "Sen bu sabah kahvaltıda ne yedin? Bize söyler misin?",
+       "say": "[to the viewer] Sen bu sabah kahvaltıda ne yedin? Bize söyler misin?",
+       "pause": 2.0
+      },
+      {
+       "id": "20261130_c0s1l9",
+       "who": "ada",
+       "text": "Karnım doydu! Teşekkürler anneciğim, ellerine sağlık.",
+       "say": "[satisfied] Karnım doydu! Teşekkürler anneciğim, ellerine sağlık."
+      },
+      {
+       "id": "20261130_c0s1l10",
+       "who": "uras",
+       "text": "Benim de! Şimdi giyinme zamanı!",
+       "say": "[excited] Benim de! Şimdi giyinme zamanı!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kış Kıyafetlerini Giyelim",
+   "emoji": "🧣",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🧢",
+        "label": "Bere"
+       },
+       {
+        "emoji": "🧣",
+        "label": "Atkı"
+       },
+       {
+        "emoji": "🧤",
+        "label": "Eldiven"
+       },
+       {
+        "emoji": "🧥",
+        "label": "Mont"
+       },
+       {
+        "emoji": "🥾",
+        "label": "Bot"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261130_c1s0l0",
+       "who": "anne",
+       "text": "Kış kıyafetlerimizi tek tek giyelim. Hazır mısınız?",
+       "say": "[warm] Kış kıyafetlerimizi tek tek giyelim. Hazır mısınız?"
+      },
+      {
+       "id": "20261130_c1s0l1",
+       "who": "ada",
+       "text": "Önce bere! Benim berem mor renkli. Başımı sıcacık tutuyor.",
+       "say": "[happy] Önce bere! Benim berem mor renkli. Başımı sıcacık tutuyor.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c1s0l2",
+       "who": "uras",
+       "text": "Benim atkım kırmızı! Bak, boynuma sardım. Boynum hiç üşümeyecek.",
+       "say": "[giggles] Benim atkım kırmızı! Bak, boynuma sardım. Boynum hiç üşümeyecek.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c1s0l3",
+       "who": "anne",
+       "text": "Şimdi de eldivenler. Ellerimiz donmasın diye. Uras, eldiveni ayağına mı giyiyorsun?",
+       "say": "[gentle] Şimdi de eldivenler. Ellerimiz donmasın diye. Uras, eldiveni ayağına mı giyiyorsun?",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c1s0l4",
+       "who": "uras",
+       "text": "Şaka yaptım anneciğim! Eldiven ellere giyilir. Benimkiler yeşil!",
+       "say": "[laughs] Şaka yaptım anneciğim! Eldiven ellere giyilir. Benimkiler yeşil!"
+      },
+      {
+       "id": "20261130_c1s0l5",
+       "who": "ada",
+       "text": "Sonra mont! Kalın ve sıcacık. Benim montum pembe, tıpkı elbisem gibi.",
+       "say": "[proud] Sonra mont! Kalın ve sıcacık. Benim montum pembe, tıpkı elbisem gibi.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c1s0l6",
+       "who": "anne",
+       "text": "Ve en son botlar! Karda kaymamak için, ayaklarımız ıslanmasın diye.",
+       "say": "[cheerful] Ve en son botlar! Karda kaymamak için, ayaklarımız ıslanmasın diye.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c1s0l7",
+       "who": "baba",
+       "text": "Hadi sen de say bakalım: bere, atkı, eldiven, mont ve bot! Sence en çok hangisi ısıtır?",
+       "say": "[to the viewer] Hadi sen de say bakalım: bere, atkı, eldiven, mont ve bot! Sence en çok hangisi ısıtır?",
+       "pause": 2.0
+      },
+      {
+       "id": "20261130_c1s0l8",
+       "who": "ada",
+       "text": "Bence mont! Çünkü en büyüğü o.",
+       "say": "[thoughtful] Bence mont! Çünkü en büyüğü o."
+      },
+      {
+       "id": "20261130_c1s0l9",
+       "who": "uras",
+       "text": "Hepsi birlikte giyince en sıcağı oluyor! Hadi artık dışarı!",
+       "say": "[excited] Hepsi birlikte giyince en sıcağı oluyor! Hadi artık dışarı!"
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "text",
+      "text": "Bere • Atkı • Eldiven • Mont • Bot"
+     },
+     "lines": [
+      {
+       "id": "20261130_c1s1l0",
+       "who": "ada",
+       "text": "Bere, atkı, eldiven, mont ve bot! Hepsini giydik!",
+       "say": "[happy] Bere, atkı, eldiven, mont ve bot! Hepsini giydik!"
+      },
+      {
+       "id": "20261130_c1s1l1",
+       "who": "uras",
+       "text": "Kar macerası başlasın!",
+       "say": "[shouting happily] Kar macerası başlasın!",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kartoplarını Sayalım",
+   "emoji": "⚪",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "⚪",
+      "n": 10
+     },
+     "lines": [
+      {
+       "id": "20261130_c2s0l0",
+       "who": "baba",
+       "text": "Bahçeye çıktık! Ada ile Uras kartopu yapıyor. Hadi birlikte sayalım, sen de yüksek sesle söyle!",
+       "say": "[cheerful] Bahçeye çıktık! Ada ile Uras kartopu yapıyor. Hadi birlikte sayalım, sen de yüksek sesle söyle!"
+      },
+      {
+       "id": "20261130_c2s0l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "[excited] Bir!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "[happy] İki!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l5",
+       "who": "uras",
+       "text": "Beş! Yarısına geldik!",
+       "say": "[giggles] Beş! Yarısına geldik!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l6",
+       "who": "ada",
+       "text": "Altı!",
+       "say": "Altı!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l7",
+       "who": "uras",
+       "text": "Yedi!",
+       "say": "Yedi!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l8",
+       "who": "ada",
+       "text": "Sekiz!",
+       "say": "[a little out of breath] Sekiz!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l9",
+       "who": "uras",
+       "text": "Dokuz!",
+       "say": "Dokuz!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c2s0l10",
+       "who": "ada",
+       "text": "Ve... on!",
+       "say": "[excited] Ve... on!",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "20261130_c2s0l11",
+       "who": "baba",
+       "text": "Harika! Tam on tane kartopu oldu. Sen de saydın mı? Aferin sana!",
+       "say": "[proud] Harika! Tam on tane kartopu oldu. Sen de saydın mı? Aferin sana!",
+       "pause": 1.0
+      },
+      {
+       "id": "20261130_c2s0l12",
+       "who": "uras",
+       "text": "Bu kartopları ne yapacağız? Babama mı atalım?",
+       "say": "[mischievous] Bu kartopları ne yapacağız? Babama mı atalım?"
+      },
+      {
+       "id": "20261130_c2s0l13",
+       "who": "baba",
+       "text": "Hey! Bana değil! Bence onlardan kocaman bir kardan adam yapalım.",
+       "say": "[laughs] Hey! Bana değil! Bence onlardan kocaman bir kardan adam yapalım."
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "countdown": false,
+      "options": [
+       {
+        "emoji": "⚪",
+        "label": "Küçük"
+       },
+       {
+        "emoji": "🌕",
+        "label": "Büyük"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "20261130_c2s1l0",
+       "who": "ada",
+       "text": "Baba bak, benim kartopum küçücük. Uras'ınki ise kocaman!",
+       "say": "[curious] Baba bak, benim kartopum küçücük. Uras'ınki ise kocaman!"
+      },
+      {
+       "id": "20261130_c2s1l1",
+       "who": "uras",
+       "text": "Benimki büyük! Yuvarladıkça büyüdü, büyüdü, büyüdü!",
+       "say": "[proud] Benimki büyük! Yuvarladıkça büyüdü, büyüdü, büyüdü!"
+      },
+      {
+       "id": "20261130_c2s1l2",
+       "who": "baba",
+       "text": "Sence hangisi büyük? Göster bakalım parmağınla!",
+       "say": "[to the viewer] Sence hangisi büyük? Göster bakalım parmağınla!",
+       "pause": 2.0
+      },
+      {
+       "id": "20261130_c2s1l3",
+       "who": "baba",
+       "text": "Evet! Uras'ın kartopu büyük, Ada'nınki küçük. Büyük ve küçük, zıt anlamlı kelimeler.",
+       "say": "[cheerful] Evet! Uras'ın kartopu büyük, Ada'nınki küçük. Büyük ve küçük, zıt anlamlı kelimeler.",
+       "answer": true
+      },
+      {
+       "id": "20261130_c2s1l4",
+       "who": "ada",
+       "text": "O zaman ben de büyük yapacağım! Yuvarla, yuvarla, yuvarla!",
+       "say": "[giggles] O zaman ben de büyük yapacağım! Yuvarla, yuvarla, yuvarla!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kardan Adam Yapıyoruz",
+   "emoji": "⛄",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "snowman",
+      "state": {
+       "buttons": 0
+      }
+     },
+     "lines": [
+      {
+       "id": "20261130_c3s0l0",
+       "who": "anne",
+       "text": "Kardan adam üç kocaman kar topundan oluşur. En büyüğü altta, ortancası ortada, en küçüğü de en üstte.",
+       "say": "[warm] Kardan adam üç kocaman kar topundan oluşur. En büyüğü altta, ortancası ortada, en küçüğü de en üstte."
+      },
+      {
+       "id": "20261130_c3s0l1",
+       "who": "ada",
+       "text": "Anne, bunlar daire şeklinde değil mi? Yuvarlak yuvarlak!",
+       "say": "[curious] Anne, bunlar daire şeklinde değil mi? Yuvarlak yuvarlak!"
+      },
+      {
+       "id": "20261130_c3s0l2",
+       "who": "anne",
+       "text": "Evet Ada, aferin! Daire. Tıpkı top gibi, güneş gibi.",
+       "say": "[pleased] Evet Ada, aferin! Daire. Tıpkı top gibi, güneş gibi."
+      },
+      {
+       "id": "20261130_c3s0l3",
+       "who": "uras",
+       "text": "Ben düğme takmak istiyorum! Taşlardan düğme yapalım!",
+       "say": "[excited] Ben düğme takmak istiyorum! Taşlardan düğme yapalım!"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "snowman",
+      "state": {
+       "buttons": 3
+      }
+     },
+     "lines": [
+      {
+       "id": "20261130_c3s1l0",
+       "who": "uras",
+       "text": "Bir düğme... iki düğme... üç düğme! Oldu!",
+       "say": "[counting slowly] Bir düğme... iki düğme... üç düğme! Oldu!"
+      },
+      {
+       "id": "20261130_c3s1l1",
+       "who": "ada",
+       "text": "Kardan adamımızın gözleri de var, şapkası da var. Ama bir şey eksik...",
+       "say": "[giggles] Kardan adamımızın gözleri de var, şapkası da var. Ama bir şey eksik..."
+      },
+      {
+       "id": "20261130_c3s1l2",
+       "who": "anne",
+       "text": "Hmm, sence ne eksik olabilir? Yüzüne iyice bak!",
+       "say": "[playful] Hmm, sence ne eksik olabilir? Yüzüne iyice bak!",
+       "pause": 1.5
+      },
+      {
+       "id": "20261130_c3s1l3",
+       "who": "uras",
+       "text": "Burnu yok! Kardan adamın burnu yok!",
+       "say": "[gasps] Burnu yok! Kardan adamın burnu yok!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kardan Adamın Burnu Nerede?",
+   "emoji": "🥕",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras",
+      "anne"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🍌",
+        "label": "Muz"
+       },
+       {
+        "emoji": "🍎",
+        "label": "Elma"
+       },
+       {
+        "emoji": "🥕",
+        "label": "Havuç"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "20261130_c4s0l0",
+       "who": "baba",
+       "text": "Kardan adamın burnu kayboldu! Hadi birlikte bulalım!",
+       "say": "[excited] Kardan adamın burnu kayboldu! Hadi birlikte bulalım!"
+      },
+      {
+       "id": "20261130_c4s0l1",
+       "who": "anne",
+       "text": "Mutfaktan üç şey getirdim. Burnu hangisi olsun çocuklar?",
+       "say": "[warm] Mutfaktan üç şey getirdim. Burnu hangisi olsun çocuklar?"
+      },
+      {
+       "id": "20261130_c4s0l2",
+       "who": "baba",
+       "text": "Muz mu? Elma mı? Yoksa havuç mu? Üç... iki... bir...",
+       "say": "[playful] Muz mu? Elma mı? Yoksa havuç mu? Üç... iki... bir..."
+      },
+      {
+       "id": "20261130_c4s0l3",
+       "who": "uras",
+       "text": "Havuç!",
+       "say": "[shouting happily] Havuç!",
+       "answer": true
+      },
+      {
+       "id": "20261130_c4s0l4",
+       "who": "ada",
+       "text": "Kardan adamımız hazır! Turuncu burnu ne kadar da yakıştı!",
+       "say": "[giggles] Kardan adamımız hazır! Turuncu burnu ne kadar da yakıştı!"
+      },
+      {
+       "id": "20261130_c4s0l5",
+       "who": "baba",
+       "text": "Sen de havuç dedin mi? Bravo! Turuncu, uzun ve sivri bir havuç.",
+       "say": "[cheerful] Sen de havuç dedin mi? Bravo! Turuncu, uzun ve sivri bir havuç."
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "snowman",
+      "state": {
+       "buttons": 3,
+       "nose": true,
+       "scarf": true,
+       "happy": true
+      }
+     },
+     "lines": [
+      {
+       "id": "20261130_c4s1l0",
+       "who": "ada",
+       "text": "Ona da bir atkı takalım ki üşümesin.",
+       "say": "[sweetly] Ona da bir atkı takalım ki üşümesin."
+      },
+      {
+       "id": "20261130_c4s1l1",
+       "who": "anne",
+       "text": "Ne kadar düşüncelisin Ada. Kardan adam da çok mutlu oldu bak, gülümsüyor!",
+       "say": "[laughs softly] Ne kadar düşüncelisin Ada. Kardan adam da çok mutlu oldu bak, gülümsüyor!"
+      },
+      {
+       "id": "20261130_c4s1l2",
+       "who": "uras",
+       "text": "Bu dünyanın en güzel kardan adamı! Adını da Pamuk koyalım!",
+       "say": "[proud] Bu dünyanın en güzel kardan adamı! Adını da Pamuk koyalım!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kar Küreme Aracı Yardıma Koşuyor",
+   "emoji": "🚜",
+   "scenes": [
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚌",
+      "label": "Okul Otobüsü"
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s0l0",
+       "who": "baba",
+       "text": "Tam o sırada sokaktan bir ses geldi. Bakın, okul otobüsü karda kalmış!",
+       "say": "[storytelling] Tam o sırada sokaktan bir ses geldi. Bakın, okul otobüsü karda kalmış!"
+      },
+      {
+       "id": "20261130_c5s0l1",
+       "who": "ada",
+       "text": "Eyvah! Tekerlekleri kara saplanmış. Otobüs ilerleyemiyor.",
+       "say": "[worried] Eyvah! Tekerlekleri kara saplanmış. Otobüs ilerleyemiyor."
+      },
+      {
+       "id": "20261130_c5s0l2",
+       "who": "uras",
+       "text": "Kim yardım edebilir ki? Bu kar çok kalın!",
+       "say": "[thinking] Kim yardım edebilir ki? Bu kar çok kalın!"
+      },
+      {
+       "id": "20261130_c5s0l3",
+       "who": "baba",
+       "text": "Merak etmeyin çocuklar, karlı günlerin kahramanı geliyor!",
+       "say": "[reassuring] Merak etmeyin çocuklar, karlı günlerin kahramanı geliyor!"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚜",
+      "label": "Kar Küreme Aracı"
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s1l0",
+       "who": "baba",
+       "text": "İşte kar küreme aracı! Önündeki kocaman küreğiyle yoldaki karları kenara itiyor.",
+       "say": "[excited] İşte kar küreme aracı! Önündeki kocaman küreğiyle yoldaki karları kenara itiyor.",
+       "fx": "Vrrrm!"
+      },
+      {
+       "id": "20261130_c5s1l1",
+       "who": "uras",
+       "text": "Vay canına! Vrrrm vrrrm! Karları itiyor, yol açılıyor!",
+       "say": "[amazed] Vay canına! Vrrrm vrrrm! Karları itiyor, yol açılıyor!",
+       "fx": "Vrrrm!"
+      },
+      {
+       "id": "20261130_c5s1l2",
+       "who": "ada",
+       "text": "Otobüs kurtuldu! Yaşasın, çocuklar okula gidebilecek!",
+       "say": "[relieved] Otobüs kurtuldu! Yaşasın, çocuklar okula gidebilecek!",
+       "cheer": true
+      },
+      {
+       "id": "20261130_c5s1l3",
+       "who": "baba",
+       "text": "Sen de kar küreme aracı gibi ses çıkarabilir misin? Hadi, vrrrm!",
+       "say": "[to the viewer] Sen de kar küreme aracı gibi ses çıkarabilir misin? Hadi, vrrrm!",
+       "pause": 1.5
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚒",
+      "label": "İtfaiye"
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s2l0",
+       "who": "baba",
+       "text": "Uzaktan bir ses geliyor... Dii-daa dii-daa! Bu hangi taşıt acaba?",
+       "say": "[storytelling] Uzaktan bir ses geliyor... Dii-daa dii-daa! Bu hangi taşıt acaba?",
+       "fx": "Dii-daa!"
+      },
+      {
+       "id": "20261130_c5s2l1",
+       "who": "uras",
+       "text": "İtfaiye! Kocaman ve kırmızı! Uzun bir merdiveni var.",
+       "say": "[excited] İtfaiye! Kocaman ve kırmızı! Uzun bir merdiveni var."
+      },
+      {
+       "id": "20261130_c5s2l2",
+       "who": "ada",
+       "text": "İtfaiyeciler karda ne yapıyor baba?",
+       "say": "[curious] İtfaiyeciler karda ne yapıyor baba?"
+      },
+      {
+       "id": "20261130_c5s2l3",
+       "who": "baba",
+       "text": "Soğukta borular donmasın diye kontrol ediyorlar. Bir de ağaçta mahsur kalan kediyi kurtarmaya gidiyorlar!",
+       "say": "[warm] Soğukta borular donmasın diye kontrol ediyorlar. Bir de ağaçta mahsur kalan kediyi kurtarmaya gidiyorlar!"
+      },
+      {
+       "id": "20261130_c5s2l4",
+       "who": "ada",
+       "text": "Oh, kedicik kurtulacak. Teşekkürler itfaiyeciler!",
+       "say": "[relieved] Oh, kedicik kurtulacak. Teşekkürler itfaiyeciler!"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚑",
+      "label": "Ambulans"
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s3l0",
+       "who": "ada",
+       "text": "Bak, bir de beyaz bir araç var. Üstünde kırmızı çizgiler. Viyuu viyuu!",
+       "say": "[gentle] Bak, bir de beyaz bir araç var. Üstünde kırmızı çizgiler. Viyuu viyuu!",
+       "fx": "Viyuu!"
+      },
+      {
+       "id": "20261130_c5s3l1",
+       "who": "baba",
+       "text": "Bu ambulans. Hasta ya da yaralanan insanları hastaneye götürür.",
+       "say": "Bu ambulans. Hasta ya da yaralanan insanları hastaneye götürür."
+      },
+      {
+       "id": "20261130_c5s3l2",
+       "who": "uras",
+       "text": "Karda kayıp düşen biri olursa ambulans gelir, değil mi?",
+       "say": "[thoughtful] Karda kayıp düşen biri olursa ambulans gelir, değil mi?"
+      },
+      {
+       "id": "20261130_c5s3l3",
+       "who": "baba",
+       "text": "Evet oğlum. Bu yüzden karda koşmadan, dikkatli yürümeliyiz.",
+       "say": "[warm] Evet oğlum. Bu yüzden karda koşmadan, dikkatli yürümeliyiz."
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚓",
+      "label": "Polis Arabası"
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s4l0",
+       "who": "uras",
+       "text": "Vuu vuu! Polis arabası geldi!",
+       "say": "[excited] Vuu vuu! Polis arabası geldi!",
+       "fx": "Vuu vuu!"
+      },
+      {
+       "id": "20261130_c5s4l1",
+       "who": "baba",
+       "text": "Polisler kaygan yollarda arabaların yavaş gitmesini sağlıyor. Herkes güvende olsun diye.",
+       "say": "[cheerful] Polisler kaygan yollarda arabaların yavaş gitmesini sağlıyor. Herkes güvende olsun diye."
+      },
+      {
+       "id": "20261130_c5s4l2",
+       "who": "ada",
+       "text": "Polis amca bize el salladı! Merhaba polis amca!",
+       "say": "[sweetly] Polis amca bize el salladı! Merhaba polis amca!"
+      },
+      {
+       "id": "20261130_c5s4l3",
+       "who": "uras",
+       "text": "Ben de büyüyünce polis olacağım! Ya da kar küreme aracı şoförü. İkisi birden!",
+       "say": "[proud] Ben de büyüyünce polis olacağım! Ya da kar küreme aracı şoförü. İkisi birden!"
+      },
+      {
+       "id": "20261130_c5s4l4",
+       "who": "baba",
+       "text": "İkisi birden mi? Çok çalışkan olman gerekecek o zaman!",
+       "say": "[laughs] İkisi birden mi? Çok çalışkan olman gerekecek o zaman!"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚜",
+        "label": "Kar Küreme"
+       },
+       {
+        "emoji": "🚌",
+        "label": "Otobüs"
+       },
+       {
+        "emoji": "🚒",
+        "label": "İtfaiye"
+       },
+       {
+        "emoji": "🚑",
+        "label": "Ambulans"
+       },
+       {
+        "emoji": "🚓",
+        "label": "Polis"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261130_c5s5l0",
+       "who": "baba",
+       "text": "Karlı günlerde başka hangi taşıtlar bize yardım eder? Hadi tanıyalım!",
+       "say": "[cheerful] Karlı günlerde başka hangi taşıtlar bize yardım eder? Hadi tanıyalım!"
+      },
+      {
+       "id": "20261130_c5s5l1",
+       "who": "uras",
+       "text": "Kar küreme aracı! Yolları açar.",
+       "say": "[proud] Kar küreme aracı! Yolları açar.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c5s5l2",
+       "who": "ada",
+       "text": "Okul otobüsü! Çocukları okula götürür. Düt düt!",
+       "say": "[happy] Okul otobüsü! Çocukları okula götürür. Düt düt!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c5s5l3",
+       "who": "uras",
+       "text": "İtfaiye! Kırmızı renkli. Yangını söndürür. Dii-daa dii-daa!",
+       "say": "[excited] İtfaiye! Kırmızı renkli. Yangını söndürür. Dii-daa dii-daa!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c5s5l4",
+       "who": "ada",
+       "text": "Ambulans! Hasta olanlara yardım eder. Viyuu viyuu!",
+       "say": "[gentle] Ambulans! Hasta olanlara yardım eder. Viyuu viyuu!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c5s5l5",
+       "who": "uras",
+       "text": "Ve polis arabası! Bizi korur. Vuu vuu!",
+       "say": "[serious, cute] Ve polis arabası! Bizi korur. Vuu vuu!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c5s5l6",
+       "who": "baba",
+       "text": "Beş taşıt saydık! Senin en sevdiğin hangisi? Bana söyler misin?",
+       "say": "[to the viewer] Beş taşıt saydık! Senin en sevdiğin hangisi? Bana söyler misin?",
+       "pause": 2.0
+      },
+      {
+       "id": "20261130_c5s5l7",
+       "who": "ada",
+       "text": "Benimki ambulans, çünkü herkese yardım ediyor.",
+       "say": "[giggles] Benimki ambulans, çünkü herkese yardım ediyor."
+      },
+      {
+       "id": "20261130_c5s5l8",
+       "who": "uras",
+       "text": "Benimki kar küreme aracı! Büyüyünce onu kullanacağım!",
+       "say": "[excited] Benimki kar küreme aracı! Büyüyünce onu kullanacağım!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Taşıtlar Karda",
+   "emoji": "🎶",
+   "scenes": [
+    {
+     "bg": "road",
+     "snow": true,
+     "cast": [
+      "baba",
+      "ada",
+      "uras",
+      "anne"
+     ],
+     "audio": "2026-11-30_song2.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "🚜",
+       "🚌",
+       "🚒",
+       "🚑",
+       "🚓"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Kış Hayvanları ve Sesleri",
+   "emoji": "🐧",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🐧",
+        "label": "Penguen"
+       },
+       {
+        "emoji": "🐻‍❄️",
+        "label": "Kutup Ayısı"
+       },
+       {
+        "emoji": "🐇",
+        "label": "Tavşan"
+       },
+       {
+        "emoji": "🐿️",
+        "label": "Sincap"
+       },
+       {
+        "emoji": "🦉",
+        "label": "Baykuş"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261130_c7s0l0",
+       "who": "anne",
+       "text": "Biliyor musunuz, bazı hayvanlar karı ve soğuğu çok sever. Hadi kış hayvanlarıyla tanışalım!",
+       "say": "[warm] Biliyor musunuz, bazı hayvanlar karı ve soğuğu çok sever. Hadi kış hayvanlarıyla tanışalım!"
+      },
+      {
+       "id": "20261130_c7s0l1",
+       "who": "ada",
+       "text": "Penguen! Paytak paytak yürür, buzda kayar. Tıpış tıpış!",
+       "say": "[giggles] Penguen! Paytak paytak yürür, buzda kayar. Tıpış tıpış!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c7s0l2",
+       "who": "uras",
+       "text": "Kutup ayısı! Bembeyaz ve kocaman. Grrr!",
+       "say": "[deep funny voice] Kutup ayısı! Bembeyaz ve kocaman. Grrr!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c7s0l3",
+       "who": "anne",
+       "text": "Çok güzel taklit ettin Uras! Şimdi de tavşan. Karda zıp zıp zıplar, uzun kulakları var.",
+       "say": "[laughs] Çok güzel taklit ettin Uras! Şimdi de tavşan. Karda zıp zıp zıplar, uzun kulakları var.",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c7s0l4",
+       "who": "ada",
+       "text": "Sincap! Kışın yemek için fındıklarını saklar. Çok akıllı!",
+       "say": "[happy] Sincap! Kışın yemek için fındıklarını saklar. Çok akıllı!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c7s0l5",
+       "who": "uras",
+       "text": "Ve baykuş... Gece uyanık kalır. Huu huu!",
+       "say": "[whispering] Ve baykuş... Gece uyanık kalır. Huu huu!",
+       "reveal": true
+      },
+      {
+       "id": "20261130_c7s0l6",
+       "who": "anne",
+       "text": "Sen hangi hayvanın sesini yapabilirsin? Hadi bir dene!",
+       "say": "[to the viewer] Sen hangi hayvanın sesini yapabilirsin? Hadi bir dene!",
+       "pause": 2.0
+      },
+      {
+       "id": "20261130_c7s0l7",
+       "who": "uras",
+       "text": "Ben kutup ayısı oldum! Grrr! Ada, seni yakalayacağım!",
+       "say": "[laughs] Ben kutup ayısı oldum! Grrr! Ada, seni yakalayacağım!"
+      },
+      {
+       "id": "20261130_c7s0l8",
+       "who": "ada",
+       "text": "Ben de penguen gibi kayarak kaçarım! Yakalayamazsın!",
+       "say": "[giggles] Ben de penguen gibi kayarak kaçarım! Yakalayamazsın!"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐧",
+      "label": "Penguen"
+     },
+     "lines": [
+      {
+       "id": "20261130_c7s1l0",
+       "who": "anne",
+       "text": "Çok çok uzakta, buzlarla kaplı bir yerde penguenler yaşar.",
+       "say": "[storytelling] Çok çok uzakta, buzlarla kaplı bir yerde penguenler yaşar."
+      },
+      {
+       "id": "20261130_c7s1l1",
+       "who": "ada",
+       "text": "Penguenler uçamaz ama çok güzel yüzer! Bir de karınlarının üstünde kayarlar. Vıjjj!",
+       "say": "[giggles] Penguenler uçamaz ama çok güzel yüzer! Bir de karınlarının üstünde kayarlar. Vıjjj!"
+      },
+      {
+       "id": "20261130_c7s1l2",
+       "who": "uras",
+       "text": "Ben de penguen gibi yürüyorum, bak! Paytak paytak!",
+       "say": "[laughs] Ben de penguen gibi yürüyorum, bak! Paytak paytak!"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐻‍❄️",
+      "label": "Kutup Ayısı"
+     },
+     "lines": [
+      {
+       "id": "20261130_c7s2l0",
+       "who": "anne",
+       "text": "Kutup ayısının tüyleri bembeyazdır. Karın içinde saklanır, görmek çok zor!",
+       "say": "[warm] Kutup ayısının tüyleri bembeyazdır. Karın içinde saklanır, görmek çok zor!"
+      },
+      {
+       "id": "20261130_c7s2l1",
+       "who": "uras",
+       "text": "Bembeyaz mı? O zaman kardan adamla saklambaç oynasa kimse bulamaz!",
+       "say": "[surprised] Bembeyaz mı? O zaman kardan adamla saklambaç oynasa kimse bulamaz!"
+      },
+      {
+       "id": "20261130_c7s2l2",
+       "who": "ada",
+       "text": "Ama kutup ayısının burnu siyah. Burnundan buluruz!",
+       "say": "[giggles] Ama kutup ayısının burnu siyah. Burnundan buluruz!"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐇",
+      "label": "Tavşan"
+     },
+     "lines": [
+      {
+       "id": "20261130_c7s3l0",
+       "who": "ada",
+       "text": "Tavşanlar karda zıp zıp zıplar. Bazılarının tüyü kışın beyaza döner!",
+       "say": "[happy] Tavşanlar karda zıp zıp zıplar. Bazılarının tüyü kışın beyaza döner!"
+      },
+      {
+       "id": "20261130_c7s3l1",
+       "who": "anne",
+       "text": "Evet Ada. Böylece karda saklanabilirler. Ne akıllıca, değil mi?",
+       "say": "[gentle] Evet Ada. Böylece karda saklanabilirler. Ne akıllıca, değil mi?"
+      },
+      {
+       "id": "20261130_c7s3l2",
+       "who": "uras",
+       "text": "Hadi tavşan gibi zıplayalım! Bir, iki, üç, zıp!",
+       "say": "[excited] Hadi tavşan gibi zıplayalım! Bir, iki, üç, zıp!"
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐧",
+        "label": "Penguen"
+       },
+       {
+        "emoji": "🐮",
+        "label": "İnek"
+       },
+       {
+        "emoji": "🐿️",
+        "label": "Sincap"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "20261130_c7s4l0",
+       "who": "anne",
+       "text": "Bir bilmece! Kışın yemek için fındık saklayan hayvan hangisi? Penguen mi, inek mi, sincap mı?",
+       "say": "[playful] Bir bilmece! Kışın yemek için fındık saklayan hayvan hangisi? Penguen mi, inek mi, sincap mı?"
+      },
+      {
+       "id": "20261130_c7s4l1",
+       "who": "anne",
+       "text": "Düşün bakalım... Üç... iki... bir...",
+       "say": "[whispering] Düşün bakalım... Üç... iki... bir..."
+      },
+      {
+       "id": "20261130_c7s4l2",
+       "who": "ada",
+       "text": "Sincap!",
+       "say": "[excited] Sincap!",
+       "answer": true
+      },
+      {
+       "id": "20261130_c7s4l3",
+       "who": "anne",
+       "text": "Doğru! Sen de bildin mi? Harikasın!",
+       "say": "[proud] Doğru! Sen de bildin mi? Harikasın!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Karda Kimin Ayak İzi Var?",
+   "emoji": "🐾",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐾",
+      "label": "Ayak İzleri"
+     },
+     "lines": [
+      {
+       "id": "20261130_c8s0l0",
+       "who": "ada",
+       "text": "Şşşt! Bakın, karda minik minik izler var. Biri buradan geçmiş!",
+       "say": "[whispering, curious] Şşşt! Bakın, karda minik minik izler var. Biri buradan geçmiş!"
+      },
+      {
+       "id": "20261130_c8s0l1",
+       "who": "uras",
+       "text": "Kim geçmiş acaba? Hadi izleri takip edelim!",
+       "say": "[whispering] Kim geçmiş acaba? Hadi izleri takip edelim!"
+      },
+      {
+       "id": "20261130_c8s0l2",
+       "who": "baba",
+       "text": "Yavaş yavaş, sessizce... İzler ağacın arkasına gidiyor.",
+       "say": "[mysterious, playful] Yavaş yavaş, sessizce... İzler ağacın arkasına gidiyor."
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐱",
+        "label": "Kedi"
+       },
+       {
+        "emoji": "🐦",
+        "label": "Kuş"
+       },
+       {
+        "emoji": "🐶",
+        "label": "Köpek"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "20261130_c8s1l0",
+       "who": "baba",
+       "text": "Bu izler kimin olabilir? Kedi mi, kuş mu, köpek mi? Sen ne dersin?",
+       "say": "[to the viewer] Bu izler kimin olabilir? Kedi mi, kuş mu, köpek mi? Sen ne dersin?",
+       "pause": 1.5
+      },
+      {
+       "id": "20261130_c8s1l1",
+       "who": "uras",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir..."
+      },
+      {
+       "id": "20261130_c8s1l2",
+       "who": "ada",
+       "text": "Kedi! Miyav diyen tatlı bir kedi!",
+       "say": "[delighted] Kedi! Miyav diyen tatlı bir kedi!",
+       "answer": true
+      },
+      {
+       "id": "20261130_c8s1l3",
+       "who": "uras",
+       "text": "Kedicik karda üşümüş! Hadi onu eve, sıcağa götürelim.",
+       "say": "[laughs] Kedicik karda üşümüş! Hadi onu eve, sıcağa götürelim."
+      },
+      {
+       "id": "20261130_c8s1l4",
+       "who": "baba",
+       "text": "Çok güzel bir fikir. Hayvanlara yardım etmek çok güzel bir davranış.",
+       "say": "[warm] Çok güzel bir fikir. Hayvanlara yardım etmek çok güzel bir davranış."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Kar Yağıyor Lapa Lapa",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [
+      "baba",
+      "ada",
+      "uras",
+      "anne"
+     ],
+     "audio": "2026-11-30_song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "❄️",
+       "⛄",
+       "🧣",
+       "🐧"
+      ],
+      "lyrics": [
+       "Kar yağıyor lapa lapa",
+       "Bembeyazdır her yer bak",
+       "Bere, atkı, eldiven",
+       "Hadi çıkalım dışarı",
+       "Bir, iki, üç kartopu",
+       "Kardan adam yapalım",
+       "Havuç burnu turuncu",
+       "Hep birlikte gülelim",
+       "Kar yağıyor lapa lapa",
+       "Pitişlerle oynayalım",
+       "La la la la, lapa lapa",
+       "Kış gününü sevelim!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Günaydın Çiftlik!",
+   "emoji": "🐮",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "20261201_c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün çok güzel bir yere geldik. Burası bir çiftlik!",
+       "say": "[warm, cheerful] Merhaba minik dostum! Bugün çok güzel bir yere geldik. Burası bir çiftlik!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Ada ile Uras'ın babasıyım. Bugün arabayı ben sürdüm!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Ada ile Uras'ın babasıyım. Bugün arabayı ben sürdüm!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c0s0l2",
+       "who": "ada",
+       "text": "Anneciğim, hayvanlar nerede?",
+       "say": "[excited] Anneciğim, hayvanlar nerede?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c0s0l3",
+       "who": "anne",
+       "text": "Hayvanlar acıkmış, çocuklar. Onlara yemeklerini götüreceğiz. Ama hangi yemek kimin, bulmamız lazım!",
+       "say": "[gentle] Hayvanlar acıkmış, çocuklar. Onlara yemeklerini götüreceğiz. Ama hangi yemek kimin, bulmamız lazım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c0s0l4",
+       "who": "uras",
+       "text": "Ben bulurum! Ben her şeyi bilirim!",
+       "say": "[giggles] Ben bulurum! Ben her şeyi bilirim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c0s0l5",
+       "who": "anne",
+       "text": "Sen de bize yardım eder misin? Hadi, birlikte bulalım!",
+       "say": "[to the viewer] Sen de bize yardım eder misin? Hadi, birlikte bulalım!",
+       "model": "eleven_v4",
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kemik Kimin?",
+   "emoji": "🦴",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐶",
+        "label": "Köpek"
+       },
+       {
+        "emoji": "🐱",
+        "label": "Kedi"
+       },
+       {
+        "emoji": "🐰",
+        "label": "Tavşan"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "20261201_c1s0l0",
+       "who": "anne",
+       "text": "İlk yemeğimiz bir kemik! Sence bu kemik kimin? Köpek mi, kedi mi, tavşan mı?",
+       "say": "[playful] İlk yemeğimiz bir kemik! Sence bu kemik kimin? Köpek mi, kedi mi, tavşan mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c1s0l1",
+       "who": "anne",
+       "text": "Düşün bakalım... Üç... iki... bir...",
+       "say": "[whispering] Düşün bakalım... Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261201_c1s0l2",
+       "who": "uras",
+       "text": "Köpek!",
+       "say": "[shouting happily] Köpek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261201_c1s0l3",
+       "who": "anne",
+       "text": "Bravo! Köpekler kemiği çok sever. Hav hav diye teşekkür ediyor!",
+       "say": "[proud] Bravo! Köpekler kemiği çok sever. Hav hav diye teşekkür ediyor!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c1s0l4",
+       "who": "ada",
+       "text": "Kuyruğunu da sallıyor, bak!",
+       "say": "[giggles] Kuyruğunu da sallıyor, bak!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Havuç Kimin?",
+   "emoji": "🥕",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐰",
+      "label": "Tavşan"
+     },
+     "lines": [
+      {
+       "id": "20261201_c2s0l0",
+       "who": "anne",
+       "text": "Bakın, karın içinde uzun kulaklı biri var. Bu bir tavşan! Tavşanlar havucu çok sever.",
+       "say": "[warm] Bakın, karın içinde uzun kulaklı biri var. Bu bir tavşan! Tavşanlar havucu çok sever.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c2s0l1",
+       "who": "ada",
+       "text": "Tavşancık, sana havuç getirdik!",
+       "say": "[sweetly] Tavşancık, sana havuç getirdik!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🥕",
+      "n": 5
+     },
+     "lines": [
+      {
+       "id": "20261201_c2s1l0",
+       "who": "anne",
+       "text": "Hadi havuçları birlikte sayalım. Sen de yüksek sesle say!",
+       "say": "[to the viewer] Hadi havuçları birlikte sayalım. Sen de yüksek sesle say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c2s1l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c2s1l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c2s1l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c2s1l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c2s1l5",
+       "who": "uras",
+       "text": "Beş!",
+       "say": "[excited] Beş!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "20261201_c2s1l6",
+       "who": "anne",
+       "text": "Tam beş havuç! Aferin sana, çok güzel saydın.",
+       "say": "[proud] Tam beş havuç! Aferin sana, çok güzel saydın.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ot Kimin?",
+   "emoji": "🌾",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐮",
+        "label": "İnek"
+       },
+       {
+        "emoji": "🐶",
+        "label": "Köpek"
+       },
+       {
+        "emoji": "🐔",
+        "label": "Tavuk"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "20261201_c3s0l0",
+       "who": "anne",
+       "text": "Şimdi de kuru ot getirdik. Bu ot kimin? İnek mi, köpek mi, tavuk mu?",
+       "say": "[playful] Şimdi de kuru ot getirdik. Bu ot kimin? İnek mi, köpek mi, tavuk mu?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c3s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261201_c3s0l2",
+       "who": "ada",
+       "text": "İnek!",
+       "say": "[excited] İnek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261201_c3s0l3",
+       "who": "anne",
+       "text": "Evet! İnekler otu çok sever. Bize de süt verirler. İnek nasıl ses çıkarır?",
+       "say": "[warm] Evet! İnekler otu çok sever. Bize de süt verirler. İnek nasıl ses çıkarır?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c3s0l4",
+       "who": "baba",
+       "text": "Möööö!",
+       "say": "[deep funny voice] Möööö!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c3s0l5",
+       "who": "uras",
+       "text": "Babam inek oldu!",
+       "say": "[laughs] Babam inek oldu!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mısır Kimin?",
+   "emoji": "🌽",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🐔",
+      "label": "Tavuk",
+      "float": [
+       "🌽"
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261201_c4s0l0",
+       "who": "anne",
+       "text": "Kümesten bir ses geliyor: gıdak gıdak! Tavuklar mısır taneleri yer.",
+       "say": "[storytelling] Kümesten bir ses geliyor: gıdak gıdak! Tavuklar mısır taneleri yer.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c4s0l1",
+       "who": "uras",
+       "text": "Anne, tavuklar karda üşümez mi?",
+       "say": "[curious] Anne, tavuklar karda üşümez mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c4s0l2",
+       "who": "anne",
+       "text": "Kümesleri sıcacık, merak etme. Tüyleri de onları ısıtır.",
+       "say": "[gentle] Kümesleri sıcacık, merak etme. Tüyleri de onları ısıtır.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c4s0l3",
+       "who": "ada",
+       "text": "Al bakalım tavukçuk, mısırın burada!",
+       "say": "[happy] Al bakalım tavukçuk, mısırın burada!",
+       "model": "eleven_v4",
+       "fx": "Gıdak!"
+      }
+     ]
+    },
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐟",
+        "label": "Balık"
+       },
+       {
+        "emoji": "🥕",
+        "label": "Havuç"
+       },
+       {
+        "emoji": "🌾",
+        "label": "Ot"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "20261201_c4s1l0",
+       "who": "anne",
+       "text": "Bir kedi geldi, miyav! Kediler balığı çok sever. Hangisi kedinin yemeği?",
+       "say": "[playful] Bir kedi geldi, miyav! Kediler balığı çok sever. Hangisi kedinin yemeği?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c4s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261201_c4s1l2",
+       "who": "uras",
+       "text": "Balık!",
+       "say": "[excited] Balık!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261201_c4s1l3",
+       "who": "anne",
+       "text": "Doğru bildin! Kedicik çok mutlu oldu.",
+       "say": "[proud] Doğru bildin! Kedicik çok mutlu oldu.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hepsini Doyuralım!",
+   "emoji": "🐾",
+   "scenes": [
+    {
+     "bg": "farm",
+     "snow": true,
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🐶",
+        "label": "Kemik"
+       },
+       {
+        "emoji": "🐰",
+        "label": "Havuç"
+       },
+       {
+        "emoji": "🐮",
+        "label": "Ot"
+       },
+       {
+        "emoji": "🐔",
+        "label": "Mısır"
+       },
+       {
+        "emoji": "🐱",
+        "label": "Balık"
+       },
+       {
+        "emoji": "🐴",
+        "label": "Elma"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261201_c5s0l0",
+       "who": "anne",
+       "text": "Hadi hepsini bir daha söyleyelim. Sen de bizimle söyle!",
+       "say": "[warm] Hadi hepsini bir daha söyleyelim. Sen de bizimle söyle!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261201_c5s0l1",
+       "who": "uras",
+       "text": "Köpek kemik yer!",
+       "say": "Köpek kemik yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l2",
+       "who": "ada",
+       "text": "Tavşan havuç yer!",
+       "say": "Tavşan havuç yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l3",
+       "who": "uras",
+       "text": "İnek ot yer!",
+       "say": "İnek ot yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l4",
+       "who": "ada",
+       "text": "Tavuk mısır yer!",
+       "say": "Tavuk mısır yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l5",
+       "who": "uras",
+       "text": "Kedi balık yer!",
+       "say": "Kedi balık yer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l6",
+       "who": "baba",
+       "text": "At da elmayı çok sever! Bak, kocaman ısırdı.",
+       "say": "[cheerful] At da elmayı çok sever! Bak, kocaman ısırdı.",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261201_c5s0l7",
+       "who": "anne",
+       "text": "Sen hangi hayvanı doyurmak isterdin?",
+       "say": "[to the viewer] Sen hangi hayvanı doyurmak isterdin?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Günaydın! Taşıt Gezisi",
+   "emoji": "🚦",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "20261202_c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün taşıtları ve seslerini öğreneceğiz!",
+       "say": "[warm, cheerful] Merhaba minik dostum! Bugün taşıtları ve seslerini öğreneceğiz!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Taşıtlara bayılırım!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Taşıtlara bayılırım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c0s0l2",
+       "who": "uras",
+       "text": "Vınnn! Ben bir yarış arabasıyım!",
+       "say": "[excited] Vınnn! Ben bir yarış arabasıyım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c0s0l3",
+       "who": "ada",
+       "text": "Uras, sen araba değilsin!",
+       "say": "[giggles] Uras, sen araba değilsin!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c0s0l4",
+       "who": "anne",
+       "text": "Kimi karada gider, kimi denizde yüzer, kimi uçar.",
+       "say": "[gentle] Kimi karada gider, kimi denizde yüzer, kimi uçar.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c0s0l5",
+       "who": "anne",
+       "text": "Sen hangi taşıtı seviyorsun?",
+       "say": "[to the viewer] Sen hangi taşıtı seviyorsun?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kara Taşıtları",
+   "emoji": "🚗",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚂",
+      "label": "Tren"
+     },
+     "lines": [
+      {
+       "id": "20261202_c1s0l0",
+       "who": "anne",
+       "text": "Raylarda bir tren geliyor! Tren nasıl ses çıkarır?",
+       "say": "[storytelling] Raylarda bir tren geliyor! Tren nasıl ses çıkarır?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c1s0l1",
+       "who": "uras",
+       "text": "Çuf çuf çuf!",
+       "say": "[excited] Çuf çuf çuf!",
+       "model": "eleven_v4",
+       "fx": "Çuf çuf!"
+      },
+      {
+       "id": "20261202_c1s0l2",
+       "who": "anne",
+       "text": "Aferin! Tren karada, rayda gider.",
+       "say": "[proud] Aferin! Tren karada, rayda gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚗",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🚌",
+        "label": "Otobüs"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       },
+       {
+        "emoji": "🏍️",
+        "label": "Motosiklet"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c1s1l0",
+       "who": "anne",
+       "text": "Yolda başka taşıtlar da var. Sesleri taklit et!",
+       "say": "[warm] Yolda başka taşıtlar da var. Sesleri taklit et!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c1s1l1",
+       "who": "ada",
+       "text": "Araba: bip bip!",
+       "say": "Araba: bip bip!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s1l2",
+       "who": "uras",
+       "text": "Otobüs: düt düt!",
+       "say": "Otobüs: düt düt!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s1l3",
+       "who": "ada",
+       "text": "Bisiklet: zırr zırr!",
+       "say": "Bisiklet: zırr zırr!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s1l4",
+       "who": "baba",
+       "text": "Motosiklet vırım vırım!",
+       "say": "[playful] Motosiklet vırım vırım!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s1l5",
+       "who": "anne",
+       "text": "Hepsinin tekerleği var.",
+       "say": "[gentle] Hepsinin tekerleği var.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🚗",
+      "n": 5
+     },
+     "lines": [
+      {
+       "id": "20261202_c1s2l0",
+       "who": "anne",
+       "text": "Hadi arabaları sayalım. Sen de say!",
+       "say": "[to the viewer] Hadi arabaları sayalım. Sen de say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c1s2l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s2l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s2l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s2l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "Dört!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c1s2l5",
+       "who": "uras",
+       "text": "Beş!",
+       "say": "[excited] Beş!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "20261202_c1s2l6",
+       "who": "anne",
+       "text": "Beş araba! Çok güzel.",
+       "say": "[proud] Beş araba! Çok güzel.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Denizde Yüzer?",
+   "emoji": "🌊",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚗",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Gemi"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "20261202_c2s0l0",
+       "who": "anne",
+       "text": "Hangisi denizde yüzer? Araba mı, gemi mi, bisiklet mi?",
+       "say": "[playful] Hangisi denizde yüzer? Araba mı, gemi mi, bisiklet mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c2s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261202_c2s0l2",
+       "who": "ada",
+       "text": "Gemi!",
+       "say": "[excited] Gemi!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261202_c2s0l3",
+       "who": "anne",
+       "text": "Bravo! Gemi yüzer. Araba denize girerse ne olur?",
+       "say": "[proud] Bravo! Gemi yüzer. Araba denize girerse ne olur?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c2s0l4",
+       "who": "uras",
+       "text": "Islanır! Blub blub!",
+       "say": "[giggles] Islanır! Blub blub!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Deniz Taşıtları",
+   "emoji": "🚢",
+   "scenes": [
+    {
+     "bg": "sea",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "🚢",
+      "label": "Gemi",
+      "float": [
+       "🌊"
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c3s0l0",
+       "who": "anne",
+       "text": "Bu kocaman bir gemi. Gemi düüüt diye öter.",
+       "say": "[storytelling] Bu kocaman bir gemi. Gemi düüüt diye öter.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c3s0l1",
+       "who": "baba",
+       "text": "Düüüüt! Kaptan İbrahim geldi!",
+       "say": "[deep funny voice] Düüüüt! Kaptan İbrahim geldi!",
+       "model": "eleven_v4",
+       "fx": "Düüüt!"
+      },
+      {
+       "id": "20261202_c3s0l2",
+       "who": "ada",
+       "text": "Babam kaptan oldu!",
+       "say": "[laughs] Babam kaptan oldu!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "sea",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚤",
+        "label": "Sürat Teknesi"
+       },
+       {
+        "emoji": "⛵",
+        "label": "Yelkenli"
+       },
+       {
+        "emoji": "🛶",
+        "label": "Kano"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c3s1l0",
+       "who": "anne",
+       "text": "Denizde küçük taşıtlar da var.",
+       "say": "[warm] Denizde küçük taşıtlar da var.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c3s1l1",
+       "who": "uras",
+       "text": "Sürat teknesi, vızzz!",
+       "say": "[excited] Sürat teknesi, vızzz!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c3s1l2",
+       "who": "ada",
+       "text": "Yelkenliyi rüzgar iter.",
+       "say": "[dreamy] Yelkenliyi rüzgar iter.",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c3s1l3",
+       "who": "anne",
+       "text": "Kanoda kürek çekeriz. Sen de çek!",
+       "say": "[gentle] Kanoda kürek çekeriz. Sen de çek!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hava Taşıtları",
+   "emoji": "✈️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "✈️",
+      "label": "Uçak",
+      "float": [
+       "☁️"
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c4s0l0",
+       "who": "anne",
+       "text": "Şşş, dinleyin! Vıııın!",
+       "say": "[curious] Şşş, dinleyin! Vıııın!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c4s0l1",
+       "who": "ada",
+       "text": "Uçak! Gökyüzünde uçuyor!",
+       "say": "[gasps] Uçak! Gökyüzünde uçuyor!",
+       "model": "eleven_v4",
+       "fx": "Vıııın!"
+      },
+      {
+       "id": "20261202_c4s0l2",
+       "who": "anne",
+       "text": "Evet, uçak bizi uzak şehirlere götürür.",
+       "say": "[warm] Evet, uçak bizi uzak şehirlere götürür.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c4s0l3",
+       "who": "uras",
+       "text": "Ben de uçağım!",
+       "say": "[excited] Ben de uçağım!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "✈️",
+      "n": 3
+     },
+     "lines": [
+      {
+       "id": "20261202_c4s1l0",
+       "who": "anne",
+       "text": "Kaç uçak var? Benimle say!",
+       "say": "[to the viewer] Kaç uçak var? Benimle say!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c4s1l1",
+       "who": "ada",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c4s1l2",
+       "who": "uras",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c4s1l3",
+       "who": "ada",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "20261202_c4s1l4",
+       "who": "anne",
+       "text": "Üç uçak! Harikasın.",
+       "say": "[proud] Üç uçak! Harikasın.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚁",
+        "label": "Helikopter"
+       },
+       {
+        "emoji": "🎈",
+        "label": "Sıcak Hava Balonu"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c4s2l0",
+       "who": "anne",
+       "text": "Helikopter pat pat pat yapar!",
+       "say": "[storytelling] Helikopter pat pat pat yapar!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c4s2l1",
+       "who": "ada",
+       "text": "Balon yavaşça süzülür!",
+       "say": "[sweetly] Balon yavaşça süzülür!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c4s2l2",
+       "who": "baba",
+       "text": "Balonda benim başım döner!",
+       "say": "[playful] Balonda benim başım döner!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c4s2l3",
+       "who": "anne",
+       "text": "Sen yerden izle, İbrahim.",
+       "say": "[laughs] Sen yerden izle, İbrahim.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Uçar?",
+   "emoji": "☁️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚂",
+        "label": "Tren"
+       },
+       {
+        "emoji": "⛵",
+        "label": "Yelkenli"
+       },
+       {
+        "emoji": "🚁",
+        "label": "Helikopter"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "20261202_c5s0l0",
+       "who": "anne",
+       "text": "Hangisi uçar? Tren mi, yelkenli mi, helikopter mi?",
+       "say": "[playful] Hangisi uçar? Tren mi, yelkenli mi, helikopter mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261202_c5s0l2",
+       "who": "uras",
+       "text": "Helikopter!",
+       "say": "[shouting happily] Helikopter!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261202_c5s0l3",
+       "who": "anne",
+       "text": "Doğru! Helikopter uçar.",
+       "say": "[proud] Doğru! Helikopter uçar.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🛣️",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🌊",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "☁️",
+        "label": "Hava"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "20261202_c5s1l0",
+       "who": "anne",
+       "text": "Otobüs nerede gider? Karada mı, denizde mi, havada mı?",
+       "say": "[curious] Otobüs nerede gider? Karada mı, denizde mi, havada mı?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c5s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "20261202_c5s1l2",
+       "who": "ada",
+       "text": "Karada!",
+       "say": "[excited] Karada!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "20261202_c5s1l3",
+       "who": "anne",
+       "text": "Evet! Otobüs yolda gider.",
+       "say": "[warm] Evet! Otobüs yolda gider.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Herkes Yerine!",
+   "emoji": "🗺️",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚗",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "✈️",
+        "label": "Hava"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c6s0l0",
+       "who": "anne",
+       "text": "Hepsini bir daha söyleyelim!",
+       "say": "[to the viewer] Hepsini bir daha söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c6s0l1",
+       "who": "uras",
+       "text": "Araba, otobüs, tren karada gider!",
+       "say": "Araba, otobüs, tren karada gider!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c6s0l2",
+       "who": "ada",
+       "text": "Gemi, tekne, yelkenli denizde yüzer!",
+       "say": "Gemi, tekne, yelkenli denizde yüzer!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c6s0l3",
+       "who": "uras",
+       "text": "Uçak, helikopter, balon havada uçar!",
+       "say": "Uçak, helikopter, balon havada uçar!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "20261202_c6s0l4",
+       "who": "baba",
+       "text": "Uras her yerde koşar!",
+       "say": "[cheerful] Uras her yerde koşar!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c6s0l5",
+       "who": "uras",
+       "text": "Vınnn!",
+       "say": "[giggles] Vınnn!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "🚂",
+        "label": "Kara"
+       },
+       {
+        "emoji": "🚢",
+        "label": "Deniz"
+       },
+       {
+        "emoji": "✈️",
+        "label": "Hava"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "20261202_c9s0l0",
+       "who": "anne",
+       "text": "Bugün taşıtları öğrendik. Tren çuf çuf, gemi düüüt!",
+       "say": "[warm] Bugün taşıtları öğrendik. Tren çuf çuf, gemi düüüt!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c9s0l1",
+       "who": "ada",
+       "text": "Kimi karada, kimi denizde, kimi havada!",
+       "say": "[happy] Kimi karada, kimi denizde, kimi havada!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c9s0l2",
+       "who": "uras",
+       "text": "Ben helikopteri sevdim!",
+       "say": "[proud] Ben helikopteri sevdim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c9s0l3",
+       "who": "anne",
+       "text": "Sen hangisini sevdin?",
+       "say": "[to the viewer] Sen hangisini sevdin?",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "20261202_c9s0l4",
+       "who": "anne",
+       "text": "Aferin minik dostum. Yarın görüşmek üzere!",
+       "say": "[softly] Aferin minik dostum. Yarın görüşmek üzere!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "20261202_c9s0l5",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
