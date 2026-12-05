@@ -1,0 +1,48 @@
+"""Kanal videolarının izlenme sayılarını config/video_stats.json dosyasına yazar.
+
+Cumartesi videosu haftanın en çok izlenen 3 bölümünden oluşur (kullanıcı, 2026-12-05);
+sabah görevi YouTube kimlik bilgisine sahip olmadığı için sayılar bu dosyadan okunur.
+GitHub Actions'ta .github/workflows/stats.yml ile çalışır (gizli değerler: YT_*).
+"""
+import datetime as dt, json, os, sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+import youtube_api as Y
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "config", "video_stats.json")
+
+
+def episode_ids():
+    ids = {}
+    ep = os.path.join(ROOT, "episodes")
+    for d in sorted(os.listdir(ep)):
+        p = os.path.join(ep, d, "published.json")
+        if os.path.exists(p):
+            for k, v in json.load(open(p)).items():
+                if isinstance(v, str) and len(v) == 11:
+                    ids[v] = (d, k)
+    return ids
+
+
+def fetch(ids):
+    tok, out = Y.access_token(), {}
+    ids = list(ids)
+    for i in range(0, len(ids), 50):
+        _, r = Y._req("GET", Y.API + "/videos?part=statistics&id=" + ",".join(ids[i:i + 50]), tok)
+        for it in r.get("items", []):
+            out[it["id"]] = int(it["statistics"].get("viewCount", 0))
+    return out
+
+
+def main():
+    ids = episode_ids()
+    views = fetch(ids)
+    data = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            "videos": {v: {"date": ids[v][0], "kind": ids[v][1], "views": n} for v, n in sorted(views.items(), key=lambda x: ids[x[0]])}}
+    json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)
+    print(f"{len(views)} video yazıldı → {OUT}")
+
+
+if __name__ == "__main__":
+    main()

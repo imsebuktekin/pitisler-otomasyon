@@ -1,0 +1,36 @@
+name: İzlenme sayılarını güncelle
+
+# Cumartesi videosu haftanın en çok izlenen 3 bölümünden oluşur; sabah görevi (05:43 TR)
+# sayıları config/video_stats.json dosyasından okur. Bu iş onu her cumartesi 04:37 TR'de günceller.
+on:
+  schedule:
+    - cron: "37 1 * * 6"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/stats.py", ".github/workflows/stats.yml"]
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: İzlenmeleri çek
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/stats.py
+      - name: Depoya yaz
+        run: |
+          git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
+          git add config/video_stats.json; git commit -m "İzlenme sayıları güncellendi" || exit 0
+          git pull --rebase -q && git push

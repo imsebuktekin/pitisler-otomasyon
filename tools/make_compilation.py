@@ -32,6 +32,37 @@ def chapter_seconds(ep_dir, ch):
     return t
 
 
+def top3_by_views(week):
+    """Pzt-Cum bölümlerini uzun videonun izlenmesine göre sıralar, ilk 3'ü tarih sırasıyla döndürür.
+    Kaynak: YouTube API (yerel kimlik varsa) → config/video_stats.json → yoksa Pzt+Sal+Çar."""
+    ids = {}
+    for d in week:
+        p = os.path.join(EP, d, "published.json")
+        if os.path.exists(p) and json.load(open(p)).get("long"):
+            ids[d] = json.load(open(p))["long"]
+    views, kaynak = {}, None
+    try:
+        sys.path.insert(0, os.path.dirname(__file__))
+        import youtube_api as Y
+        tok = Y.access_token()
+        _, r = Y._req("GET", Y.API + "/videos?part=statistics&id=" + ",".join(ids.values()), tok)
+        views = {it["id"]: int(it["statistics"].get("viewCount", 0)) for it in r.get("items", [])}
+        kaynak = "YouTube API"
+    except Exception:
+        sp = os.path.join(os.path.dirname(EP), "config", "video_stats.json")
+        if os.path.exists(sp):
+            st = json.load(open(sp))
+            views = {v: x["views"] for v, x in st.get("videos", {}).items()}
+            kaynak = "video_stats.json (" + st.get("updated", "?") + ")"
+    ranked = [d for d in ids if ids[d] in views]
+    if len(ranked) < 3:
+        print("UYARI: izlenme verisi yok/eksik, Cumartesi için Pzt+Sal+Çar kullanılıyor")
+        return week[:3]
+    ranked.sort(key=lambda d: -views[ids[d]])
+    print(f"Haftanın izlenmeleri ({kaynak}): " + ", ".join(f"{d}={views[ids[d]]}" for d in ranked))
+    return sorted(ranked[:3])
+
+
 def main():
     date = sys.argv[1]
     target = float(sys.argv[sys.argv.index("--hedef") + 1]) * 60 if "--hedef" in sys.argv else 20 * 60
@@ -50,8 +81,9 @@ def main():
                 src.append((d, e))
     weekend = "--hedef" not in sys.argv and day.weekday() in (5, 6)
     if weekend:
-        offs = (5, 4, 3) if day.weekday() == 5 else (6, 5, 4, 3, 2)  # Cmt: Pzt-Sal-Çar | Paz: haftanın 5 günü (Pzt-Cum, kullanıcı 2026-12-05)
-        want = [(day - dt.timedelta(days=o)).isoformat() for o in offs]
+        week = [(day - dt.timedelta(days=o)).isoformat() for o in ((5, 4, 3, 2, 1) if day.weekday() == 5 else (6, 5, 4, 3, 2))]
+        # Paz: haftanın 5 günü (Pzt-Cum) | Cmt: haftanın en çok izlenen 3 bölümü, tarih sırasıyla (kullanıcı, 2026-12-05)
+        want = top3_by_views(week) if day.weekday() == 5 else week
         src = []
         for d in want:
             p = os.path.join(EP, d, "episode.json")
@@ -122,7 +154,7 @@ def main():
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
     dk = round(total / 60)
     heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
-    days_tr = "Pazartesi, salı ve çarşamba" if day.weekday() == 5 else "Pazartesiden cumaya"
+    days_tr = "Haftanın en çok izlenen 3 bölümü" if day.weekday() == 5 else "Pazartesiden cumaya"
     if weekend:
         import re
         def short_name(t):
