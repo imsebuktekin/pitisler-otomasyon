@@ -195,6 +195,10 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 10. **Rapor:** Konu ve gerekçesi, başlık, süre, Shorts başlığı, harcanan yaklaşık kredi ve sorunlar (kısa, Türkçe).
 
 ## Hafta sonu: Derlemeler (0 kredi)
+- **KURAL (kullanıcı, 2026-12-05):** Hafta sonu videolarının başlığında, kapağında, açıklamasında ve etiketlerinde "derleme",
+  "tekrar", "bir arada" gibi ifadeler YAZILMAZ; yalnızca içerik yazılır (ör. "Kar Yağdı! • Hayvanlar Ne Yer? • Taşıtlar ve Sesleri |
+  20 Dakika Eğitici Çizgi Film | Pitişler", kapakta "KAR YAĞDI! / HAYVANLAR!", etiket "20 DAKİKA • 3 KONU"). `make_compilation.py` bunu
+  kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
 2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **pazartesi + salı + çarşamba**, pazarsa **perşembe + cuma**

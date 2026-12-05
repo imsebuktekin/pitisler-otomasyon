@@ -136,30 +136,38 @@ def main():
             best = min(cands, key=len)
             return re.sub(r"\s+", " ", best).strip(" ,:-")
         short = [short_name(t) for t in topics]
+        # KURAL (kullanıcı, 2026-12-05): başlıkta, kapakta ve açıklamada "derleme" yazılmaz; yalnızca içerik yazılır.
+        tail = " | {DK} Dakika Eğitici Çizgi Film | Pitişler"
         joined = ""
         for t in short:
-            cand = (joined + " + " + t) if joined else t
-            if len(cand + " | 20 Dakika Pitişler Derlemesi") > 95:
+            cand = (joined + " • " + t) if joined else t
+            if len(cand + tail.replace("{DK}", "20")) > 100:
                 break
             joined = cand
+        def th_line(t):
+            words = t.split()
+            if len(t) <= 16:
+                return t
+            return words[0].rstrip(",:")[:16] + "!"   # uzun adı yarıda kesme: ilk kelime + ünlem ("HAYVANLAR!")
+        th_lines = [th_line(t.replace("ı", "I").replace("i", "İ").upper()) for t in short[:2]]
         first_src = src[0][1]
         ep = {
             "type": "compilation", "date": date, "sources": [d for d, _ in src],
-            "title": joined + " | {DK} Dakika Pitişler Derlemesi",
-            "intro_title": f"{days_tr.split(' ')[0]} Derlemesi",
-            "thumbnail": {"title": "SÜPER|DERLEME!", "hero": heroes[0], "props": heroes[1:3], "mood": "wow",
+            "title": joined + tail,
+            "intro_title": short[0],
+            "thumbnail": {"title": "|".join(th_lines), "hero": heroes[0], "props": heroes[1:3], "mood": ["wow", "happy"],
                           "bg": (first_src.get("thumbnail") or {}).get("bg") or next((sc.get("bg") for c in first_src["chapters"] for sc in c["scenes"] if sc.get("bg")), "sunburst"),
-                          "badge": "{DK} DAKİKA • " + f"{len(src)} BÖLÜM BİR ARADA"},
+                          "badge": "{DK} DAKİKA • " + f"{len(src)} KONU"},
             "description": {
-                "greeting_emoji": "🌟📺",
-                "hook": f"{' + '.join(short)}: {days_tr} bölümlerimiz tek videoda, " + "{DK} dakika kesintisiz eğlence!",
-                "intro": f"{days_tr} günü yayınladığımız bölümleri Ada, Uras, Anne ve İbrahim (Baba) ile bir arada izliyoruz.",
+                "greeting_emoji": "".join(dict.fromkeys(h for h in heroes if not h.startswith("@")))[:6] or "🌟",
+                "hook": ", ".join(t.rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
+                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.rstrip("!?") for t in short) + " konularını öğreniyor, şarkı söylüyor ve bilmeceleri çözüyoruz.",
                 "bullets": [f"🎬 {t}" for t in topics],
                 "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
-                "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları bir arada tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin.",
+                "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor.",
             },
-            "hashtags": ["pitişlerderleme", "çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
-            "tags": ["pitişler derleme", "çocuk videoları {DK} dakika", "eğitici çizgi film", "okul öncesi eğitim", "çocuk şarkıları", "ada ve uras"] + [t.lower() for t in short][:6],
+            "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
+            "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "çocuk şarkıları", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
             "chapters": chapters,
         }
         json.dump(ep, open(os.path.join(out_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
@@ -179,8 +187,8 @@ def main():
         "type": "compilation",
         "date": date,
         "title": head + first_titles + tail,
-        "intro_title": "Haftanın Derlemesi",
-        "thumbnail": {"line1": "HAFTANIN", "line2": "DERLEMESİ", "pill": "Bu Haftanın En Güzelleri!",
+        "intro_title": topics[0] if topics else "Pitişler",
+        "thumbnail": {"title": "|".join(t.split(":")[0].replace("ı", "I").replace("i", "İ").upper()[:16] for t in topics[:2]),
                       "badge": "{DK} DAKİKA • " + f"{len(chapters)} BÖLÜM", "emoji": list(dict.fromkeys(emojis))[:4]},
         "description": {
             "greeting_emoji": "🌟📺",
@@ -189,8 +197,8 @@ def main():
             "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
             "parent_note": "Video 2-5 yaş için hazırlandı. Haftanın bölümlerini bir arada izlemek tekrar yoluyla öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin.",
         },
-        "hashtags": ["haftanınderlemesi", "çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
-        "tags": ["pitişler derleme", "çocuk videoları 20 dakika", "eğitici çizgi film", "okul öncesi eğitim", "çocuk şarkıları", "ada ve uras"]
+        "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
+        "tags": ["çocuk videoları 20 dakika", "eğitici çizgi film", "okul öncesi eğitim", "çocuk şarkıları", "ada ve uras"]
                 + [t.lower() for t in topics][:6],
         "chapters": chapters,
         "sources": [d for d, _ in src],

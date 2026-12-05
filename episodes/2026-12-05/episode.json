@@ -6,33 +6,35 @@
   "2026-12-01",
   "2026-12-02"
  ],
- "title": "Kar Yağdı! + Hayvanlar Ne Yer? + Taşıtlar ve Sesleri | {DK} Dakika Pitişler Derlemesi",
- "intro_title": "Pazartesi, Derlemesi",
+ "title": "Kar Yağdı! • Hayvanlar Ne Yer? • Taşıtlar ve Sesleri | {DK} Dakika Eğitici Çizgi Film | Pitişler",
+ "intro_title": "Kar Yağdı!",
  "thumbnail": {
-  "title": "SÜPER|DERLEME!",
+  "title": "KAR YAĞDI!|HAYVANLAR!",
   "hero": "⛄",
   "props": [
    "🐶",
    "✈️"
   ],
-  "mood": "wow",
+  "mood": [
+   "wow",
+   "happy"
+  ],
   "bg": "home",
-  "badge": "{DK} DAKİKA • 3 BÖLÜM BİR ARADA"
+  "badge": "{DK} DAKİKA • 3 KONU"
  },
  "description": {
-  "greeting_emoji": "🌟📺",
-  "hook": "Kar Yağdı! + Hayvanlar Ne Yer? + Taşıtlar ve Sesleri: Pazartesi, salı ve çarşamba bölümlerimiz tek videoda, {DK} dakika kesintisiz eğlence!",
-  "intro": "Pazartesi, salı ve çarşamba günü yayınladığımız bölümleri Ada, Uras, Anne ve İbrahim (Baba) ile bir arada izliyoruz.",
+  "greeting_emoji": "⛄🐶✈️",
+  "hook": "Kar Yağdı, Hayvanlar Ne Yer, Taşıtlar ve Sesleri: {DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
+  "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile Kar Yağdı, Hayvanlar Ne Yer, Taşıtlar ve Sesleri konularını öğreniyor, şarkı söylüyor ve bilmeceleri çözüyoruz.",
   "bullets": [
    "🎬 Kar Yağdı! Kardan Adam ve Kar Küreme Aracı ⛄🚜",
    "🎬 Hayvanlar Ne Yer? 🐶🦴 Kemik Kimin, Havuç Kimin?",
    "🎬 Taşıtlar ve Sesleri 🚂🚢✈️ Hangisi Uçar, Hangisi Yüzer?"
   ],
   "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
-  "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları bir arada tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin."
+  "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor."
  },
  "hashtags": [
-  "pitişlerderleme",
   "çocukvideoları",
   "pitişler",
   "okulöncesi",
@@ -41,11 +43,11 @@
   "çocukşarkıları"
  ],
  "tags": [
-  "pitişler derleme",
-  "çocuk videoları {DK} dakika",
   "eğitici çizgi film",
+  "çocuk videoları {DK} dakika",
   "okul öncesi eğitim",
   "çocuk şarkıları",
+  "pitişler",
   "ada ve uras",
   "kar yağdı!",
   "hayvanlar ne yer?",
