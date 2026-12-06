@@ -146,32 +146,71 @@ function drawShow(seg, t) {
     const k = pop(t, seg.start + 0.2, 0.4);
     wrap(sh.text, VERT ? 12 : 16).forEach((ln, i, a) => { s += `<g transform="translate(${x},${y - (a.length - 1) * 70 + i * 140}) scale(${k})">${bubble(0, 40, ln, VERT ? 110 : 120)}</g>`; });
   } else if (sh.type === 'story') {
-    // Masal sahnesi (kullanıcı, 2026-12-06): masal kahramanları sahnede hareket eder.
-    // show=dict(type="story", actors=[dict(e="🦊", x=.25, y=.7, size=230, act="walk", to=.6), ...], sign="🍇 Üzüm Bağı")
-    // x,y: sahne kutusunda 0-1; act: idle|walk|run|jump|happy|sad|shake|sleep|hide|fly; to: walk/run/fly bitiş x'i; flip: sola baksın
-    // Bir replikte actor=<sıra> verilirse o kahraman replik boyunca "konuşur" (zıplar + 💬).
-    const d = Math.max(0.5, seg.end - seg.start), q = clamp((t - seg.start) / d);
-    const talking = (seg.lines.find(l => t >= l.start && t < l.end) || {}).actor;
-    if (sh.sign) s += `<g transform="translate(${x},${y - STAGE.h / 2 + 10})">${pill(0, 0, sh.sign, VERT ? 54 : 48, '#8E5CE6')}</g>`;
-    (sh.actors || []).forEach((a, i) => {
-      const k = pop(t, seg.start + 0.2 + i * 0.25, 0.4); if (k <= 0) return;
-      let ax = a.x ?? 0.5, ay = a.y ?? 0.65, rot = 0, sc = 1, extra = '', op = 1;
-      const sz = (a.size || 220) * (VERT ? 1.05 : 1);
-      const act = a.act || 'idle';
-      if (['walk', 'run', 'fly'].includes(act) && a.to !== undefined) ax = lerp(ax, a.to, ease(act === 'run' ? clamp(q * 1.6) : q));
-      if (act === 'walk') { ay -= Math.abs(Math.sin(t * 7 + i)) * 0.03; rot = Math.sin(t * 7 + i) * 5; }
-      else if (act === 'run') { ay -= Math.abs(Math.sin(t * 12 + i)) * 0.05; rot = Math.sin(t * 12 + i) * 8; }
-      else if (act === 'fly') { ay += Math.sin(t * 3 + i) * 0.06; rot = Math.sin(t * 6) * 6; }
-      else if (act === 'jump') ay -= Math.abs(Math.sin(t * 4 + i)) * 0.14;
-      else if (act === 'happy') { ay -= Math.abs(Math.sin(t * 6 + i)) * 0.05; sc = 1 + 0.05 * Math.sin(t * 6); if (Math.sin(t * 3 + i) > 0) extra += emoji(sz * 0.45, -sz * 0.45, '✨', sz * 0.3); }
-      else if (act === 'sad') { rot = -6; ay += 0.02; extra += `<g opacity="${0.5 + 0.5 * Math.sin(t * 4)}">${emoji(sz * 0.18, -sz * 0.05 + ((t * 40) % 30), '💧', sz * 0.2)}</g>`; }
-      else if (act === 'shake') rot = Math.sin(t * 22) * 9;
-      else if (act === 'sleep') { rot = -10; extra += `<g opacity="${(Math.sin(t * 2) + 1) / 2}">${emoji(sz * 0.45, -sz * 0.5 - ((t * 25) % 40), '💤', sz * 0.32)}</g>`; }
-      else if (act === 'hide') op = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.2));
-      else rot = Math.sin(t * 2 + i) * 3;
-      if (talking === i) { ay -= Math.abs(Math.sin(t * 10)) * 0.025; extra += `<g transform="translate(${-sz * 0.45},${-sz * 0.55}) scale(${0.9 + 0.1 * Math.sin(t * 8)})">${emoji(0, 0, '💬', sz * 0.32)}</g>`; }
-      const px = x + (ax - 0.5) * STAGE.w * 1.25, py = y + (ay - 0.5) * STAGE.h;
-      s += `<g transform="translate(${px},${py}) scale(${k * sc})" opacity="${op}"><ellipse cy="${sz * 0.5}" rx="${sz * 0.38}" ry="${sz * 0.07}" fill="#000" opacity=".15"/><g transform="rotate(${rot})${a.flip ? ' scale(-1,1)' : ''}">${emoji(0, 0, a.e, sz)}</g>${extra}</g>`;
+    // MASAL CANLANDIRMA (kullanıcı, 2026-12-06): kahramanlar anlatılan her cümlede hareket eder.
+    // show=dict(type="story", actors=[dict(e="🐇", x=.15, y=.7, size=300, act="idle"), ...], sign="🏁 Yarış Yolu")
+    // Replik bayrağı do={sıra: dict(act=..., to=x, toy=y, flip=..., say="Hızlıyım!", enter=1, exit=1, size=...)}:
+    //   o replik başladığında kahramanın hareketi değişir; to/toy verilirse replik süresince oraya gider.
+    // act: idle|walk|run|jump|happy|sad|shake|sleep|hide|fly|wave|tired|cheer|spin; actor=<sıra>: konuşan kahraman.
+    const L = seg.lines, cur = L.find(l => t >= l.start && t < l.end);
+    const talking = cur ? cur.actor : undefined;
+    if (sh.sign && !VERT) s += `<g transform="translate(${x},${y - STAGE.h / 2 + 10})">${pill(0, 0, sh.sign, VERT ? 54 : 48, '#8E5CE6')}</g>`;
+    const SW = STAGE.w * (VERT ? 1.05 : 1.75), SX = VERT ? x : W / 2;
+    (sh.actors || []).forEach((a0, i) => {
+      // durum: başlangıç + sırayla repliklerdeki "do" adımları
+      // Yön: emojilerin çoğu sola bakar (a0.faces="right" ise sağa). face="left"|"right" ile ya da yürüdüğü yöne göre otomatik döner.
+      const R0 = a0.faces === 'right', faceTo = f => (f === 'right') !== R0;
+      let st = { x: a0.x ?? 0.5, y: a0.y ?? 0.7, act: a0.act || 'idle', flip: a0.face ? faceTo(a0.face) : !!a0.flip, size: a0.size || 260, vis: a0.hidden ? 0 : 1, say: null, t0: seg.start };
+      let mv = null;
+      for (const l of L) {
+        if (l.start > t) break;
+        const d = l.do && (l.do[i] || l.do[String(i)]); if (!d) continue;
+        if (mv) { st.x = mv.x1; st.y = mv.y1; mv = null; }
+        if (d.act) st.act = d.act;
+        if (d.face) st.flip = faceTo(d.face);
+        else if (d.flip !== undefined) st.flip = d.flip;
+        else if (d.to !== undefined && Math.abs(d.to - st.x) > 0.02) st.flip = faceTo(d.to > st.x ? 'right' : 'left');
+        if (d.size) st.size = d.size;
+        if (d.x !== undefined) st.x = d.x;
+        if (d.enter) { st.vis = 1; st.t0 = l.start; }
+        if (d.exit) st.exitAt = l.start;
+        st.say = d.say ? { txt: d.say, a: l.start, b: l.end + 0.6 } : st.say;
+        if (d.to !== undefined || d.toy !== undefined) mv = { x0: st.x, y0: st.y, x1: d.to ?? st.x, y1: d.toy ?? st.y, a: l.start, b: l.start + (d.dur || (l.end - l.start)) };
+      }
+      let ax = st.x, ay = st.y;
+      if (mv) { const q = ease(clamp((t - mv.a) / Math.max(0.3, mv.b - mv.a))); ax = lerp(mv.x0, mv.x1, q); ay = lerp(mv.y0, mv.y1, q); }
+      const moving = mv && t < mv.b;
+      let k = st.vis ? pop(t, Math.max(seg.start + 0.15 + i * 0.2, st.t0), 0.4) : 0;
+      if (st.exitAt !== undefined) k *= 1 - clamp((t - st.exitAt) / 0.5);
+      if (k <= 0) return;
+      const sz = st.size * (VERT ? 0.95 : 1);
+      let rot = 0, sc = 1, extra = '', op = 1, by = 0;
+      const act = st.act, ph = t + i * 0.37;
+      if (act === 'walk' || (moving && act === 'idle')) { by = -Math.abs(Math.sin(ph * 7)) * sz * 0.06; rot = Math.sin(ph * 7) * 5; }
+      else if (act === 'run') { by = -Math.abs(Math.sin(ph * 13)) * sz * 0.1; rot = 8 + Math.sin(ph * 13) * 6; if (moving) extra += `<g opacity=".6">${emoji(-sz * 0.55 * (st.flip ? -1 : 1), sz * 0.3, '💨', sz * 0.35)}</g>`; }
+      else if (act === 'fly') { by = Math.sin(ph * 3) * sz * 0.12; rot = Math.sin(ph * 6) * 6; }
+      else if (act === 'jump') by = -Math.abs(Math.sin(ph * 4)) * sz * 0.45;
+      else if (act === 'happy' || act === 'cheer') { by = -Math.abs(Math.sin(ph * 6)) * sz * 0.15; sc = 1 + 0.06 * Math.sin(ph * 6); if (Math.sin(ph * 3) > -0.3) extra += emoji(sz * 0.5, -sz * 0.5, act === 'cheer' ? '🎉' : '✨', sz * 0.3); }
+      else if (act === 'sad') { rot = -8; by = sz * 0.03; extra += `<g opacity="${0.5 + 0.5 * Math.sin(ph * 4)}">${emoji(sz * 0.2, -sz * 0.05 + ((t * 40) % 30), '💧', sz * 0.2)}</g>`; }
+      else if (act === 'shake') rot = Math.sin(ph * 22) * 10;
+      else if (act === 'tired') { rot = Math.sin(ph * 1.5) * 4 - 6; by = sz * 0.04; extra += `<g opacity=".8">${emoji(sz * 0.45, -sz * 0.4, '💦', sz * 0.25)}</g>`; }
+      else if (act === 'sleep') { rot = -14; by = sz * 0.08; sc = 0.95; extra += `<g opacity="${(Math.sin(t * 2) + 1) / 2}">${emoji(sz * 0.45, -sz * 0.45 - ((t * 25) % 40), '💤', sz * 0.34)}</g>`; }
+      else if (act === 'hide') op = 0.3 + 0.7 * Math.abs(Math.sin(t * 1.2));
+      else if (act === 'wave') rot = Math.sin(ph * 8) * 12;
+      else if (act === 'spin') rot = (t * 360) % 360;
+      else { by = Math.sin(ph * 2.2) * sz * 0.015; rot = Math.sin(ph * 2) * 3; }
+      if (talking === i) { by -= Math.abs(Math.sin(t * 10)) * sz * 0.04; sc *= 1.04; }
+      const px = VERT ? Math.min(W - sz * 0.42, Math.max(sz * 0.42, SX + (ax - 0.5) * SW)) : SX + (ax - 0.5) * SW, py = y + (ay - 0.5) * STAGE.h + (VERT ? 240 : 0);
+      s += `<g transform="translate(${px},${py}) scale(${k})" opacity="${op}"><ellipse cy="${sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.07}" fill="#000" opacity="${act === 'fly' ? 0.07 : 0.16}"/>
+        <g transform="translate(0,${by}) rotate(${rot}) scale(${sc * (st.flip ? -1 : 1)},${sc})">${emoji(0, 0, a0.e, sz)}</g>${extra}</g>`;
+      // konuşma balonu (say)
+      const sy = st.say;
+      if (sy && t >= sy.a && t < sy.b) {
+        const kk = pop(t, sy.a, 0.3), fz = VERT ? 48 : 46, bw2 = Math.max(220, [...sy.txt].length * fz * 0.56 + 70);
+        const bx2 = Math.min(W - bw2 / 2 - 20, Math.max(bw2 / 2 + 20, px)), by2 = Math.max(py - sz * 0.62 - 70, sh.sign && !VERT ? y - STAGE.h / 2 + 10 + 150 : 0);
+        s += `<g transform="translate(${bx2},${by2}) scale(${kk})"><rect x="${-bw2 / 2}" y="-52" width="${bw2}" height="104" rx="52" fill="#fff" stroke="#3B1F7A" stroke-width="7"/>
+          <path d="M ${px - bx2 - 18} 48 L ${px - bx2} 84 L ${px - bx2 + 22} 48 Z" fill="#fff" stroke="#3B1F7A" stroke-width="7"/><rect x="${px - bx2 - 22}" y="40" width="48" height="14" fill="#fff"/>
+          <text y="16" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${esc(sy.txt)}</text></g>`;
+      }
     });
   } else if (sh.type === 'snowman') {
     const st = sh.state || {};
@@ -191,7 +230,15 @@ function drawScene(seg, t) {
   if (!song) s += drawShow(seg, t);
   const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
   const singNow = song && (seg.song && seg.song.vocal ? seg.song.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2));
+  if (sc.show && sc.show.type === 'story') {
+    // Canlandırmada sahne kahramanlarındır: anlatıcı Anne köşede küçük, konuşurken ağzı oynar
+    if (sc.show.narrator !== false) {
+      const nx = VERT ? 120 : 125, ny = VERT ? H - 30 : H - 12, ns = VERT ? 0.42 : 0.5, talk = cur && cur.who === 'anne';
+      s += `<g transform="translate(${nx},${ny - (talk ? Math.abs(Math.sin(t * 9)) * 6 : 0)}) scale(${ns})">${C.anne({ mood: talk ? (Math.floor(t * 9) % 2 ? 'talk' : 'smile') : 'smile', armL: 150, armR: 60 })}</g>`;
+    }
+  } else
   s += drawCast(sc.cast || ['baba', 'anne', 'ada', 'uras'], t, cur && cur.who, { winter: sc.bg === 'winter' || sc.winter, dance: song, sing: singNow, cheer });
+
   if (song) {
     const sg = seg.song || {};
     const singing = sg.vocal ? sg.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2);
@@ -225,7 +272,17 @@ function drawScene(seg, t) {
   }
   return s;
 }
+function drawStoryTitle(seg, t) {
+  // Masal bölüm geçişi: sahnenin kendi arka planı üstünde bölüm adı ve kahraman (kitap/sayfa yok)
+  const k = pop(t, seg.start + 0.05, 0.45);
+  let s = P.background(seg.bg || 'park', W, H, t, C.sunburst) + `<rect width="${W}" height="${H}" fill="#2D1B69" opacity=".25"/>`;
+  const lines = wrap(seg.title, VERT ? 12 : 18);
+  if (seg.emoji) s += `<g transform="translate(${W / 2},${H / 2 - (VERT ? 260 : 190)}) scale(${k}) rotate(${Math.sin(t * 4) * 8})">${emoji(0, 0, seg.emoji, VERT ? 230 : 200)}</g>`;
+  s += `<g transform="translate(${W / 2},${H / 2 + (VERT ? 40 : 60) - (lines.length - 1) * 65}) scale(${k})">` + lines.map((ln, i) => bubble(0, 45 + i * 140, ln, VERT ? 110 : 120)).join('') + '</g>';
+  return s + logo(40, 34);
+}
 function drawChapter(seg, t) {
+  if (seg.style === 'story') return drawStoryTitle(seg, t);
   const k = pop(t, seg.start + 0.1, 0.5);
   let s = C.sunburst(W, H, W / 2, H / 2);
   const lines = wrap(seg.title, VERT ? 12 : 18);

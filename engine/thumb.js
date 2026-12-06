@@ -89,6 +89,22 @@ if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, k
   else for (let i = 0; i < n; i++) { const x = 560 + (i + 0.5) * (1260 / n), y = 620 + (i % 2 ? 70 : -30); s += emoji(x, y, hero, Math.min(560, 1500 / n), (i % 2 ? 6 : -6)); }
   if (th.kid !== false) { const who = kids[0]; s += `<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`; }
 }
+if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masalın KAHRAMANLARI büyük, masalın geçtiği yerde, sahneden bir an
+  // (th.acts: kahraman başına 'run','sleep','happy'... küçük işaret); yanda anlatıcı Anne. th.heroes = ["🐇", "🐢"] (1-3; ilk kahraman en büyük), th.title tek satır, th.bg masalın yeri.
+  s = P.background(bg, W, H, 2.5, C.sunburst);
+  s += `<defs><radialGradient id="g3" cx="0.62" cy="0.55" r="0.55"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".85"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
+  for (let i = 0; i < 22; i++) { const x = 560 + ((i * 97) % 1300), y = 80 + ((i * 53) % 520); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.4})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
+  const hs = (th.heroes || [hero]).slice(0, 3);
+  const spotsH = hs.length === 1 ? [[1180, 520, 600]] : hs.length === 2 ? [[1400, 540, 560], [880, 600, 420]] : [[1300, 520, 520], [820, 620, 360], [1720, 640, 300]];
+  const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗' };
+  hs.forEach((h, i) => {
+    const [x, y, sz] = spotsH[i], a = (th.acts || [])[i];
+    s += `<ellipse cx="${x}" cy="${y + sz * 0.5}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".18"/>` + emoji(x, y, h, h[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : i ? 6 : -5);
+    if (MARK[a]) s += emoji(x + sz * 0.42 * (a === 'run' ? -1.2 : 1), y - sz * 0.42, MARK[a], sz * 0.32);
+  });
+  // anlatıcı Anne, elinde kitap
+  if (th.anne !== false) s += `<g transform="translate(250,${H + 470}) scale(1.55)">${C.anne({ mood: 'happy', armL: 150, armR: 60 })}</g>`;
+}
 s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kapak (örnek: Lion Family "Yürüyen merdivende oynamayın", 14M)
   const L = th.left || {}, R = th.right || {};
@@ -112,7 +128,7 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
   s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, pattern: th.pattern, hero: th.hero_side, mood: moods[0] });
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
-(th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
+(['dev', 'masal'].includes(th.style) ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 // Tek küçük etiket: süre ve içerik (sağ üst)
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
   const fs_ = Math.min(109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)

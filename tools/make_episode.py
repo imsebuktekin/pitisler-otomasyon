@@ -21,6 +21,9 @@ def model_for(who):
 
 ep_dir = sys.argv[1].rstrip("/")
 EP = runpy.run_path(os.path.join(ep_dir, "source.py"))["EP"]
+# Masal günü: şarkı üretilmez, yazıya dökme yok -> tüm 3.000 kredi anlatıma gider
+if EP.get("masal") and "--yeni-sarki" not in sys.argv:
+    VOICE_CAP = 3000
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

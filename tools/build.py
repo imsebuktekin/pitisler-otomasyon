@@ -193,7 +193,7 @@ def song_timing(ep_dir, scene, t0):
     return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
 
 
-def scene_lines(ep_dir, scene, t, tempo=1.0):
+def scene_lines(ep_dir, scene, t, tempo=1.0, gap=None, tail=0.5):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
     if scene.get("audio"):  # şarkı
@@ -207,8 +207,8 @@ def scene_lines(ep_dir, scene, t, tempo=1.0):
         d = dur(f) / tempo
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
         clips.append((f, t, tempo))
-        t += d + GAP + float(ln.get("pause", 0))
-    return lines, clips, t + 0.5, []
+        t += d + (GAP if gap is None else gap) + float(ln.get("pause", 0))
+    return lines, clips, t + tail, []
 
 
 def build_long(ep_dir, ep):
@@ -222,15 +222,20 @@ def build_long(ep_dir, ep):
     off.append((0, jd))
     t = jd
     chapters = []
+    masal = bool(ep.get("masal"))
     promo = [1.0]  # açılış
     for ci, ch in enumerate(ep["chapters"]):
         chapters.append({"title": ch["title"], "start": round(t, 2)})
-        segs.append({"type": "chapter", "start": t, "end": t + CHAPTER_CARD, "title": ch["title"], "emoji": ch.get("emoji")})
+        # Masal: kısa bölüm geçişi, sahnenin arka planında (akıcı anlatım, kullanıcı 2026-12-06)
+        card = 2.0 if masal else CHAPTER_CARD
+        bg0 = next((sc.get("bg") for sc in ch["scenes"] if sc.get("bg")), "park")
+        segs.append({"type": "chapter", "start": t, "end": t + card, "title": ch["title"], "emoji": ch.get("emoji"), "style": "story" if masal else None, "bg": bg0})
         sfx.append(("whoosh", t + 0.05))
-        t += CHAPTER_CARD
+        t += card
         for sc in ch["scenes"]:
             st = t
-            lines, cl, t, o = scene_lines(ep_dir, sc, t)
+            story = masal and (sc.get("show") or {}).get("type") == "story"
+            lines, cl, t, o = scene_lines(ep_dir, sc, t, gap=0.3 if story else None, tail=0.3 if story else 0.5)
             clips += cl
             off += o
             seg = {"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines, "chapter": ci}
