@@ -221,6 +221,13 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
   adım olmasın. Şiddet ve korku yumuşatılır. Sonda Anne dersi tek cümleyle söyler ve izleyiciye söyletir.
 
 **Görseller (canlandırma):**
+- **Kahramanlar emoji DEĞİL, vektör çizgi film karakteridir** (`engine/heroes.js`, kullanıcı 2026-12-06: "kapaktaki gibi kaliteli
+  animasyon"): gölgeli/3D görünümlü, büyük parlak gözlü, göz kırpan, konuşurken ağzı açılan, yürürken bacakları, uyurken kulakları
+  hareket eden karakterler. Hazır olanlar: `@tavsan`, `@kaplumbaga`, `@baykus`, `@sincap` (`actors=[dict(e="@tavsan", ...)]`; sağa
+  bakar). **Masalın kahramanı listede yoksa o sabah `heroes.js`'e aynı stilde çiz** (radyal degrade gövde, koyu mor kontur, parlak
+  büyük göz `eye()`, `mouth()`, act'e göre hareket eden parça; ~60-100 satır), 5 durumda (idle, run, happy, sleep, sad) test kâğıdı
+  çıkarıp bak, sonra kullan. Ağaç, bayrak, ev gibi dekorlar emoji kalabilir. Sahneye ışık huzmeleri, ön plan çalıları ve kenar
+  kararması motor tarafından otomatik eklenir.
 - Her masal sahnesi `show=dict(type="story", sign="🏁 Yarış Yolu", actors=[dict(e="🐇", x=.2, y=.7, size=300), ...])`. Açılış ve
   kapanış sahneleri de `story` (aile/oturma odası sahnesi YOK).
   Sahne dekoru da aktördür (ağaç 🌳, bayrak 🏁, ev 🏠). Görünmeyecek olan `hidden=True`; sahneye giriş/çıkış `enter=1` / `exit=1`.
@@ -237,6 +244,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 
 **Kapak (masal) = masalın en önemli anı, etkileyici ve olayı özetleyen (kullanıcı, 2026-12-06):**
 `thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", scene=[...])`.
+- Kapaktaki kahramanlar da `@` vektör karakterleri (keskin kalır, 600'den büyük olabilir: ana kahraman ~550-650).
 - `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ahşap tabela üstünde renkli büyük harflerle yazar.
 - `scene` = masalın doruk anı tek karede: kahramanlar + 1-2 dekor, her biri `dict(e, x, y, size, act, flip)` (x,y 0-1; yakındaki
   büyük ~450-560, uzaktaki küçük ~170-300; emoji en fazla 600). `act` kahramanın o andaki hâli: run 💨, sleep 💤, happy ✨, cheer 🎉,

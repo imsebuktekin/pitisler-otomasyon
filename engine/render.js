@@ -21,6 +21,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const rainbow = TS.rainbow;
 const bubble = (x, y, txt, size, stroke, o = 0) => TS.title(x, y, txt, size, o);
 const VEH = require('./vehicles.js');
+const HEROES = require('./heroes.js');
 const emoji = (x, y, e, size) => VEH.draw(e, x, y, size) || `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
   const w = Math.max(size * 2.2, [...txt].length * size * 0.64 + size * 1.4);
@@ -158,7 +159,7 @@ function drawShow(seg, t) {
     (sh.actors || []).forEach((a0, i) => {
       // durum: başlangıç + sırayla repliklerdeki "do" adımları
       // Yön: emojilerin çoğu sola bakar (a0.faces="right" ise sağa). face="left"|"right" ile ya da yürüdüğü yöne göre otomatik döner.
-      const R0 = a0.faces === 'right', faceTo = f => (f === 'right') !== R0;
+      const R0 = a0.faces === 'right' || (HEROES.has(a0.e) && a0.faces !== 'left'), faceTo = f => (f === 'right') !== R0;
       let st = { x: a0.x ?? 0.5, y: a0.y ?? 0.7, act: a0.act || 'idle', flip: a0.face ? faceTo(a0.face) : !!a0.flip, size: a0.size || 260, vis: a0.hidden ? 0 : 1, say: null, t0: seg.start };
       let mv = null;
       for (const l of L) {
@@ -202,7 +203,7 @@ function drawShow(seg, t) {
       const px = VERT ? Math.min(W - sz * 0.42, Math.max(sz * 0.42, SX + (ax - 0.5) * SW)) : SX + (ax - 0.5) * SW, py = y + (ay - 0.5) * STAGE.h + (VERT ? 240 : 0);
       if (op > 0.3) (seg._pos || (seg._pos = {}))[i] = [px, py, sz * k];
       s += `<g transform="translate(${px},${py}) scale(${k})" opacity="${op}"><ellipse cy="${sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.07}" fill="#000" opacity="${act === 'fly' ? 0.07 : 0.16}"/>
-        <g transform="translate(0,${by}) rotate(${rot}) scale(${sc * (st.flip ? -1 : 1)},${sc})">${emoji(0, 0, a0.e, sz)}</g>${extra}</g>`;
+        <g transform="translate(0,${by}) rotate(${rot}) scale(${sc * (st.flip ? -1 : 1)},${sc})">${HEROES.has(a0.e) ? HEROES.draw(a0.e, sz, { t: ph, act: moving && act === 'idle' ? 'walk' : act, talk: talking === i }) : emoji(0, 0, a0.e, sz)}</g>${extra}</g>`;
       // konuşma balonu (say)
       const sy = st.say;
       if (sy && t >= sy.a && t < sy.b) {
@@ -228,8 +229,12 @@ function drawScene(seg, t) {
   const song = sc.show && sc.show.type === 'song';
   let s = P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
   if (sc.snow) s += P.snowfall(W, H, t, 40, 1);
+  const storyS = sc.show && sc.show.type === 'story';
+  if (storyS) s += storyRays(t);
   if (!song) s += drawShow(seg, t);
-  if (sc.show && sc.show.type === 'story' && sc.show.camera !== false) s = storyCamera(seg, t, s);
+  if (storyS) s += storyFront(t);
+  if (storyS && sc.show.camera !== false) s = storyCamera(seg, t, s);
+  if (storyS) s += `<rect width="${W}" height="${H}" fill="url(#stVig)"/>`;
   const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
   const singNow = song && (seg.song && seg.song.vocal ? seg.song.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2));
   if (sc.show && sc.show.type === 'story') {
@@ -272,6 +277,28 @@ function drawScene(seg, t) {
     const pk = 1 + 0.06 * Math.sin(t * 6);
     s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, '🎤 Sen de söyle!', VERT ? 46 : 44, '#2FB86B')}</g>`;
   }
+  return s;
+}
+function storyRays(t) {
+  // Masal sahnesi: güneşten süzülen yumuşak ışık huzmeleri (derinlik ve sıcaklık)
+  const sx = W * 0.82, sy = -H * 0.1;
+  let s = `<defs><linearGradient id="stRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8D0" stop-opacity=".55"/><stop offset="1" stop-color="#FFF8D0" stop-opacity="0"/></linearGradient>
+    <radialGradient id="stVig" cx=".5" cy=".5" r=".75"><stop offset=".62" stop-color="#1B0F3A" stop-opacity="0"/><stop offset="1" stop-color="#1B0F3A" stop-opacity=".38"/></radialGradient></defs><g opacity=".75">`;
+  for (let i = 0; i < 6; i++) {
+    const a = (100 + i * 14 + Math.sin(t * 0.3 + i) * 2) * Math.PI / 180, w = 0.05 + (i % 3) * 0.025, L = H * 1.6;
+    s += `<path d="M ${sx} ${sy} L ${sx + Math.cos(a - w) * L} ${sy + Math.sin(a - w) * L} L ${sx + Math.cos(a + w) * L} ${sy + Math.sin(a + w) * L} Z" fill="url(#stRay)" opacity="${0.35 + 0.25 * Math.sin(t * 0.7 + i * 1.7)}"/>`;
+  }
+  return s + '</g>';
+}
+function storyFront(t) {
+  // Ön plan: köşelerde çalılar, çiçekler ve çimen tutamları (sahneye derinlik verir)
+  let s = '';
+  const bush = (x, y, k, c1, c2) => `<g transform="translate(${x},${y}) scale(${k})">${[[-90, 10, 80], [-20, -20, 95], [60, 5, 85], [130, 25, 60]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c1}"/>`).join('')}${[[-60, -20, 30], [10, -60, 32], [80, -30, 26]].map(([a, b, r]) => `<circle cx="${a}" cy="${b}" r="${r}" fill="${c2}" opacity=".5"/>`).join('')}</g>`;
+  const flower = (x, y, c) => `<g transform="translate(${x},${y + Math.sin(t * 2 + x) * 3})">${[0, 72, 144, 216, 288].map(a => `<ellipse cx="0" cy="-11" rx="7" ry="11" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="7" fill="#FFD23F"/></g>`;
+  s += bush(-40, H + 30, VERT ? 1.3 : 1.25, '#2E8B3E', '#7CD36A') + bush(W + 60, H + 50, VERT ? 1.2 : 1.1, '#2B7F38', '#7CD36A');
+  s += flower(150, H - 120, '#FF7BAC') + flower(230, H - 70, '#FFFFFF') + flower(W - 180, H - 110, '#B58CFF') + flower(W - 260, H - 60, '#FF7BAC');
+  for (let i = 0; i < 18; i++) { const x = (i * 113 + 40) % W, h = 22 + (i % 4) * 8, sw = Math.sin(t * 1.6 + i) * 4;
+    s += `<path d="M ${x - 8} ${H} Q ${x - 6 + sw} ${H - h} ${x - 2 + sw * 1.4} ${H - h - 8} Q ${x} ${H - h / 2} ${x + 6} ${H} Z" fill="#3E9E46" opacity=".9"/>`; }
   return s;
 }
 function storyCamera(seg, t, inner) {

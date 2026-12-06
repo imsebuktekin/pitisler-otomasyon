@@ -10,9 +10,9 @@ EP = dict(
   intro_title="Tavşan ile Kaplumbağa Masalı",
   # Kapak masalın en önemli anını özetler: tavşan ağacın altında uyurken kaplumbağa bitiş bayrağına varıyor
   thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", outfit="none", glow_x=.62,
-                 scene=[dict(e="🌳", x=.17, y=.6, size=440), dict(e="🐇", x=.25, y=.8, size=270, act="sleep"),
-                        dict(e="🏁", x=.87, y=.45, size=300), dict(e="🦉", x=.76, y=.2, size=170, act="cheer"),
-                        dict(e="🐢", x=.6, y=.54, size=500, act="happy", flip=True)]),
+                 scene=[dict(e="🌳", x=.15, y=.58, size=440), dict(e="@tavsan", x=.22, y=.76, size=330, act="sleep"),
+                        dict(e="🏁", x=.88, y=.44, size=300), dict(e="@baykus", x=.75, y=.2, size=210, act="cheer"),
+                        dict(e="@kaplumbaga", x=.58, y=.5, size=560, act="happy")]),
   playlists=["masallar", "hayvanlar"],
   description=dict(
     greeting_emoji="🐢🐇",
@@ -42,10 +42,10 @@ def cast(**over):
     """Masal sahnelerinin oyuncuları (sıra sabit). over: sıra -> alan değişiklikleri."""
     base = [dict(e="🌳", x=.56, y=.48, size=360, hidden=True),   # 0 ağaç
             dict(e="🏁", x=.8, y=.6, size=200, hidden=True),     # 1 bitiş
-            dict(e="🐇", x=.2, y=.72, size=280, hidden=True),    # 2 tavşan
-            dict(e="🐢", x=.8, y=.76, size=260, hidden=True),    # 3 kaplumbağa
-            dict(e="🐿️", x=.36, y=.3, size=170, hidden=True),   # 4 sincap
-            dict(e="🦉", x=.72, y=.28, size=170, hidden=True)]   # 5 baykuş
+            dict(e="@tavsan", x=.2, y=.72, size=280, hidden=True),    # 2 tavşan (vektör karakter)
+            dict(e="@kaplumbaga", x=.8, y=.76, size=270, hidden=True),    # 3 kaplumbağa
+            dict(e="@sincap", x=.36, y=.3, size=180, hidden=True),   # 4 sincap
+            dict(e="@baykus", x=.72, y=.28, size=180, hidden=True)]   # 5 baykuş
     for i, d in over.items():
         base[int(i[1:])].update(d)
     return base
@@ -108,7 +108,7 @@ CH.append(dict(title="Sence Kim Kazanacak?", emoji="❓", scenes=[
 
 CH.append(dict(title="Kaplumbağa Hiç Durmadı", emoji="🐢", scenes=[
   dict(bg=P, show=dict(type="story", sign="🏁 Yarış Yolu",
-       actors=cast(a0=dict(hidden=False), a1=dict(hidden=False), a2=dict(hidden=False, x=.52, y=.62, act="sleep"), a3=dict(hidden=False, x=.16, y=.8))), lines=[
+       actors=cast(a0=dict(hidden=False), a1=dict(hidden=False), a2=dict(hidden=False, x=.52, y=.56, act="sleep"), a3=dict(hidden=False, x=.16, y=.8))), lines=[
     ("anne", "Kaplumbağa ise hiç durmamış. Yavaş yavaş ama hep yürümüş.", {"do": {3: dict(act="walk", to=.32)}}),
     ("anne", "[slowly] Adım adım, yavaş yavaş... Vazgeçmek yok! demiş kendi kendine.", {"actor": 3, "do": {3: dict(act="walk", to=.42, say="Vazgeçmek yok!")}}),
     ("anne", "[whispers] Uyuyan tavşanın yanından sessizce geçmiş.", {"do": {3: dict(act="walk", to=.66)}}),
@@ -118,7 +118,7 @@ CH.append(dict(title="Kaplumbağa Hiç Durmadı", emoji="🐢", scenes=[
 
 CH.append(dict(title="Uyan Tavşan!", emoji="⏰", scenes=[
   dict(bg=P, show=dict(type="story", sign="🏁 Yarış Yolu",
-       actors=cast(a0=dict(hidden=False), a1=dict(hidden=False), a2=dict(hidden=False, x=.52, y=.62, act="sleep"), a3=dict(hidden=False, x=.72, y=.8, face="right"),
+       actors=cast(a0=dict(hidden=False), a1=dict(hidden=False), a2=dict(hidden=False, x=.52, y=.56, act="sleep"), a3=dict(hidden=False, x=.72, y=.8, face="right"),
                    a4=dict(x=.12, y=.32), a5=dict(x=.3, y=.26))), lines=[
     ("anne", "[excited] Tam o sırada tavşan uyanmış!", {"do": {2: dict(act="shake", toy=.68)}}),
     ("anne", "[quickly] Eyvah, yarış! diye bağırmış ve var gücüyle koşmuş.", {"actor": 2, "do": {2: dict(act="run", to=.6, say="Eyvah, yarış!"), 3: dict(act="walk", to=.92)}}),

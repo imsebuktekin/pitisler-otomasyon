@@ -106,9 +106,11 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
     items = hs.map((e, i) => ({ e, x: sp[i][0], y: sp[i][1], size: sp[i][2], act: (th.acts || [])[i] }));
   }
   [...items].sort((p, q) => p.y - q.y).forEach(it => {
-    const x = it.x * W, y = it.y * H, sz = Math.min(600, it.size || 400), a = it.act;
+    const HZ = require('./heroes.js'), vec = HZ.has(it.e);
+    const x = it.x * W, y = it.y * H, sz = vec ? (it.size || 400) : Math.min(600, it.size || 400), a = it.act;
     s += `<ellipse cx="${x}" cy="${y + sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".2"/>`;
-    const body = emoji(0, 0, it.e, it.e[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : (it.rot || 0));
+    const body = vec ? `<g transform="rotate(${it.rot || 0})">${HZ.draw(it.e, sz, { t: 1.2, act: a === 'surprise' || a === 'think' ? 'idle' : a })}</g>`
+      : emoji(0, 0, it.e, it.e[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : (it.rot || 0));
     s += `<g transform="translate(${x},${y}) scale(${it.flip ? -1 : 1},1)">${body}</g>`;
     if (MARK[a]) s += emoji(x + sz * 0.42 * (a === 'run' ? (it.flip ? 1.2 : -1.2) : 1), y - sz * 0.42, MARK[a], sz * 0.34);
   });
