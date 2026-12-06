@@ -179,7 +179,27 @@ hikâyemizi yaz. Sitelerin metnini hiçbir yere yapıştırma.
 (paylaşma, yardımlaşma, sabır, dürüstlük, el yıkama, korkuyu yenme). Önce havuzdaki klasik hayvan masalları.
 Şiddetli/korkutucu kısımları yumuşat (kurt kimseyi yemez, kaçar ya da arkadaş olur).
 
-**MASALLAR ÖNEMLİ (kullanıcı, 2026-12-06): özenli yaz, masalı ANNE anlatsın, akıcı olsun, kapakta masalın kahramanları olsun.**
+**MASALLAR ÖNEMLİ (kullanıcı, 2026-12-06): özenli yaz, masalı ANNE anlatsın (sesi), akıcı olsun.**
+
+**Örnek alınan masal videoları (kullanıcı, 2026-12-06):** Adisebaba Masal "Ağustos Böceği ile Karınca" (3D, 608 bin izlenme) ve
+"Fındıkkıran" (2D). İkisinden öğrenilenler (içerik, karakter, çizim KOPYALANMAZ; yalnızca teknik):
+- **Anlatıcı ekranda görünmez.** Video doğrudan masalın dünyasında açılır (orman/köy genel planı + masalın adı), sonda da masalın
+  dünyasında kapanır. Ses sıcak, tek bir kadın anlatıcı (bizde Anne'nin sesi); kahramanların konuşmaları ses rengi değişerek.
+- **Her 3-6 saniyede plan değişir:** konuşan ya da hareket eden kahramana yakın plan, olay anlatılırken geniş plan, yavaş yaklaşma
+  ve kaydırma. Bizde motor bunu kendisi yapar (render.js `storyCamera`): `actor` ya da `do` içinde hareket eden kahramana yakın plan
+  (yürüyeni takip eder), diğer cümlelerde geniş plan. Replikte `"cam": "wide"` geniş planı zorlar, `"zoom": 1.5` daha yakın çeker.
+  Her sahnede yakın ve geniş planlar karışık olsun; tek planda 3 replikten fazla kalma.
+- **Zengin ses tasarımı:** ayak sesleri, hayvan sesleri, ortam sesi (kuş cıvıltısı, rüzgâr), sihir pırıltısı, alkış. Bizde sesler
+  **ElevenLabs'ten** üretilmiş kalıcı kütüphanede: `assets/sfx/` (rabbit_hop, turtle_steps, run, snore, cheer, magic, boing, splash,
+  owl, cow, sheep, dog, cat, rooster, duck, lion, frog, bee, horse, chicks; ortam: amb_forest, amb_winter). Motor (build.py
+  `story_sfx`) hareketlere göre sesi kendisi koyar: run → koşu/tavşan zıplaması, yavaş walk (🐢🐘🐻) → ağır adım, sleep → horlama,
+  cheer → alkış, happy/spin → sihir, jump → boing; hayvan sahneye girince (`enter`) ya da konuşunca (`say`/`actor`) kendi sesi.
+  Elle eklemek için replikte `"sfx": "owl"` ya da `do` içinde `snd="frog"`. Ortam sesi sahnenin `bg`'sine göre otomatik
+  (park/farm/forest/night → orman, winter → kış rüzgârı). Kütüphanede olmayan bir ses gerekirse ElevenLabs `creative_generate_in_flow`
+  (`node_type="sfx"`, `model_id="eleven_text_to_sound_v3"`, `generations_count=1`, ~17 kredi) ile bir kez üret,
+  `assets/sfx/<ad>.mp3` olarak kaydet ve depoya gönder (bir daha üretme); adı build.py `ANIMAL_SND`'e ekle.
+- **İfadeli kahramanlar:** sevinç, şaşkınlık, üzüntü, yorgunluk her an görünür (`happy`, `surprise` yerine `jump`, `sad`, `tired`).
+- **Kapak = masalın en önemli anı + masalın adı büyük ve süslü** (aşağıda).
 
 **KİTAP YOK, CANLANDIRMA VAR (kullanıcı, 2026-12-06):** Masal anlatılırken kitap sayfası çevrilmez, kitap gösterilmez. Masal,
 kahramanların sahnede o an anlatılanı **yaparak** oynadığı bir canlandırma animasyonudur.
@@ -187,49 +207,57 @@ kahramanların sahnede o an anlatılanı **yaparak** oynadığı bir canlandırm
 **Zorunlu ayarlar:** `EP["masal"] = True` (bölüm geçişi kısa "masal başlığı" kartıdır: sahnenin arka planı + bölüm emojisi + başlık;
 anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", ...]`. Örnek: `episodes/2026-12-08/source.py`.
 
-**Anlatıcı = Anne (akıcı masal anlatımı):**
-- Masalın kendisi (açılıştan "Masaldan ne öğrendik?"e kadar) repliklerinin **en az %75'i Anne**. Kahramanların konuşmalarını da Anne
-  seslendirir, ses rengini etiketle değiştirir: aslan `[deep voice]`, fare `[squeaky]`, kaplumbağa `[slowly]`, tavşan `[quickly]`,
-  tilki `[sly]`; anlatırken `[warm]`, `[softly]`, heyecanlı anda `[excited]`, `[whispers]`.
+**Anlatıcı = Anne'nin SESİ (görüntüde yok):**
+- Masal repliklerinin tamamına yakını Anne (`"anne"`); Ada/Uras/İbrahim masal videosunda kullanılmaz (gerekirse tahmin sorusunda
+  tek kısa tepki). Kahramanların konuşmalarını da Anne seslendirir, ses rengini etiketle değiştirir: aslan `[deep voice]`,
+  fare `[squeaky]`, kaplumbağa `[slowly]`, tavşan `[quickly]`, tilki `[sly]`; anlatırken `[warm]`, `[softly]`, heyecanlı anda
+  `[excited]`, `[whispers]`.
 - Masal dili: geçmiş zaman "-mış" ("Bir varmış, bir yokmuş... Ormanda hızlı mı hızlı bir tavşan yaşarmış."), tekerlemeler ("Az gitmiş,
   uz gitmiş, dere tepe düz gitmiş"), bağlaçlar ("Derken", "O sırada", "Ertesi sabah", "Sonunda"). Her replik tam bir cümle, 8-20 kelime;
   arka arkaya 3-6 Anne repliği tek sahnede akar.
-- **Akışı bölme:** Masalın ortasında ders verme, kelime öğretme, sayma yaptırma YOK. Ada/Uras/İbrahim yalnızca bölüm sonlarında 1-2 kısa
-  tepki ("Eyvah, tavşan uyudu!") verir; İbrahim tüm bölümde en fazla 2 replik. İzleyiciye tahmin sorusu (`choice`) tüm masalda **en fazla 2**
-  kez ve yalnızca merak noktalarında; `pause` sadece bu sorularda.
-- Olay örgüsü tam ve mantıklı: başlangıç (kahraman ve yeri), sorun, 2-3 olay, doruk, mutlu son. Atlanan adım olmasın. Şiddet ve korku
-  yumuşatılır. Sonda Anne dersi tek cümleyle söyler, çocuklar tekrar eder.
+- **Akışı bölme:** Masalın ortasında ders verme, kelime öğretme, sayma yaptırma YOK. İzleyiciye tahmin sorusu (`choice`) tüm masalda
+  **en fazla 2** kez ve yalnızca merak noktalarında; `pause` sadece bu sorularda.
+- Olay örgüsü tam ve mantıklı: başlangıç (kahraman ve yeri), sorun, 2-3 olay, doruk, mutlu son ("Gökten üç elma düşmüş"). Atlanan
+  adım olmasın. Şiddet ve korku yumuşatılır. Sonda Anne dersi tek cümleyle söyler ve izleyiciye söyletir.
 
 **Görseller (canlandırma):**
-- Her masal sahnesi `show=dict(type="story", sign="🏁 Yarış Yolu", actors=[dict(e="🐇", x=.2, y=.7, size=300, faces="left"), ...])`.
+- Her masal sahnesi `show=dict(type="story", sign="🏁 Yarış Yolu", actors=[dict(e="🐇", x=.2, y=.7, size=300), ...])`. Açılış ve
+  kapanış sahneleri de `story` (aile/oturma odası sahnesi YOK).
   Sahne dekoru da aktördür (ağaç 🌳, bayrak 🏁, ev 🏠). Görünmeyecek olan `hidden=True`; sahneye giriş/çıkış `enter=1` / `exit=1`.
-  `faces`: emojinin doğal baktığı yön ("left" çoğu hayvan emojisi); motor kahramanı gittiği yöne kendisi çevirir, gerekirse `face="right"`.
+  Motor kahramanı gittiği yöne kendisi çevirir, gerekirse `face="right"`/`"left"`.
 - **HER anlatım cümlesi bir hareket taşır:** replik bayrağı `{"do": {sıra: dict(act=..., to=x, toy=y, say="...")}}`. Anne "tavşan
-  koşmuş" derken tavşan `act="run", to=.6` ile o replik süresince koşar; "uyumuş" derken `sleep`. act'ler: idle, walk, run, fly, jump,
-  happy, cheer, sad, shake, tired, sleep, hide, wave, spin. `say` kahramanın başında kısa konuşma balonu (en çok 3-4 kelime).
-  Konuşan kahramana `actor=<sıra>` (zıplayarak konuşur). Hareketsiz geçen anlatım cümlesi olmasın.
-- Masal sahnelerinde Ada/Uras çizilmez; anlatıcı Anne sol alt köşede küçük durur ve anlatırken konuşur.
+  koşmuş" derken tavşan `act="run", to=.6` ile o replik süresince koşar (kamera takip eder, koşu sesi çalar); "uyumuş" derken `sleep`
+  (horlama). act'ler: idle, walk, run, fly, jump, happy, cheer, sad, shake, tired, sleep, hide, wave, spin. `say` kahramanın başında
+  kısa konuşma balonu (en çok 3-4 kelime). Konuşan kahramana `actor=<sıra>` (zıplayarak konuşur, kamera ona yaklaşır).
+  Hareketsiz geçen anlatım cümlesi olmasın.
+- Anlatıcı Anne çizilmez (gerekirse `show["narrator"]=True` ile köşede küçük görünür; varsayılan kapalı).
 - Kahramanlar birbirinin ve dekorun üstüne binmesin (x aralığı ≥ .12); bitişte kazanan bayrağın ötesinde, diğerleri yanında.
 - Bir kahraman videonun her yerinde AYNI emoji/çizimle gösterilir; kapakta da aynısı.
 - Arka plan masalın yerine göre (park, farm, night, sea, winter). Bölüm adları masal cümlesi gibi: "Tavşan Uyuyakaldı" + bölüm emojisi.
 
-**Kapak (masal):** `thumbnail=dict(style="masal", heroes=["🐢","🐇"], title="KİM KAZANDI?", bg="park", badge="{DK} DAKİKA • MASAL")`.
-`heroes` = masalın 1-3 ana kahramanı (videodakiyle aynı emoji/çizim; ilk yazılan en büyük), masalın sahnesinde büyük ve parıltılı;
-`acts=["happy","sleep"]` her kahramana masaldaki anını veren işaret (run 💨, sleep 💤, happy ✨, cheer 🎉, sad 💧, tired 💦, think ❓,
-surprise ❗). Solda Anne. Kitap YOK. `title` tek satır: masalın adı ya da merak sorusu.
+**Kapak (masal) = masalın en önemli anı, etkileyici ve olayı özetleyen (kullanıcı, 2026-12-06):**
+`thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", scene=[...])`.
+- `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ahşap tabela üstünde renkli büyük harflerle yazar.
+- `scene` = masalın doruk anı tek karede: kahramanlar + 1-2 dekor, her biri `dict(e, x, y, size, act, flip)` (x,y 0-1; yakındaki
+  büyük ~450-560, uzaktaki küçük ~170-300; emoji en fazla 600). `act` kahramanın o andaki hâli: run 💨, sleep 💤, happy ✨, cheer 🎉,
+  sad 💧, tired 💦, think ❓, surprise ❗, love 💖. Ana kahraman sağda-ortada en büyük; sol üst tabelaya, sağ alt süre etiketine
+  yer bırak. Örnek: tavşan ağacın altında 💤 uyurken kaplumbağa ✨ bitiş bayrağına varıyor, baykuş 🎉 alkışlıyor.
+- Anlatıcı ve aile kapakta YOK. Kitap YOK.
 
 **Yapı (7-8 dk, aynı bütçe):**
-1. Açılış (30-40 sn): Anne masalın adını söyler, kahramanlar sahneye girer: "Bugün size Tavşan ile Kaplumbağa'nın masalını anlatacağım." Ada ve Uras merakla dinler.
+1. Açılış (15-25 sn): masalın dünyası geniş planda, kahramanlar sahneye girer (hayvan sesleriyle), Anne'nin sesi: "Bugün masal zamanı...
+   Bir varmış, bir yokmuş..."
 2. Masal 4-6 bölümde (her biri 40-90 sn), bölümler arası kısa masal başlığı kartı.
-3. "Masaldan ne öğrendik?" (40-60 sn): ders 3 kez (Anne söyler, çocuklar tekrar eder, izleyiciye söyletilir).
-4. Bütçe kalırsa kütüphaneden temaya uyan bir şarkı ("Sen de söyle"); masal günü yeni şarkı üretilmez.
+3. Kapanış (30-50 sn): kahramanlar barışır/sevinir, Anne dersi söyler, izleyiciye söyletir, "Gökten üç elma düşmüş".
+4. Masal günü yeni şarkı üretilmez.
    **Süre/bütçe:** 3.000 kredi ile masal ~4-5 dk olur; tüm kredi anlatıma gider (VOICE_CAP yerine toplam 3.000 sınırı). Süre için
    kural dışına çıkma; kullanıcı masal günü için ek kredi onaylarsa bu satır güncellenir.
 5. Shorts: masalın en heyecanlı 20-40 sn'lik anı ya da tahmin sorusu (`hook` ör. "TAVŞAN MI|KAPLUMBAĞA MI?"); Shorts kapağı `cover.hero` = ana kahraman.
 
 **Göndermeden önce kalite kontrolü (masal):** masalın bütün metnini sırayla yazdır ve baştan sona oku: mantık, zaman (-mış), akış,
-eksik olay yok, Anne oranı ≥ %75. Kapak (`node engine/thumb.js`) ve en az 4 kare (bölüm kartı, iki masal sahnesi, final) ve bir Shorts karesi aç; kahramanların doğru yöne baktığını,
-üst üste binmediğini, hareketin anlatılanla aynı olduğunu gözle kontrol et.
+eksik olay yok, hep Anne'nin sesi. Kapak (`node engine/thumb.js`) ve en az 4 kare (bölüm kartı, iki masal sahnesi, final) ve bir Shorts karesi aç; kahramanların doğru yöne baktığını,
+üst üste binmediğini, hareketin anlatılanla aynı olduğunu, yakın/geniş planların değiştiğini gözle kontrol et; `build/mix_long.wav`'da
+1-2 yerde efekt seslerinin konuşmayı bastırmadığını dinle (ffmpeg ile kesit al).
 - **Başlık:** `<Masal adı> Masalı <emoji> | <ders/kısa açılım> | Pitişler ile Masal Zamanı` (ör. "Tavşan ile Kaplumbağa Masalı 🐢🐇 | Acele
   Eden Kazanır mı? | Pitişler ile Masal Zamanı"). Etiketlere "çocuk masalları, masal dinle, uyku masalı, hayvan masalları, okul öncesi" ekle.
 

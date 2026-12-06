@@ -34,6 +34,57 @@ SFX = {
 }
 
 
+# ElevenLabs'ten üretilmiş gerçek sesler (assets/sfx/<ad>.mp3, tek seferlik üretildi, her bölümde kullanılır)
+SFX_DIR = os.path.join(ROOT, "assets/sfx")
+ANIMAL_SND = {"🐄": "cow", "🐮": "cow", "🐑": "sheep", "🐏": "sheep", "🐶": "dog", "🐕": "dog", "🐱": "cat", "🐈": "cat",
+              "🐓": "rooster", "🐔": "rooster", "🦆": "duck", "🦁": "lion", "🐸": "frog", "🐝": "bee", "🦉": "owl",
+              "🐴": "horse", "🐎": "horse", "🐥": "chicks", "🐤": "chicks", "🐣": "chicks"}
+AMB = {"winter": "amb_winter", "snow": "amb_winter", "park": "amb_forest", "farm": "amb_forest", "forest": "amb_forest",
+       "garden": "amb_forest", "night": "amb_forest", "meadow": "amb_forest", "village": "amb_forest"}
+
+
+def story_amb(sc, a, b):
+    k = AMB.get(sc.get("bg") or "park")
+    return [(k, a, b)] if k and os.path.exists(os.path.join(SFX_DIR, k + ".mp3")) and b - a > 2 else []
+
+
+def story_sfx(scene, lines):
+    """Masal canlandırması: harekete göre ses (koşu, tavşan zıplaması, kaplumbağa adımı, horlama, alkış, sihir),
+    hayvan sahneye girince ya da konuşunca kendi sesi; replik bayrağı "sfx": "owl" ya da do{..., snd="frog"} elle ekler."""
+    actors = (scene.get("show") or {}).get("actors") or []
+    out, heard = [], set()
+    for ln in lines:
+        a, b = ln["start"], ln["end"]
+        d = max(0.6, b - a)
+        if ln.get("sfx"):
+            out.append((ln["sfx"], a + 0.1, 0.5, None))
+        for j, st in (ln.get("do") or {}).items():
+            j = int(j)
+            e = actors[j].get("e", "") if j < len(actors) else ""
+            act = st.get("act")
+            if st.get("snd"):
+                out.append((st["snd"], a + 0.1, 0.5, None)); continue
+            if act == "run":
+                out.append(("rabbit_hop" if e == "🐇" else "run", a + 0.15, 0.45, min(d, 3)))
+            elif act == "walk" and e in ("🐢", "🐘", "🐻"):
+                out.append(("turtle_steps", a + 0.1, 0.4, min(d, 6)))
+            elif act == "jump":
+                out.append(("boing", a + 0.1, 0.4, 1.5))
+            elif act == "sleep" and ("sleep", j) not in heard:
+                heard.add(("sleep", j)); out.append(("snore", a + 0.4, 0.35, min(d + 1.5, 9)))
+            elif act == "cheer":
+                out.append(("cheer", a + 0.1, 0.4, min(d, 5)))
+            elif act in ("happy", "spin") and ("magic", ln["id"]) not in heard:
+                heard.add(("magic", ln["id"])); out.append(("magic", a + 0.1, 0.4, None))
+            if e in ANIMAL_SND and (st.get("enter") or st.get("say")) and e not in heard:
+                heard.add(e); out.append((ANIMAL_SND[e], a + 0.2, 0.45, 3))
+        if ln.get("actor") is not None and int(ln["actor"]) < len(actors):
+            e = actors[int(ln["actor"])].get("e", "")
+            if e in ANIMAL_SND and e not in heard:
+                heard.add(e); out.append((ANIMAL_SND[e], a + 0.1, 0.45, 3))
+    return out
+
+
 def promo_sfx(p0):
     """Abone/beğen hatırlatmasının sesleri (render.js drawPromo zamanlarıyla aynı)."""
     return [("whoosh", p0 + 0.05), ("click", p0 + 1.45), ("bell", p0 + 1.5), ("click", p0 + 2.85), ("ding", p0 + 2.9)]
@@ -49,8 +100,9 @@ def ada_outro(t):
     return f, st, d, seg
 
 
-def mix(clips, sfx, total, out, music_off=(), bg=True):
-    """clips: [(dosya, başlangıç, hız)], sfx: [(tür, zaman)]"""
+def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
+    """clips: [(dosya, başlangıç, hız)], sfx: [(tür, zaman)] ya da [(assets/sfx adı, zaman, ses, en uzun sn)],
+    amb: [(assets/sfx adı, başlangıç, bitiş)] döngülü ortam sesi"""
     inputs, filt, labels = [], [], []
     for i, (f, st, tempo) in enumerate(clips):
         inputs += ["-i", f]
@@ -58,17 +110,31 @@ def mix(clips, sfx, total, out, music_off=(), bg=True):
         filt.append(f"[{i}]{af}aformat=channel_layouts=stereo,adelay={int(st * 1000)}:all=1[c{i}]")
         labels.append(f"[c{i}]")
     n = len(clips)
-    for j, (k, st) in enumerate(sfx):
-        inputs += ["-f", "lavfi", "-i", SFX[k]]
-        filt.append(f"[{n + j}]aformat=channel_layouts=stereo,adelay={int(st * 1000)}:all=1,volume=0.6[s{j}]")
+    for j, it in enumerate(sfx):
+        k, st = it[0], it[1]
+        if k in SFX:
+            inputs += ["-f", "lavfi", "-i", SFX[k]]
+            filt.append(f"[{n + j}]aformat=channel_layouts=stereo,adelay={int(st * 1000)}:all=1,volume=0.6[s{j}]")
+        else:
+            vol = it[2] if len(it) > 2 else 0.45
+            mx = it[3] if len(it) > 3 and it[3] else None
+            inputs += ["-i", os.path.join(SFX_DIR, k + ".mp3")]
+            cut = f"atrim=0:{mx:.2f},afade=t=out:st={max(0, mx - 0.4):.2f}:d=0.4," if mx else ""
+            filt.append(f"[{n + j}]aformat=channel_layouts=stereo,{cut}volume={vol},adelay={int(st * 1000)}:all=1[s{j}]")
         labels.append(f"[s{j}]")
+    for j, (k, a, b) in enumerate(amb):
+        ai = inputs.count("-i")
+        inputs += ["-stream_loop", "-1", "-i", os.path.join(SFX_DIR, k + ".mp3")]
+        filt.append(f"[{ai}]aformat=channel_layouts=stereo,atrim=0:{b - a:.2f},afade=t=in:d=1,afade=t=out:st={max(0, b - a - 1.2):.2f}:d=1.2,volume=0.16,adelay={int(a * 1000)}:all=1[m{j}]")
+        labels.append(f"[m{j}]")
     bgf = os.path.join(ROOT, "assets/music/bg.mp3")
     if bg and os.path.exists(bgf):
+        bgi = inputs.count("-i")
         inputs += ["-stream_loop", "-1", "-i", bgf]
         vol = "volume=0.11"
         for a, b in music_off:
             vol += f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0"
-        filt.append(f"[{n + len(sfx)}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg]")
+        filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg]")
         labels.append("[bg]")
     filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,atrim=0:{total},alimiter=limit=0.95[out]")
     script = os.path.join(os.path.dirname(out), os.path.basename(out) + ".filter")
@@ -213,7 +279,7 @@ def scene_lines(ep_dir, scene, t, tempo=1.0, gap=None, tail=0.5):
 
 def build_long(ep_dir, ep):
     os.makedirs(os.path.join(ep_dir, "build", "trim"), exist_ok=True)
-    segs, clips, sfx, off = [], [], [], []
+    segs, clips, sfx, off, amb = [], [], [], [], []
     jingle = os.path.join(ROOT, "assets/music/jingle.mp3")
     jd = min(dur(jingle), 9.0) if os.path.exists(jingle) else 5.0
     segs.append({"type": "intro", "start": 0, "end": jd, "title": ep.get("intro_title", ep["title"])})
@@ -242,6 +308,9 @@ def build_long(ep_dir, ep):
             if sc.get("audio"):
                 seg["song"] = song_timing(ep_dir, sc, st)
             segs.append(seg)
+            if story:
+                sfx += story_sfx(sc, lines)
+                amb += story_amb(sc, st, t)
             if len(promo) == 1 and ci == 0 and not sc.get("audio"):
                 promo.append(round(st + 1.0, 2))  # konu tanıtımı
             show = sc.get("show") or {}
@@ -266,7 +335,7 @@ def build_long(ep_dir, ep):
     off.append((t, t + outro_len))
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_long.wav")
-    mix(clips, sfx, total, out, off)
+    mix(clips, sfx, total, out, off, amb=amb)
     tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters, "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_long.json"), "w"), ensure_ascii=False, indent=1)
     return tl
@@ -278,7 +347,7 @@ def build_short(ep_dir, ep):
         return None
     ch = ep["chapters"][sh["chapter"]]
     scs = [ch["scenes"][i] for i in sh.get("scenes", range(len(ch["scenes"])))]
-    t, segs, clips, sfx, off = 0.3, [], [], [], []
+    t, segs, clips, sfx, off, amb = 0.3, [], [], [], [], []
     tempo = sh.get("tempo", 1.05)
     for sc in scs:
         st = t
@@ -290,6 +359,9 @@ def build_short(ep_dir, ep):
             seg["song"] = song_timing(ep_dir, sc, st)
         segs.append(seg)
         show = sc.get("show") or {}
+        if show.get("type") == "story":
+            sfx += story_sfx(sc, lines)
+            amb += story_amb(sc, st, t)
         if show.get("type") == "choice":
             ans = next((l for l in lines if l.get("answer")), None)
             if ans:
@@ -304,7 +376,7 @@ def build_short(ep_dir, ep):
     segs.append({"type": "outro", "start": t, "end": t + outro_len, **oseg})
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
-    mix(clips, sfx, total, out, off)
+    mix(clips, sfx, total, out, off, amb=amb)
     tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
     return tl

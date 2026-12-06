@@ -89,21 +89,38 @@ if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, k
   else for (let i = 0; i < n; i++) { const x = 560 + (i + 0.5) * (1260 / n), y = 620 + (i % 2 ? 70 : -30); s += emoji(x, y, hero, Math.min(560, 1500 / n), (i % 2 ? 6 : -6)); }
   if (th.kid !== false) { const who = kids[0]; s += `<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`; }
 }
-if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masalın KAHRAMANLARI büyük, masalın geçtiği yerde, sahneden bir an
-  // (th.acts: kahraman başına 'run','sleep','happy'... küçük işaret); yanda anlatıcı Anne. th.heroes = ["🐇", "🐢"] (1-3; ilk kahraman en büyük), th.title tek satır, th.bg masalın yeri.
+if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masalın EN ÖNEMLİ ANI tek karede, kahramanlar büyük ve ifadeli,
+  // masalın adı ahşap tabelada (örnek: büyük masal kanallarının kapakları). Anlatıcı gösterilmez.
+  // th.scene = [dict(e="🐢", x=.62, y=.62, size=520, act="happy", flip=False), dict(e="🐇", x=.2, y=.5, size=260, act="sleep"), dict(e="🏁", ...)]
+  //   x,y: kare içinde 0-1 (yakındaki büyük, uzaktaki küçük), act: run|sleep|happy|cheer|sad|tired|think|surprise işareti.
+  // th.scene yoksa th.heroes (1-3) + th.acts kullanılır.
   s = P.background(bg, W, H, 2.5, C.sunburst);
-  s += `<defs><radialGradient id="g3" cx="0.62" cy="0.55" r="0.55"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".85"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
-  for (let i = 0; i < 22; i++) { const x = 560 + ((i * 97) % 1300), y = 80 + ((i * 53) % 520); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.4})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
-  const hs = (th.heroes || [hero]).slice(0, 3);
-  const spotsH = hs.length === 1 ? [[1180, 520, 600]] : hs.length === 2 ? [[1400, 540, 560], [880, 600, 420]] : [[1300, 520, 520], [820, 620, 360], [1720, 640, 300]];
-  const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗' };
-  hs.forEach((h, i) => {
-    const [x, y, sz] = spotsH[i], a = (th.acts || [])[i];
-    s += `<ellipse cx="${x}" cy="${y + sz * 0.5}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".18"/>` + emoji(x, y, h, h[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : i ? 6 : -5);
-    if (MARK[a]) s += emoji(x + sz * 0.42 * (a === 'run' ? -1.2 : 1), y - sz * 0.42, MARK[a], sz * 0.32);
+  s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.55" r="0.6"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9773A"/><stop offset="1" stop-color="#7A4518"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
+  for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
+  const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗', love: '💖' };
+  let items = th.scene;
+  if (!items) {
+    const hs = (th.heroes || [hero]).slice(0, 3);
+    const sp = hs.length === 1 ? [[.62, .5, 600]] : hs.length === 2 ? [[.72, .52, 560], [.45, .58, 420]] : [[.68, .5, 520], [.42, .6, 360], [.9, .62, 300]];
+    items = hs.map((e, i) => ({ e, x: sp[i][0], y: sp[i][1], size: sp[i][2], act: (th.acts || [])[i] }));
+  }
+  [...items].sort((p, q) => p.y - q.y).forEach(it => {
+    const x = it.x * W, y = it.y * H, sz = Math.min(600, it.size || 400), a = it.act;
+    s += `<ellipse cx="${x}" cy="${y + sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".2"/>`;
+    const body = emoji(0, 0, it.e, it.e[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : (it.rot || 0));
+    s += `<g transform="translate(${x},${y}) scale(${it.flip ? -1 : 1},1)">${body}</g>`;
+    if (MARK[a]) s += emoji(x + sz * 0.42 * (a === 'run' ? (it.flip ? 1.2 : -1.2) : 1), y - sz * 0.42, MARK[a], sz * 0.34);
   });
-  // anlatıcı Anne, elinde kitap
-  if (th.anne !== false) s += `<g transform="translate(250,${H + 470}) scale(1.55)">${C.anne({ mood: 'happy', armL: 150, armR: 60 })}</g>`;
+  if (th.anne === true) s += `<g transform="translate(250,${H + 470}) scale(1.55)">${C.anne({ mood: 'happy', armL: 150, armR: 60 })}</g>`;
+  // Masalın adı: sol üstte ahşap tabela üstünde renkli büyük harfler
+  const tl = titleLines.slice(0, 2), szs = tl.map(ln => fit(ln, 170, 900));
+  const sw = Math.max(...tl.map((ln, i) => [...ln].length * szs[i] * 0.66)) + 110, sh = szs.reduce((a, b) => a + b * 1.02, 0) + 90;
+  s += `<g transform="translate(40,34) rotate(-2)"><rect width="${sw}" height="${sh}" rx="34" fill="url(#wood)" stroke="#4A2A0E" stroke-width="10"/>
+    ${[1, 2, 3].map(k => `<line x1="24" x2="${sw - 24}" y1="${(sh * k) / 4}" y2="${(sh * k) / 4}" stroke="#5E3510" stroke-width="5" opacity=".35"/>`).join('')}
+    ${emoji(8, 6, '🍃', 90, -30)}${emoji(sw - 10, sh - 10, '🌼', 80)}</g>`;
+  let yy = 34 + 40;
+  tl.forEach((ln, i) => { yy += szs[i] * 0.98; s += TS.title(95, yy, ln, szs[i], i * 3, 'start'); });
 }
 s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kapak (örnek: Lion Family "Yürüyen merdivende oynamayın", 14M)
@@ -128,7 +145,7 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
   s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, pattern: th.pattern, hero: th.hero_side, mood: moods[0] });
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
-(['dev', 'masal'].includes(th.style) ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
+(th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 // Tek küçük etiket: süre ve içerik (sağ üst)
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
   const fs_ = Math.min(109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)

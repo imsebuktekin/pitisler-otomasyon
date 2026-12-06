@@ -8,13 +8,16 @@ EP = dict(
   masal=True,
   title="Tavşan ile Kaplumbağa Masalı 🐢🐇 | Acele Eden Kazanır mı? | Pitişler ile Masal Zamanı",
   intro_title="Tavşan ile Kaplumbağa Masalı",
-  thumbnail=dict(style="masal", heroes=["🐢", "🐇"], acts=["happy", "sleep"], title="KİM KAZANDI?", bg="park",
-                 badge="{DK} DAKİKA • MASAL", outfit="none"),
+  # Kapak masalın en önemli anını özetler: tavşan ağacın altında uyurken kaplumbağa bitiş bayrağına varıyor
+  thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", outfit="none", glow_x=.62,
+                 scene=[dict(e="🌳", x=.17, y=.6, size=440), dict(e="🐇", x=.25, y=.8, size=270, act="sleep"),
+                        dict(e="🏁", x=.87, y=.45, size=300), dict(e="🦉", x=.76, y=.2, size=170, act="cheer"),
+                        dict(e="🐢", x=.6, y=.54, size=500, act="happy", flip=True)]),
   playlists=["masallar", "hayvanlar"],
   description=dict(
     greeting_emoji="🐢🐇",
     hook="Hızlı tavşan ile yavaş kaplumbağa yarışıyor! Sence kim kazanacak? Anne'nin anlattığı, kahramanlarla canlandırılan bir çocuk masalı.",
-    intro="Anne bugün Ada, Uras ve sana Tavşan ile Kaplumbağa masalını anlatıyor. Kahramanlar yarışıyor, tavşan ağacın altında uyuyakalıyor, kaplumbağa hiç vazgeçmiyor!",
+    intro="Anne bugün sana Tavşan ile Kaplumbağa masalını anlatıyor. Kahramanlar yarışıyor, tavşan ağacın altında uyuyakalıyor, kaplumbağa hiç vazgeçmiyor!",
     bullets=[
       "🐇 Hızlı tavşan ve 🐢 yavaş kaplumbağa tanışıyor",
       "🏁 Büyük yarış başlıyor",
@@ -49,13 +52,15 @@ def cast(**over):
 
 CH = []
 
+# Açılış: örnek masal videoları gibi doğrudan masalın dünyasında başlar (anlatıcı görünmez)
 CH.append(dict(title="Masal Zamanı", emoji="✨", scenes=[
-  dict(bg=H, cast=KIDS, lines=[
-    ("anne", "[warm] Merhaba minik dostum! Bugün masal zamanı."),
-    ("anne", "Size hızlı bir tavşanla yavaş bir kaplumbağanın masalını anlatacağım."),
-    ("uras", "[excited] Bir tavşan ve bir kaplumbağa mı?"),
-    ("ada", "[giggles] Hadi anneciğim, anlat!"),
-    ("anne", "[softly] O zaman kulaklarınızı açın... Bir varmış, bir yokmuş..."),
+  dict(bg=P, show=dict(type="story", sign="🌳 Yemyeşil Orman",
+       actors=cast(a0=dict(hidden=False), a4=dict(hidden=False), a5=dict(hidden=False))), lines=[
+    ("anne", "[warm] Merhaba minik dostum! Bugün masal zamanı.", {"cam": "wide", "do": {4: dict(act="wave"), 5: dict(act="fly")}}),
+    ("anne", "Hızlı bir tavşanla yavaş bir kaplumbağanın masalını dinleyeceğiz.",
+     {"cam": "wide", "do": {2: dict(enter=1, act="jump", x=.26), 3: dict(enter=1, act="walk", x=.76)}}),
+    ("anne", "[softly] Kulaklarını aç, gözlerini kocaman yap...", {"do": {2: dict(act="happy"), 3: dict(act="happy")}, "cam": "wide"}),
+    ("anne", "[softly] Bir varmış, bir yokmuş...", {"sfx": "magic", "cam": "wide", "do": {4: dict(act="spin")}}),
   ]),
 ]))
 
@@ -127,16 +132,16 @@ CH.append(dict(title="Uyan Tavşan!", emoji="⏰", scenes=[
 ]))
 
 CH.append(dict(title="Masaldan Ne Öğrendik?", emoji="⭐", scenes=[
-  dict(bg=H, cast=["baba", "anne", "ada", "uras"], show=dict(type="items", items=[
-      dict(emoji="🐢", label="Vazgeçme"), dict(emoji="🐇", label="İşini Bitir")]), lines=[
-    ("ada", "[excited] Kaplumbağa kazandı!", {"cheer": True}),
-    ("anne", "[warm] Evet! Kaplumbağa yavaştı ama hiç vazgeçmedi.", {"reveal": True}),
-    ("anne", "Tavşan hızlıydı ama yolda uyudu, işini yarım bıraktı.", {"reveal": True}),
-    ("anne", "[warm] Masalın dersi şu: Başladığın işi bitir, vazgeçme!"),
-    ("uras", "Başladığın işi bitir, vazgeçme!"),
-    ("anne", "[to the viewer] Şimdi sen söyle: vazgeçmek yok!", {"pause": 1.8}),
-    ("baba", "Ben İbrahim. Ben de söylüyorum: vazgeçmek yok!"),
-    ("ada", "[sweetly] Çok güzel bir masaldı, anneciğim!", {"cheer": True}),
+  dict(bg=P, show=dict(type="story", sign="⭐ Masalın Dersi",
+       actors=cast(a0=dict(hidden=False), a1=dict(hidden=False), a2=dict(hidden=False, x=.3, y=.72, face="right"),
+                   a3=dict(hidden=False, x=.62, y=.76, face="left"), a4=dict(hidden=False), a5=dict(hidden=False))), lines=[
+    ("anne", "[warm] Ertesi gün tavşan, kaplumbağanın yanına gelmiş.", {"do": {2: dict(act="walk", to=.45)}}),
+    ("anne", "[softly] Seni küçümsedim, özür dilerim, demiş tavşan.", {"actor": 2, "do": {2: dict(act="sad", say="Özür dilerim")}}),
+    ("anne", "[slowly] Kaplumbağa gülümsemiş: Hadi arkadaş olalım!", {"actor": 3, "do": {3: dict(act="happy", say="Arkadaş olalım!")}}),
+    ("anne", "[warm] Kaplumbağa yavaştı ama hiç vazgeçmedi. Tavşan ise işini yarım bıraktı.", {"cam": "wide", "do": {2: dict(act="idle")}}),
+    ("anne", "[warm] Masalın dersi şu: Başladığın işi bitir, vazgeçme!", {"cam": "wide", "do": {2: dict(act="happy"), 3: dict(act="happy")}}),
+    ("anne", "[to the viewer] Şimdi sen söyle: Vazgeçmek yok!", {"pause": 1.8, "do": {4: dict(act="cheer"), 5: dict(act="cheer")}}),
+    ("anne", "[warm] Ve hepsi mutlu mesut yaşamış. Gökten üç elma düşmüş!", {"sfx": "magic", "cam": "wide", "do": {2: dict(act="spin"), 3: dict(act="jump")}}),
   ]),
 ]))
 

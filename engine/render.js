@@ -193,13 +193,14 @@ function drawShow(seg, t) {
       else if (act === 'sad') { rot = -8; by = sz * 0.03; extra += `<g opacity="${0.5 + 0.5 * Math.sin(ph * 4)}">${emoji(sz * 0.2, -sz * 0.05 + ((t * 40) % 30), '💧', sz * 0.2)}</g>`; }
       else if (act === 'shake') rot = Math.sin(ph * 22) * 10;
       else if (act === 'tired') { rot = Math.sin(ph * 1.5) * 4 - 6; by = sz * 0.04; extra += `<g opacity=".8">${emoji(sz * 0.45, -sz * 0.4, '💦', sz * 0.25)}</g>`; }
-      else if (act === 'sleep') { rot = -14; by = sz * 0.08; sc = 0.95; extra += `<g opacity="${(Math.sin(t * 2) + 1) / 2}">${emoji(sz * 0.45, -sz * 0.45 - ((t * 25) % 40), '💤', sz * 0.34)}</g>`; }
+      else if (act === 'sleep') { rot = -14; by = sz * 0.08; sc = 0.95; extra += `<g opacity="${0.55 + 0.45 * Math.sin(t * 2)}">${emoji(sz * 0.45, -sz * 0.45 - ((t * 25) % 40), '💤', sz * 0.34)}</g>`; }
       else if (act === 'hide') op = 0.3 + 0.7 * Math.abs(Math.sin(t * 1.2));
       else if (act === 'wave') rot = Math.sin(ph * 8) * 12;
       else if (act === 'spin') rot = (t * 360) % 360;
       else { by = Math.sin(ph * 2.2) * sz * 0.015; rot = Math.sin(ph * 2) * 3; }
       if (talking === i) { by -= Math.abs(Math.sin(t * 10)) * sz * 0.04; sc *= 1.04; }
       const px = VERT ? Math.min(W - sz * 0.42, Math.max(sz * 0.42, SX + (ax - 0.5) * SW)) : SX + (ax - 0.5) * SW, py = y + (ay - 0.5) * STAGE.h + (VERT ? 240 : 0);
+      if (op > 0.3) (seg._pos || (seg._pos = {}))[i] = [px, py, sz * k];
       s += `<g transform="translate(${px},${py}) scale(${k})" opacity="${op}"><ellipse cy="${sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.07}" fill="#000" opacity="${act === 'fly' ? 0.07 : 0.16}"/>
         <g transform="translate(0,${by}) rotate(${rot}) scale(${sc * (st.flip ? -1 : 1)},${sc})">${emoji(0, 0, a0.e, sz)}</g>${extra}</g>`;
       // konuşma balonu (say)
@@ -228,11 +229,12 @@ function drawScene(seg, t) {
   let s = P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
   if (sc.snow) s += P.snowfall(W, H, t, 40, 1);
   if (!song) s += drawShow(seg, t);
+  if (sc.show && sc.show.type === 'story' && sc.show.camera !== false) s = storyCamera(seg, t, s);
   const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
   const singNow = song && (seg.song && seg.song.vocal ? seg.song.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2));
   if (sc.show && sc.show.type === 'story') {
     // Canlandırmada sahne kahramanlarındır: anlatıcı Anne köşede küçük, konuşurken ağzı oynar
-    if (sc.show.narrator !== false) {
+    if (sc.show.narrator === true) {
       const nx = VERT ? 120 : 125, ny = VERT ? H - 30 : H - 12, ns = VERT ? 0.42 : 0.5, talk = cur && cur.who === 'anne';
       s += `<g transform="translate(${nx},${ny - (talk ? Math.abs(Math.sin(t * 9)) * 6 : 0)}) scale(${ns})">${C.anne({ mood: talk ? (Math.floor(t * 9) % 2 ? 'talk' : 'smile') : 'smile', armL: 150, armR: 60 })}</g>`;
     }
@@ -271,6 +273,38 @@ function drawScene(seg, t) {
     s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, '🎤 Sen de söyle!', VERT ? 46 : 44, '#2FB86B')}</g>`;
   }
   return s;
+}
+function storyCamera(seg, t, inner) {
+  // Sinematik kamera (örnek masal videoları gibi): konuşan/hareket eden kahramana yakın plan, diğer cümlelerde geniş plan
+  // ve yavaş yaklaşma; replik değişiminde 0.6 sn yumuşak geçiş. Kahraman yürürken kamera onu takip eder.
+  const L = seg.lines, ci = L.findIndex(l => t >= l.start && t < l.end), pos = seg._pos || {};
+  const focus = l => {
+    if (!l) return null;
+    if (l.cam === 'wide') return null;
+    if (l.actor !== undefined && pos[l.actor]) return l.actor;
+    const d = l.do || {};
+    const k = Object.keys(d).find(j => pos[j] && d[j].act && d[j].act !== 'idle');
+    return k !== undefined ? k : (Object.keys(d).find(j => pos[j]) ?? null);
+  };
+  const camOf = (idx) => {
+    const l = L[idx], f = focus(l);
+    if (f === null || f === undefined) {
+      const pr = l ? Math.min(1, Math.max(0, (t - l.start) / Math.max(1, l.end - l.start))) : 0;
+      return [W / 2, H / 2, 1.0 + 0.05 * pr];
+    }
+    const [px, py, sz] = pos[f], Z = (l.zoom || (VERT ? 1.25 : 1.35));
+    return [px, py - sz * 0.15, Z];
+  };
+  if (ci < 0) return inner;
+  let [cx, cy, Z] = camOf(ci);
+  const e = Math.min(1, (t - L[ci].start) / 0.6), k = e * e * (3 - 2 * e);
+  if (ci > 0 && k < 1) { const [ax, ay, az] = camOf(ci - 1); cx = ax + (cx - ax) * k; cy = ay + (cy - ay) * k; Z = az + (Z - az) * k; }
+  // sahnenin ilk saniyesi geniş plandan açılır
+  const e0 = Math.min(1, (t - seg.start) / 0.8);
+  Z = 1 + (Z - 1) * e0;
+  cx = Math.min(W - W / (2 * Z), Math.max(W / (2 * Z), cx));
+  cy = Math.min(H - H / (2 * Z), Math.max(H / (2 * Z), cy));
+  return `<g transform="translate(${W / 2 - Z * cx},${H / 2 - Z * cy}) scale(${Z})">${inner}</g>`;
 }
 function drawStoryTitle(seg, t) {
   // Masal bölüm geçişi: sahnenin kendi arka planı üstünde bölüm adı ve kahraman (kitap/sayfa yok)
