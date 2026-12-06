@@ -27,6 +27,10 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   sahnede, şarkı süslerinde, kapakta ve Shorts kapağında OTOMATİK olarak vektör kahramana çevrilir; istersen `"@kedi"` gibi açıkça
   yaz. Bölümde listede olmayan bir hayvan geçiyorsa o sabah `heroes.js`'e aynı stilde ekle (`quad()`/`bird()` şablonları, `EMAP`'e
   emojisini ekle) ve test kâğıdında bak. Araçlar `vehicles.js`'teki `@` çizimleridir; meyve, eşya, dekor emoji kalabilir.
+- **Saçma görünen ya da saçma olan her şeyi sor(ma)dan kendin düzelt** (kullanıcı, 2026-12-06: "saçma olabilecek içerikleri sen
+  düzelt"): başka hayvana benzeyen çizim, üst üste binen yazı/karakter, yanlış hayvan sesi, mantıksız replik, yanlış Türkçe harf,
+  kapakta kesilen başlık gibi. Test karelerine ve kapağa bakarken bunları ara, düzelt, kullanıcıya yalnızca ne düzelttiğini kısaca
+  yaz. (Ücretli üretim yine onaysız yapılmaz.)
 - Hedef kitle 2-5 yaş, Türkçe. Tüm videolar "çocuklara özel" (made for kids).
 
 ## ElevenLabs kredi bütçesi (ÖNCE BUNU YAP)

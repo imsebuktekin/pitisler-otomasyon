@@ -165,6 +165,7 @@ function quad(c) {
       none: '',
     })[ears];
     if (ears !== 'floppy') s += earB();
+    if (ears === 'pointy') s += `<path d="M ${hx - 1} ${hy - 16} L ${hx + 7} ${hy - 36} L ${hx + 13} ${hy - 15} Z" fill="${head}" ${OUT}/><path d="M ${hx + 3} ${hy - 18} L ${hx + 7} ${hy - 30} L ${hx + 10} ${hy - 18} Z" fill="${c.earIn || '#F7A1BA'}"/>`;
     if (c.horns) s += `<path d="M ${hx - 6} ${hy - 18} q -4 -10 2 -14" fill="none" stroke="#F4E3B5" stroke-width="5" stroke-linecap="round"/><path d="M ${hx + 6} ${hy - 19} q 2 -10 8 -12" fill="none" stroke="#F4E3B5" stroke-width="5" stroke-linecap="round"/>`;
     if (c.fluffy) [[-8, -14], [2, -20], [12, -16]].forEach(([x, y]) => { s += `<circle cx="${hx + x}" cy="${hy + y}" r="8" fill="${F('white')}" ${OUT}/>`; });
     s += `<circle cx="${hx}" cy="${hy}" r="${c.headR || 20}" fill="${head}" ${OUT}/>` + shine(hx - 7, hy - 9, 7, 4.5);
@@ -184,7 +185,8 @@ function bird(c) {
     const m = moodOf(act), flap = (act === 'fly' || act === 'happy' || act === 'cheer' || act === 'wave') ? Math.sin(t * 14) * 30 : Math.sin(t * 2) * 4, g = gait(act, t);
     let s = '';
     s += `<path d="M ${-4 + g * 4} 30 l 0 14 m -5 0 l 10 0" stroke="#F08A2E" stroke-width="4" stroke-linecap="round"/><path d="M ${8 - g * 4} 30 l 0 14 m -5 0 l 10 0" stroke="#F08A2E" stroke-width="4" stroke-linecap="round"/>`;
-    if (c.tail) s += `<path d="M -26 6 C -50 -4 -48 -30 -34 -36 C -36 -20 -30 -8 -22 -4 Z" fill="${F(c.tail)}" ${OUT}/>`;
+    if (c.tail === 'rooster') { const ws = Math.sin(t * 3) * 4; [['green', -34], ['red', -14], ['gold', 8]].forEach(([k, r]) => { s += `<path transform="rotate(${r + ws} -22 4)" d="M -22 4 C -40 -2 -52 -26 -44 -44 C -36 -30 -26 -14 -16 -6 Z" fill="${F(k)}" ${OUT}/>`; }); }
+    else if (c.tail) s += `<path d="M -26 6 C -50 -4 -48 -30 -34 -36 C -36 -20 -30 -8 -22 -4 Z" fill="${F(c.tail)}" ${OUT}/>`;
     s += R(0, 10, 28, 24, F(c.body), OUT) + shine(-10, 0, 10, 6);
     s += `<g transform="translate(-4,8) rotate(${-flap})"><ellipse cx="-6" cy="4" rx="15" ry="10" fill="${F(c.wing || c.body)}" ${OUT}/></g>`;
     const hx = c.neck ? 14 : 10, hy = c.neck ? -24 : -16;
@@ -209,10 +211,29 @@ Object.assign(H, {
   ayi: quad({ body: 'brown', ears: 'round', earIn: '#D9A066', snout: 'gold', nose: '#3B2A4A', belly: 'gold', tail: 'short', seed: 0.2 }),
   tilki: quad({ body: 'orange', ears: 'pointy', earIn: '#3B2A4A', snout: 'cream', tail: 'fluffy', belly: 'cream', seed: 3.1 }),
   fare: quad({ body: 'gray', ears: 'big', tail: 'thin', whiskers: 1, scale: 0.85, headR: 17, seed: 1.9 }),
-  at: quad({ body: 'brown', ears: 'pointy', earIn: '#A8682F', snout: 'gold', tail: 'fluffy', hoof: '#3B2A4A', scale: 1.05, seed: 2.9 }),
+  at(t, act, talk) { // uzun yüz, boyun, yele, uzun bacak, toynak, sarkan kuyruk
+    const g = gait(act, t), m = moodOf(act), sleep = act === 'sleep', hp = act === 'happy' || act === 'cheer' || act === 'excited';
+    const B = F('brown'), D = '#4A2A12';
+    const leg = (x, ph) => `<rect x="${x - 6 + ph * 5}" y="12" width="12" height="${31 - Math.abs(ph) * 2}" rx="5.5" fill="${B}" ${OUT}/><rect x="${x - 7 + ph * 5}" y="${39 - Math.abs(ph) * 2}" width="14" height="8" rx="3" fill="#3B2A4A"/>`;
+    const sw = Math.sin(t * (hp ? 12 : 2.5)) * (hp ? 16 : 5);
+    let s = `<g transform="rotate(${sw} -34 0)"><path d="M -32 -4 C -54 -6 -60 18 -52 38 C -46 30 -42 16 -30 8 Z" fill="${D}" ${OUT}/></g>`;
+    s += leg(-24, -g) + leg(12, g);
+    const hx = sleep ? 34 : 32, hy = (sleep ? -8 : -32) + (hp ? -Math.abs(Math.sin(t * 6)) * 4 : Math.sin(t * 2));
+    s += `<path d="M 6 -2 C 12 -16 ${hx - 14} ${hy - 4} ${hx - 4} ${hy + 2} L ${hx + 8} ${hy + 12} C 34 0 32 8 28 12 Z" fill="${B}" ${OUT}/>`;
+    s += R(-4, 4, 34, 18, B, OUT) + shine(-14, -4, 13, 5);
+    for (let i = 0; i < 5; i++) { const k = i / 4; s += `<circle cx="${6 + (hx - 14) * k}" cy="${-6 + (hy - 6 + 6) * k}" r="${7 - k}" fill="${D}" ${OUT}/>`; }
+    s += leg(-14, g) + leg(22, -g);
+    s += `<path d="M ${hx - 8} ${hy - 10} L ${hx - 6} ${hy - 28} L ${hx + 3} ${hy - 13} Z" fill="${B}" ${OUT}/><path d="M ${hx - 6} ${hy - 13} L ${hx - 5} ${hy - 22} L ${hx} ${hy - 14} Z" fill="#E9A3B5"/>`;
+    s += `<ellipse cx="${hx + 6}" cy="${hy + 2}" rx="21" ry="14" transform="rotate(24 ${hx + 6} ${hy + 2})" fill="${B}" ${OUT}/>` + shine(hx - 2, hy - 6, 7, 4);
+    s += `<ellipse cx="${hx + 19}" cy="${hy + 12}" rx="11" ry="9" transform="rotate(24 ${hx + 19} ${hy + 12})" fill="#EBCB9F" ${OUT}/><ellipse cx="${hx + 24}" cy="${hy + 9}" rx="2.4" ry="1.8" fill="#3B2A4A"/>`;
+    s += `<path d="M ${hx - 6} ${hy - 12} q 6 -8 12 -2 q -2 6 -8 8 Z" fill="${D}"/>`;
+    s += R(hx + 8, hy + 4, 4, 2.6, '#FF9FB5', 'opacity=".7"') + eye(hx + 2, hy - 3, 7.4, t, m, 2.9);
+    s += mouth(hx + 17, hy + 18, 3.5, t, talk, m === 'sad' ? 'sad' : hp ? 'open' : null);
+    return s;
+  },
   civciv: bird({ body: 'yellow', tuft: 1, seed: 0.5 }),
   ordek: bird({ body: 'white', bill: 'flat', neck: 1, headR: 15, seed: 1.4 }),
-  horoz: bird({ body: 'white', comb: 1, wattle: 1, tail: 'red', neck: 1, headR: 14, seed: 2.2 }),
+  horoz: bird({ body: 'white', comb: 1, wattle: 1, tail: 'rooster', neck: 1, headR: 14, seed: 2.2 }),
   kurbaga(t, act, talk) {
     const m = moodOf(act), j = act === 'jump' || act === 'happy' || act === 'cheer' ? Math.abs(Math.sin(t * 6)) : 0;
     let s = R(-20, 40 - j * 4, 14, 6, F('green'), OUT) + R(20, 40 - j * 4, 14, 6, F('green'), OUT);
