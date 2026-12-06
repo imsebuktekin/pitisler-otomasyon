@@ -33,7 +33,8 @@ EP = dict(
 )
 # Pazartesi yeni şarkı: üret → audio/song.mp3 + yazıya dök → audio/song.words.json; sonra kütüphaneye ekle (slug: is-makineleri)
 EP["song_prompt"] = ("Neşeli Türkçe çocuk şarkısı, 105 BPM, ukulele, ksilofon, el çırpma ve hafif davul; ana vokal sıcak bir kadın sesi (Anne), "
-  "nakaratta çocuk korosu (Ada ve Uras) ve 'hap hap hap', 'yukarı yukarı' gibi yanıtlar; 70 saniye, net ve yavaş telaffuz. Sözler: ")
+  "nakaratta çocuk korosu (Ada ve Uras) ve 'hap hap hap', 'yukarı yukarı' gibi yanıtlar; 70 saniye, net ve yavaş telaffuz. "
+  "Vokal ilk saniyede başlasın: enstrümantal giriş yok, kıtalar arasında enstrümantal ara yok, kısa bitiş (vocals start immediately, no instrumental intro or breaks). Sözler: ")
 SONG = ["Kepçe kazar, hap hap hap", "Çamuru alır, hap hap hap", "Vinç kaldırır, yukarı yukarı", "Kancası iner, aşağı aşağı",
         "Çekici çeker, hadi hadi çek", "Kamyon kurtuldu, vrrm vrrm", "Birlikte olunca her iş kolay", "Yardımlaşalım, hep beraber!"]
 EP["song_prompt"] += " / ".join(SONG)

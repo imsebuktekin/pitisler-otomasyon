@@ -80,6 +80,15 @@ kids.slice(0, 2).forEach((who, i) => {
   const [x, y, sc] = spots[i];
   s += `<g transform="translate(${x},${y}) scale(${sc})">${DRAW[who]({ mood: moods[i] || 'wow', armL: 150, armR: i ? 40 : 130 })}${wear(who)}</g>`;
 });
+if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, kullanıcı 2026-12-06): yüzü olan TEK nesne/hayvan
+  // kareyi doldurur (~%60), izleyiciye bakar; düz canlı arka plan; yazı en fazla 1 kısa satır; th.group: aynı nesneden 2-5 tane
+  s = P.background(bg, W, H, 2.5, C.sunburst);
+  s += `<defs><radialGradient id="g2" cx="0.6" cy="0.55" r="0.55"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g2)"/>`;
+  const n = Math.max(1, Math.min(5, th.group || 1));
+  if (n === 1) s += hero[0] === '@' ? emoji(1180, 540, hero, 820, -4) : emoji(1180, 470, hero, 600, -4);  // emoji 600 üstünde bulanıklaşır
+  else for (let i = 0; i < n; i++) { const x = 560 + (i + 0.5) * (1260 / n), y = 620 + (i % 2 ? 70 : -30); s += emoji(x, y, hero, Math.min(560, 1500 / n), (i % 2 ? 6 : -6)); }
+  if (th.kid !== false) { const who = kids[0]; s += `<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`; }
+}
 s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kapak (örnek: Lion Family "Yürüyen merdivende oynamayın", 14M)
   const L = th.left || {}, R = th.right || {};
@@ -103,14 +112,14 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
   s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, pattern: th.pattern, hero: th.hero_side, mood: moods[0] });
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
-if (!['tek', 'dogru_yanlis'].includes(th.style)) titleLines.forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
+(th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 // Tek küçük etiket: süre ve içerik (sağ üst)
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
   const fs_ = Math.min(109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
   s += `<g transform="translate(${W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="10"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
 // Küçük logo (sağ alt)
-if (th.style !== 'tek') s += `<g transform="translate(${th.style === 'dogru_yanlis' ? W / 2 - 128 : W - 290},28) scale(.85)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`;
+if (th.style !== 'tek') s += `<g transform="translate(${th.style === 'dogru_yanlis' ? W / 2 - 128 : th.style === 'dev' ? 30 : W - 290},${th.style === 'dev' ? H - 110 : 28}) scale(.85)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}

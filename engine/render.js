@@ -145,6 +145,34 @@ function drawShow(seg, t) {
   } else if (sh.type === 'text') {
     const k = pop(t, seg.start + 0.2, 0.4);
     wrap(sh.text, VERT ? 12 : 16).forEach((ln, i, a) => { s += `<g transform="translate(${x},${y - (a.length - 1) * 70 + i * 140}) scale(${k})">${bubble(0, 40, ln, VERT ? 110 : 120)}</g>`; });
+  } else if (sh.type === 'story') {
+    // Masal sahnesi (kullanıcı, 2026-12-06): masal kahramanları sahnede hareket eder.
+    // show=dict(type="story", actors=[dict(e="🦊", x=.25, y=.7, size=230, act="walk", to=.6), ...], sign="🍇 Üzüm Bağı")
+    // x,y: sahne kutusunda 0-1; act: idle|walk|run|jump|happy|sad|shake|sleep|hide|fly; to: walk/run/fly bitiş x'i; flip: sola baksın
+    // Bir replikte actor=<sıra> verilirse o kahraman replik boyunca "konuşur" (zıplar + 💬).
+    const d = Math.max(0.5, seg.end - seg.start), q = clamp((t - seg.start) / d);
+    const talking = (seg.lines.find(l => t >= l.start && t < l.end) || {}).actor;
+    if (sh.sign) s += `<g transform="translate(${x},${y - STAGE.h / 2 + 10})">${pill(0, 0, sh.sign, VERT ? 54 : 48, '#8E5CE6')}</g>`;
+    (sh.actors || []).forEach((a, i) => {
+      const k = pop(t, seg.start + 0.2 + i * 0.25, 0.4); if (k <= 0) return;
+      let ax = a.x ?? 0.5, ay = a.y ?? 0.65, rot = 0, sc = 1, extra = '', op = 1;
+      const sz = (a.size || 220) * (VERT ? 1.05 : 1);
+      const act = a.act || 'idle';
+      if (['walk', 'run', 'fly'].includes(act) && a.to !== undefined) ax = lerp(ax, a.to, ease(act === 'run' ? clamp(q * 1.6) : q));
+      if (act === 'walk') { ay -= Math.abs(Math.sin(t * 7 + i)) * 0.03; rot = Math.sin(t * 7 + i) * 5; }
+      else if (act === 'run') { ay -= Math.abs(Math.sin(t * 12 + i)) * 0.05; rot = Math.sin(t * 12 + i) * 8; }
+      else if (act === 'fly') { ay += Math.sin(t * 3 + i) * 0.06; rot = Math.sin(t * 6) * 6; }
+      else if (act === 'jump') ay -= Math.abs(Math.sin(t * 4 + i)) * 0.14;
+      else if (act === 'happy') { ay -= Math.abs(Math.sin(t * 6 + i)) * 0.05; sc = 1 + 0.05 * Math.sin(t * 6); if (Math.sin(t * 3 + i) > 0) extra += emoji(sz * 0.45, -sz * 0.45, '✨', sz * 0.3); }
+      else if (act === 'sad') { rot = -6; ay += 0.02; extra += `<g opacity="${0.5 + 0.5 * Math.sin(t * 4)}">${emoji(sz * 0.18, -sz * 0.05 + ((t * 40) % 30), '💧', sz * 0.2)}</g>`; }
+      else if (act === 'shake') rot = Math.sin(t * 22) * 9;
+      else if (act === 'sleep') { rot = -10; extra += `<g opacity="${(Math.sin(t * 2) + 1) / 2}">${emoji(sz * 0.45, -sz * 0.5 - ((t * 25) % 40), '💤', sz * 0.32)}</g>`; }
+      else if (act === 'hide') op = 0.35 + 0.65 * Math.abs(Math.sin(t * 1.2));
+      else rot = Math.sin(t * 2 + i) * 3;
+      if (talking === i) { ay -= Math.abs(Math.sin(t * 10)) * 0.025; extra += `<g transform="translate(${-sz * 0.45},${-sz * 0.55}) scale(${0.9 + 0.1 * Math.sin(t * 8)})">${emoji(0, 0, '💬', sz * 0.32)}</g>`; }
+      const px = x + (ax - 0.5) * STAGE.w * 1.25, py = y + (ay - 0.5) * STAGE.h;
+      s += `<g transform="translate(${px},${py}) scale(${k * sc})" opacity="${op}"><ellipse cy="${sz * 0.5}" rx="${sz * 0.38}" ry="${sz * 0.07}" fill="#000" opacity=".15"/><g transform="rotate(${rot})${a.flip ? ' scale(-1,1)' : ''}">${emoji(0, 0, a.e, sz)}</g>${extra}</g>`;
+    });
   } else if (sh.type === 'snowman') {
     const st = sh.state || {};
     s += `<g transform="translate(${x},${y + 330}) scale(${VERT ? 0.8 : 0.72}) translate(${-x},${-(y + 330)})">${P.snowman(x, y + 330, { buttons: [1, 1, 1].map((v, i) => st.buttons > i ? 1 : 0), nose: st.nose ? 1 : 0, scarf: st.scarf ? 1 : 0, happy: !!st.happy, question: !st.nose })}</g>`;
@@ -259,6 +287,41 @@ function drawOutro(seg, t) {
   return s + logo(40, 34);
 }
 
+
+// Abone ol / beğen hatırlatması (sol üst, küçük): parmak önce ABONE OL'a, sonra 👍'e basar. TL.promo = [başlangıç sn, ...]
+// Sesleri build.py ekler (basışta "pop", beğenide "ding"). Süre 5 sn.
+const PROMO_LEN = 5.0;
+function drawPromo(t) {
+  const p0 = (TL.promo || []).find(a => t >= a && t < a + PROMO_LEN);
+  if (p0 === undefined) return '';
+  const u = t - p0, tSub = 1.5, tLike = 2.9;
+  const inK = ease(u / 0.35) * (u > PROMO_LEN - 0.4 ? clamp((PROMO_LEN - u) / 0.4) : 1);
+  const sc = (VERT ? 1.05 : 0.9) * inK, x0 = VERT ? (W - 586 * sc) / 2 : 40, y0 = VERT ? 1140 : 130;
+  const subDone = u >= tSub, likeDone = u >= tLike;
+  const press = tc => (u >= tc && u < tc + 0.2) ? 0.88 : 1;
+  const ring = subDone ? Math.sin((u - tSub) * 28) * 18 * Math.max(0, 1 - (u - tSub) / 1.2) : 0;
+  let s = `<g transform="translate(${x0},${y0}) scale(${sc})">`;
+  // ABONE OL düğmesi (genişlik 440 / basılınca 500)
+  const bw = subDone ? 500 : 440;
+  s += `<g transform="translate(${bw / 2},50) scale(${press(tSub)})"><rect x="${-bw / 2}" y="-46" width="${bw}" height="92" rx="46" fill="${subDone ? '#8E8E99' : '#E62117'}" stroke="#fff" stroke-width="7"/>
+    <g transform="translate(${-bw / 2 + 58},0)"><rect x="-30" y="-21" width="60" height="42" rx="12" fill="#fff"/><path d="M -9 -12 L 14 0 L -9 12 Z" fill="${subDone ? '#8E8E99' : '#E62117'}"/></g>
+    <text x="${subDone ? 8 : 4}" y="14" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 36 : 42}" fill="#fff">${subDone ? 'ABONE OLUNDU' : 'ABONE OL'}</text>
+    <g transform="translate(${bw / 2 - 48},0) rotate(${ring})">${emoji(0, 0, '🔔', 44)}</g></g>`;
+  // BEĞEN düğmesi
+  const lx = bw + 70;
+  s += `<g transform="translate(${lx},50) scale(${press(tLike)})"><circle r="46" fill="${likeDone ? '#3A8EEB' : '#fff'}" stroke="${likeDone ? '#fff' : '#3A8EEB'}" stroke-width="7"/>${emoji(0, 0, '👍', 50)}</g>`;
+  // Parmak: aşağıdan gelir, ABONE OL'a basar, sonra 👍'e
+  const hA = [380, 280], hB = [200, 85], hC = [lx, 85];
+  let hx, hy;
+  if (u < tSub) { const q = ease((u - 0.3) / (tSub - 0.3)); hx = lerp(hA[0], hB[0], q); hy = lerp(hA[1], hB[1], q); }
+  else if (u < tLike) { const q = ease((u - tSub - 0.25) / (tLike - tSub - 0.25)); hx = lerp(hB[0], hC[0], q); hy = lerp(hB[1], hC[1], q); }
+  else { const q = ease((u - tLike - 0.6) / 0.8); hx = lerp(hC[0], hA[0], q); hy = lerp(hC[1], hA[1] + 60, q); }
+  const dip = [tSub, tLike].some(tc => u >= tc - 0.08 && u < tc + 0.15) ? 10 : 0;
+  s += emoji(hx, hy + 46 + dip, '👆', 92);
+  [[tSub, hB], [tLike, hC]].forEach(([tc, h]) => { if (u >= tc && u < tc + 0.45) { const q = (u - tc) / 0.45; s += `<circle cx="${h[0]}" cy="${h[1] - 32}" r="${18 + q * 60}" fill="none" stroke="#FFE27A" stroke-width="${8 * (1 - q)}"/>`; } });
+  return s + '</g>';
+}
+
 const COVER = require('./cover.js');
 function frameSVG(t) {
   // Shorts: ilk 1 saniye "tek karakter + tek kelime" kapak karesi (EP["short"]["cover"])
@@ -280,6 +343,7 @@ function frameSVG(t) {
         <text x="-315" y="15" font-family="Pitis" font-weight="600" font-size="${fsz}" fill="#3B1F7A">${esc(txt)}</text></g>`;
     }
   }
+  if (seg.type !== 'outro') s += drawPromo(t);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
 }
 

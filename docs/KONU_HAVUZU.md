@@ -55,3 +55,40 @@ Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve 
 - [ ] Sağlıklı Dişler ve Çürük Dişler: Diş Neden Ağrır? — "Sağlıklı Dişler ve Çürük Dişler" 113M
 - [ ] Ce-ee! Saklambaç Oynuyoruz: Bebek Nerede? — "Ce-eee Şarkısı" 141M
 - [ ] Zıpla, Koş, Dön: Hareket ve Spor Günü — "ZIPLA! Spor Şarkısı" 242M
+
+## Masallar (salı ve çarşamba; kullanıcı, 2026-12-06)
+Kaynaklar: masal.org (çocuk/Ezop/La Fontaine/Keloğlan/Türk masalları), uykumasallari.com (2 yaş, hayvan, kısa masallar),
+TRT Çocuk Ebeveyn Akademisi masallar. **Klasik masallar** (herkesin): olay örgüsünü kendi sözlerimizle anlat.
+**Site yazarlarının modern masalları:** yalnızca tema; kendi hikâyemizi yaz. Kullanılanı `[kullanıldı: TARİH]` diye işaretle.
+
+Klasik (öncelik; 2-5 yaş, hayvan kahramanlı):
+- Tavşan ile Kaplumbağa (Ezop) — acele eden değil, vazgeçmeyen kazanır. 🐇🐢 · arka plan: park
+- Ağustos Böceği ile Karınca (La Fontaine) — kışa hazırlık, çalışkanlık, sonunda paylaşma (yumuşak son). 🦗🐜 · winter/park
+- Aslan ile Fare (Ezop) — küçük dost da büyük yardım eder. 🦁🐭
+- Güvercin ile Karınca (La Fontaine; masal.org) — iyilik iyilik getirir. 🕊️🐜 · park
+- Tilki ile Üzümler (Ezop; masal.org) — ulaşamadığımıza "ekşi" demeyelim, yeniden deneyelim (yumuşak ders). 🦊🍇
+- Açgözlü Köpek (Ezop; masal.org) — sudaki yansıma; elindekinin kıymetini bil. 🐶🦴 · sea/park
+- Karga ile Testi (Ezop) — akıl ve sabırla çözüm (taş taş su yükselir; sayma ile birleşir). 🐦‍⬛🫙
+- Geveze Kaplumbağa (Kelile ve Dimne; masal.org) — dinlemek de önemlidir (düşme yumuşatılır, göle "pat" diye iner). 🐢🦆
+- Kuruyan Gölün Kurbağaları (masal.org) — birlikte düşünüp karar verelim. 🐸
+- Karınca ile Fil (masal.org) — küçük-büyük dostluğu. 🐜🐘
+- Akıllı Tavşan / Zalim Aslan ile Bilge Tavşan (Kelile ve Dimne) — akıl güçten iyidir (aslan suya bakar, kimse yenmez). 🐇🦁
+- Fil Kralı ile Fare Kralı (Ezop; masal.org) — küçüklere yardım. 🐘🐭
+- Kurt ile Turna (La Fontaine; masal.org) — teşekkür etmeyi bilmek (kurt kibar olmayı öğrenir). 🐺🦩
+- Pelikan Kuşu ile Kurt (masal.org) — yardımlaşma. 🦩🐺
+- Keloğlan ile Sihirli Sofra (masal.org) — paylaşma; Keloğlan bizim çizimimizle değil, anlatıcı Anne'nin kitabındaki resimle (emoji 👦🍲).
+- Gökten Düşen Üç Elma / Akıllı Çoban / Kıymetli Tuz (Türk masalları; masal.org) — 4-5 yaş, sade anlat.
+- Üç Küçük Domuzcuk (halk masalı) — sağlam ev (kurt üfler, kaçar; inşaat makineleriyle birleşebilir). 🐷🐺🧱
+- Kırmızı Tavuk (halk masalı) — işe yardım eden ekmeği paylaşır. 🐔🌾🍞
+- Kocaman Şalgam (halk masalı) — hep birlikte çekince çıkar (sayma + yardımlaşma). 🥕👵🐶🐱🐭
+
+Tema (modern site masallarından yalnızca fikir; uykumasallari.com 2 yaş listesi):
+- El yıkamayı unutan hayvan (ayı/timsah) → kendi hikâyemiz: Uras'ın oyuncak ayısı ve sabun köpükleri.
+- Kışa hazırlanan karıncalar · Son kurabiyeyi paylaşan kedi · Kuruyan ağaca su taşıyan fil · Denizi temizleyen yunus ·
+  Yardımsever sincap · Herkese eşit davranan zürafa · Uyuyamayan zürafa (uyku masalı) · Minik tırtılın renkleri · Korkuyla arkadaş olma.
+
+## MiniBebe incelemesi (2026-12-06): çok izlenen konu kalıpları
+Tanıdık tek kahraman + tek kazanım. Bizim karakterlerimiz ve sözlerimizle:
+- Beş küçük ördek → sayma (5'ten geriye) · Kırmızı balık → renkler · Parmak ailesi → renkler/aile · Çuf çuf tren → taşıt sesi ·
+  Meyveler/sebzeler (yüzlü meyveler) → adlar ve renkler · Temiz ol → el yıkama/diş fırçalama · Dedemin çiftliği → hayvan sesleri ·
+  "...seviyorsan alkışla" → katılımlı oyun şarkısı · Ninni/uyku → akşam bölümü ve masal.

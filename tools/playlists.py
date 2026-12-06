@@ -35,6 +35,7 @@ KEYWORDS = {
     "aliskanliklar": ["diş", "el yıka", "uyku", "banyo", "rutin", "alışkanlık", "fırçala"],
     "duygular": ["duygu", "mutlu", "üzgün", "kızgın"],
     "kis": ["kış", "kar yağ", "kardan", "kartopu"],
+    "masallar": ["masal"],
 }
 
 

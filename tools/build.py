@@ -29,7 +29,14 @@ SFX = {
     "pop": "aevalsrc='0.45*sin(2*PI*(300+2200*t)*t)*exp(-25*t)':d=0.18:s=44100",
     "tick": "aevalsrc='0.35*sin(2*PI*1200*t)*exp(-40*t)':d=0.12:s=44100",
     "ding": "aevalsrc='0.3*(sin(2*PI*1318*t)+0.6*sin(2*PI*1975*t))*exp(-5*t)':d=0.9:s=44100",
+    "click": "aevalsrc='0.5*sin(2*PI*2600*t)*exp(-90*t)+0.3*sin(2*PI*900*t)*exp(-60*t)':d=0.08:s=44100",
+    "bell": "aevalsrc='0.22*(sin(2*PI*1568*t)+0.7*sin(2*PI*2093*t)+0.4*sin(2*PI*2637*t))*exp(-4*t)*(1+0.5*sin(2*PI*18*t))':d=1.0:s=44100",
 }
+
+
+def promo_sfx(p0):
+    """Abone/beğen hatırlatmasının sesleri (render.js drawPromo zamanlarıyla aynı)."""
+    return [("whoosh", p0 + 0.05), ("click", p0 + 1.45), ("bell", p0 + 1.5), ("click", p0 + 2.85), ("ding", p0 + 2.9)]
 
 
 def ada_outro(t):
@@ -69,14 +76,67 @@ def mix(clips, sfx, total, out, music_off=(), bg=True):
     subprocess.check_call(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex_script", script, "-map", "[out]", "-ar", "44100", "-ac", "2", out])
 
 
+_TIGHT = {}
+
+
+def tight_song(ep_dir, scene):
+    """Şarkıdaki uzun enstrümantal girişi, araları ve kuyruğu kırpar: "Sen de söyle" boyunca karakterler hep şarkı söyler
+    (kullanıcı, 2026-12-06). Dönüş: (ses dosyası, kaydırılmış kelime listesi ya da None)."""
+    key = (ep_dir, scene["audio"])
+    if key in _TIGHT:
+        return _TIGHT[key]
+    src = os.path.join(ep_dir, "audio", scene["audio"])
+    wf = os.path.join(ep_dir, "audio", os.path.splitext(scene["audio"])[0] + ".words.json")
+    if not os.path.exists(wf) or scene.get("keep_full"):
+        _TIGHT[key] = (src, None if not os.path.exists(wf) else _raw_words(wf))
+        return _TIGHT[key]
+    raw = _raw_words(wf)
+    words = [w for w in raw if w.get("type", "word") == "word"]
+    D = dur(src)
+    if not words:
+        _TIGHT[key] = (src, raw)
+        return _TIGHT[key]
+    PRE, POST, MAXGAP, PAD = 0.5, 1.6, 2.5, 0.45
+    keep, a = [], max(0.0, words[0]["start"] - PRE)
+    for w0, w1 in zip(words, words[1:]):
+        if w1["start"] - w0["end"] > MAXGAP:
+            keep.append([a, w0["end"] + PAD]); a = w1["start"] - PAD
+    keep.append([a, min(D, words[-1]["end"] + POST)])
+    removed = D - sum(b - a for a, b in keep)
+    if removed < 1.0:
+        _TIGHT[key] = (src, raw)
+        return _TIGHT[key]
+    def shift(x):
+        off = keep[0][0]
+        for i, (a, b) in enumerate(keep):
+            if i:
+                off += a - keep[i - 1][1]
+            if x <= b:
+                return max(0.0, x - off)
+        return x - off
+    out = os.path.join(ep_dir, "build", "trim", os.path.splitext(os.path.basename(scene["audio"]))[0] + ".tight.wav")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    n = len(keep)
+    filt = ";".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.06,afade=t=out:st={max(0, b - a - 0.25):.3f}:d=0.25[s{i}]"
+                    for i, (a, b) in enumerate(keep)) + ";" + "".join(f"[s{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1[o]"
+    subprocess.check_call(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-filter_complex", filt, "-map", "[o]", "-ar", "44100", "-ac", "2", out])
+    new = [{**w, "start": round(shift(w["start"]), 3), "end": round(shift(w["end"]), 3)} for w in raw if "start" in w]
+    print(f"Şarkı kırpıldı: {scene['audio']} {D:.1f} sn → {D - removed:.1f} sn (enstrümantal kısımlar çıkarıldı)")
+    _TIGHT[key] = (out, new)
+    return _TIGHT[key]
+
+
+def _raw_words(wf):
+    raw = json.load(open(wf))
+    return raw["words"] if isinstance(raw, dict) else raw
+
+
 def song_timing(ep_dir, scene, t0):
     """audio/<şarkı>.words.json varsa: sözlerin satır satır zamanları ve vokal aralıkları (mutlak zaman)."""
     import difflib, re
-    wf = os.path.join(ep_dir, "audio", os.path.splitext(scene["audio"])[0] + ".words.json")
-    if not os.path.exists(wf):
+    raw = tight_song(ep_dir, scene)[1]
+    if raw is None:
         return None
-    raw = json.load(open(wf))
-    raw = raw["words"] if isinstance(raw, dict) else raw
     words = [w for w in raw if w.get("type", "word") == "word"]
     tr = str.maketrans("İIÂÎÛ", "iıaiu")
     norm = lambda w: re.sub(r"[^a-zçğıöşü0-9]", "", w.translate(tr).lower())
@@ -110,7 +170,7 @@ def song_timing(ep_dir, scene, t0):
     vocal, cur = [], None
     for w in words:
         a, b = t0 + w["start"], t0 + w["end"]
-        if cur and a - cur[1] < 0.6:
+        if cur and a - cur[1] < 1.6:  # kısa nefes aralarında da ağız hareket etsin
             cur[1] = b
         else:
             if cur: vocal.append(cur)
@@ -137,7 +197,7 @@ def scene_lines(ep_dir, scene, t, tempo=1.0):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
     if scene.get("audio"):  # şarkı
-        f = os.path.join(ep_dir, "audio", scene["audio"])
+        f = tight_song(ep_dir, scene)[0]
         d = dur(f)
         clips.append((f, t, 1.0))
         return [], clips, t + d + 0.4, [(t, t + d)]
@@ -162,6 +222,7 @@ def build_long(ep_dir, ep):
     off.append((0, jd))
     t = jd
     chapters = []
+    promo = [1.0]  # açılış
     for ci, ch in enumerate(ep["chapters"]):
         chapters.append({"title": ch["title"], "start": round(t, 2)})
         segs.append({"type": "chapter", "start": t, "end": t + CHAPTER_CARD, "title": ch["title"], "emoji": ch.get("emoji")})
@@ -176,6 +237,8 @@ def build_long(ep_dir, ep):
             if sc.get("audio"):
                 seg["song"] = song_timing(ep_dir, sc, st)
             segs.append(seg)
+            if len(promo) == 1 and ci == 0 and not sc.get("audio"):
+                promo.append(round(st + 1.0, 2))  # konu tanıtımı
             show = sc.get("show") or {}
             if show.get("type") in ("items", "count"):
                 n = len(show.get("items", [])) or show.get("n", 0)
@@ -185,6 +248,8 @@ def build_long(ep_dir, ep):
                 ans = next((l for l in lines if l.get("answer")), None)
                 if ans:
                     sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
+    for p0 in promo:
+        sfx += promo_sfx(p0)
     af, ast, ad, oseg = ada_outro(t)
     clips.append((af, ast, 1.0))
     sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
@@ -197,7 +262,7 @@ def build_long(ep_dir, ep):
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_long.wav")
     mix(clips, sfx, total, out, off)
-    tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters}
+    tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters, "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_long.json"), "w"), ensure_ascii=False, indent=1)
     return tl
 
@@ -224,6 +289,9 @@ def build_short(ep_dir, ep):
             ans = next((l for l in lines if l.get("answer")), None)
             if ans:
                 sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
+    promo = [1.2] if t > 12 else []  # kapak karesinden hemen sonra
+    for p0 in promo:
+        sfx += promo_sfx(p0)
     af, ast, ad, oseg = ada_outro(t)
     clips.append((af, ast, 1.0))
     sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
@@ -232,7 +300,7 @@ def build_short(ep_dir, ep):
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
     mix(clips, sfx, total, out, off)
-    tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover")}
+    tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
     return tl
 

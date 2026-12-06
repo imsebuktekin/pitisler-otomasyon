@@ -6,6 +6,8 @@ Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions v
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
 
 - **Pazartesi-Cuma:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
+- **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; ilk masal 2026-12-08 salı): bölüm bir çocuk masalıdır. Süre, kredi, sesler,
+  Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Pazartesi, perşembe, cuma normal bölüm.
 - **Cumartesi:** YALNIZCA haftanın (Pzt-Cum) **en çok izlenen 3 bölümünün** derlemesi (tarih sırasıyla). İzlenmeler `config/video_stats.json`'dan gelir (cumartesi 04:37'de `stats.yml` günceller); dosya yoksa Pzt+Sal+Çar kullanılır.
 - **Pazar:** YALNIZCA hafta içi **5 günün (pazartesi-cuma) bütün bölümlerinin** tek videoda birleşimi.
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
@@ -89,6 +91,9 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
        (a boy and a girl) taking turns line by line, all together on the chorus, with a playful call-and-response part where
        they invite the listener to sing along".
      - Şarkının `show.lyrics` listesi, istemdeki sözlerle birebir aynı olsun (karaoke bunları eşleştirir).
+     - **"Sen de söyle" boyunca karakterler hep şarkı söyler (kullanıcı, 2026-12-06):** müzik isteminde "vocals start immediately
+       (no instrumental intro), no instrumental breaks between verses, short ending" yaz. `tools/build.py` yine de yazıya dökümdeki
+       2,5 sn'den uzun enstrümantal giriş/ara/kuyruğu otomatik kırpar (bu yüzden `song.words.json` ZORUNLU). Kırpma istenmezse sahnede `keep_full=True`.
    - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
      (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
    - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
@@ -157,6 +162,61 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    **Shorts başlığı** konu odaklı olsun: `<Konu sorusu> <emoji> <kısa açılım> | Pitişler #shorts` (ör. "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi? | Pitişler #shorts").
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
+
+## Masal günleri (salı, çarşamba) — kullanıcı, 2026-12-06
+**Kaynaklar (konu seçimi için; her sabah birine bak, kullanılan masalı `docs/KONU_HAVUZU.md` "Masallar" bölümünde işaretle):**
+- https://www.masal.org/kategori/cocuk-masallari/ (ayrıca ezop-masallari, la-fontaine-masallari, keloglan-masallari, turk-masallari, kelile-ve-dimne-hikayeleri)
+- https://www.uykumasallari.com/ (2 yaş masalları, hayvan masalları, kısa çocuk masalları; Cloudflare var: `node` + Playwright ile aç)
+- https://ebeveynakademisi.trtcocuk.net.tr/etkinlik?kategori=masallar (liste sayfası tarayıcıda boş gelebilir; gelmezse diğer ikisini kullan)
+Sayfaları Playwright ile aç (ör. `h2 a, h3 a, article a` bağlantılarının metinleri). Ağ izni ortamda tanımlı.
+
+**Telif kuralı:** Ezop, La Fontaine, Kelile ve Dimne, Keloğlan, Nasreddin Hoca ve Anadolu halk masalları herkesindir: olay örgüsünü
+**kendi cümlelerimizle** yeniden anlat. Sitelerin yazarlarına ait modern masallardan (ör. uykumasallari.com'daki "Ellerini Yıkamayı
+Unutan Ayı") yalnızca **temayı** al (el yıkama, paylaşma, cesaret); olay örgüsünü, cümleleri ve kahraman adlarını KOPYALAMA, kendi
+hikâyemizi yaz. Sitelerin metnini hiçbir yere yapıştırma.
+
+**Seçim:** 2-5 yaşa uygun, hayvan ya da taşıt kahramanlı, tek olaylı, korkutmayan, sonu mutlu, tek açık dersi olan masal
+(paylaşma, yardımlaşma, sabır, dürüstlük, el yıkama, korkuyu yenme). Önce havuzdaki klasik hayvan masalları.
+Şiddetli/korkutucu kısımları yumuşat (kurt kimseyi yemez, kaçar ya da arkadaş olur).
+
+**Yapı (7-8 dk, aynı bütçe):**
+1. Açılış: Anne kitabı açar: "Bugün masal zamanı! Bir varmış, bir yokmuş..." Ada ve Uras merakla sorar (abone animasyonu otomatik çıkar).
+2. Masal 4-5 bölümde (chapter) anlatılır: anlatıcı **Anne**; kahramanların sözlerini de Anne seslendirir (`[playful]`, `[deep voice]`
+   gibi etiketlerle) ya da kısa replikleri Ada/Uras/İbrahim üstlenir. Sahneler `show=dict(type="story", ...)` ile: kahramanlar emoji ya da
+   `@` çizim (ör. 🦊 🍇 🐢 🐇 🐜 🦗 🐦), `act`: walk, run, jump, happy, sad, shake, sleep, hide, fly; konuşan kahraman için replikte `actor=<sıra>`.
+   Arka plan masala göre: park, farm, night, sea, home, winter.
+3. Her bölümün sonunda izleyiciye tahmin sorusu (`choice`, ör. "Sence tavşan mı kazanır, kaplumbağa mı?") ve `pause`.
+4. "Masaldan ne öğrendik?" bölümü: Anne dersi tek cümleyle söyler, çocuklar tekrar eder; dersi 3 kez farklı sahnede tekrarla.
+5. Kütüphaneden temaya uyan bir şarkı ("Sen de söyle"); masal günü yeni şarkı üretilmez.
+6. Shorts: masalın en heyecanlı 20-40 sn'lik anı ya da tahmin sorusu (`hook` ör. "TAVŞAN MI|KAPLUMBAĞA MI?").
+- **Başlık:** `<Masal adı> Masalı <emoji> | <ders/kısa açılım> | Pitişler ile Masal Zamanı` (ör. "Tavşan ile Kaplumbağa Masalı 🐢🐇 | Acele
+  Eden Kazanır mı? | Pitişler ile Masal Zamanı"). Etiketlere "çocuk masalları, masal dinle, uyku masalı, hayvan masalları, okul öncesi" ekle.
+- **Kapak:** `style="dev"` (aşağıda) masalın kahramanıyla; tek kısa satır (ör. "KİM KAZANDI?").
+- Oynatma listesi: "masallar" (yoksa `tools/playlists.py` ile "Masallar" adıyla oluştur).
+
+## MiniBebe'den öğrenilen teknikler (kullanıcı, 2026-12-06; 1,39 milyon abone, 931 milyon izlenme)
+Kanalın 486 videosu izlenmeye göre incelendi. Uygula (karakterlerini, şarkı adlarını, sözlerini KOPYALAMA):
+- **Kapak = dev, yüzü olan tek kahraman.** En çok izlenen 16 kapağın 14'ünde hiç yazı yok: kareyi dolduran, iri gözlü, gülümseyen,
+  izleyiciye bakan tek hayvan/nesne (horoz, ördekler, tren, araba, aslan, meyveler). Bizde: `EP["thumbnail"]["style"]="dev"` +
+  `hero` (yüzü olan emoji ya da `@` çizim) + en fazla tek kısa satır `title`; sayma konularında `group=3..5` (aynı kahramandan birkaç tane,
+  "5 küçük ördek" etkisi). Süre/konu rozeti kalır (kullanıcı kuralı), logo sol altta. Haftada en az 2 uzun videoda bu stili kullan;
+  "tek" (Shorts) ve "dogru_yanlis" (güvenlik) stilleri aynen sürer.
+- **Canlı, sade arka plan** (yeşil çayır, mavi deniz, gece mavisi); kahraman ile arka plan arasında güçlü renk farkı.
+- **Konu = tanıdık tek nesne + öğrenme kazanımı:** "Beş Küçük Ördek – Sayı Saymayı Öğreniyorum", "Parmak Ailesi ile Renkleri Öğreniyorum",
+  "Kırmızı Balık ile Renkleri Öğreniyorum", "Çuf Çuf Tren Şarkısı", "Meyveleri Öğreniyoruz", "Temiz Ol Şarkısı – Ellerini Yıka".
+  Bizde: konu seçerken tek sevimli kahraman (ördek, balık, tren, araba, aslan, meyve) + tek kazanım (sayılar, renkler, sesler, temizlik)
+  birleştir; kahraman hikâyenin ve şarkının merkezinde olsun.
+- **Başlık kalıbı:** `<Kahraman/şarkı adı> <emoji> – <Öğreniyorum/Öğreniyoruz kazanımı> | Pitişler`. "Öğreniyorum", "Şarkısı", "Masalı"
+  gibi arama kelimeleri başlıkta geçsin.
+- **Kısa ve tekrar eden şarkılar** (2-3 dk), sayma şarkıları, "... Seviyorsan Alkışla" türü katılımlı şarkılar, uyku/ninni içerikleri
+  (uzun oynatma). Masal günlerinde uyku masalı tonunu kullan (sakin, akşam/gece arka planı uygun).
+- **Shorts:** tek kahraman + emojili kısa başlık ("Kırmızı Araba Nerdesin? 🚗 #Shorts").
+- **Tutarlı marka:** her kapakta aynı köşede logo.
+
+## Abone ol animasyonu (kullanıcı, 2026-12-06) — otomatik
+`tools/build.py` ve `engine/render.js` her uzun videoda **açılışta** (1. sn) ve **konu tanıtımında** (ilk sahne), Shorts'ta kapak karesinden
+hemen sonra sol üstte (Shorts'ta ortada) küçük "ABONE OL 🔔" + 👍 düğmesi ve basan parmak animasyonu gösterir; sesli (tık, zil, ding).
+Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" demek ZORUNDA değil.
 
 ## Adımlar
 1. `cd pitisler-otomasyon && git pull`. `D=$(TZ=Europe/Istanbul date +%F)`. `episodes/$D` zaten `READY` ise dur.
