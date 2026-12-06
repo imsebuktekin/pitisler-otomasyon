@@ -21,6 +21,12 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - Yazı stili (kanalın ilk videolarındaki gibi): başlıklar Montserrat Black, her harf ayrı renk + kalın beyaz iç çizgi + koyu mor dış çizgi + sağ alta gölge (`engine/textstyle.js`); küçük yazılar Poppins Bold (`assets/fonts/fonts.json`). Yazı tipini değiştirirsen unicode-range değerlerini paketin kendi CSS listesinden al; ı (U+0131) latin dosyasındadır. Türkçe harfleri (ç ğ ı İ ö ş ü) mutlaka bir test karesinde kontrol et.
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
 - Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
+- **Hayvanlar her videoda ve her kapakta 3D görünümlü vektör kahramandır** (kullanıcı, 2026-12-06: "bu 3d yeteneğini gelecekteki
+  tüm video ve kapaklarda kullan"). `engine/heroes.js` 21 hayvan içerir: tavsan, kaplumbaga, baykus, sincap, kedi, kopek, inek, kuzu,
+  aslan, fil, ayi, tilki, fare, at, civciv, ordek, horoz, kurbaga, ari, balik, karinca. Bu hayvanların emojisi (🐶 🐱 🐄 🦁 🐘 🐰 …)
+  sahnede, şarkı süslerinde, kapakta ve Shorts kapağında OTOMATİK olarak vektör kahramana çevrilir; istersen `"@kedi"` gibi açıkça
+  yaz. Bölümde listede olmayan bir hayvan geçiyorsa o sabah `heroes.js`'e aynı stilde ekle (`quad()`/`bird()` şablonları, `EMAP`'e
+  emojisini ekle) ve test kâğıdında bak. Araçlar `vehicles.js`'teki `@` çizimleridir; meyve, eşya, dekor emoji kalabilir.
 - Hedef kitle 2-5 yaş, Türkçe. Tüm videolar "çocuklara özel" (made for kids).
 
 ## ElevenLabs kredi bütçesi (ÖNCE BUNU YAP)
@@ -223,7 +229,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 **Görseller (canlandırma):**
 - **Kahramanlar emoji DEĞİL, vektör çizgi film karakteridir** (`engine/heroes.js`, kullanıcı 2026-12-06: "kapaktaki gibi kaliteli
   animasyon"): gölgeli/3D görünümlü, büyük parlak gözlü, göz kırpan, konuşurken ağzı açılan, yürürken bacakları, uyurken kulakları
-  hareket eden karakterler. Hazır olanlar: `@tavsan`, `@kaplumbaga`, `@baykus`, `@sincap` (`actors=[dict(e="@tavsan", ...)]`; sağa
+  hareket eden karakterler. Hazır olanlar: yukarıdaki 21 hayvan (`actors=[dict(e="@tavsan", ...)]`; sağa
   bakar). **Masalın kahramanı listede yoksa o sabah `heroes.js`'e aynı stilde çiz** (radyal degrade gövde, koyu mor kontur, parlak
   büyük göz `eye()`, `mouth()`, act'e göre hareket eden parça; ~60-100 satır), 5 durumda (idle, run, happy, sleep, sad) test kâğıdı
   çıkarıp bak, sonra kullan. Ağaç, bayrak, ev gibi dekorlar emoji kalabilir. Sahneye ışık huzmeleri, ön plan çalıları ve kenar

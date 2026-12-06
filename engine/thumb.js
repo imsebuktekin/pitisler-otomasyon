@@ -37,7 +37,8 @@ const kids = th.kids || ['uras', 'ada'];
 const moods = (Array.isArray(th.mood) ? th.mood : [th.mood || 'wow', th.mood || 'happy']).map(m => (m === 'happy' ? 'happy' : 'wow'));
 
 const VEH = require('./vehicles.js');
-const emoji = (x, y, e, size, rot = 0) => VEH.draw(e, x, y, size) || `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
+const HEROES0 = require('./heroes.js');
+const emoji = (x, y, e, size, rot = 0) => VEH.draw(e, x, y, size) || (HEROES0.has(e) ? `<g transform="translate(${x},${y}) rotate(${rot})">${HEROES0.draw(e, size, { t: 1.2, act: 'excited' })}</g>` : '') || `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.8));
 
 let s = P.background(bg, W, H, 2.5, C.sunburst);
@@ -85,7 +86,7 @@ if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, k
   s = P.background(bg, W, H, 2.5, C.sunburst);
   s += `<defs><radialGradient id="g2" cx="0.6" cy="0.55" r="0.55"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g2)"/>`;
   const n = Math.max(1, Math.min(5, th.group || 1));
-  if (n === 1) s += hero[0] === '@' ? emoji(1180, 540, hero, 820, -4) : emoji(1180, 470, hero, 600, -4);  // emoji 600 üstünde bulanıklaşır
+  if (n === 1) s += HEROES0.has(hero) ? emoji(1180, 560, hero, 780, -4) : hero[0] === '@' ? emoji(1180, 540, hero, 820, -4) : emoji(1180, 470, hero, 600, -4);  // emoji 600 üstünde bulanıklaşır
   else for (let i = 0; i < n; i++) { const x = 560 + (i + 0.5) * (1260 / n), y = 620 + (i % 2 ? 70 : -30); s += emoji(x, y, hero, Math.min(560, 1500 / n), (i % 2 ? 6 : -6)); }
   if (th.kid !== false) { const who = kids[0]; s += `<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`; }
 }

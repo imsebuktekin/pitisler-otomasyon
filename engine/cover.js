@@ -26,7 +26,7 @@ function cover(W, H, c, t = 0) {
   const wave = Math.sin(t * 6) * 12;
   s += `<g transform="translate(${W / 2},${fy}) scale(${sc})">${C[who]({ mood: c.mood === 'wow' ? 'wow' : 'happy', armL: 150 + wave, armR: 150 - wave })}</g>`;
   if (c.hero) s += VEH.draw(c.hero, vert ? W * 0.78 : W * 0.8, vert ? H * 0.6 : H * 0.62, vert ? 300 : 340) ||
-    `<text x="${vert ? W * 0.78 : W * 0.8}" y="${(vert ? H * 0.6 : H * 0.62) + 100}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${vert ? 260 : 280}">${esc(c.hero)}</text>`;
+    (require('./heroes.js').has(c.hero) ? `<g transform="translate(${vert ? W * 0.78 : W * 0.8},${vert ? H * 0.6 : H * 0.62})">${require('./heroes.js').draw(c.hero, vert ? 300 : 320, { t: 1.2, act: 'excited' })}</g>` : `<text x="${vert ? W * 0.78 : W * 0.8}" y="${(vert ? H * 0.6 : H * 0.62) + 100}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${vert ? 260 : 280}">${esc(c.hero)}</text>`);
   // tek kelime: beyaz, kalın, koyu dış çizgi
   const word = (c.word || '').toLocaleUpperCase('tr'), n = [...word].length || 1;
   const fz = Math.min(vert ? 210 : 230, (W * 0.88) / (n * 0.72));

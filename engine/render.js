@@ -22,7 +22,7 @@ const rainbow = TS.rainbow;
 const bubble = (x, y, txt, size, stroke, o = 0) => TS.title(x, y, txt, size, o);
 const VEH = require('./vehicles.js');
 const HEROES = require('./heroes.js');
-const emoji = (x, y, e, size) => VEH.draw(e, x, y, size) || `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
+const emoji = (x, y, e, size) => VEH.draw(e, x, y, size) || (HEROES.has(e) ? `<g transform="translate(${x},${y})">${HEROES.draw(e, size)}</g>` : '') || `<text x="${x}" y="${y + size * 0.36}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
 const pill = (x, y, txt, size, fill = '#5B3FD6', color = '#fff') => {
   const w = Math.max(size * 2.2, [...txt].length * size * 0.64 + size * 1.4);
   return `<g transform="translate(${x},${y})"><rect x="${-w / 2}" y="${-size * 0.95}" width="${w}" height="${size * 1.9}" rx="${size * 0.95}" fill="${fill}" stroke="#fff" stroke-width="${size * 0.13}"/>
@@ -442,6 +442,7 @@ function drawPromo(t) {
 
 const COVER = require('./cover.js');
 function frameSVG(t) {
+  HEROES.setTime(t);
   // Shorts: ilk 1 saniye "tek karakter + tek kelime" kapak karesi (EP["short"]["cover"])
   if (VERT && TL.cover && t < 1.0) return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${COVER.cover(W, H, TL.cover, t)}</svg>`;
   const seg = TL.segments.find(sg => t >= sg.start && t < sg.end) || TL.segments[TL.segments.length - 1];

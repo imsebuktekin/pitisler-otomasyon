@@ -58,7 +58,7 @@ const H = {
     s += R(27, 0, 6, 4, '#FFB3C7', 'opacity=".8"');
     s += eye(21, -12, 8.6, t, m, 0.3);
     s += `<path d="M 35 -5 l 3.2 -2.2 l 0 4.4 z" fill="#F07A9A" stroke="#C4506F" stroke-width="1"/>`;
-    s += mouth(31, 2, 4.2, t, talk, m === 'sad' ? 'sad' : act === 'cheer' ? 'open' : null);
+    s += mouth(31, 2, 4.2, t, talk, m === 'sad' ? 'sad' : (act === 'cheer' || act === 'excited') ? 'open' : null);
     s += `<path d="M 33 -2 l 13 -3 M 33 0 l 13 1.5" stroke="#9AA0B5" stroke-width="1" stroke-linecap="round"/>`;
     return s;
   },
@@ -112,11 +112,160 @@ const H = {
   },
 };
 
-function has(e) { return typeof e === 'string' && e[0] === '@' && !!H[e.slice(1)]; }
+// ---- Genişletilmiş kütüphane (kullanıcı, 2026-12-06: "bu 3D yeteneğini gelecekteki tüm video ve kapaklarda kullan") ----
+// Renk paletleri: açık -> orta -> koyu radyal degrade (3D hacim)
+const PAL = {
+  gray: ['#E9ECF2', '#B7BDCB', '#7D8496'], brown: ['#D9A066', '#A8682F', '#6B3E17'], gold: ['#FFE08A', '#F2B33D', '#B97814'],
+  orange: ['#FFC27A', '#F08A2E', '#B4511A'], cream: ['#FFFFFF', '#F4EBDD', '#CDBFA6'], dark: ['#6C6F80', '#3F4253', '#1F2130'],
+  yellow: ['#FFF6A8', '#FFD93D', '#D9A400'], green: ['#C8F08A', '#6CC04A', '#2E7D32'], elephant: ['#D5DAE6', '#9AA3B8', '#626B82'],
+  pink: ['#FFD6E2', '#F7A1BA', '#D4708E'], white: ['#FFFFFF', '#EEF0F6', '#B9BED0'], red: ['#C7643F', '#8E3B1F', '#55200F'],
+  blue: ['#9FE4FF', '#38B6F0', '#1272B0'], fish: ['#FFD27A', '#FF8A3D', '#D64F1C'],
+};
+const PDEF = '<defs>' + Object.entries(PAL).map(([k, [a, b, c]]) => `<radialGradient id="hp_${k}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('') + '</defs>';
+const F = k => `url(#hp_${k})`;
+const shine = (x, y, rx, ry) => R(x, y, rx, ry, '#fff', 'opacity=".45"');
+
+// Dört ayaklı şablon (sağa bakar). c: body, head, ears ('pointy'|'floppy'|'round'|'big'|'none'), snout, tail ('curl'|'long'|'tuft'|'fluffy'|'short'|'thin'),
+// spots, mane, horns, trunk, fluffy (kuzu), whiskers
+function quad(c) {
+  return (t, act, talk) => {
+    const g = gait(act, t), m = moodOf(act), sleep = act === 'sleep';
+    const body = F(c.body), head = F(c.head || c.body), sx = c.scale || 1;
+    let s = '';
+    const leg = (x, ph, back) => `<rect x="${x - 6 + ph * 5}" y="${22}" width="12" height="${22 - Math.abs(ph) * 2}" rx="6" fill="${back ? (c.legBack || body) : body}" ${OUT}/>` + R(x + ph * 5, 44, 8, 4, c.hoof || (c.legColor || '#3B2A4A'), 'opacity="' + (c.hoof ? 1 : 0.25) + '"');
+    // kuyruk
+    const sw = Math.sin(t * (act === 'happy' || act === 'cheer' ? 14 : 3)) * (act === 'happy' || act === 'cheer' ? 18 : 6);
+    const tail = {
+      curl: `<path d="M -34 6 q -16 -10 -10 -26 q 6 -10 12 -2" fill="none" stroke="${c.tailColor || '#6B3E17'}" stroke-width="7" stroke-linecap="round"/>`,
+      long: `<path d="M -34 8 q -22 -6 -20 -30" fill="none" stroke="${c.tailColor || '#7D8496'}" stroke-width="7" stroke-linecap="round"/>`,
+      thin: `<path d="M -34 12 q -20 4 -26 -14" fill="none" stroke="${c.tailColor || '#D4708E'}" stroke-width="3" stroke-linecap="round"/>`,
+      tuft: `<path d="M -34 8 q -18 0 -22 -20" fill="none" stroke="${c.tailColor || '#B97814'}" stroke-width="4" stroke-linecap="round"/><circle cx="-56" cy="-13" r="7" fill="${c.tuftColor || '#8E4B12'}" ${OUT}/>`,
+      fluffy: `<path d="M -30 14 C -60 14 -66 -24 -44 -30 C -34 -32 -30 -18 -36 -10 Z" fill="${body}" ${OUT}/><path d="M -58 -18 C -60 -28 -50 -32 -44 -30 L -50 -20 Z" fill="#fff"/>`,
+      short: `<circle cx="-35" cy="6" r="6" fill="${body}" ${OUT}/>`,
+    }[c.tail || 'short'];
+    s += `<g transform="rotate(${sw} -34 8)">${tail}</g>`;
+    s += leg(-22, -g, 1) + leg(14, g, 1);
+    // gövde
+    if (c.fluffy) { [[-22, 6], [-10, -4], [4, -6], [16, 2], [-24, 22], [-6, 26], [12, 24], [22, 14], [-4, 10]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="14" fill="${body}" ${OUT}/>`; }); s += R(-4, 10, 24, 14, body); }
+    else s += R(-4, 12, 33 * sx, 21 * sx, body, OUT);
+    if (c.belly) s += R(2, 22, 18, 9, F(c.belly), 'opacity=".9"');
+    if (c.spots) s += R(-16, 6, 9, 7, '#2B2B35') + R(6, 16, 7, 5, '#2B2B35') + R(-22, 22, 5, 4, '#2B2B35');
+    s += shine(-14, 2, 13, 6);
+    s += leg(-12, g, 0) + leg(22, -g, 0);
+    // baş
+    const hx = 26 + (sleep ? -2 : 0), hy = -10 + (sleep ? 8 : 0) + (act === 'happy' || act === 'cheer' ? -Math.abs(Math.sin(t * 6)) * 3 : 0);
+    if (c.mane) { for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; s += `<circle cx="${hx - 3 + Math.cos(a) * 21}" cy="${hy + Math.sin(a) * 21}" r="11" fill="${F(c.mane)}" ${OUT}/>`; } }
+    const ears = c.ears || 'round';
+    const earB = () => ({
+      pointy: `<path d="M ${hx - 14} ${hy - 12} L ${hx - 10} ${hy - 34} L ${hx - 1} ${hy - 18} Z" fill="${head}" ${OUT}/><path d="M ${hx - 11} ${hy - 16} L ${hx - 9} ${hy - 28} L ${hx - 4} ${hy - 19} Z" fill="${c.earIn || '#F7A1BA'}"/>`,
+      round: `<circle cx="${hx - 12}" cy="${hy - 17}" r="8" fill="${head}" ${OUT}/><circle cx="${hx - 12}" cy="${hy - 17}" r="4" fill="${c.earIn || '#F7A1BA'}"/>`,
+      big: `<circle cx="${hx - 12}" cy="${hy - 18}" r="13" fill="${head}" ${OUT}/><circle cx="${hx - 12}" cy="${hy - 18}" r="8" fill="${c.earIn || '#F7A1BA'}"/>`,
+      floppy: `<path d="M ${hx - 12} ${hy - 14} C ${hx - 30} ${hy - 12} ${hx - 26} ${hy + 14} ${hx - 14} ${hy + 10} Z" fill="${F(c.earColor || c.body)}" ${OUT}/>`,
+      elephant: `<path d="M ${hx - 8} ${hy - 18} C ${hx - 40} ${hy - 26} ${hx - 42} ${hy + 18} ${hx - 10} ${hy + 14} Z" fill="${head}" ${OUT}/><path d="M ${hx - 12} ${hy - 12} C ${hx - 32} ${hy - 16} ${hx - 32} ${hy + 10} ${hx - 13} ${hy + 8} Z" fill="#E9B3C4" opacity=".7"/>`,
+      none: '',
+    })[ears];
+    if (ears !== 'floppy') s += earB();
+    if (c.horns) s += `<path d="M ${hx - 6} ${hy - 18} q -4 -10 2 -14" fill="none" stroke="#F4E3B5" stroke-width="5" stroke-linecap="round"/><path d="M ${hx + 6} ${hy - 19} q 2 -10 8 -12" fill="none" stroke="#F4E3B5" stroke-width="5" stroke-linecap="round"/>`;
+    if (c.fluffy) [[-8, -14], [2, -20], [12, -16]].forEach(([x, y]) => { s += `<circle cx="${hx + x}" cy="${hy + y}" r="8" fill="${F('white')}" ${OUT}/>`; });
+    s += `<circle cx="${hx}" cy="${hy}" r="${c.headR || 20}" fill="${head}" ${OUT}/>` + shine(hx - 7, hy - 9, 7, 4.5);
+    if (ears === 'floppy') s += earB();
+    if (c.trunk) { const tw = Math.sin(t * 2.5) * 8 + (act === 'happy' || act === 'cheer' ? -18 : 0); s += `<path d="M ${hx + 14} ${hy + 4} C ${hx + 30} ${hy + 8} ${hx + 32} ${hy + 22} ${hx + 26 + tw * 0.3} ${hy + 30 + tw * 0.4}" fill="none" stroke="${PAL[c.body][1]}" stroke-width="10" stroke-linecap="round"/><path d="M ${hx + 14} ${hy + 4} C ${hx + 30} ${hy + 8} ${hx + 32} ${hy + 22} ${hx + 26 + tw * 0.3} ${hy + 30 + tw * 0.4}" fill="none" stroke="#3B2A4A" stroke-width="1.2" opacity=".5"/>`; }
+    if (c.snout) s += R(hx + 14, hy + 5, 11, 8.5, F(c.snout), OUT) + `<ellipse cx="${hx + 22}" cy="${hy + 1}" rx="3.6" ry="2.8" fill="${c.nose || '#3B2A4A'}"/>`;
+    s += R(hx + 10, hy + 8, 4.5, 3, '#FF9FB5', 'opacity=".7"');
+    s += eye(hx + 6, hy - 6, c.eyeR || 7.8, t, m, (c.seed || 0));
+    s += mouth(hx + (c.snout ? 16 : 13), hy + (c.snout ? 11 : 9), 4, t, talk, m === 'sad' ? 'sad' : (act === 'cheer' || act === 'excited') ? 'open' : null);
+    if (c.whiskers) s += `<path d="M ${hx + 22} ${hy + 6} l 13 -3 M ${hx + 22} ${hy + 8} l 13 2" stroke="#7D8496" stroke-width="1" stroke-linecap="round"/>`;
+    return s;
+  };
+}
+// Kuş şablonu (civciv, ördek, horoz)
+function bird(c) {
+  return (t, act, talk) => {
+    const m = moodOf(act), flap = (act === 'fly' || act === 'happy' || act === 'cheer' || act === 'wave') ? Math.sin(t * 14) * 30 : Math.sin(t * 2) * 4, g = gait(act, t);
+    let s = '';
+    s += `<path d="M ${-4 + g * 4} 30 l 0 14 m -5 0 l 10 0" stroke="#F08A2E" stroke-width="4" stroke-linecap="round"/><path d="M ${8 - g * 4} 30 l 0 14 m -5 0 l 10 0" stroke="#F08A2E" stroke-width="4" stroke-linecap="round"/>`;
+    if (c.tail) s += `<path d="M -26 6 C -50 -4 -48 -30 -34 -36 C -36 -20 -30 -8 -22 -4 Z" fill="${F(c.tail)}" ${OUT}/>`;
+    s += R(0, 10, 28, 24, F(c.body), OUT) + shine(-10, 0, 10, 6);
+    s += `<g transform="translate(-4,8) rotate(${-flap})"><ellipse cx="-6" cy="4" rx="15" ry="10" fill="${F(c.wing || c.body)}" ${OUT}/></g>`;
+    const hx = c.neck ? 14 : 10, hy = c.neck ? -24 : -16;
+    if (c.comb) s += `<path d="M ${hx - 8} ${hy - 14} q 2 -10 7 -4 q 3 -9 7 -2 q 5 -6 6 3 Z" fill="#E63946" ${OUT}/>`;
+    s += `<circle cx="${hx}" cy="${hy}" r="${c.headR || 17}" fill="${F(c.head || c.body)}" ${OUT}/>` + shine(hx - 6, hy - 7, 6, 4);
+    if (c.tuft) s += `<path d="M ${hx - 2} ${hy - 16} q 2 -10 8 -8 M ${hx + 1} ${hy - 16} q 6 -6 10 0" stroke="${PAL[c.body][2]}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    s += eye(hx + 5, hy - 3, 7, t, m, c.seed || 0) + R(hx + 7, hy + 7, 4, 2.6, '#FF9FB5', 'opacity=".7"');
+    const op = talk ? Math.abs(Math.sin(t * 11)) * 5 : 0;
+    if (c.bill === 'flat') s += `<path d="M ${hx + 12} ${hy + 1} q 14 -2 16 4 q -8 4 -16 2 Z" fill="#F5A33A" ${OUT}/><path d="M ${hx + 12} ${hy + 6} q 12 ${2 + op} 14 ${1 + op}" fill="none" stroke="#B4511A" stroke-width="1.5"/>`;
+    else s += `<path d="M ${hx + 13} ${hy - 1} l 10 4 l -10 ${3 + op * 0.4} Z" fill="#F5A33A" ${OUT}/>`;
+    if (c.wattle) s += R(hx + 14, hy + 11, 3.5, 5, '#E63946', OUT);
+    return s;
+  };
+}
+Object.assign(H, {
+  kedi: quad({ body: 'orange', ears: 'pointy', tail: 'long', tailColor: '#E07A2A', belly: 'cream', whiskers: 1, seed: 0.4 }),
+  kopek: quad({ body: 'brown', ears: 'floppy', earColor: 'red', tail: 'curl', snout: 'cream', belly: 'cream', seed: 1.3 }),
+  inek: quad({ body: 'white', ears: 'round', horns: 1, spots: 1, snout: 'pink', nose: '#B24D6B', tail: 'tuft', tailColor: '#7D8496', tuftColor: '#2B2B35', hoof: '#3B2A4A', seed: 2.1 }),
+  kuzu: quad({ body: 'white', head: 'dark', fluffy: 1, ears: 'floppy', earColor: 'dark', tail: 'short', hoof: '#3B2A4A', seed: 0.9 }),
+  aslan: quad({ body: 'gold', mane: 'orange', ears: 'round', snout: 'cream', tail: 'tuft', seed: 1.7 }),
+  fil: quad({ body: 'elephant', ears: 'elephant', trunk: 1, tail: 'thin', tailColor: '#626B82', scale: 1.08, headR: 22, seed: 2.6 }),
+  ayi: quad({ body: 'brown', ears: 'round', earIn: '#D9A066', snout: 'gold', nose: '#3B2A4A', belly: 'gold', tail: 'short', seed: 0.2 }),
+  tilki: quad({ body: 'orange', ears: 'pointy', earIn: '#3B2A4A', snout: 'cream', tail: 'fluffy', belly: 'cream', seed: 3.1 }),
+  fare: quad({ body: 'gray', ears: 'big', tail: 'thin', whiskers: 1, scale: 0.85, headR: 17, seed: 1.9 }),
+  at: quad({ body: 'brown', ears: 'pointy', earIn: '#A8682F', snout: 'gold', tail: 'fluffy', hoof: '#3B2A4A', scale: 1.05, seed: 2.9 }),
+  civciv: bird({ body: 'yellow', tuft: 1, seed: 0.5 }),
+  ordek: bird({ body: 'white', bill: 'flat', neck: 1, headR: 15, seed: 1.4 }),
+  horoz: bird({ body: 'white', comb: 1, wattle: 1, tail: 'red', neck: 1, headR: 14, seed: 2.2 }),
+  kurbaga(t, act, talk) {
+    const m = moodOf(act), j = act === 'jump' || act === 'happy' || act === 'cheer' ? Math.abs(Math.sin(t * 6)) : 0;
+    let s = R(-20, 40 - j * 4, 14, 6, F('green'), OUT) + R(20, 40 - j * 4, 14, 6, F('green'), OUT);
+    s += R(0, 18, 34, 24, F('green'), OUT) + R(0, 26, 22, 12, F('yellow'), 'opacity=".55"') + shine(-12, 6, 12, 6);
+    s += `<circle cx="-14" cy="-6" r="13" fill="${F('green')}" ${OUT}/><circle cx="14" cy="-6" r="13" fill="${F('green')}" ${OUT}/>`;
+    s += eye(-14, -7, 8.5, t, m, 0.7) + eye(14, -7, 8.5, t, m, 0.7);
+    s += talk ? `<path d="M -18 14 Q 0 ${22 + Math.abs(Math.sin(t * 11)) * 10} 18 14 Z" fill="#8E2F4A" ${OUT}/>` : `<path d="M -18 14 Q 0 ${m === 'sad' ? 8 : 24} 18 14" fill="none" stroke="#2E5E1E" stroke-width="2.4" stroke-linecap="round"/>`;
+    s += R(-22, 12, 5, 3, '#FF9FB5', 'opacity=".7"') + R(22, 12, 5, 3, '#FF9FB5', 'opacity=".7"');
+    return s;
+  },
+  ari(t, act, talk) {
+    const m = moodOf(act), fl = Math.sin(t * 40) * 12;
+    let s = `<g opacity=".75"><ellipse cx="-8" cy="-24" rx="12" ry="20" fill="#E8F7FF" stroke="#9FD3F0" stroke-width="1.5" transform="rotate(${-20 + fl} -8 -6)"/><ellipse cx="8" cy="-24" rx="12" ry="20" fill="#E8F7FF" stroke="#9FD3F0" stroke-width="1.5" transform="rotate(${20 - fl} 8 -6)"/></g>`;
+    s += `<path d="M -36 10 l -10 0" stroke="#3B2A4A" stroke-width="3" stroke-linecap="round"/>`;
+    s += R(-6, 8, 30, 22, F('yellow'), OUT);
+    s += `<path d="M -20 -11 Q -26 8 -20 28" stroke="#2B2B35" stroke-width="7" fill="none"/><path d="M -6 -14 Q -12 8 -6 30" stroke="#2B2B35" stroke-width="7" fill="none"/>`;
+    s += shine(-14, -2, 10, 5);
+    s += `<circle cx="24" cy="2" r="16" fill="${F('yellow')}" ${OUT}/>`;
+    s += `<path d="M 20 -12 q -4 -14 -12 -16 M 28 -12 q 2 -14 10 -16" stroke="#2B2B35" stroke-width="2" fill="none"/><circle cx="8" cy="-28" r="3" fill="#2B2B35"/><circle cx="38" cy="-28" r="3" fill="#2B2B35"/>`;
+    s += eye(29, -1, 6.5, t, m, 1.8) + mouth(31, 9, 3.6, t, talk, m === 'sad' ? 'sad' : null);
+    return s;
+  },
+  balik(t, act, talk) {
+    const m = moodOf(act), sw = Math.sin(t * 8) * 10;
+    let s = `<path transform="rotate(${sw} -26 6)" d="M -26 6 L -52 -14 Q -46 6 -52 26 Z" fill="${F('fish')}" ${OUT}/>`;
+    s += R(0, 6, 34, 24, F('fish'), OUT) + `<path d="M -6 -18 q 10 -14 22 -4" fill="${F('fish')}" ${OUT}/>` + shine(-8, -4, 14, 6);
+    s += `<path d="M -10 -14 Q -16 6 -10 26" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>`;
+    s += eye(16, 0, 7.5, t, m, 0.9) + mouth(26, 12, 4, t, talk, m === 'sad' ? 'sad' : null);
+    return s;
+  },
+  karinca(t, act, talk) {
+    const m = moodOf(act), g = gait(act, t);
+    let s = '';
+    for (let i = 0; i < 3; i++) s += `<path d="M ${-10 + i * 10} 14 l ${-6 + g * 4 * (i % 2 ? 1 : -1)} 28" stroke="#3B2A4A" stroke-width="3" stroke-linecap="round"/>`;
+    s += R(-26, 12, 18, 15, F('red'), OUT) + R(-2, 10, 11, 10, F('red'), OUT) + shine(-30, 5, 7, 4);
+    s += `<circle cx="20" cy="-4" r="17" fill="${F('red')}" ${OUT}/>` + shine(14, -12, 6, 4);
+    s += `<path d="M 16 -20 q -6 -16 -14 -18 M 24 -20 q 4 -16 12 -18" stroke="#3B2A4A" stroke-width="2.4" fill="none"/><circle cx="2" cy="-38" r="3" fill="#55200F"/><circle cx="36" cy="-38" r="3" fill="#55200F"/>`;
+    s += eye(25, -7, 7.5, t, m, 2.4) + mouth(30, 4, 3.6, t, talk, m === 'sad' ? 'sad' : null);
+    return s;
+  },
+});
+// Emoji -> vektör kahraman (bu emojiler her yerde otomatik olarak 3D görünümlü çizime döner)
+const EMAP = { '🐇': 'tavsan', '🐰': 'tavsan', '🐢': 'kaplumbaga', '🦉': 'baykus', '🐿️': 'sincap', '🐿': 'sincap', '🐱': 'kedi', '🐈': 'kedi',
+  '🐶': 'kopek', '🐕': 'kopek', '🐄': 'inek', '🐮': 'inek', '🐑': 'kuzu', '🐏': 'kuzu', '🦁': 'aslan', '🐘': 'fil', '🐻': 'ayi', '🦊': 'tilki',
+  '🐭': 'fare', '🐁': 'fare', '🐴': 'at', '🐎': 'at', '🐥': 'civciv', '🐤': 'civciv', '🐣': 'civciv', '🦆': 'ordek', '🐓': 'horoz', '🐔': 'horoz',
+  '🐸': 'kurbaga', '🐝': 'ari', '🐟': 'balik', '🐠': 'balik', '🐜': 'karinca' };
+const key = e => (typeof e !== 'string' ? null : e[0] === '@' ? (H[e.slice(1)] ? e.slice(1) : null) : (EMAP[e] || null));
+let NOW = 0;
+function has(e) { return !!key(e); }
 // SVG: merkez (0,0), boyut = emoji boyutu
 function draw(e, size, o = {}) {
-  const f = H[e.slice(1)]; if (!f) return '';
+  const f = H[key(e)]; if (!f) return '';
   const k = size / 100;
-  return `${DEF}<g transform="scale(${k})">${f(o.t || 0, o.act || 'idle', !!o.talk)}</g>`;
+  return `${DEF}${PDEF}<g transform="scale(${k})">${f(o.t ?? NOW, o.act || 'idle', !!o.talk)}</g>`;
 }
-module.exports = { has, draw, names: Object.keys(H) };
+module.exports = { has, draw, names: Object.keys(H), setTime: t => { NOW = t; }, EMAP };
