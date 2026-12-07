@@ -90,6 +90,14 @@ def main():
     ep = json.loads(json.dumps(ep, ensure_ascii=False).replace("{DK}", str(round(tl["duration"] / 60))))
     state_f = os.path.join(ep_dir, "published.json")
     state = json.load(open(state_f)) if os.path.exists(state_f) else {}
+    # --replace: bölüm yeniden kurulduysa eski videoları (uzun + Shorts) sil ve yenilerini yükle (kullanıcı onayıyla, 2026-12-07)
+    if "--replace" in sys.argv and state:
+        for k in ("long", "short"):
+            if state.get(k):
+                Y.delete_video(state[k])
+                print(f"Eski video silindi ({k}): {state[k]}")
+        state = {}
+        os.remove(state_f)
 
     existing = [v for v in Y.my_videos() if v["id"] not in state.values()]
     live = [(v["snippet"]["title"], v["id"]) for v in existing

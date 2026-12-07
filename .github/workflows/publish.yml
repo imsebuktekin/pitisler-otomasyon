@@ -13,6 +13,10 @@ on:
         description: "Zamanlamadan hemen yayınla"
         type: boolean
         default: false
+      replace:
+        description: "Bu tarihin yayındaki videolarını sil ve yeniden kurulmuş hâlini yükle"
+        type: boolean
+        default: false
 
 concurrency:
   group: publish
@@ -70,7 +74,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 tools/publish.py "${{ steps.ep.outputs.dir }}" ${{ github.event.inputs.now == 'true' && '--now' || '' }}
+        run: python3 tools/publish.py "${{ steps.ep.outputs.dir }}" ${{ github.event.inputs.now == 'true' && '--now' || '' }} ${{ github.event.inputs.replace == 'true' && '--replace' || '' }}
 
       - name: Kapak ve Shorts önizlemesini sakla
         if: always() && steps.ep.outputs.dir

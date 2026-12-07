@@ -160,3 +160,22 @@ def update_title(video_id, title):
                                          "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "tr")}}
     _, r = _req("PUT", f"{API}/videos?part=snippet", tok, body)
     return r
+
+
+def delete_video(video_id):
+    """Videoyu kanaldan siler (geri alınamaz). Önce bütün oynatma listelerinden çıkarır."""
+    tok = access_token()
+    for pid in list_playlists().values():
+        page = ""
+        while True:
+            try:
+                _, r = _req("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={pid}{page}", tok)
+            except SystemExit:
+                break
+            for it in r.get("items", []):
+                if it["contentDetails"]["videoId"] == video_id:
+                    _req("DELETE", f"{API}/playlistItems?id={it['id']}", tok)
+            if not r.get("nextPageToken"):
+                break
+            page = "&pageToken=" + r["nextPageToken"]
+    _req("DELETE", f"{API}/videos?id={video_id}", tok)
