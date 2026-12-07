@@ -22,6 +22,7 @@ EP = dict(
       "🪣 Sayılar: Kepçeyle 3 kova çamur sayıyoruz",
       "🤝 Yardımlaşma: Makineler birlikte çalışınca kamyon kurtuluyor",
       "🎵 Yeni şarkı: İş Makineleri Şarkısı",
+      "🚒 Bonus şarkı: Taşıtlar Karda",
     ],
     question="❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
     method="Her iş makinesi önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (kazar, kaldırır, çeker) ve çocuğun tekrar etmesi için bekler. Her makine hikâyede, bilmecede ve şarkıda olmak üzere üç kez tekrar edilir.",
@@ -149,6 +150,16 @@ CH.append(dict(title="Bugün Neler Öğrendik?", emoji="⭐", scenes=[
 # Şarkının ücretsiz tekrarı (süre ve ezber için), kapanıştan önce
 CH.insert(len(CH) - 1, dict(title="Hep Birlikte: İş Makineleri", emoji="🎶", scenes=[
   dict(bg=P, cast=ALL, audio="song.mp3", show=dict(type="song", float=["@kepce", "@damperli", "@vinc", "@cekici"], lyrics=SONG)),
+]))
+
+# Süre için ücretsiz eklemeler (2026-12-07 sabah): kütüphaneden ikinci şarkı ve bir tekrar daha
+CH.insert(len(CH) - 1, dict(title="Şarkı: Taşıtlar Karda", emoji="🚒", scenes=[
+  dict(bg=R, cast=ALL, audio="song2.mp3", show=dict(type="song", float=["@cekici", "🚌", "🚒", "🚑"], lyrics=[
+    "Kar küreme geliyor, vrrrm vrrrm", "Yolları açıyor, vrrrm vrrrm", "Okul otobüsü, düt düt düt", "Çocukları taşıyor, düt düt düt",
+    "İtfaiye kırmızı, dii-daa dii-daa", "Ambulans koşuyor, viyuu viyuu", "Polis arabası, vuu vuu vuu", "Hep birlikte yardım ediyoruz!"])),
+]))
+CH.insert(len(CH) - 1, dict(title="Şimdi Sen Söyle: İş Makineleri", emoji="🎤", scenes=[
+  dict(bg=R, cast=ALL, audio="song.mp3", show=dict(type="song", float=["@kepce", "@vinc", "@cekici", "@damperli"], lyrics=SONG)),
 ]))
 
 EP["chapters"] = CH

@@ -49,8 +49,8 @@
    "Hep birlikte yardım ediyoruz!"
   ],
   "duration": 90.0,
-  "uses": 3,
-  "last_used": "2026-12-04"
+  "uses": 4,
+  "last_used": "2026-12-07"
  },
  {
   "slug": "renkler-sarkisi",
@@ -76,5 +76,31 @@
   "duration": 40.0,
   "uses": 1,
   "last_used": "2026-12-03"
+ },
+ {
+  "slug": "is-makineleri",
+  "title": "İş Makineleri Şarkısı",
+  "themes": [
+   "iş makineleri",
+   "kepçe",
+   "vinç",
+   "çekici",
+   "kamyon",
+   "yardımlaşma",
+   "taşıtlar"
+  ],
+  "lyrics": [
+   "Kepçe kazar, hap hap hap",
+   "Çamuru alır, hap hap hap",
+   "Vinç kaldırır, yukarı yukarı",
+   "Kancası iner, aşağı aşağı",
+   "Çekici çeker, hadi hadi çek",
+   "Kamyon kurtuldu, vrrm vrrm",
+   "Birlikte olunca her iş kolay",
+   "Yardımlaşalım, hep beraber!"
+  ],
+  "duration": 48.0,
+  "uses": 1,
+  "last_used": "2026-12-07"
  }
 ]

@@ -1,0 +1,855 @@
+{
+ "date": "2026-12-07",
+ "title": "Kamyon Çamura Saplandı! Kepçe, Vinç ve Çekici Kurtarmaya Geliyor | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Kamyon Çamura Saplandı!",
+ "thumbnail": {
+  "title": "KAMYON|SAPLANDI!",
+  "hero": "@saplanan",
+  "hero_label": "YARDIM!",
+  "props": [
+   "@kepce",
+   "@vinc"
+  ],
+  "kids": [
+   "uras",
+   "ada"
+  ],
+  "mood": [
+   "wow",
+   "happy"
+  ],
+  "outfit": "builder",
+  "bg": "road",
+  "badge": "{DK} DAKİKA • 4 İŞ MAKİNESİ"
+ },
+ "playlists": [
+  "tasitlar"
+ ],
+ "description": {
+  "greeting_emoji": "🚧🚚",
+  "hook": "Damperli kamyon çamura saplandı! Kepçe kazıyor, vinç kaldırıyor, çekici çekiyor. İş makinelerini birlikte tanıyoruz!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras'la inşaat alanındayız. Saplanan kamyonu kurtarırken her iş makinesinin ne yaptığını öğreniyoruz!",
+  "bullets": [
+   "🚚 Damperli kamyon: toprak taşır",
+   "🚜 Kepçe: kazar, hap hap hap!",
+   "🏗️ Vinç: kancasıyla yukarı kaldırır",
+   "🛻 Çekici: halatla çeker, hadi çek!",
+   "🪣 Sayılar: Kepçeyle 3 kova çamur sayıyoruz",
+   "🤝 Yardımlaşma: Makineler birlikte çalışınca kamyon kurtuluyor",
+   "🎵 Yeni şarkı: İş Makineleri Şarkısı",
+   "🚒 Bonus şarkı: Taşıtlar Karda"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Her iş makinesi önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (kazar, kaldırır, çeker) ve çocuğun tekrar etmesi için bekler. Her makine hikâyede, bilmecede ve şarkıda olmak üzere üç kez tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra oyuncak arabalarla kurtarma oyunu oynayın: bir arabayı yastığın altına 'saplayın', diğerleriyle birlikte kurtarın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "işmakineleri",
+  "kepçe",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "kepçe",
+  "kepçe çizgi film",
+  "iş makineleri",
+  "kamyon çamura saplandı",
+  "vinç",
+  "çekici",
+  "damperli kamyon",
+  "ekskavatör",
+  "çocuklar için iş makineleri",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "song_prompt": "Neşeli Türkçe çocuk şarkısı, 105 BPM, ukulele, ksilofon, el çırpma ve hafif davul; ana vokal sıcak bir kadın sesi (Anne), nakaratta çocuk korosu (Ada ve Uras) ve 'hap hap hap', 'yukarı yukarı' gibi yanıtlar; 70 saniye, net ve yavaş telaffuz. Vokal ilk saniyede başlasın: enstrümantal giriş yok, kıtalar arasında enstrümantal ara yok, kısa bitiş (vocals start immediately, no instrumental intro or breaks). Sözler: Kepçe kazar, hap hap hap / Çamuru alır, hap hap hap / Vinç kaldırır, yukarı yukarı / Kancası iner, aşağı aşağı / Çekici çeker, hadi hadi çek / Kamyon kurtuldu, vrrm vrrm / Birlikte olunca her iş kolay / Yardımlaşalım, hep beraber!",
+ "chapters": [
+  {
+   "title": "Günaydın! İnşaat Alanı",
+   "emoji": "🚧",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün iş makinelerini tanıyacağız.",
+       "say": "[warm] Merhaba minik dostum! Bugün iş makinelerini tanıyacağız.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Bakın, inşaat alanı!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Bakın, inşaat alanı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Kocaman bir kamyon geliyor!",
+       "say": "[excited] Kocaman bir kamyon geliyor!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Damperli Kamyon",
+   "emoji": "🚚",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "@damperli",
+      "label": "Damperli Kamyon"
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bu bir damperli kamyon. Damperli kamyon taşır.",
+       "say": "Bu bir damperli kamyon. Damperli kamyon taşır.",
+       "model": "eleven_v4",
+       "fx": "Vrrm!"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Sen de söyle: damperli kamyon!",
+       "say": "[to the viewer] Sen de söyle: damperli kamyon!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eyvah! Kamyon Saplandı",
+   "emoji": "😮",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "@saplanan",
+      "label": "Çamura Saplandı!"
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "uras",
+       "text": "Eyvah! Kamyon çamura saplandı!",
+       "say": "[gasps] Eyvah! Kamyon çamura saplandı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Tekerlekler dönüyor ama kamyon gidemiyor.",
+       "say": "Tekerlekler dönüyor ama kamyon gidemiyor.",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l2",
+       "who": "baba",
+       "text": "Vrrm vrrm... olmuyor!",
+       "say": "[playful] Vrrm vrrm... olmuyor!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Sence kim yardım edebilir?",
+       "say": "[to the viewer] Sence kim yardım edebilir?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kepçe Kazar",
+   "emoji": "🚜",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "@kepce",
+      "label": "Kepçe"
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bu bir kepçe. Kepçe kazar.",
+       "say": "Bu bir kepçe. Kepçe kazar.",
+       "model": "eleven_v4",
+       "fx": "Hap hap!"
+      },
+      {
+       "id": "c3s0l1",
+       "who": "ada",
+       "text": "Kepçe kazar! Hap hap!",
+       "say": "[excited] Kepçe kazar! Hap hap!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: kepçe kazar!",
+       "say": "[to the viewer] Sen de söyle: kepçe kazar!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "count",
+      "emoji": "🪣",
+      "n": 3
+     },
+     "lines": [
+      {
+       "id": "c3s1l0",
+       "who": "anne",
+       "text": "Kepçe çamuru kazıyor. Hadi sayalım!",
+       "say": "Kepçe çamuru kazıyor. Hadi sayalım!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c3s1l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c3s1l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c3s1l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "reveal": true,
+       "cheer": true
+      },
+      {
+       "id": "c3s1l4",
+       "who": "anne",
+       "text": "Üç kova çamur! Aferin.",
+       "say": "[proud] Üç kova çamur! Aferin.",
+       "model": "eleven_v4",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Kaldırabilir?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@vinc",
+        "label": "Vinç"
+       },
+       {
+        "emoji": "@mikser",
+        "label": "Mikser"
+       },
+       {
+        "emoji": "🚲",
+        "label": "Bisiklet"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Hangisi yukarı kaldırır?",
+       "say": "[curious] Hangisi yukarı kaldırır?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "ada",
+       "text": "Vinç!",
+       "say": "Vinç!",
+       "model": "eleven_v4",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Vinç Kaldırır",
+   "emoji": "🏗️",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "@vinc",
+      "label": "Vinç"
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Bu bir vinç. Vinç kaldırır.",
+       "say": "Bu bir vinç. Vinç kaldırır.",
+       "model": "eleven_v4",
+       "fx": "Yukarı!"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "ada",
+       "text": "Yukarı, yukarı!",
+       "say": "[excited] Yukarı, yukarı!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Sen de söyle: vinç kaldırır!",
+       "say": "[to the viewer] Sen de söyle: vinç kaldırır!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Çekici Çeker",
+   "emoji": "🛻",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "item",
+      "emoji": "@cekici",
+      "label": "Çekici"
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Bu bir çekici. Çekici çeker.",
+       "say": "Bu bir çekici. Çekici çeker.",
+       "model": "eleven_v4",
+       "fx": "Hadi çek!"
+      },
+      {
+       "id": "c6s0l1",
+       "who": "uras",
+       "text": "Hep birlikte: hadi çek!",
+       "say": "[excited] Hep birlikte: hadi çek!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Sen de bağır: hadi çek!",
+       "say": "[to the viewer] Sen de bağır: hadi çek!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c6s0l3",
+       "who": "ada",
+       "text": "Kamyon kurtuldu!",
+       "say": "[cheering] Kamyon kurtuldu!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Ne Yapar?",
+   "emoji": "🧰",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "@kepce",
+        "label": "Kazar"
+       },
+       {
+        "emoji": "@vinc",
+        "label": "Kaldırır"
+       },
+       {
+        "emoji": "@cekici",
+        "label": "Çeker"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Kepçe kazar.",
+       "say": "Kepçe kazar.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.2
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Vinç kaldırır.",
+       "say": "Vinç kaldırır.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.2
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Çekici çeker.",
+       "say": "Çekici çeker.",
+       "model": "eleven_v4",
+       "reveal": true,
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Kazar?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kepce",
+        "label": "Kepçe"
+       },
+       {
+        "emoji": "@vinc",
+        "label": "Vinç"
+       },
+       {
+        "emoji": "@cekici",
+        "label": "Çekici"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Hangisi kazar? Kepçe mi, vinç mi, çekici mi?",
+       "say": "[playful] Hangisi kazar? Kepçe mi, vinç mi, çekici mi?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l2",
+       "who": "uras",
+       "text": "Kepçe!",
+       "say": "[excited] Kepçe!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Bravo! Kepçe kazar.",
+       "say": "[proud] Bravo! Kepçe kazar.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: İş Makineleri",
+   "emoji": "🎵",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "ada",
+       "text": "Hadi şarkı söyleyelim!",
+       "say": "[excited] Hadi şarkı söyleyelim!",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Sen de söyle, ellerini çırp!",
+       "say": "[to the viewer] Sen de söyle, ellerini çırp!",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "@kepce",
+       "@vinc",
+       "@cekici",
+       "🚧"
+      ],
+      "lyrics": [
+       "Kepçe kazar, hap hap hap",
+       "Çamuru alır, hap hap hap",
+       "Vinç kaldırır, yukarı yukarı",
+       "Kancası iner, aşağı aşağı",
+       "Çekici çeker, hadi hadi çek",
+       "Kamyon kurtuldu, vrrm vrrm",
+       "Birlikte olunca her iş kolay",
+       "Yardımlaşalım, hep beraber!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte: İş Makineleri",
+   "emoji": "🎶",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "@kepce",
+       "@damperli",
+       "@vinc",
+       "@cekici"
+      ],
+      "lyrics": [
+       "Kepçe kazar, hap hap hap",
+       "Çamuru alır, hap hap hap",
+       "Vinç kaldırır, yukarı yukarı",
+       "Kancası iner, aşağı aşağı",
+       "Çekici çeker, hadi hadi çek",
+       "Kamyon kurtuldu, vrrm vrrm",
+       "Birlikte olunca her iş kolay",
+       "Yardımlaşalım, hep beraber!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Şarkı: Taşıtlar Karda",
+   "emoji": "🚒",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song2.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "@cekici",
+       "🚌",
+       "🚒",
+       "🚑"
+      ],
+      "lyrics": [
+       "Kar küreme geliyor, vrrrm vrrrm",
+       "Yolları açıyor, vrrrm vrrrm",
+       "Okul otobüsü, düt düt düt",
+       "Çocukları taşıyor, düt düt düt",
+       "İtfaiye kırmızı, dii-daa dii-daa",
+       "Ambulans koşuyor, viyuu viyuu",
+       "Polis arabası, vuu vuu vuu",
+       "Hep birlikte yardım ediyoruz!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Şimdi Sen Söyle: İş Makineleri",
+   "emoji": "🎤",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "audio": "song.mp3",
+     "show": {
+      "type": "song",
+      "float": [
+       "@kepce",
+       "@vinc",
+       "@cekici",
+       "@damperli"
+      ],
+      "lyrics": [
+       "Kepçe kazar, hap hap hap",
+       "Çamuru alır, hap hap hap",
+       "Vinç kaldırır, yukarı yukarı",
+       "Kancası iner, aşağı aşağı",
+       "Çekici çeker, hadi hadi çek",
+       "Kamyon kurtuldu, vrrm vrrm",
+       "Birlikte olunca her iş kolay",
+       "Yardımlaşalım, hep beraber!"
+      ]
+     },
+     "lines": []
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "items",
+      "items": [
+       {
+        "emoji": "@kepce",
+        "label": "Kepçe"
+       },
+       {
+        "emoji": "@vinc",
+        "label": "Vinç"
+       },
+       {
+        "emoji": "@cekici",
+        "label": "Çekici"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c13s0l0",
+       "who": "anne",
+       "text": "Bugün iş makinelerini tanıdık.",
+       "say": "[warm] Bugün iş makinelerini tanıdık.",
+       "model": "eleven_v4",
+       "pause": 0.5
+      },
+      {
+       "id": "c13s0l1",
+       "who": "uras",
+       "text": "Kepçe kazar!",
+       "say": "Kepçe kazar!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c13s0l2",
+       "who": "ada",
+       "text": "Vinç kaldırır!",
+       "say": "Vinç kaldırır!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c13s0l3",
+       "who": "baba",
+       "text": "Çekici çeker!",
+       "say": "Çekici çeker!",
+       "model": "eleven_v4",
+       "reveal": true
+      },
+      {
+       "id": "c13s0l4",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 8,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|KAZAR?",
+  "cover": {
+   "who": "ada",
+   "word": "KAZAR!",
+   "color": "#F7941D",
+   "pattern": "heart",
+   "hero": "@kepce"
+  },
+  "title": "Hangisi Kazar? 🚜 Kepçe mi, Vinç mi, Çekici mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🚜❓",
+   "hook": "Hangisi kazar? Kepçe mi, vinç mi, çekici mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi kazar? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🚜 İş makinelerini tanıyoruz",
+    "❓ Minik bilmece: Hangisi kazar?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "kepçe",
+   "işmakineleri",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece"
+  ]
+ }
+}
