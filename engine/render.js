@@ -205,7 +205,8 @@ function drawShow(seg, t) {
         else if (va === 'happy' || va === 'cheer') { by = -Math.abs(Math.sin(ph * 6)) * sz * 0.1; if (Math.sin(ph * 3) > -0.3) extra += emoji(sz * 0.5, -sz * 0.6, va === 'cheer' ? '🎉' : '✨', sz * 0.28); }
         else if (va === 'sad') { rot = -5; }
         else { by = Math.sin(ph * 30) * sz * 0.004; }
-        VEH.setSpin((st.flip ? -1 : 1) * spin);
+        if (va === 'dig' || va === 'lift' || va === 'dump') by = Math.sin(ph * 30) * sz * 0.003;
+        VEH.setSpin((st.flip ? -1 : 1) * spin); VEH.setPose(va, ph);
       } else if (act === 'walk' || (moving && act === 'idle')) { by = -Math.abs(Math.sin(ph * 7)) * sz * 0.06; rot = Math.sin(ph * 7) * 5; }
       else if (act === 'run') { by = -Math.abs(Math.sin(ph * 13)) * sz * 0.1; rot = 8 + Math.sin(ph * 13) * 6; if (moving) extra += `<g opacity=".6">${emoji(-sz * 0.55 * (st.flip ? -1 : 1), sz * 0.3, '💨', sz * 0.35)}</g>`; }
       else if (act === 'fly') { by = Math.sin(ph * 3) * sz * 0.12; rot = Math.sin(ph * 6) * 6; }
@@ -235,7 +236,7 @@ function drawShow(seg, t) {
           <text y="16" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${esc(sy.txt)}</text></g>`;
       }
     });
-    VEH.setSpin(0);
+    VEH.setSpin(0); VEH.setPose('', 0);
     // Çekme halatı: do={i: dict(tow=j)} → i'nin arka kancasından j'nin önüne kalın halat (untow=1 ile çözülür)
     const P2 = seg._pos || {}, D2 = seg._dir || {};
     Object.keys(D2).forEach(i => {
@@ -279,6 +280,11 @@ function drawScene(seg, t) {
       const nx = VERT ? 120 : 125, ny = VERT ? H - 30 : H - 12, ns = VERT ? 0.42 : 0.5, talk = cur && cur.who === 'anne';
       s += `<g transform="translate(${nx},${ny - (talk ? Math.abs(Math.sin(t * 9)) * 6 : 0)}) scale(${ns})">${C.anne({ mood: talk ? (Math.floor(t * 9) % 2 ? 'talk' : 'smile') : 'smile', armL: 150, armR: 60 })}</g>`;
     }
+  } else if (fam && famMode(seg) !== 'all') {
+    // Yer yoksa yalnızca anlatıcı Anne köşede (kullanıcı, 2026-12-07); konuşurken ağzı oynar
+    const side = famMode(seg), talk = cur && cur.who === 'anne', ns = VERT ? 0.42 : 0.5;
+    const nx = side === 'right' ? W - (VERT ? 120 : 125) : (VERT ? 120 : 125), ny = VERT ? H - 30 : H - 12;
+    s += `<g transform="translate(${nx},${ny - (talk ? Math.abs(Math.sin(t * 9)) * 6 : 0)}) scale(${side === 'right' ? -ns : ns},${ns})">${C.anne({ mood: talk ? (Math.floor(t * 9) % 2 ? 'talk' : 'smile') : 'smile', armL: 150, armR: 60 })}</g>`;
   } else
   s += drawCast(sc.cast || ['baba', 'anne', 'ada', 'uras'], t, cur && cur.who, { winter: sc.bg === 'winter' || sc.winter, dance: song, sing: singNow, cheer, small: fam });
 
@@ -314,6 +320,18 @@ function drawScene(seg, t) {
     s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, '🎤 Sen de söyle!', VERT ? 46 : 44, '#2FB86B')}</g>`;
   }
   return s;
+}
+function famMode(seg) {
+  // Olay sahnesinde aile: family=True → olay ortaya sığıyorsa küçük aile kenarlarda ('all'); araçlar/hayvanlar kenarlara
+  // taşıyorsa yalnızca Anne köşede ('left'|'right'). family="anne" ya da family="all" ile elle seçilir.
+  if (seg._fam) return seg._fam;
+  const sh = seg.scene.show, xs = [];
+  (sh.actors || []).forEach((a, i) => { if (!a.hidden) xs.push(a.x ?? 0.5);
+    seg.lines.forEach(l => { const d = l.do && (l.do[i] || l.do[String(i)]); if (d) { if (d.to !== undefined && !d.exit) xs.push(d.to); if (d.x !== undefined) xs.push(d.x); } }); });
+  const lo = Math.min(...xs, 0.5), hi = Math.max(...xs, 0.5);
+  let m = sh.family === 'all' ? 'all' : (sh.family === 'anne' || lo < 0.17 || hi > 0.85) ? 'anne' : 'all';
+  if (m === 'anne') m = (lo < 0.3 && hi <= 0.75) ? 'right' : 'left';
+  return (seg._fam = m);
 }
 function storyRays(t) {
   // Masal sahnesi: güneşten süzülen yumuşak ışık huzmeleri (derinlik ve sıcaklık)

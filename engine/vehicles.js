@@ -2,7 +2,8 @@
 // Sahnede emoji yerine "@ad" yazılır, ör. show=dict(type="item", emoji="@kepce", ...). Her çizim (0,0) merkezli ~200x200 kutudadır.
 const DK = '#2D1B69';
 // SPIN: tekerlek dönüş açısı (sahnede hareket eden araçlar için render.js ayarlar; durağan çizimde 0)
-let SPIN = 0;
+let SPIN = 0, ACT = '', AT = 0; // ACT: dig|lift|dump (render.js ayarlar), AT: zaman
+const osc = (sp, a, b) => a + (b - a) * (0.5 + 0.5 * Math.sin(AT * sp));
 const tire = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2B2B33" stroke="${DK}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="#C9CCD6"/><g transform="rotate(${SPIN} ${x} ${y})"><rect x="${x - r * 0.4}" y="${y - r * 0.08}" width="${r * 0.8}" height="${r * 0.16}" rx="${r * 0.06}" fill="#6B6F7D"/><rect x="${x - r * 0.08}" y="${y - r * 0.4}" width="${r * 0.16}" height="${r * 0.8}" rx="${r * 0.06}" fill="#6B6F7D"/></g><circle cx="${x}" cy="${y}" r="${r * 0.15}" fill="#6B6F7D"/>`;
 // Kabin camında sevimli yüz
 const face = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><circle cx="-9" cy="-3" r="4.5" fill="${DK}"/><circle cx="9" cy="-3" r="4.5" fill="${DK}"/><circle cx="-7.5" cy="-4.5" r="1.5" fill="#fff"/><circle cx="10.5" cy="-4.5" r="1.5" fill="#fff"/><path d="M -7 6 Q 0 12 7 6" fill="none" stroke="${DK}" stroke-width="3" stroke-linecap="round"/><circle cx="-15" cy="5" r="3" fill="#F7A1B5" opacity=".8"/><circle cx="15" cy="5" r="3" fill="#F7A1B5" opacity=".8"/></g>`;
@@ -11,14 +12,16 @@ const light = (x, y) => `<rect x="${x - 6}" y="${y - 12}" width="12" height="12"
 
 const V = {
   // Kepçe (kazıcı yükleyici): önde büyük kova, arkada küçük kazma kolu
-  kepce: () => `<g>
+  kepce: () => { const a = ACT === 'dig' ? osc(2.6, 0, 38) : 0; return `<g>
+    <g transform="rotate(${a} -62 14)">
     <path d="M -95 30 L -78 -2 L -60 6 L -70 34 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M -112 34 L -66 34 L -72 62 L -108 62 Z" fill="#8C96A8" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    ${a > 19 ? `<path d="M -110 36 Q -100 18 -88 28 Q -78 16 -68 34 Z" fill="#9A6B3F" stroke="${DK}" stroke-width="4"/>` : ''}</g>
     <rect x="-60" y="8" width="130" height="46" rx="10" fill="#F5B82E" stroke="${DK}" stroke-width="5"/>
     ${cab(-10, -60, 66, 70, '#F5B82E')}${light(23, -60)}
     <path d="M 70 20 L 98 -18 L 112 -10 L 88 28 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M 100 -20 L 122 -6 L 116 12 L 104 4 Z" fill="#8C96A8" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
-    ${tire(-30, 62, 30)}${tire(48, 66, 24)}</g>`,
+    ${tire(-30, 62, 30)}${tire(48, 66, 24)}</g>`; },
   // Ekskavatör: paletli, uzun kollu
   ekskavator: () => `<g>
     <rect x="-90" y="42" width="140" height="40" rx="20" fill="#3B3F4A" stroke="${DK}" stroke-width="5"/>
@@ -26,27 +29,32 @@ const V = {
     <rect x="-80" y="4" width="120" height="40" rx="10" fill="#F5B82E" stroke="${DK}" stroke-width="5"/>
     <rect x="-96" y="10" width="22" height="30" rx="6" fill="#E59E1B" stroke="${DK}" stroke-width="4"/>
     ${cab(-68, -58, 58, 64, '#F5B82E')}${light(-39, -58)}
-    <path d="M 20 10 L 70 -70 L 86 -60 L 40 18 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <g transform="rotate(${ACT === 'dig' ? osc(2.2, -14, 16) : 0} 30 14)"><path d="M 20 10 L 70 -70 L 86 -60 L 40 18 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M 72 -70 L 112 -20 L 98 -10 L 64 -54 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M 96 -16 L 126 -14 L 120 22 Q 104 26 92 10 Z" fill="#8C96A8" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
-    <circle cx="78" cy="-64" r="6" fill="${DK}"/></g>`,
+    <circle cx="78" cy="-64" r="6" fill="${DK}"/></g></g>`,
   // Vinçli kamyon: kırmızı kamyon, sarı uzun bom ve kanca
   vinc: () => `<g>
     <rect x="-105" y="16" width="150" height="36" rx="8" fill="#E63946" stroke="${DK}" stroke-width="5"/>
     ${cab(40, -34, 62, 86, '#E63946')}${light(71, -34)}
+    <g transform="${ACT === 'lift' ? 'translate(-104,0) scale(-1,1)' : ''}">
     <path d="M -60 18 L 50 -95 L 62 -84 L -44 24 Z" fill="#F5B82E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M -50 10 L 40 -82" stroke="${DK}" stroke-width="2" stroke-dasharray="8 6"/>
-    <line x1="56" y1="-90" x2="56" y2="-30" stroke="${DK}" stroke-width="3"/>
-    <path d="M 56 -30 q 0 14 -10 14 q -8 0 -8 -8" fill="none" stroke="#6B6F7D" stroke-width="6" stroke-linecap="round"/>
+    ${(() => { const hy = ACT === 'lift' ? osc(1.6, 10, -60) : -30; return `<line x1="56" y1="-90" x2="56" y2="${hy}" stroke="${DK}" stroke-width="3"/>
+    <path d="M 56 ${hy} q 0 14 -10 14 q -8 0 -8 -8" fill="none" stroke="#6B6F7D" stroke-width="6" stroke-linecap="round"/>
+    ${ACT === 'lift' ? `<line x1="46" y1="${hy + 14}" x2="34" y2="${hy + 30}" stroke="${DK}" stroke-width="2"/><line x1="46" y1="${hy + 14}" x2="58" y2="${hy + 30}" stroke="${DK}" stroke-width="2"/><rect x="24" y="${hy + 30}" width="44" height="34" rx="4" fill="#C98B4A" stroke="${DK}" stroke-width="4"/><path d="M 24 ${hy + 47} H 68 M 46 ${hy + 30} V ${hy + 64}" stroke="${DK}" stroke-width="2"/>` : ''}`; })()}</g>
     <rect x="-62" y="8" width="24" height="16" rx="4" fill="#8C96A8" stroke="${DK}" stroke-width="3"/>
     ${tire(-78, 58, 22)}${tire(-30, 58, 22)}${tire(72, 58, 22)}</g>`,
   // Damperli kamyon: turuncu, kasası toprak dolu
-  damperli: () => `<g>
+  damperli: () => { const a = ACT === 'dump' ? osc(1.4, 0, -32) : 0; let fall = '';
+    if (ACT === 'dump' && a < -12) for (let q = 0; q < 6; q++) { const k = (AT * 1.8 + q / 6) % 1; fall += `<circle cx="${-118 - k * 14}" cy="${10 + k * 60}" r="${7 - k * 2}" fill="#9A6B3F" stroke="${DK}" stroke-width="2"/>`; }
+    return `<g>${fall}
+    <g transform="rotate(${a} -104 38)">
     <path d="M -110 -26 L 30 -26 L 22 40 L -100 40 Z" fill="#8C96A8" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M -104 -26 Q -80 -58 -50 -38 Q -20 -62 6 -36 Q 22 -48 28 -26 Z" fill="#9A6B3F" stroke="${DK}" stroke-width="4"/>
+    ${a > -24 ? `<path d="M -104 -26 Q -80 -58 -50 -38 Q -20 -62 6 -36 Q 22 -48 28 -26 Z" fill="#9A6B3F" stroke="${DK}" stroke-width="4"/>` : ''}</g>
     <rect x="-110" y="36" width="216" height="18" rx="6" fill="#FF8C2B" stroke="${DK}" stroke-width="5"/>
     ${cab(36, -40, 66, 80, '#FF8C2B')}${light(69, -40)}
-    ${tire(-78, 60, 24)}${tire(-26, 60, 24)}${tire(74, 60, 24)}</g>`,
+    ${tire(-78, 60, 24)}${tire(-26, 60, 24)}${tire(74, 60, 24)}</g>`; },
   // Çöp kamyonu: yeşil, geri dönüşüm işaretli
   cop: () => `<g>
     <rect x="-112" y="-50" width="148" height="96" rx="12" fill="#2FB86B" stroke="${DK}" stroke-width="5"/>
@@ -98,4 +106,5 @@ const RIGHT = new Set(['damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavato
 const has = e => typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)];
 const facesRight = e => has(e) && RIGHT.has(e.slice(1));
 const setSpin = a => { SPIN = a; };
-if (typeof module !== 'undefined') module.exports = { V, draw, has, facesRight, setSpin, names: Object.keys(V) };
+const setPose = (act, t) => { ACT = act || ''; AT = t || 0; };
+if (typeof module !== 'undefined') module.exports = { V, draw, has, facesRight, setSpin, setPose, names: Object.keys(V) };

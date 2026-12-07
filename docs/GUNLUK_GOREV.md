@@ -92,6 +92,17 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 3. **Yapı (7-8 dk hedef; bütçe yetmezse 5-6 dk kabul):**
    - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
    - Şarkı YOK (madde 4).
+   - **HER ŞEY CANLANDIRILIR, RESİM GÖSTERİLMEZ — TÜM VİDEOLAR (günlük bölüm, masal, Shorts; kullanıcı, 2026-12-07):**
+     "Anlattığın konuyu canlandıran animasyonlar yap, sadece resim gösterme. Bu kural artık tüm videolar için geçerli."
+     Anlatılan her şey ekranda OLUR: kepçe "kazar" deniyorsa kepçe kazar (`act="dig"`), vinç kaldırır (`act="lift"`), damperli boşaltır
+     (`act="dump"`), çekici çeker (`tow` + `pull`), araç gider (`to`), hayvan koşar/zıplar/uyur. Bunun için tanıtım dahil bütün
+     anlatım sahneleri `show=dict(type="story", ...)` ile yazılır; **`item`/`items` (tek resim/resim dizisi) KULLANILMAZ.**
+     Yalnızca izleyiciye soru sorulan kısa anlar `choice` (bilmece) ve `count` (sayma) olabilir; onlar da kısa tutulur.
+     **Aile:** `family=True` olay sahnesinde aile küçülüp kenarlara çekilir. Araçlar/hayvanlar kenarlara kadar kullanılıyorsa
+     (x < .17 ya da x > .85) aile gösterilmez, **yalnızca anlatıcı Anne bir köşede** durur (otomatik; elle `family="anne"`,
+     aileyi zorlamak için `family="all"`). "Videolarda ailenin tamamını göstermene gerek yok; alan kalmıyorsa sadece anlatıcı
+     Anne köşede kalsın." (kullanıcı, 2026-12-07). Anne köşedeyken o taraftaki aracı x ≥ .2'ye koy ki üst üste binmesin.
+     **Şarkısız:** video yalnızca olayı anlatır ve öğretir (madde 4).
    - **OLAY ARKA PLANDA CANLANIR (kullanıcı, 2026-12-07):** "Kamyon çamura saplandı diyorsun ama sadece saplanmış görseli
      gösteriyorsun; yoldaki saplanan kamyonu çeken bir kepçe animasyonu yapsaydın daha iyi olurdu. Arka planı daha proaktif kullan."
      Hikâyede bir şey OLUYORSA (saplanma, kurtarma, taşıma, kazma, yarış, kaybolma, bulma) onu tek resimle (`item`) gösterme:
@@ -112,7 +123,8 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
        ("ada", "[cheering] Kamyon kurtuldu!", {"cheer": True, "do": {1: dict(act="happy"), 3: dict(act="happy", untow=1)}}),
      ])
      ```
-     Araç hareketleri: `stuck` (tekerlek boşa döner, çamur sıçrar, duman), `pull` (zorlanır, duman), `to`/`toy` ile sürüş (tekerlek
+     Araç hareketleri: `dig` (kepçe/ekskavatör kazar), `lift` (vinç kasayı kaldırır), `dump` (damperli toprağı boşaltır),
+     `stuck` (tekerlek boşa döner, çamur sıçrar, duman), `pull` (zorlanır, duman), `to`/`toy` ile sürüş (tekerlek
      döner), `happy`/`cheer` (zıplar), `say` (konuşma balonu), `tow=j`/`untow=1` (halat). Araçların yönü kendiliğinden doğrudur;
      geri geri yanaşma için `face="right"`. Yatay sahnede orta boş alan x≈.18-.84; araç boyu 260-300. Kepçe de çekebilir
      (`@kepce`, sola bakar: kamyonun soluna koy). Gereken çizim yoksa `engine/vehicles.js`'e ekle. Göndermeden önce olay sahnesinin
@@ -188,6 +200,8 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
 
 ## Masal günleri (salı, çarşamba) — kullanıcı, 2026-12-06
+- **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda
+  "HER ŞEY CANLANDIRILIR"): kahramanlar anlatılan şeyi sahnede yapar; bilmece dışında `item`/`items`/`text` sahnesi yok.
 **Kaynaklar (konu seçimi için; her sabah birine bak, kullanılan masalı `docs/KONU_HAVUZU.md` "Masallar" bölümünde işaretle):**
 - https://www.masal.org/kategori/cocuk-masallari/ (ayrıca ezop-masallari, la-fontaine-masallari, keloglan-masallari, turk-masallari, kelile-ve-dimne-hikayeleri)
 - https://www.uykumasallari.com/ (2 yaş masalları, hayvan masalları, kısa çocuk masalları; Cloudflare var: `node` + Playwright ile aç)
