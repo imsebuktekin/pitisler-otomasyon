@@ -3,7 +3,7 @@
 Kullanım: python3 tools/build.py episodes/2026-12-01
 Çıktı:    <bölüm>/build/timeline_long.json, mix_long.wav, timeline_short.json, mix_short.wav
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
@@ -40,7 +40,14 @@ ANIMAL_SND = {"🐄": "cow", "🐮": "cow", "🐑": "sheep", "🐏": "sheep", "�
               "🐓": "rooster", "🐔": "rooster", "🦆": "duck", "🦁": "lion", "🐸": "frog", "🐝": "bee", "🦉": "owl",
               "🐴": "horse", "🐎": "horse", "🐥": "chicks", "🐤": "chicks", "🐣": "chicks"}
 AMB = {"winter": "amb_winter", "snow": "amb_winter", "park": "amb_forest", "farm": "amb_forest", "forest": "amb_forest",
-       "garden": "amb_forest", "night": "amb_forest", "meadow": "amb_forest", "village": "amb_forest"}
+       "garden": "amb_forest", "night": "amb_forest", "meadow": "amb_forest", "village": "amb_forest", "road": "amb_city", "city": "amb_city"}
+
+
+VEH_NAMES = set(re.findall(r"^  (\w+): \(", open(os.path.join(ROOT, "engine/vehicles.js")).read(), re.M))
+
+
+def has_sfx(k):
+    return os.path.exists(os.path.join(SFX_DIR, k + ".mp3"))
 
 
 def story_amb(sc, a, b):
@@ -64,6 +71,17 @@ def story_sfx(scene, lines):
             act = st.get("act")
             if st.get("snd"):
                 out.append((st["snd"], a + 0.1, 0.5, None)); continue
+            if e.startswith("@") and e[1:] in VEH_NAMES:
+                # Araç olayları (kullanıcı, 2026-12-07: arka planda olay canlandırma). Dosyası yoksa sessiz geçer.
+                if act == "stuck":
+                    out += [x for x in [("engine_rev", a + 0.1, 0.45, min(d, 4)), ("mud", a + 0.3, 0.5, min(d, 3)) if has_sfx("mud") else ("splash", a + 0.3, 0.3, 1.5)] if has_sfx(x[0])]
+                elif act == "pull":
+                    out += [x for x in [("engine_rev", a + 0.1, 0.5, min(d, 5))] if has_sfx(x[0])]
+                elif st.get("to") is not None or st.get("enter"):
+                    out += [x for x in [("engine_drive", a + 0.1, 0.4, min(d, 4))] if has_sfx(x[0])]
+                elif act in ("happy", "cheer"):
+                    out += [x for x in [("horn", a + 0.15, 0.4, 2)] if has_sfx(x[0])]
+                continue
             if act == "run":
                 out.append(("rabbit_hop" if e == "🐇" else "run", a + 0.15, 0.45, min(d, 3)))
             elif act == "walk" and e in ("🐢", "🐘", "🐻"):
@@ -308,7 +326,7 @@ def build_long(ep_dir, ep):
             if sc.get("audio"):
                 seg["song"] = song_timing(ep_dir, sc, st)
             segs.append(seg)
-            if story:
+            if (sc.get("show") or {}).get("type") == "story":  # masal ya da olay sahnesi (family=True)
                 sfx += story_sfx(sc, lines)
                 amb += story_amb(sc, st, t)
             if len(promo) == 1 and ci == 0 and not sc.get("audio"):

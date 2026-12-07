@@ -101,12 +101,8 @@ def main():
             for ci, ch in enumerate(e["chapters"]):
                 if ch["title"].startswith("Bugün Neler Öğrendik") and k < len(src) - 1:
                     continue  # aradaki vedalar çıkar, en sondaki kalır
-                songs = [sc["audio"] for sc in ch["scenes"] if sc.get("audio")]
-                if songs:
-                    h = hashlib.md5(open(os.path.join(EP, d, "audio", songs[0]), "rb").read()).hexdigest()
-                    if h in seen_songs:
-                        continue  # aynı şarkı ikinci kez çalmasın
-                    seen_songs.add(h)
+                if any(sc.get("audio") for sc in ch["scenes"]):
+                    continue  # şarkı bölümleri alınmaz (kullanıcı, 2026-12-07: şarkılar kesik ve sözler tutmuyor)
                 sec = chapter_seconds(os.path.join(EP, d), ch)
                 picked.append((d, e, ci, ch, sec)); total += sec
     # Acil mod: her bölümden sırayla birer kısım al (çeşitlilik), hedef süreye ulaşınca dur
@@ -117,9 +113,9 @@ def main():
             if not pool or total >= target - 30:
                 continue
             d, e, ci, ch = pool.pop(0)
-            songs = {sc.get("audio") for sc in ch["scenes"] if sc.get("audio")}
-            if songs and (d, tuple(songs)) in used_songs:
-                continue
+            if any(sc.get("audio") for sc in ch["scenes"]):
+                continue  # şarkı bölümleri alınmaz
+            songs = set()
             sec = chapter_seconds(os.path.join(EP, d), ch)
             if total + sec > target + 60:
                 continue
@@ -198,13 +194,13 @@ def main():
             "description": {
                 "greeting_emoji": "".join(dict.fromkeys(h for h in heroes if not h.startswith("@")))[:6] or "🌟",
                 "hook": ", ".join(t.split(":")[0].rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
-                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.split(":")[0].rstrip("!?") for t in short) + " konularını öğreniyor, şarkı söylüyor ve bilmeceleri çözüyoruz.",
+                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.split(":")[0].rstrip("!?") for t in short) + " konularını öğreniyor ve bilmeceleri çözüyoruz.",
                 "bullets": [f"🎬 {t}" for t in topics],
                 "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
                 "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor.",
             },
-            "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
-            "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "çocuk şarkıları", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
+            "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "eğiticiçizgifilm"],
+            "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
             "chapters": chapters,
         }
         json.dump(ep, open(os.path.join(out_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
@@ -229,13 +225,13 @@ def main():
                       "badge": "{DK} DAKİKA • " + f"{len(chapters)} BÖLÜM", "emoji": list(dict.fromkeys(emojis))[:4]},
         "description": {
             "greeting_emoji": "🌟📺",
-            "intro": "Bu hafta Ada, Uras, Anne ve Baba ile neler öğrendik? Haftanın en sevilen bölümleri ve şarkıları tek videoda!",
+            "intro": "Bu hafta Ada, Uras, Anne ve Baba ile neler öğrendik? Haftanın en sevilen bölümleri tek videoda!",
             "bullets": [f"🎬 {t}" for t in topics],
             "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
             "parent_note": "Video 2-5 yaş için hazırlandı. Haftanın bölümlerini bir arada izlemek tekrar yoluyla öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin.",
         },
-        "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "çocukşarkıları"],
-        "tags": ["çocuk videoları 20 dakika", "eğitici çizgi film", "okul öncesi eğitim", "çocuk şarkıları", "ada ve uras"]
+        "hashtags": ["çocukvideoları", "pitişler", "okulöncesi", "eğiticivideo", "çizgifilm", "eğiticiçizgifilm"],
+        "tags": ["çocuk videoları 20 dakika", "eğitici çizgi film", "okul öncesi eğitim", "ada ve uras"]
                 + [t.lower() for t in topics][:6],
         "chapters": chapters,
         "sources": [d for d, _ in src],

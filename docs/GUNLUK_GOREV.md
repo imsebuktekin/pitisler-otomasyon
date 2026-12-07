@@ -45,19 +45,18 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - **acil** (`gunluk < 1.500` ya da `kalan < 3.000`): yeni seslendirme YAPMA. Son 14 günden 8 dakikalık tekrar bölümü kur:
      `python3 tools/make_compilation.py $D --hedef 8 --gun 14`, başlığı "... | Tekrar Bölümü" olacak şekilde düzenle, Shorts yok.
      Raporda kredinin bittiğini açıkça yaz.
-3. **Bölüm başına TOPLAM en fazla 3.000 kredi** (seslendirme + şarkı + yazıya dökme). make_episode.py tahmini yazar:
-   - Normal gün: seslendirme ≤ 2.600 kredi.
-   - Yeni şarkı günü (pazartesi, perşembe): `make_episode.py ... --yeni-sarki` → seslendirme ≤ 1.900 kredi
-     (şarkı + yazıya dökme ~1.100). Süreyi kütüphaneden İKİNCİ bir şarkıyla doldur (`use <slug> episodes/$D song2.mp3`).
+3. **Bölüm başına TOPLAM en fazla 3.000 kredi** (seslendirme + yazıya dökme). make_episode.py tahmini yazar:
+   - Seslendirme ≤ 2.600 kredi. (`--yeni-sarki` KULLANILMAZ, madde 4.)
    Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
-   Süreyi ücretsiz kısımlarla doldur: kütüphaneden şarkı, izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
+   Süreyi ücretsiz kısımlarla doldur: ARKA PLANDA OLAY SAHNELERİ (araçlar/hayvanlar konuşmasız hareket ederken `pause` ile
+   aksiyonu izlet), izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
    Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
-4. **Şarkı ZORUNLU DEĞİL (kullanıcı, 2026-12-07):** "Tüm videolarda şarkı olacak diye bir şart yok; şarkıyı yapabildiğin zaman yap,
-   yapamadığında geç." Bütçe, süre ya da uygun şarkı yoksa şarkısız bölüm yap (şarkı sahnesini ve davetini koyma); bunu sorun sayma.
-   **Şarkılar:** Yeni şarkı (müzik + yazıya dökme ~1.000-1.300 kredi) yalnızca **pazartesi ve perşembe** üretilir.
-   Diğer günler kütüphaneden kullan: `python3 tools/song_library.py list` → konuya uyan ve en uzun süredir kullanılmayanı seç →
-   `python3 tools/song_library.py use <slug> episodes/$D` (şarkı ve kelime zamanları kopyalanır, sözleri yazdırır; `show.lyrics`'e aynen koy).
-   Yeni şarkıyı ürettiğinde kütüphaneye ekle: `python3 tools/song_library.py add <slug> "<Başlık>" "<temalar>" episodes/$D/audio/song.mp3 "<söz1|söz2|...>"`.
+4. **ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
+   tutmuyor. Düzgün yapamıyorsan bir daha yapma; bütün videolarda şarkı olacak diye bir kuralımız yok." Müzik modeli bizim sözlerimizi
+   tam ve sırasıyla söylemiyor, kırpma da şarkıyı kesik kesik yapıyor; bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
+   "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**, yeni şarkı ÜRETİLMEZ. Önceden yazılmış bir `source.py`'de şarkı
+   varsa çıkar (sahneyi, daveti ve `EP["song_prompt"]`'u sil). Şarkı ancak kullanıcı düzgün bir yöntemi (sözlerle birebir, kesintisiz)
+   bir örnekte dinleyip onaylarsa geri gelir. Aşağıda şarkıyla ilgili eski maddeler (yapı, adım 7, MiniBebe şarkı önerileri) ASKIDADIR.
 5. Ücretli yazıya dökmeyi (scribe) yalnızca yeni şarkılar ve sessizlikten bölünemeyen seslendirme grupları için kullan.
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
@@ -76,12 +75,12 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı alt hikâye 14 gün içinde tekrar etmez.
    Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
    **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
-   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @saplanan`. Gereken nesnenin çizimi yoksa
+   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan`. Gereken nesnenin çizimi yoksa
    önce `engine/vehicles.js`'e ekle (aynı sevimli düz stil, kabin camında yüz), kareyi çizip gözle kontrol et.
    Bölüm yapısı: önce nesne görünür, sonra Anne adını ve **ne yaptığını tek kelimeyle** söyler ("Kepçe kazar."); her kavram
-   farklı sahnelerde EN AZ 3 kez tekrar edilir (hikâye, bilmece, şarkı); çocuğa tekrar etmesi için `pause`; tempo sakin.
+   farklı sahnelerde EN AZ 3 kez tekrar edilir (olay sahnesi, tanıtım, bilmece); çocuğa tekrar etmesi için `pause`; tempo sakin.
 1. **Önceden yazılmış bölüm:** `episodes/$D/source.py` zaten varsa (ör. 2026-12-07, 2026-12-08 masalı) konu seçme ve senaryo yazma adımlarını
-   ATLA, senaryoyu aynen kullan; yalnızca seslendir, şarkıyı üret (varsa `EP["song_prompt"]`), kontrol et, gönder.
+   ATLA, senaryoyu aynen kullan (içinde şarkı varsa çıkar, madde 4); seslendir, kontrol et, gönder.
 2. **İnsan sıcaklığında yaz (humanize):**
    - Gerçek bir aile gibi konuşsunlar. Kısa cümleler, şakalar, küçük yanılmalar ("Eldiveni ayağına mı giyiyorsun?"),
      şefkatli düzeltmeler, teşekkür etme, birbirini övme.
@@ -92,20 +91,33 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
 3. **Yapı (7-8 dk hedef; bütçe yetmezse 5-6 dk kabul):**
    - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
-   - Yapabildiğinde 1 şarkı (zorunlu değil, yukarıdaki madde 4): pazartesi ve perşembe yeni özgün şarkı (60-80 saniye, sözleri sana ait), diğer günler kütüphaneden
-     (yukarıdaki bütçe kuralı). Dosya her zaman `audio/song.mp3`.
-   - **Şarkıyı karakterler söyler ve izleyiciye söyletir:**
-     - Şarkı sahnesinden HEMEN ÖNCE kısa bir davet sahnesi yaz (aynı arka plan, tüm aile), örneğin
-       Ada: "[excited] Hadi hep birlikte söyleyelim!" / Anne: "[to the viewer] Sen de bizimle söyle, hazır mısın? Bir, iki, üç!".
-     - Söz yapısı: kıta + nakarat + "şimdi sen söyle" bölümü. Örnek son kıta: "Şimdi sen söyle: la la la! / Hep beraber: la la la!".
-       Sözlerde izleyiciye seslenen ifadeler olsun ("Sen de söyle", "Ellerini çırp", "Hadi zıpla").
-     - Müzik isteminde vokali aileye benzet: "sung in Turkish by a warm young father, a gentle mother and two small children
-       (a boy and a girl) taking turns line by line, all together on the chorus, with a playful call-and-response part where
-       they invite the listener to sing along".
-     - Şarkının `show.lyrics` listesi, istemdeki sözlerle birebir aynı olsun (karaoke bunları eşleştirir).
-     - **"Sen de söyle" boyunca karakterler hep şarkı söyler (kullanıcı, 2026-12-06):** müzik isteminde "vocals start immediately
-       (no instrumental intro), no instrumental breaks between verses, short ending" yaz. `tools/build.py` yine de yazıya dökümdeki
-       2,5 sn'den uzun enstrümantal giriş/ara/kuyruğu otomatik kırpar (bu yüzden `song.words.json` ZORUNLU). Kırpma istenmezse sahnede `keep_full=True`.
+   - Şarkı YOK (madde 4).
+   - **OLAY ARKA PLANDA CANLANIR (kullanıcı, 2026-12-07):** "Kamyon çamura saplandı diyorsun ama sadece saplanmış görseli
+     gösteriyorsun; yoldaki saplanan kamyonu çeken bir kepçe animasyonu yapsaydın daha iyi olurdu. Arka planı daha proaktif kullan."
+     Hikâyede bir şey OLUYORSA (saplanma, kurtarma, taşıma, kazma, yarış, kaybolma, bulma) onu tek resimle (`item`) gösterme:
+     aynı arka planda (yol, inşaat, çiftlik) araçlar/hayvanlar o olayı GERÇEKTEN yapsın, aile ön planda küçülmüş hâlde izleyip konuşsun.
+     `show=dict(type="story", family=True, actors=[...])` kullan (aile kenarlara çekilir, orta sahne olayındır). Her bölümde en az
+     2 olay sahnesi olsun; olay ana konunun kendisidir. Örnek (çekici çamura saplanan kamyonu çeker, `Y=.86` yol hizası):
+     ```python
+     Y = .86
+     dict(bg="road", cast=ALL, show=dict(type="story", family=True, actors=[
+         dict(e="@camur", x=.3, y=Y, size=280),                          # 0 çamurun arkası
+         dict(e="@damperli", x=.3, y=Y + .05, size=280, act="stuck"),     # 1 gömülü kamyon (y biraz aşağıda)
+         dict(e="@camur_on", x=.3, y=Y, size=280),                       # 2 çamurun önü (tekerlekleri örter)
+         dict(e="@cekici", x=1.3, y=Y, size=280, hidden=True, face="right")]), lines=[   # 3 ekran dışında
+       ("uras", "[gasps] Eyvah! Kamyon çamura saplandı!", {"do": {1: dict(act="stuck", say="Vrrm vrrm!")}}),
+       ("anne", "Bakın, çekici geliyor!", {"do": {3: dict(enter=1, to=.62, face="right")}}),   # geri geri yanaşır
+       ("baba", "Halatı bağladık. Hadi çek!", {"do": {3: dict(tow=1, act="pull")}}),           # 3'ün kancası 1'in önüne
+       ("anne", "[to the viewer] Sen de bağır: hadi çek!", {"pause": 2.0, "do": {3: dict(to=.84, act="pull"), 1: dict(to=.52, toy=Y)}}),
+       ("ada", "[cheering] Kamyon kurtuldu!", {"cheer": True, "do": {1: dict(act="happy"), 3: dict(act="happy", untow=1)}}),
+     ])
+     ```
+     Araç hareketleri: `stuck` (tekerlek boşa döner, çamur sıçrar, duman), `pull` (zorlanır, duman), `to`/`toy` ile sürüş (tekerlek
+     döner), `happy`/`cheer` (zıplar), `say` (konuşma balonu), `tow=j`/`untow=1` (halat). Araçların yönü kendiliğinden doğrudur;
+     geri geri yanaşma için `face="right"`. Yatay sahnede orta boş alan x≈.18-.84; araç boyu 260-300. Kepçe de çekebilir
+     (`@kepce`, sola bakar: kamyonun soluna koy). Gereken çizim yoksa `engine/vehicles.js`'e ekle. Göndermeden önce olay sahnesinin
+     4 karesini (başta, ortada, sonda) çizip bak: araçlar yolun üstünde mi, halat doğru yerlere mi bağlı, aile olayı kapatıyor mu.
+     Araç sesleri `assets/sfx/` içinde varsa (`engine_rev`, `engine_drive`, `mud`, `horn`, `amb_city`) kendiliğinden çalınır.
    - En az 2 soru/bilmece sahnesi (`choice`). Biri tek başına anlaşılır, 20-40 saniyelik olsun: bu **Shorts** olacak
      (`EP["short"]` → `chapter` ve `scenes`, ayrıca 2 satırlık `hook`).
    - Sayma (`count`), tanıtım (`items` ya da tek öğe `item` ve `fx` ses balonu) sahneleri ve bir "Bugün Neler Öğrendik?" kapanışı olsun.
@@ -330,7 +342,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
    - `python3 tools/split_by_transcript.py episodes/$D <ad> episodes/$D/build/words_<ad>.json`.
    Bu da başarısız olursa yalnızca bulunamayan replikleri tek tek üret (`voice_jobs.json`'daki `prompt`).
    Son kontrol: her replik dosyasının süresi metin uzunluğuyla uyumlu olmalı (çok kısa ya da çok uzun olan yok).
-7. **Şarkı:** `creative_generate_in_flow` → `node_type="music"`, `model_id="eleven_music_v2_5"`, `generations_count=1`.
+7. **Şarkı: ASKIDA (madde 4), bu adımı UYGULAMA.** Eski yöntem: `creative_generate_in_flow` → `node_type="music"`, `model_id="eleven_music_v2_5"`, `generations_count=1`.
    Prompt'ta türü, tempoyu, enstrümanları, aile vokalini (yukarıdaki kural) ve sözleri yaz. İndir: `episodes/$D/audio/song.mp3`.
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi

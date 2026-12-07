@@ -1,7 +1,9 @@
 // Emojisi olmayan nesneler için çizimler (iş makineleri, özel araçlar).
 // Sahnede emoji yerine "@ad" yazılır, ör. show=dict(type="item", emoji="@kepce", ...). Her çizim (0,0) merkezli ~200x200 kutudadır.
 const DK = '#2D1B69';
-const tire = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2B2B33" stroke="${DK}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="#C9CCD6"/><circle cx="${x}" cy="${y}" r="${r * 0.15}" fill="#6B6F7D"/>`;
+// SPIN: tekerlek dönüş açısı (sahnede hareket eden araçlar için render.js ayarlar; durağan çizimde 0)
+let SPIN = 0;
+const tire = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2B2B33" stroke="${DK}" stroke-width="4"/><circle cx="${x}" cy="${y}" r="${r * 0.45}" fill="#C9CCD6"/><g transform="rotate(${SPIN} ${x} ${y})"><rect x="${x - r * 0.4}" y="${y - r * 0.08}" width="${r * 0.8}" height="${r * 0.16}" rx="${r * 0.06}" fill="#6B6F7D"/><rect x="${x - r * 0.08}" y="${y - r * 0.4}" width="${r * 0.16}" height="${r * 0.8}" rx="${r * 0.06}" fill="#6B6F7D"/></g><circle cx="${x}" cy="${y}" r="${r * 0.15}" fill="#6B6F7D"/>`;
 // Kabin camında sevimli yüz
 const face = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><circle cx="-9" cy="-3" r="4.5" fill="${DK}"/><circle cx="9" cy="-3" r="4.5" fill="${DK}"/><circle cx="-7.5" cy="-4.5" r="1.5" fill="#fff"/><circle cx="10.5" cy="-4.5" r="1.5" fill="#fff"/><path d="M -7 6 Q 0 12 7 6" fill="none" stroke="${DK}" stroke-width="3" stroke-linecap="round"/><circle cx="-15" cy="5" r="3" fill="#F7A1B5" opacity=".8"/><circle cx="15" cy="5" r="3" fill="#F7A1B5" opacity=".8"/></g>`;
 const cab = (x, y, w, h, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${col}" stroke="${DK}" stroke-width="5"/><rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h * 0.55}" rx="6" fill="#BFE6FF" stroke="${DK}" stroke-width="3"/>${face(x + w / 2, y + 7 + h * 0.3, 0.9)}`;
@@ -73,6 +75,9 @@ const V = {
   camur: () => `<g><ellipse cx="0" cy="40" rx="120" ry="38" fill="#7A5230" stroke="${DK}" stroke-width="5"/>
     <ellipse cx="-30" cy="32" rx="40" ry="10" fill="#9A6B3F"/><ellipse cx="45" cy="48" rx="26" ry="7" fill="#9A6B3F"/>
     <circle cx="-70" cy="10" r="10" fill="#7A5230" stroke="${DK}" stroke-width="3"/><circle cx="70" cy="2" r="7" fill="#7A5230" stroke="${DK}" stroke-width="3"/></g>`,
+  // Çamurun ön kenarı: aracın tekerleklerini örter (sahnede aracın ARKASINA "@camur", ÖNÜNE "@camur_on" koy)
+  camur_on: () => `<g><path d="M -125 44 Q -120 74 0 84 Q 120 74 125 44 Q 95 56 62 50 Q 30 62 0 52 Q -36 62 -66 50 Q -100 58 -125 44 Z" fill="#7A5230" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="-44" cy="66" rx="26" ry="6" fill="#9A6B3F"/><ellipse cx="52" cy="70" rx="20" ry="5" fill="#9A6B3F"/></g>`,
   // Çamura saplanmış kamyon (hikâye sahnesi için)
   saplanan: () => `<g><ellipse cx="0" cy="44" rx="125" ry="36" fill="#6A4628" stroke="${DK}" stroke-width="5"/>
     <g transform="translate(0,8) rotate(-7) scale(.85)">${V.damperli()}</g>
@@ -88,4 +93,9 @@ function draw(e, x, y, size, t = 0) {
   return `<g transform="translate(${x},${y}) scale(${size / 165})">${V[e.slice(1)](t)}</g>`;
 }
 
-if (typeof module !== 'undefined') module.exports = { V, draw, names: Object.keys(V) };
+// Sağa bakan çizimler (kabin sağda). Kepçe sola bakar (kova solda). Çamur gibi yönsüzler için fark etmez.
+const RIGHT = new Set(['damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
+const has = e => typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)];
+const facesRight = e => has(e) && RIGHT.has(e.slice(1));
+const setSpin = a => { SPIN = a; };
+if (typeof module !== 'undefined') module.exports = { V, draw, has, facesRight, setSpin, names: Object.keys(V) };
