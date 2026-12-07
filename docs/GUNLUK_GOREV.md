@@ -1,6 +1,6 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın (pazartesi-cuma) en çok izlenen 3 bölümünün** birleşimi (kullanıcı, 2026-12-05), **pazar = hafta içi 5 günün (pazartesi-cuma) bütün bölümlerinin birleşimi** (kullanıcı, 2026-12-05) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "pazar: perşembe + cuma" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın iki masalının (salı + çarşamba bölümleri)** birleşimi (kullanıcı, 2026-12-07), **pazar = hafta içi 5 günün (pazartesi-cuma) bütün bölümlerinin birleşimi** (kullanıcı, 2026-12-05) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "cumartesi: en çok izlenen 3 bölüm" ya da "pazar: perşembe + cuma" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
@@ -8,7 +8,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - **Pazartesi-Cuma:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
 - **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; ilk masal 2026-12-08 salı): bölüm bir çocuk masalıdır. Süre, kredi, sesler,
   Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Pazartesi, perşembe, cuma normal bölüm.
-- **Cumartesi:** YALNIZCA haftanın (Pzt-Cum) **en çok izlenen 3 bölümünün** derlemesi (tarih sırasıyla). İzlenmeler `config/video_stats.json`'dan gelir (cumartesi 04:37'de `stats.yml` günceller); dosya yoksa Pzt+Sal+Çar kullanılır.
+- **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07). Masallardan biri yoksa betik uyarır ve olanı kullanır.
 - **Pazar:** YALNIZCA hafta içi **5 günün (pazartesi-cuma) bütün bölümlerinin** tek videoda birleşimi.
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
@@ -374,7 +374,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **en çok izlenen 3 bölümünü** (betik sıralamayı yazdırır; rapora ekle), pazarsa **pazartesiden cumaya 5 bölümün tamamını**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 bölümün tamamını**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).

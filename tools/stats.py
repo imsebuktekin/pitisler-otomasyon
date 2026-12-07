@@ -1,7 +1,6 @@
 """Kanal videolarının izlenme sayılarını config/video_stats.json dosyasına yazar.
 
-Cumartesi videosu haftanın en çok izlenen 3 bölümünden oluşur (kullanıcı, 2026-12-05);
-sabah görevi YouTube kimlik bilgisine sahip olmadığı için sayılar bu dosyadan okunur.
+Cumartesi derlemesi artık haftanın iki masalıdır (kullanıcı, 2026-12-07); izlenme sayıları raporlama ve acil mod için tutulur.
 GitHub Actions'ta .github/workflows/stats.yml ile çalışır (gizli değerler: YT_*).
 """
 import datetime as dt, json, os, sys
