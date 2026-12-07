@@ -52,7 +52,9 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
    Süreyi ücretsiz kısımlarla doldur: kütüphaneden şarkı, izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
    Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
-4. **Şarkılar:** Yeni şarkı (müzik + yazıya dökme ~1.000-1.300 kredi) yalnızca **pazartesi ve perşembe** üretilir.
+4. **Şarkı ZORUNLU DEĞİL (kullanıcı, 2026-12-07):** "Tüm videolarda şarkı olacak diye bir şart yok; şarkıyı yapabildiğin zaman yap,
+   yapamadığında geç." Bütçe, süre ya da uygun şarkı yoksa şarkısız bölüm yap (şarkı sahnesini ve davetini koyma); bunu sorun sayma.
+   **Şarkılar:** Yeni şarkı (müzik + yazıya dökme ~1.000-1.300 kredi) yalnızca **pazartesi ve perşembe** üretilir.
    Diğer günler kütüphaneden kullan: `python3 tools/song_library.py list` → konuya uyan ve en uzun süredir kullanılmayanı seç →
    `python3 tools/song_library.py use <slug> episodes/$D` (şarkı ve kelime zamanları kopyalanır, sözleri yazdırır; `show.lyrics`'e aynen koy).
    Yeni şarkıyı ürettiğinde kütüphaneye ekle: `python3 tools/song_library.py add <slug> "<Başlık>" "<temalar>" episodes/$D/audio/song.mp3 "<söz1|söz2|...>"`.
@@ -90,7 +92,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
 3. **Yapı (7-8 dk hedef; bütçe yetmezse 5-6 dk kabul):**
    - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
-   - Her bölümde 1 şarkı: pazartesi ve perşembe yeni özgün şarkı (60-80 saniye, sözleri sana ait), diğer günler kütüphaneden
+   - Yapabildiğinde 1 şarkı (zorunlu değil, yukarıdaki madde 4): pazartesi ve perşembe yeni özgün şarkı (60-80 saniye, sözleri sana ait), diğer günler kütüphaneden
      (yukarıdaki bütçe kuralı). Dosya her zaman `audio/song.mp3`.
    - **Şarkıyı karakterler söyler ve izleyiciye söyletir:**
      - Şarkı sahnesinden HEMEN ÖNCE kısa bir davet sahnesi yaz (aynı arka plan, tüm aile), örneğin
