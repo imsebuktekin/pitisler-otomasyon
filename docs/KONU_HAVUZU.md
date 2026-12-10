@@ -62,9 +62,9 @@ TRT Çocuk Ebeveyn Akademisi masallar. **Klasik masallar** (herkesin): olay örg
 **Site yazarlarının modern masalları:** yalnızca tema; kendi hikâyemizi yaz. Kullanılanı `[kullanıldı: TARİH]` diye işaretle.
 
 Klasik (öncelik; 2-5 yaş, hayvan kahramanlı):
-- Tavşan ile Kaplumbağa (Ezop) — acele eden değil, vazgeçmeyen kazanır. 🐇🐢 · arka plan: park
+- Tavşan ile Kaplumbağa (Ezop) — acele eden değil, vazgeçmeyen kazanır. 🐇🐢 · arka plan: park [kullanıldı: 2026-12-08]
 - Ağustos Böceği ile Karınca (La Fontaine) — kışa hazırlık, çalışkanlık, sonunda paylaşma (yumuşak son). 🦗🐜 · winter/park
-- Aslan ile Fare (Ezop) — küçük dost da büyük yardım eder. 🦁🐭
+- Aslan ile Fare (Ezop) — küçük dost da büyük yardım eder. 🦁🐭 [kullanıldı: 2026-12-09]
 - Güvercin ile Karınca (La Fontaine; masal.org) — iyilik iyilik getirir. 🕊️🐜 · park
 - Tilki ile Üzümler (Ezop; masal.org) — ulaşamadığımıza "ekşi" demeyelim, yeniden deneyelim (yumuşak ders). 🦊🍇
 - Açgözlü Köpek (Ezop; masal.org) — sudaki yansıma; elindekinin kıymetini bil. 🐶🦴 · sea/park

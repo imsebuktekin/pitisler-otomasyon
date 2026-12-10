@@ -1,0 +1,1235 @@
+{
+ "date": "2026-12-09",
+ "masal": true,
+ "title": "Aslan ile Fare Masalı 🦁🐭 | Küçük Dost Büyük Yardım | Pitişler ile Masal Zamanı",
+ "intro_title": "Aslan ile Fare Masalı",
+ "thumbnail": {
+  "style": "masal",
+  "title": "ASLAN İLE|FARE",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.62,
+  "scene": [
+   {
+    "e": "🌳",
+    "x": 0.14,
+    "y": 0.56,
+    "size": 440
+   },
+   {
+    "e": "@aslan",
+    "x": 0.6,
+    "y": 0.55,
+    "size": 560,
+    "act": "surprise"
+   },
+   {
+    "e": "🕸️",
+    "x": 0.6,
+    "y": 0.5,
+    "size": 420
+   },
+   {
+    "e": "@fare",
+    "x": 0.88,
+    "y": 0.5,
+    "size": 240,
+    "act": "happy"
+   },
+   {
+    "e": "@baykus",
+    "x": 0.32,
+    "y": 0.22,
+    "size": 190,
+    "act": "cheer"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🦁🐭",
+  "hook": "Kocaman aslan ağa takıldı! Onu kim kurtaracak? Anne'nin anlattığı, kahramanlarla canlandırılan bir çocuk masalı.",
+  "intro": "Anne bugün sana Aslan ile Fare masalını anlatıyor. Aslan minik fareyi bırakıyor, fare de bir gün aslanı kurtarıyor!",
+  "bullets": [
+   "🦁 Ormanın kralı aslan uyuyor",
+   "🐭 Minik fare aslanı uyandırıyor ve özür diliyor",
+   "🕸️ Aslan eski bir ağa takılıyor",
+   "❓ Tahmin sorusu: Aslanı kim kurtaracak?",
+   "🎉 Minik fare ipleri kemiriyor",
+   "⭐ Masalın dersi: Küçük dost da büyük yardım eder!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Aslanı kim kurtaracak?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Masalın sonunda ders tekrar edilir, çocuğun da söylemesi için beklenir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra çocuğunuzla 'bugün kime yardım ettik?' diye konuşun; küçük yardımların da önemli olduğunu birlikte örneklerle anlatın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "aslanilefare",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi",
+  "uykumasalı"
+ ],
+ "tags": [
+  "aslan ile fare",
+  "aslan ile fare masalı",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "ezop masalları",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🌳 Büyük Orman",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.5,
+        "y": 0.72,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "say": "[warm] Merhaba minik dostum! Bugün yine masal zamanı.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "fly"
+        },
+        "5": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Kocaman bir aslanla minicik bir farenin masalını dinleyeceğiz.",
+       "say": "Kocaman bir aslanla minicik bir farenin masalını dinleyeceğiz.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "walk",
+         "x": 0.48,
+         "snd": "lion"
+        },
+        "3": {
+         "enter": 1,
+         "act": "run",
+         "x": 0.8
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "[softly] Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Uyuyan Aslan",
+   "emoji": "🦁",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.36,
+        "y": 0.74,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Büyük bir ormanda, ormanın kralı kocaman bir aslan yaşarmış.",
+       "say": "[warm] Büyük bir ormanda, ormanın kralı kocaman bir aslan yaşarmış.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.42
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Bir öğle vakti aslan, serin bir ağacın gölgesine uzanmış.",
+       "say": "Bir öğle vakti aslan, serin bir ağacın gölgesine uzanmış.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "tired",
+         "to": 0.3,
+         "toy": 0.72
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Esnemiş, gerinmiş ve mışıl mışıl uyumuş.",
+       "say": "[softly] Esnemiş, gerinmiş ve mışıl mışıl uyumuş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "sleep"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "O sırada minicik bir fare, tıpış tıpış oradan geçiyormuş.",
+       "say": "O sırada minicik bir fare, tıpış tıpış oradan geçiyormuş.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "enter": 1,
+         "x": 1.02,
+         "act": "run",
+         "to": 0.62
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Minik Fare",
+   "emoji": "🐭",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false,
+        "act": "sleep"
+       },
+       {
+        "e": "@fare",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 170,
+        "hidden": false,
+        "face": "left"
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Fare acele ederken, hop diye aslanın burnunun üstüne çıkmış!",
+       "say": "Fare acele ederken, hop diye aslanın burnunun üstüne çıkmış!",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "jump",
+         "to": 0.36,
+         "toy": 0.6
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Aslan uyanmış ve kocaman gözlerini açmış.",
+       "say": "[excited] Aslan uyanmış ve kocaman gözlerini açmış.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "shake",
+         "snd": "lion"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Kim uyandırdı beni? diye gürlemiş aslan.",
+       "say": "[deep voice] Kim uyandırdı beni? diye gürlemiş aslan.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "idle",
+         "say": "Kim uyandırdı?"
+        },
+        "3": {
+         "act": "sad",
+         "to": 0.48,
+         "toy": 0.82
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Fare titreyerek demiş ki: Özür dilerim, bilerek yapmadım!",
+       "say": "[squeaky] Fare titreyerek demiş ki: Özür dilerim, bilerek yapmadım!",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "shake",
+         "say": "Özür dilerim!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Beni bırakırsan, bir gün ben de sana yardım ederim.",
+       "say": "[squeaky] Beni bırakırsan, bir gün ben de sana yardım ederim.",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "wave",
+         "say": "Sana yardım ederim"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Aslan Güldü",
+   "emoji": "😄",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@fare",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 170,
+        "hidden": false,
+        "face": "left"
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Aslan bu sözlere kahkahalarla gülmüş.",
+       "say": "Aslan bu sözlere kahkahalarla gülmüş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Sen minicik bir faresin, bana nasıl yardım edeceksin? demiş.",
+       "say": "[deep voice] Sen minicik bir faresin, bana nasıl yardım edeceksin? demiş.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "idle",
+         "say": "Sen mi?"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Ama aslanın kalbi iyiymiş. Fareyi bırakmış: Haydi git küçük dost!",
+       "say": "[warm] Ama aslanın kalbi iyiymiş. Fareyi bırakmış: Haydi git küçük dost!",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "wave",
+         "say": "Haydi git!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Teşekkür ederim! diyen fare, sevinçle koşup gitmiş.",
+       "say": "[squeaky] Teşekkür ederim! diyen fare, sevinçle koşup gitmiş.",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "run",
+         "to": 1.05,
+         "say": "Teşekkürler!",
+         "exit": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Aslan Ağa Takıldı",
+   "emoji": "🕸️",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🌲 Ormanın Derinliği",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.12,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Aradan günler geçmiş. Aslan bir sabah ormanda dolaşıyormuş.",
+       "say": "Aradan günler geçmiş. Aslan bir sabah ormanda dolaşıyormuş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.4
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Derken ayağı, ağaçlara gerilmiş eski bir ağa takılmış!",
+       "say": "[excited] Derken ayağı, ağaçlara gerilmiş eski bir ağa takılmış!",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.56
+        },
+        "6": {
+         "enter": 1,
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Aslan çekmiş, itmiş, kıvrılmış... ama ağdan bir türlü çıkamamış.",
+       "say": "Aslan çekmiş, itmiş, kıvrılmış... ama ağdan bir türlü çıkamamış.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Yardım edin! Kimse yok mu? diye seslenmiş.",
+       "say": "[deep voice] Yardım edin! Kimse yok mu? diye seslenmiş.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "sad",
+         "say": "Yardım edin!",
+         "snd": "lion"
+        },
+        "4": {
+         "act": "fly"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sence Kim Kurtaracak?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐘",
+        "label": "Fil"
+       },
+       {
+        "emoji": "🐭",
+        "label": "Minik Fare"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Aslan ağa takıldı. Sence onu kim kurtaracak?",
+       "say": "[curious] Aslan ağa takıldı. Sence onu kim kurtaracak?",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Bence minik fare!",
+       "say": "[excited] Bence minik fare!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Hadi görelim...",
+       "say": "[softly] Hadi görelim...",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırt Kırt Kırt!",
+   "emoji": "🐭",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🌲 Ormanın Derinliği",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@aslan",
+        "x": 0.56,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@fare",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Aslanın sesini, uzaktaki minik fare duymuş!",
+       "say": "[excited] Aslanın sesini, uzaktaki minik fare duymuş!",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "enter": 1,
+         "x": 1.02,
+         "act": "run",
+         "to": 0.78,
+         "face": "left"
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Korkma aslan, geldim! demiş fare.",
+       "say": "[squeaky] Korkma aslan, geldim! demiş fare.",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "jump",
+         "say": "Korkma, geldim!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Küçük, sivri dişleriyle ağın iplerini kemirmeye başlamış.",
+       "say": "Küçük, sivri dişleriyle ağın iplerini kemirmeye başlamış.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "shake",
+         "to": 0.66,
+         "toy": 0.76,
+         "say": "Kırt kırt!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Kırt kırt kırt... Bir ip kopmuş, iki ip kopmuş, üç ip kopmuş!",
+       "say": "Kırt kırt kırt... Bir ip kopmuş, iki ip kopmuş, üç ip kopmuş!",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "jump"
+        },
+        "6": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Ve aslan ağdan kurtulmuş!",
+       "say": "[excited] Ve aslan ağdan kurtulmuş!",
+       "model": "eleven_v4",
+       "do": {
+        "6": {
+         "exit": 1,
+         "act": "idle"
+        },
+        "2": {
+         "act": "jump",
+         "snd": "lion"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "İki İyi Dost",
+   "emoji": "🤝",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.42,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@fare",
+        "x": 0.64,
+        "y": 0.82,
+        "size": 170,
+        "hidden": false,
+        "face": "left"
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Aslan çok şaşırmış. Minik fareye eğilmiş ve gülümsemiş.",
+       "say": "[warm] Aslan çok şaşırmış. Minik fareye eğilmiş ve gülümsemiş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "happy",
+         "to": 0.5
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Teşekkür ederim küçük dostum. Sana gülmüştüm, özür dilerim.",
+       "say": "[deep voice] Teşekkür ederim küçük dostum. Sana gülmüştüm, özür dilerim.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "idle",
+         "say": "Teşekkürler dostum"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Fare demiş ki: Sözümü tuttum! Küçük de olsam yardım edebilirim.",
+       "say": "[squeaky] Fare demiş ki: Sözümü tuttum! Küçük de olsam yardım edebilirim.",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "happy",
+         "say": "Sözümü tuttum!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Bütün orman sevinmiş, baykuş ve sincap alkışlamış.",
+       "say": "Bütün orman sevinmiş, baykuş ve sincap alkışlamış.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "O günden sonra aslanla fare, ormanın en iyi dostları olmuşlar.",
+       "say": "O günden sonra aslanla fare, ormanın en iyi dostları olmuşlar.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.18,
+        "y": 0.46,
+        "size": 380,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.86,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@aslan",
+        "x": 0.4,
+        "y": 0.72,
+        "size": 330,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@fare",
+        "x": 0.6,
+        "y": 0.82,
+        "size": 170,
+        "hidden": false,
+        "face": "left"
+       },
+       {
+        "e": "@baykus",
+        "x": 0.2,
+        "y": 0.24,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.84,
+        "y": 0.3,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "🕸️",
+        "x": 0.56,
+        "y": 0.64,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Aslan kocamandı ama minik fareye ihtiyacı oldu.",
+       "say": "[warm] Aslan kocamandı ama minik fareye ihtiyacı oldu.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Masalın dersi şu: Küçük dost da büyük yardım eder!",
+       "say": "[warm] Masalın dersi şu: Küçük dost da büyük yardım eder!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Küçük dost da büyük yardım eder!",
+       "say": "[to the viewer] Şimdi sen söyle: Küçük dost da büyük yardım eder!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri bana, biri sana, biri de bu masalı dinleyen bütün çocuklara!",
+       "say": "[warm] Gökten üç elma düşmüş: biri bana, biri sana, biri de bu masalı dinleyen bütün çocuklara!",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 6,
+  "scenes": [
+   0
+  ],
+  "hook": "KİM|KURTARDI?",
+  "cover": {
+   "who": "ada",
+   "word": "KURTARDI!",
+   "color": "#F4A261",
+   "pattern": "star",
+   "hero": "🐭"
+  },
+  "title": "Minik Fare Aslanı Kurtardı! 🦁🐭 Kırt Kırt Kırt | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🦁🐭",
+   "hook": "Kocaman aslan ağa takıldı, minik fare ipleri kemirdi!",
+   "intro": "Aslan ile Fare masalının en heyecanlı anı.",
+   "bullets": [
+    "🕸️ Aslan ağa takılıyor",
+    "🐭 Minik fare yardıma koşuyor"
+   ],
+   "question": "❓ Sen de bir arkadaşına yardım ettin mi?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "aslanilefare",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}

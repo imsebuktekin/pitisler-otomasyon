@@ -1,0 +1,1159 @@
+{
+ "date": "2026-12-08",
+ "masal": true,
+ "title": "Tavşan ile Kaplumbağa Masalı 🐢🐇 | Acele Eden Kazanır mı? | Pitişler ile Masal Zamanı",
+ "intro_title": "Tavşan ile Kaplumbağa Masalı",
+ "thumbnail": {
+  "style": "masal",
+  "title": "TAVŞAN İLE|KAPLUMBAĞA",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.62,
+  "scene": [
+   {
+    "e": "🌳",
+    "x": 0.15,
+    "y": 0.58,
+    "size": 440
+   },
+   {
+    "e": "@tavsan",
+    "x": 0.22,
+    "y": 0.76,
+    "size": 330,
+    "act": "sleep"
+   },
+   {
+    "e": "🏁",
+    "x": 0.88,
+    "y": 0.44,
+    "size": 300
+   },
+   {
+    "e": "@baykus",
+    "x": 0.75,
+    "y": 0.2,
+    "size": 210,
+    "act": "cheer"
+   },
+   {
+    "e": "@kaplumbaga",
+    "x": 0.58,
+    "y": 0.5,
+    "size": 560,
+    "act": "happy"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🐢🐇",
+  "hook": "Hızlı tavşan ile yavaş kaplumbağa yarışıyor! Sence kim kazanacak? Anne'nin anlattığı, kahramanlarla canlandırılan bir çocuk masalı.",
+  "intro": "Anne bugün sana Tavşan ile Kaplumbağa masalını anlatıyor. Kahramanlar yarışıyor, tavşan ağacın altında uyuyakalıyor, kaplumbağa hiç vazgeçmiyor!",
+  "bullets": [
+   "🐇 Hızlı tavşan ve 🐢 yavaş kaplumbağa tanışıyor",
+   "🏁 Büyük yarış başlıyor",
+   "💤 Tavşan ağacın gölgesinde uyuyakalıyor",
+   "❓ Tahmin sorusu: Sence kim kazanacak?",
+   "🎉 Kaplumbağa hiç vazgeçmiyor",
+   "⭐ Masalın dersi: Başladığın işi bitir, vazgeçme!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Tavşan mı kazanır, kaplumbağa mı?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Masalın sonunda ders üç kez tekrar edilir, çocuğun da söylemesi için beklenir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra çocuğunuzla 'yavaş yavaş ama vazgeçmeden' bir oyun oynayın: bir yapbozu ya da küçük bir işi birlikte bitirin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "tavşanilekaplumbağa",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi",
+  "uykumasalı"
+ ],
+ "tags": [
+  "tavşan ile kaplumbağa",
+  "tavşan ile kaplumbağa masalı",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "ezop masalları",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🌳 Yemyeşil Orman",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.2,
+        "y": 0.72,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.8,
+        "y": 0.76,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün masal zamanı.",
+       "say": "[warm] Merhaba minik dostum! Bugün masal zamanı.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "wave"
+        },
+        "5": {
+         "act": "fly"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Hızlı bir tavşanla yavaş bir kaplumbağanın masalını dinleyeceğiz.",
+       "say": "Hızlı bir tavşanla yavaş bir kaplumbağanın masalını dinleyeceğiz.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "jump",
+         "x": 0.26
+        },
+        "3": {
+         "enter": 1,
+         "act": "walk",
+         "x": 0.76
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Kulaklarını aç, gözlerini kocaman yap...",
+       "say": "[softly] Kulaklarını aç, gözlerini kocaman yap...",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       },
+       "cam": "wide"
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Bir varmış, bir yokmuş...",
+       "say": "[softly] Bir varmış, bir yokmuş...",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "spin"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hızlı Tavşan",
+   "emoji": "🐇",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.1,
+        "y": 0.72,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.8,
+        "y": 0.76,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Yemyeşil bir ormanda, hızlı mı hızlı bir tavşan yaşarmış.",
+       "say": "[warm] Yemyeşil bir ormanda, hızlı mı hızlı bir tavşan yaşarmış.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "run",
+         "to": 0.42
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Bütün gün koşar, zıplar, herkese hızını gösterirmiş.",
+       "say": "Bütün gün koşar, zıplar, herkese hızını gösterirmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Ormanın en hızlısı benim! dermiş tavşan.",
+       "say": "[quickly] Ormanın en hızlısı benim! dermiş tavşan.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "En hızlı benim!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Aynı ormanda bir de kaplumbağa yaşarmış. Yavaş yavaş yürürmüş.",
+       "say": "Aynı ormanda bir de kaplumbağa yaşarmış. Yavaş yavaş yürürmüş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "idle",
+         "to": 0.25
+        },
+        "3": {
+         "enter": 1,
+         "x": 1.02,
+         "act": "walk",
+         "to": 0.74
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yarışalım mı?",
+   "emoji": "🏁",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 280,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.7,
+        "y": 0.76,
+        "size": 270,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Bir gün tavşan, kaplumbağayı görünce kıkır kıkır gülmüş.",
+       "say": "Bir gün tavşan, kaplumbağayı görünce kıkır kıkır gülmüş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Ne kadar yavaşsın kaplumbağa! Benimle yarışır mısın?",
+       "say": "[quickly] Ne kadar yavaşsın kaplumbağa! Benimle yarışır mısın?",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "jump",
+         "say": "Yarışalım mı?"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Kaplumbağa gülümsemiş: Olur, yarışalım!",
+       "say": "[slowly] Kaplumbağa gülümsemiş: Olur, yarışalım!",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "happy",
+         "say": "Olur, yarışalım!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Bütün orman hayvanları yarışı izlemeye gelmiş.",
+       "say": "Bütün orman hayvanları yarışı izlemeye gelmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "enter": 1,
+         "act": "jump"
+        },
+        "5": {
+         "enter": 1,
+         "act": "fly"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Baykuş kanadını kaldırmış: Bir, iki, üç... Başla!",
+       "say": "[excited] Baykuş kanadını kaldırmış: Bir, iki, üç... Başla!",
+       "model": "eleven_v4",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "wave",
+         "say": "Başla!"
+        },
+        "4": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yarış Başladı",
+   "emoji": "💨",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🏁 Yarış Yolu",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.14,
+        "y": 0.68,
+        "size": 280,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.12,
+        "y": 0.8,
+        "size": 270,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Tavşan fırlamış gitmiş! Hop hop hop, rüzgâr gibi koşmuş.",
+       "say": "[excited] Tavşan fırlamış gitmiş! Hop hop hop, rüzgâr gibi koşmuş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "run",
+         "to": 0.44
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Kaplumbağa ise yavaş yavaş, adım adım yürümeye başlamış.",
+       "say": "Kaplumbağa ise yavaş yavaş, adım adım yürümeye başlamış.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.22
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Tavşan arkasına bakmış. Kaplumbağa çok, ama çok gerideymiş.",
+       "say": "Tavşan arkasına bakmış. Kaplumbağa çok, ama çok gerideymiş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "idle",
+         "face": "left"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Daha çok yolu var. Ben biraz dinleneyim, demiş tavşan.",
+       "say": "[quickly] Daha çok yolu var. Ben biraz dinleneyim, demiş tavşan.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "tired",
+         "to": 0.52,
+         "toy": 0.62,
+         "say": "Biraz dinleneyim..."
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Serin gölgeye uzanmış, esnemiş...",
+       "say": "[softly] Serin gölgeye uzanmış, esnemiş...",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "sleep"
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "Ve gözleri yavaşça kapanmış. Tavşan mışıl mışıl uyumuş.",
+       "say": "[whispers] Ve gözleri yavaşça kapanmış. Tavşan mışıl mışıl uyumuş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "sleep"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sence Kim Kazanacak?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐇",
+        "label": "Tavşan"
+       },
+       {
+        "emoji": "🐢",
+        "label": "Kaplumbağa"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Tavşan uyuyor, kaplumbağa yürüyor. Sence yarışı kim kazanacak?",
+       "say": "[curious] Tavşan uyuyor, kaplumbağa yürüyor. Sence yarışı kim kazanacak?",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "ada",
+       "text": "Bence kaplumbağa!",
+       "say": "[excited] Bence kaplumbağa!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Hadi görelim...",
+       "say": "[softly] Hadi görelim...",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kaplumbağa Hiç Durmadı",
+   "emoji": "🐢",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🏁 Yarış Yolu",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.52,
+        "y": 0.56,
+        "size": 280,
+        "hidden": false,
+        "act": "sleep"
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.16,
+        "y": 0.8,
+        "size": 270,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Kaplumbağa ise hiç durmamış. Yavaş yavaş ama hep yürümüş.",
+       "say": "Kaplumbağa ise hiç durmamış. Yavaş yavaş ama hep yürümüş.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.32
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Adım adım, yavaş yavaş... Vazgeçmek yok! demiş kendi kendine.",
+       "say": "[slowly] Adım adım, yavaş yavaş... Vazgeçmek yok! demiş kendi kendine.",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.42,
+         "say": "Vazgeçmek yok!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Uyuyan tavşanın yanından sessizce geçmiş.",
+       "say": "[whispers] Uyuyan tavşanın yanından sessizce geçmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.66
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Az gitmiş, uz gitmiş, dere tepe düz gitmiş... Bitiş bayrağı görünmüş!",
+       "say": "Az gitmiş, uz gitmiş, dere tepe düz gitmiş... Bitiş bayrağı görünmüş!",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.72
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Uyan Tavşan!",
+   "emoji": "⏰",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🏁 Yarış Yolu",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.52,
+        "y": 0.56,
+        "size": 280,
+        "hidden": false,
+        "act": "sleep"
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 270,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.12,
+        "y": 0.32,
+        "size": 180,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.3,
+        "y": 0.26,
+        "size": 180,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Tam o sırada tavşan uyanmış!",
+       "say": "[excited] Tam o sırada tavşan uyanmış!",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "shake",
+         "toy": 0.68
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Eyvah, yarış! diye bağırmış ve var gücüyle koşmuş.",
+       "say": "[quickly] Eyvah, yarış! diye bağırmış ve var gücüyle koşmuş.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "run",
+         "to": 0.6,
+         "say": "Eyvah, yarış!"
+        },
+        "3": {
+         "act": "walk",
+         "to": 0.92
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Ama kaplumbağa bitiş çizgisini çoktan geçmiş!",
+       "say": "[excited] Ama kaplumbağa bitiş çizgisini çoktan geçmiş!",
+       "model": "eleven_v4",
+       "do": {
+        "3": {
+         "act": "cheer"
+        },
+        "2": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Bütün hayvanlar alkışlamış: Yaşasın kaplumbağa!",
+       "say": "Bütün hayvanlar alkışlamış: Yaşasın kaplumbağa!",
+       "model": "eleven_v4",
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "cheer"
+        },
+        "5": {
+         "enter": 1,
+         "act": "fly",
+         "say": "Yaşasın!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Tavşan önce çok şaşırmış, sonra kaplumbağayı tebrik etmiş.",
+       "say": "[softly] Tavşan önce çok şaşırmış, sonra kaplumbağayı tebrik etmiş.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "happy",
+         "to": 0.66,
+         "face": "right",
+         "say": "Tebrikler!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l5",
+       "who": "anne",
+       "text": "O günden sonra ikisi çok iyi arkadaş olmuşlar.",
+       "say": "O günden sonra ikisi çok iyi arkadaş olmuşlar.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy",
+         "face": "left"
+        }
+       }
+      },
+      {
+       "id": "c6s0l6",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri bana, biri sana, biri de bu masalı dinleyen bütün çocuklara!",
+       "say": "[warm] Gökten üç elma düşmüş: biri bana, biri sana, biri de bu masalı dinleyen bütün çocuklara!",
+       "model": "eleven_v4",
+       "do": {
+        "4": {
+         "act": "jump"
+        },
+        "5": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.48,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "🏁",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 280,
+        "hidden": false,
+        "face": "right"
+       },
+       {
+        "e": "@kaplumbaga",
+        "x": 0.62,
+        "y": 0.76,
+        "size": 270,
+        "hidden": false,
+        "face": "left"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.36,
+        "y": 0.3,
+        "size": 180,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.72,
+        "y": 0.28,
+        "size": 180,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Ertesi gün tavşan, kaplumbağanın yanına gelmiş.",
+       "say": "[warm] Ertesi gün tavşan, kaplumbağanın yanına gelmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.45
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Seni küçümsedim, özür dilerim, demiş tavşan.",
+       "say": "[softly] Seni küçümsedim, özür dilerim, demiş tavşan.",
+       "model": "eleven_v4",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "sad",
+         "say": "Özür dilerim"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Kaplumbağa gülümsemiş: Hadi arkadaş olalım!",
+       "say": "[slowly] Kaplumbağa gülümsemiş: Hadi arkadaş olalım!",
+       "model": "eleven_v4",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "happy",
+         "say": "Arkadaş olalım!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Kaplumbağa yavaştı ama hiç vazgeçmedi. Tavşan ise işini yarım bıraktı.",
+       "say": "[warm] Kaplumbağa yavaştı ama hiç vazgeçmedi. Tavşan ise işini yarım bıraktı.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Masalın dersi şu: Başladığın işi bitir, vazgeçme!",
+       "say": "[warm] Masalın dersi şu: Başladığın işi bitir, vazgeçme!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Vazgeçmek yok!",
+       "say": "[to the viewer] Şimdi sen söyle: Vazgeçmek yok!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c7s0l6",
+       "who": "anne",
+       "text": "Ve hepsi mutlu mesut yaşamış. Gökten üç elma düşmüş!",
+       "say": "[warm] Ve hepsi mutlu mesut yaşamış. Gökten üç elma düşmüş!",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 6,
+  "scenes": [
+   0
+  ],
+  "hook": "KİM|KAZANDI?",
+  "cover": {
+   "who": "ada",
+   "word": "KAZANDI!",
+   "color": "#2EC4B6",
+   "pattern": "star",
+   "hero": "🐢"
+  },
+  "title": "Tavşan mı, Kaplumbağa mı? 🐢🐇 Yarışı Kim Kazandı? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🐢🏁",
+   "hook": "Tavşan uyuyakaldı, kaplumbağa hiç durmadı! Yarışı kim kazandı?",
+   "intro": "Tavşan ile Kaplumbağa masalının en heyecanlı anı.",
+   "bullets": [
+    "🐇 Tavşan uyanıyor",
+    "🐢 Kaplumbağa bitiş çizgisinde"
+   ],
+   "question": "❓ Sen olsan vazgeçer miydin?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "tavşanilekaplumbağa",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}
