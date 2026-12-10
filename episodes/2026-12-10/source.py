@@ -8,7 +8,7 @@ EP = dict(
   title="Çöp Kamyonu Çizgi Film: Çöpleri Topluyor, Renkli Kutulara Ayırıyoruz 🚛 | Pitişler ile 2-5 Yaş Eğitim",
   intro_title="Çöp Kamyonu Geldi!",
   thumbnail=dict(style="dev", title="TOPLAR!", hero="@cop", props=["@kutu_mavi", "@kutu_yesil"], bg="road",
-                 badge="{DK} DAKİKA • 3 RENKLİ KUTU"),
+                 badge="{DK} DAKİKA • 4 SORU"),
   playlists=["tasitlar", "aliskanliklar"],
   description=dict(
     greeting_emoji="🚛♻️",
@@ -22,6 +22,7 @@ EP = dict(
       "🟨 Sarı kutu: plastik",
       "🟩 Yeşil kutu: cam",
       "🤝 Yardımlaşma: Hep birlikte sokağı temizliyoruz",
+      "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!",
     ],
     question="❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
     method="Çöp kamyonu önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (toplar) ve çocuğun tekrar etmesi için bekler. Renkli kutular ve çöpler ekranda hareket ederek eşleşir; her kavram hikâyede, bilmecede ve kapanışta olmak üzere en az üç kez tekrar edilir.",
@@ -151,6 +152,40 @@ CH.append(dict(title="Güle Güle Çöp Kamyonu", emoji="👋", scenes=[
     ("anne", "Yeşil kutu da tamam!", {"pause": 2.5, "do": {3: dict(act="collect_yesil"), 2: dict(exit=1)}}),
     ("baba", "[cheerful] Teşekkürler çöp kamyonu!", {"pause": 1.5, "do": {3: dict(act="happy", say="Düt düt!")}}),
     ("anne", "El salla: güle güle!", {"pause": 2.9, "do": {3: dict(act="idle", to=1.45, dur=3.5)}}),
+  ]),
+]))
+
+# PEKİŞTİRME SORULARI (kullanıcı, 2026-12-10: öğretici günlerde videonun sonunda, sayısı kapak etiketinde)
+CD = ("anne", "[whispering] Üç... iki... bir...", {"pause": 0.6})
+BIN3 = [dict(emoji="@kutu_mavi", label="Mavi"), dict(emoji="@kutu_sari", label="Sarı"), dict(emoji="@kutu_yesil", label="Yeşil")]
+CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", scenes=[
+  dict(bg=P, cast=["anne", "ada", "uras"], show=dict(type="choice", options=BIN3, answer=0), lines=[
+    ("anne", "[excited] Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?", {"pause": 1.5}),
+    ("anne", "Gazete kâğıttır. Hangi kutuya?", {"pause": 3.0}),
+    CD,
+    ("ada", "[excited] Mavi kutuya!", {"answer": True}),
+    ("anne", "[proud] Bravo! Kâğıt, mavi kutuya.", {"pause": 1.2}),
+  ]),
+  dict(bg=P, cast=["anne", "ada", "uras"], show=dict(type="choice", options=BIN3, answer=1), lines=[
+    ("anne", "Plastik şişe hangi kutuya?", {"pause": 3.0}),
+    CD,
+    ("uras", "Sarı kutuya!", {"answer": True}),
+    ("anne", "[proud] Bravo! Plastik, sarı kutuya.", {"pause": 1.2}),
+  ]),
+  dict(bg=R, cast=["anne", "ada", "uras"], show=dict(type="choice", options=[
+      dict(emoji="2️⃣", label="İki"), dict(emoji="3️⃣", label="Üç"), dict(emoji="4️⃣", label="Dört")], answer=1), lines=[
+    ("anne", "[curious] Çöp kamyonu kaç kutu topladı?", {"pause": 3.0}),
+    CD,
+    ("uras", "[excited] Üç!", {"answer": True}),
+    ("anne", "[proud] Üç kutu! Çöp kamyonu toplar.", {"pause": 1.2}),
+  ]),
+  dict(bg=P, cast=["anne", "ada", "uras"], show=dict(type="choice", options=[
+      dict(emoji="🛣️", label="Yere"), dict(emoji="🗑️", label="Çöp kutusuna")], answer=1), lines=[
+    ("anne", "[curious] Çöpü nereye atarız? Yere mi, çöp kutusuna mı?", {"pause": 3.0}),
+    CD,
+    ("ada", "[excited] Çöp kutusuna!", {"answer": True}),
+    ("anne", "[proud] Bravo! Çöp, çöp kutusuna.", {"pause": 1.2}),
+    ("anne", "[proud] Dört soruyu da bildin. Aferin sana!", {"cheer": True, "pause": 1.5}),
   ]),
 ]))
 

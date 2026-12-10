@@ -11,7 +11,7 @@
    "@kutu_yesil"
   ],
   "bg": "road",
-  "badge": "{DK} DAKİKA • 3 RENKLİ KUTU"
+  "badge": "{DK} DAKİKA • 4 SORU"
  },
  "playlists": [
   "tasitlar",
@@ -28,7 +28,8 @@
    "🟦 Mavi kutu: kâğıt",
    "🟨 Sarı kutu: plastik",
    "🟩 Yeşil kutu: cam",
-   "🤝 Yardımlaşma: Hep birlikte sokağı temizliyoruz"
+   "🤝 Yardımlaşma: Hep birlikte sokağı temizliyoruz",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
   ],
   "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
   "method": "Çöp kamyonu önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (toplar) ve çocuğun tekrar etmesi için bekler. Renkli kutular ve çöpler ekranda hareket ederek eşleşir; her kavram hikâyede, bilmecede ve kapanışta olmak üzere en az üç kez tekrar edilir.",
@@ -1343,6 +1344,265 @@
    ]
   },
   {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kutu_mavi",
+        "label": "Mavi"
+       },
+       {
+        "emoji": "@kutu_sari",
+        "label": "Sarı"
+       },
+       {
+        "emoji": "@kutu_yesil",
+        "label": "Yeşil"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Gazete kâğıttır. Hangi kutuya?",
+       "say": "Gazete kâğıttır. Hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l3",
+       "who": "ada",
+       "text": "Mavi kutuya!",
+       "say": "[excited] Mavi kutuya!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s0l4",
+       "who": "anne",
+       "text": "Bravo! Kâğıt, mavi kutuya.",
+       "say": "[proud] Bravo! Kâğıt, mavi kutuya.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kutu_mavi",
+        "label": "Mavi"
+       },
+       {
+        "emoji": "@kutu_sari",
+        "label": "Sarı"
+       },
+       {
+        "emoji": "@kutu_yesil",
+        "label": "Yeşil"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s1l0",
+       "who": "anne",
+       "text": "Plastik şişe hangi kutuya?",
+       "say": "Plastik şişe hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c8s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s1l2",
+       "who": "uras",
+       "text": "Sarı kutuya!",
+       "say": "Sarı kutuya!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s1l3",
+       "who": "anne",
+       "text": "Bravo! Plastik, sarı kutuya.",
+       "say": "[proud] Bravo! Plastik, sarı kutuya.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "2️⃣",
+        "label": "İki"
+       },
+       {
+        "emoji": "3️⃣",
+        "label": "Üç"
+       },
+       {
+        "emoji": "4️⃣",
+        "label": "Dört"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s2l0",
+       "who": "anne",
+       "text": "Çöp kamyonu kaç kutu topladı?",
+       "say": "[curious] Çöp kamyonu kaç kutu topladı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c8s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s2l2",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s2l3",
+       "who": "anne",
+       "text": "Üç kutu! Çöp kamyonu toplar.",
+       "say": "[proud] Üç kutu! Çöp kamyonu toplar.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🛣️",
+        "label": "Yere"
+       },
+       {
+        "emoji": "🗑️",
+        "label": "Çöp kutusuna"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s3l0",
+       "who": "anne",
+       "text": "Çöpü nereye atarız? Yere mi, çöp kutusuna mı?",
+       "say": "[curious] Çöpü nereye atarız? Yere mi, çöp kutusuna mı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c8s3l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s3l2",
+       "who": "ada",
+       "text": "Çöp kutusuna!",
+       "say": "[excited] Çöp kutusuna!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s3l3",
+       "who": "anne",
+       "text": "Bravo! Çöp, çöp kutusuna.",
+       "say": "[proud] Bravo! Çöp, çöp kutusuna.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c8s3l4",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[proud] Dört soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Bugün Neler Öğrendik?",
    "emoji": "⭐",
    "scenes": [
@@ -1386,7 +1646,7 @@
      },
      "lines": [
       {
-       "id": "c8s0l0",
+       "id": "c9s0l0",
        "who": "anne",
        "text": "Bugün çöp kamyonunu tanıdık.",
        "say": "[warm] Bugün çöp kamyonunu tanıdık.",
@@ -1399,7 +1659,7 @@
        }
       },
       {
-       "id": "c8s0l1",
+       "id": "c9s0l1",
        "who": "uras",
        "text": "Çöp kamyonu toplar!",
        "say": "Çöp kamyonu toplar!",
@@ -1412,7 +1672,7 @@
        }
       },
       {
-       "id": "c8s0l2",
+       "id": "c9s0l2",
        "who": "ada",
        "text": "Kâğıt, mavi kutuya!",
        "say": "Kâğıt, mavi kutuya!",
@@ -1428,7 +1688,7 @@
        }
       },
       {
-       "id": "c8s0l3",
+       "id": "c9s0l3",
        "who": "uras",
        "text": "Plastik, sarı kutuya!",
        "say": "Plastik, sarı kutuya!",
@@ -1444,7 +1704,7 @@
        }
       },
       {
-       "id": "c8s0l4",
+       "id": "c9s0l4",
        "who": "ada",
        "text": "Cam, yeşil kutuya!",
        "say": "Cam, yeşil kutuya!",
@@ -1460,7 +1720,7 @@
        }
       },
       {
-       "id": "c8s0l5",
+       "id": "c9s0l5",
        "who": "anne",
        "text": "Çöpü yere atmayız!",
        "say": "[proud] Çöpü yere atmayız!",
@@ -1476,7 +1736,7 @@
        }
       },
       {
-       "id": "c8s0l6",
+       "id": "c9s0l6",
        "who": "ada",
        "text": "Hoşça kal!",
        "say": "[sweetly] Hoşça kal!",

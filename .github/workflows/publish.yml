@@ -3,7 +3,7 @@ name: Bölümü üret ve yayınla
 on:
   push:
     branches: [main]
-    paths: ["episodes/*/READY"]
+    paths: ["episodes/*/READY", "episodes/*/REPLACE"]
   workflow_dispatch:
     inputs:
       date:
@@ -36,7 +36,7 @@ jobs:
         id: ep
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then D="${{ github.event.inputs.date }}";
-          else D=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && [ ! -f "episodes/$d/published.json" ] && echo "$d"; done | tail -1); fi
+          else D=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && { [ ! -f "episodes/$d/published.json" ] || [ -f "episodes/$d/REPLACE" ]; } && echo "$d"; done | tail -1); fi
           if [ -z "$D" ]; then echo "Yayınlanacak bölüm yok"; exit 0; fi
           echo "dir=episodes/$D" >> "$GITHUB_OUTPUT"
           echo "Bölüm: $D"
@@ -74,7 +74,11 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: python3 tools/publish.py "${{ steps.ep.outputs.dir }}" ${{ github.event.inputs.now == 'true' && '--now' || '' }} ${{ github.event.inputs.replace == 'true' && '--replace' || '' }}
+        # REPLACE dosyası: bölüm yeniden kurulduysa (ör. sonradan soru eklendi) yayındaki/zamanlanmış videoları silip yenisini yükler
+        run: |
+          D="${{ steps.ep.outputs.dir }}"
+          R="${{ github.event.inputs.replace == 'true' && '--replace' || '' }}"; [ -f "$D/REPLACE" ] && R="--replace"
+          python3 tools/publish.py "$D" ${{ github.event.inputs.now == 'true' && '--now' || '' }} $R
 
       - name: Kapak ve Shorts önizlemesini sakla
         if: always() && steps.ep.outputs.dir
@@ -92,5 +96,6 @@ jobs:
           D="${{ steps.ep.outputs.dir }}"
           [ -f "$D/published.json" ] || exit 0
           git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
+          if [ -f "$D/REPLACE" ] && [ "${{ job.status }}" = "success" ]; then git rm -q "$D/REPLACE"; fi
           git add "$D/published.json" config/playlists.json; git commit -m "Yayınlandı: $D" || exit 0
           git pull --rebase -q && git push

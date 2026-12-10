@@ -92,3 +92,8 @@ Tanıdık tek kahraman + tek kazanım. Bizim karakterlerimiz ve sözlerimizle:
 - Beş küçük ördek → sayma (5'ten geriye) · Kırmızı balık → renkler · Parmak ailesi → renkler/aile · Çuf çuf tren → taşıt sesi ·
   Meyveler/sebzeler (yüzlü meyveler) → adlar ve renkler · Temiz ol → el yıkama/diş fırçalama · Dedemin çiftliği → hayvan sesleri ·
   "...seviyorsan alkışla" → katılımlı oyun şarkısı · Ninni/uyku → akşam bölümü ve masal.
+
+## Cuma şarkıları (kullanıcı, 2026-12-10) — yalnızca Pitişler'in özgün kahramanları
+Sıra: [ ] Süper Kepçe · [ ] Pırıl Çöp Kamyonu · [ ] Hızlı Tavşan Zıpzıp · [ ] Kahraman Vinç · [ ] Uyku Baykuşu Hu Hu ·
+[ ] Uras Süper Kahraman · [ ] Ada ile Uğur Böceği · [ ] Cesur Kaplumbağa Tospi
+(Minecraft, Sonic, Pikachu, Super Bear Adventure vb. lisanslı karakterler kullanılmaz: telif ihtarı riski.)

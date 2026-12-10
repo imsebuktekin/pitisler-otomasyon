@@ -5,9 +5,13 @@
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
 
-- **Pazartesi-Cuma:** o günün tarihli **7-8 dakikalık** yeni bölüm + ondan bir **Shorts**.
-- **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; ilk masal 2026-12-08 salı): bölüm bir çocuk masalıdır. Süre, kredi, sesler,
-  Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Pazartesi, perşembe, cuma normal bölüm.
+- **HAFTALIK PROGRAM (kullanıcı, 2026-12-10):**
+  - **Pazartesi ve perşembe = ÖĞRETİCİ VİDEO** (7-8 dk bölüm + Shorts) + **videonun sonunda PEKİŞTİRME SORULARI**; soru sayısı
+    kapaktaki süre etiketine yazılır (`badge="{DK} DAKİKA • 4 SORU"`). Aşağıdaki "Pekiştirme soruları" bölümünü uygula.
+  - **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; ilk masal 2026-12-08 salı): bölüm bir çocuk masalıdır. Süre, kredi, sesler,
+    Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula.
+  - **Cuma = ŞARKI GÜNÜ:** video YALNIZCA bir şarkıdır; şarkı, çocukların sevdiği bir kahraman hakkındadır ve kahraman
+    **Pitişler'in kendi özgün kahramanıdır** (lisanslı karakter YOK). Aşağıdaki "Cuma: Şarkı günü" bölümünü uygula.
 - **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07). Masallardan biri yoksa betik uyarır ve olanı kullanır.
 - **Pazar:** YALNIZCA hafta içi **5 günün (pazartesi-cuma) bütün bölümlerinin** tek videoda birleşimi.
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
@@ -51,12 +55,12 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Süreyi ücretsiz kısımlarla doldur: ARKA PLANDA OLAY SAHNELERİ (araçlar/hayvanlar konuşmasız hareket ederken `pause` ile
    aksiyonu izlet), izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
    Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
-4. **ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
-   tutmuyor. Düzgün yapamıyorsan bir daha yapma; bütün videolarda şarkı olacak diye bir kuralımız yok." Müzik modeli bizim sözlerimizi
-   tam ve sırasıyla söylemiyor, kırpma da şarkıyı kesik kesik yapıyor; bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
-   "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**, yeni şarkı ÜRETİLMEZ. Önceden yazılmış bir `source.py`'de şarkı
-   varsa çıkar (sahneyi, daveti ve `EP["song_prompt"]`'u sil). Şarkı ancak kullanıcı düzgün bir yöntemi (sözlerle birebir, kesintisiz)
-   bir örnekte dinleyip onaylarsa geri gelir. Aşağıda şarkıyla ilgili eski maddeler (yapı, adım 7, MiniBebe şarkı önerileri) ASKIDADIR.
+4. **Günlük bölümlerde ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
+   tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **pazartesi-perşembe bölümlerine şarkı sahnesi, şarkı daveti,
+   "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**. Önceden yazılmış bir `source.py`'de şarkı varsa çıkar.
+   **İstisna: CUMA ŞARKI GÜNÜ** (kullanıcı, 2026-12-10) — yalnızca "Cuma: Şarkı günü" bölümündeki yöntemle (şarkı tek parça,
+   kesilmeden; ekrandaki sözler şarkının yazıya dökümünden). Aşağıda şarkıyla ilgili eski maddeler (yapı, adım 7, MiniBebe şarkı
+   önerileri) yalnızca cuma için ve o bölümle çelişmediği ölçüde geçerlidir.
 5. Ücretli yazıya dökmeyi (scribe) yalnızca yeni şarkılar ve sessizlikten bölünemeyen seslendirme grupları için kullan.
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
@@ -198,6 +202,49 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    **Shorts başlığı** konu odaklı olsun: `<Konu sorusu> <emoji> <kısa açılım> | Pitişler #shorts` (ör. "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi? | Pitişler #shorts").
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
+
+## Pekiştirme soruları (pazartesi ve perşembe) — kullanıcı, 2026-12-10
+"Öğretici videoların sonuna öğretmeyi pekiştiren sorular ekle ve bu soruların sayısını video kapağındaki süre etiketine ekle."
+- Son bölümden ("Bugün Neler Öğrendik?") HEMEN ÖNCE ayrı bir bölüm: `title="Hadi Bakalım: N Soru!"`, `emoji="🧠"`.
+  Kapanış ve veda bunun ardından gelir.
+- **3-5 soru** (varsayılan 4); yalnızca o videoda öğretilenleri sorar (yeni bilgi yok). Her soru ayrı bir `choice` sahnesi:
+  Anne sorar (`pause` 3.0) → Anne fısıldar "Üç... iki... bir..." (`pause` 0.6) → bir çocuk cevaplar (`"answer": True`) →
+  Anne över ve doğru cevabı tekrar eder ("Bravo! Kâğıt, mavi kutuya."). İlk sahnede Anne "Şimdi sıra sende! Sana N soru
+  soracağım. Hazır mısın?" der; son sahnede "N soruyu da bildin. Aferin sana!" (`cheer`). Soru türlerini karıştır: eşleştirme,
+  sayma (`2️⃣ 3️⃣ 4️⃣`), doğru davranış (ör. "Yere mi, çöp kutusuna mı?"). 2-3 seçenek; doğru cevap her zaman ilk sırada olmasın.
+- **Kredi tasarrufu:** videoda aynen geçen bir replik soruda da kullanılacaksa (geri sayım, aynı soru, aynı cevap) yeni ses ÜRETME;
+  `audio/<eski id>.mp3`'yi yeni replik kimliğine kopyala (metin birebir aynı olmalı). Örnek: `episodes/2026-12-10/source.py`
+  (8 yeni replik, ~425 kredi).
+- **Kapak:** süre etiketine soru sayısını yaz: `badge="{DK} DAKİKA • 4 SORU"` (sayı bölümdeki soru sahnesi sayısıyla aynı olmalı).
+  Açıklamaya bir madde ekle: "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+- Bu bölüm 7-8 dakikalık sürenin İÇİNDEdir (~1-1,5 dk); süre aşılırsa diğer bölümlerden kısalt.
+
+## Cuma: Şarkı günü — kullanıcı, 2026-12-10
+"Cuma günü sevilen bir çocuk kahramanının şarkısını yapacaksın ve sadece şarkı olacak; fotoğraflar üzerinden canlandırma ve
+ışıklandırma ya da animasyon, hangisi daha kaliteliyse."
+- **TELİF (kesin):** Minecraft, Sonic, Pikachu/Pokémon, Super Bear Adventure, PAW Patrol, Maşa, Pepper vb. lisanslı karakterlerin
+  adı, görseli, animasyonu, sesi, şarkısı ya da onları andıran benzer çizimi KULLANILMAZ. YouTube Content ID videoyu engeller ya da
+  telif ihtarı verir (3 ihtarda kanal kapanır, para kazanma durur). Kahraman Pitişler'in KENDİ özgün kahramanıdır.
+- **Kahramanlar (sırayla döndür, `docs/KONU_HAVUZU.md` "Cuma şarkıları" bölümüne işle):** Süper Kepçe (bizim `@kepce`, kırmızı
+  pelerinli; ilk cuma), Pırıl Çöp Kamyonu (`@cop`), Hızlı Tavşan Zıpzıp (`heroes.js` tavsan), Kahraman Vinç (`@vinc`), Uyku Baykuşu
+  Hu Hu (baykus), Uras Süper Kahraman (Uras pelerinli), Ada ile Uğur Böceği, Cesur Kaplumbağa Tospi. Çok izlenen çocuk
+  şarkılarındaki TEMA (süper kahraman, yardım etme, hız, kurtarma) alınabilir; sözler, ezgi ve karakter tamamen bizim.
+- **Görsel:** canlandırma = mevcut vektör motorumuz (3D görünümlü kahraman, `story` sahneleri, ışık huzmeleri, konfeti, kamera
+  yakınlaşmaları). Kahraman her dizede o dizede söyleneni YAPAR (kazar, uçar, kurtarır, zıplar). Fotoğraf ve başka kanaldan görsel yok.
+- **Şarkı (kesik kesik olmasın, sözler tutsun):** ElevenLabs `eleven_music_v2_5`, `generations_count=1`, 1:30-2:30 dk, neşeli
+  çocuk pop'u, net Türkçe kadın/çocuk vokali, 2 kıta + nakarat (nakarat 3 kez). Şarkı TEK PARÇA kullanılır: KIRPMA, BİRLEŞTİRME,
+  BÖLME YOK (başta/sonda yalnızca sessizlik kırpılabilir + 0,3 sn yumuşak giriş/çıkış). Ardından `eleven_scribe_v1` ile yazıya dök;
+  ekrandaki karaoke sözleri ve zamanlama YAZIYA DÖKÜMDEN gelir (bizim yazdığımız sözlerden değil), böylece yazı ile ses birebir
+  tutar. Döküm sözlerimizden çok saparsa (anlamsız kelime, eksik nakarat) şarkıyı kullanma; ikinci üretim yapma, raporla ve o
+  cuma normal öğretici bölüm (pekiştirme sorularıyla) yayınla.
+- **Yapı:** Pitişler logo girişi → şarkı (tek bölüm, YouTube bölümleri: "1. Kıta", "Nakarat", "2. Kıta"...) → abone ol kapanışı.
+  Konuşma/seslendirme yok (logo ve kapanış sesleri hariç). Kredi: şarkı + yazıya dökme ≤ ~1.200.
+- **Shorts:** nakaratın 20-30 sn'si; kesme noktaları yazıya dökümdeki satır sonları (kelime ortasında kesme yok), 0,3 sn yumuşak
+  giriş/çıkış. Kapak (`EP["short"]["cover"]`) = kahraman + tek kelime (ör. "SÜPER KEPÇE!").
+- **Kapak / başlık:** `thumbnail` = kahraman büyük + şarkının adı, `badge="{DK} DAKİKA • ŞARKI"`; başlık:
+  `Süper Kepçe Şarkısı 🦸 | Çocuk Şarkıları | Pitişler`. `playlists`: ["sarkilar", konuya göre ...].
+- Göndermeden önce şarkıyı baştan sona dinle (ffmpeg ile sessizlik/kesinti kontrolü: `silencedetect`), 6 kare çizip bak.
+- Pazar derlemesi: `make_compilation.py` şarkı bölümlerini atlar; cuma şarkısı derlemeye girmez (kullanıcı aksini söylerse değiştir).
 
 ## Masal günleri (salı, çarşamba) — kullanıcı, 2026-12-06
 - **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda

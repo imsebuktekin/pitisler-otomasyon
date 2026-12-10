@@ -1,1 +1,50 @@
-[]
+[
+ {
+  "id": "c8s0l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?"
+ },
+ {
+  "id": "c8s0l4",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Bravo! Kâğıt, mavi kutuya."
+ },
+ {
+  "id": "c8s1l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Bravo! Plastik, sarı kutuya."
+ },
+ {
+  "id": "c8s2l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] Çöp kamyonu kaç kutu topladı?"
+ },
+ {
+  "id": "c8s3l0",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[curious] Çöpü nereye atarız? Yere mi, çöp kutusuna mı?"
+ },
+ {
+  "id": "c8s3l2",
+  "voice_id": "4eZZ5m2F3HA9ZeaqY4Md",
+  "model_id": "eleven_v4",
+  "prompt": "[excited] Çöp kutusuna!"
+ },
+ {
+  "id": "c8s3l3",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Bravo! Çöp, çöp kutusuna."
+ },
+ {
+  "id": "c8s3l4",
+  "voice_id": "dUbpJ5qw9ZFmjWPvD77r",
+  "model_id": "eleven_v4",
+  "prompt": "[proud] Dört soruyu da bildin. Aferin sana!"
+ }
+]
