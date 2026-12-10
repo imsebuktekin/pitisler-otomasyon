@@ -5,7 +5,7 @@ Kullanılan konunun başına tarih yaz. Yeni taramadaki fikirleri ekle.
 
 ## Taşıtlar (öncelik)
 - [x] 2026-12-07 Kamyon Çamura Saplandı! Kepçe, Vinç ve Çekici Kurtarıyor — kaynak: "Rescue the truck from the pit with excavator and crane truck" 294M, "Ekskavatör ... Şehirdeki Süper Oyunlar" 180M
-- [ ] Çöp Kamyonu Sabah Turunda: Çöpleri Ayırıyoruz (geri dönüşüm) — "Bir çöp kamyonu atıkları geri dönüştürür" 315M
+- [x] 2026-12-10 Çöp Kamyonu Sabah Turunda: Çöpleri Ayırıyoruz (geri dönüşüm) — "Bir çöp kamyonu atıkları geri dönüştürür" 315M; ayrıca "Çöp kamyonu Hikayeler" 8,8M, "Çöp Hazinesi Avı" 7M
 - [ ] Kepçe Kumda Saklı Oyuncakları Buluyor — "Kids Playing with JCB to Uncover Hidden Toys from Sand" 169M
 - [ ] Traktör Bahçede Hasat Yapıyor: Meyve ve Sebze Topluyoruz — "Harvesting Fruits and Vegetables with Tractors" 320M
 - [ ] Traktör Kayıp Sayıları Buluyor (sayılar hikâye içinde) — "Oliver Rides a Tractor and Finds Lost Numbers" 124M

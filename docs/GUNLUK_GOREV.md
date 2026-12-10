@@ -75,7 +75,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı alt hikâye 14 gün içinde tekrar etmez.
    Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
    **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
-   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan`. Gereken nesnenin çizimi yoksa
+   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan @kutu_mavi @kutu_sari @kutu_yesil`. Gereken nesnenin çizimi yoksa
    önce `engine/vehicles.js`'e ekle (aynı sevimli düz stil, kabin camında yüz), kareyi çizip gözle kontrol et.
    Bölüm yapısı: önce nesne görünür, sonra Anne adını ve **ne yaptığını tek kelimeyle** söyler ("Kepçe kazar."); her kavram
    farklı sahnelerde EN AZ 3 kez tekrar edilir (olay sahnesi, tanıtım, bilmece); çocuğa tekrar etmesi için `pause`; tempo sakin.
@@ -123,7 +123,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
        ("ada", "[cheering] Kamyon kurtuldu!", {"cheer": True, "do": {1: dict(act="happy"), 3: dict(act="happy", untow=1)}}),
      ])
      ```
-     Araç hareketleri: `dig` (kepçe/ekskavatör kazar), `lift` (vinç kasayı kaldırır), `dump` (damperli toprağı boşaltır),
+     Araç hareketleri: `dig` (kepçe/ekskavatör kazar), `collect` (çöp kamyonu arkadaki kutuyu kaldırıp boşaltır; `collect_mavi/_sari/_yesil` renkli kutu, kutu kamyonun ARKASINDA x−.14 olsun), `lift` (vinç kasayı kaldırır), `dump` (damperli toprağı boşaltır),
      `stuck` (tekerlek boşa döner, çamur sıçrar, duman), `pull` (zorlanır, duman), `to`/`toy` ile sürüş (tekerlek
      döner), `happy`/`cheer` (zıplar), `say` (konuşma balonu), `tow=j`/`untow=1` (halat). Araçların yönü kendiliğinden doğrudur;
      geri geri yanaşma için `face="right"`. Yatay sahnede orta boş alan x≈.18-.84; araç boyu 260-300. Kepçe de çekebilir

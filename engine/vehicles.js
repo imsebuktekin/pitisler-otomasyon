@@ -10,6 +10,16 @@ const face = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><
 const cab = (x, y, w, h, col) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${col}" stroke="${DK}" stroke-width="5"/><rect x="${x + 7}" y="${y + 7}" width="${w - 14}" height="${h * 0.55}" rx="6" fill="#BFE6FF" stroke="${DK}" stroke-width="3"/>${face(x + w / 2, y + 7 + h * 0.3, 0.9)}`;
 const light = (x, y) => `<rect x="${x - 6}" y="${y - 12}" width="12" height="12" rx="3" fill="#FF9F1C" stroke="${DK}" stroke-width="3"/>`;
 
+// Tekerlekli geri dönüşüm kutusu: gövde, kapak, simge, sevimli yüz
+const bin = (col, dk, icon) => `<g>
+  <path d="M -62 -54 L 62 -54 L 52 70 L -52 70 Z" fill="${col}" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="-70" y="-74" width="140" height="24" rx="8" fill="${dk}" stroke="${DK}" stroke-width="5"/>
+  <rect x="-18" y="-84" width="36" height="12" rx="5" fill="${dk}" stroke="${DK}" stroke-width="4"/>
+  <circle cx="0" cy="-4" r="30" fill="#fff" stroke="${DK}" stroke-width="3"/>
+  <text x="0" y="12" text-anchor="middle" font-family="Noto Color Emoji" font-size="40">${icon}</text>
+  ${face(0, 46, 0.9)}
+  ${tire(-40, 76, 14)}${tire(40, 76, 14)}</g>`;
+
 const V = {
   // Kepçe (kazıcı yükleyici): önde büyük kova, arkada küçük kazma kolu
   kepce: () => { const a = ACT === 'dig' ? osc(2.6, 0, 38) : 0; return `<g>
@@ -56,13 +66,24 @@ const V = {
     ${cab(36, -40, 66, 80, '#FF8C2B')}${light(69, -40)}
     ${tire(-78, 60, 24)}${tire(-26, 60, 24)}${tire(74, 60, 24)}</g>`; },
   // Çöp kamyonu: yeşil, geri dönüşüm işaretli
-  cop: () => `<g>
+  cop: () => { const C = ACT.startsWith('collect'), a = C ? osc(1.5, 0, 150) : 0; let fall = '';
+    // collect_mavi / collect_sari / collect_yesil: kaldırılan kutu o renkte
+    const bc = { collect_mavi: ['#3AA0F0', '#2378C4'], collect_sari: ['#F5C52E', '#D9A514'], collect_yesil: ['#2FB86B', '#1F8A4F'] }[ACT] || ['#7C8796', '#5C6675'];
+    if (C && a > 110) for (let q = 0; q < 5; q++) { const k = (AT * 2 + q / 5) % 1; fall += `<rect x="${-96 + q * 9}" y="${-62 + k * 40}" width="10" height="10" rx="3" fill="${['#E63946', '#3AA0F0', '#F5B82E', '#8E5CE6', '#9A6B3F'][q]}" opacity="${1 - k}" transform="rotate(${k * 200} ${-91 + q * 9} ${-57 + k * 40})"/>`; }
+    // collect: arkadaki kaldırıcı kol gri çöp kutusunu yukarı kaldırıp kamyonun içine boşaltır
+    const lifter = C ? `<g transform="rotate(${a} -118 8)"><line x1="-118" y1="8" x2="-142" y2="30" stroke="${DK}" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(-150,34)"><path d="M -20 -26 L 20 -26 L 16 28 L -16 28 Z" fill="${bc[0]}" stroke="${DK}" stroke-width="4" stroke-linejoin="round"/><rect x="-23" y="-32" width="46" height="9" rx="3" fill="${bc[1]}" stroke="${DK}" stroke-width="3"/></g></g>` : '';
+    return `<g>${fall}
     <rect x="-112" y="-50" width="148" height="96" rx="12" fill="#2FB86B" stroke="${DK}" stroke-width="5"/>
     <rect x="-122" y="-34" width="16" height="72" rx="5" fill="#1F8A4F" stroke="${DK}" stroke-width="4"/>
     <text x="-38" y="16" text-anchor="middle" font-family="Noto Color Emoji" font-size="54">♻️</text>
     ${cab(40, -34, 62, 80, '#2FB86B')}${light(71, -34)}
     <rect x="-112" y="40" width="214" height="14" rx="5" fill="#1F8A4F" stroke="${DK}" stroke-width="4"/>
-    ${tire(-76, 60, 24)}${tire(-22, 60, 24)}${tire(72, 60, 24)}</g>`,
+    ${tire(-76, 60, 24)}${tire(-22, 60, 24)}${tire(72, 60, 24)}${lifter}</g>`; },
+  // Geri dönüşüm kutuları (tekerlekli, yüzlü): mavi = kâğıt, sarı = plastik/metal, yeşil = cam
+  kutu_mavi: () => bin('#3AA0F0', '#2378C4', '📄'),
+  kutu_sari: () => bin('#F5C52E', '#D9A514', '🧴'),
+  kutu_yesil: () => bin('#2FB86B', '#1F8A4F', '🫙'),
   // Beton mikseri: dönen çizgili tambur
   mikser: (t = 0) => `<g>
     <rect x="-110" y="32" width="214" height="18" rx="6" fill="#6B6F7D" stroke="${DK}" stroke-width="5"/>

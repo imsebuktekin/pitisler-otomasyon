@@ -205,7 +205,7 @@ function drawShow(seg, t) {
         else if (va === 'happy' || va === 'cheer') { by = -Math.abs(Math.sin(ph * 6)) * sz * 0.1; if (Math.sin(ph * 3) > -0.3) extra += emoji(sz * 0.5, -sz * 0.6, va === 'cheer' ? '🎉' : '✨', sz * 0.28); }
         else if (va === 'sad') { rot = -5; }
         else { by = Math.sin(ph * 30) * sz * 0.004; }
-        if (va === 'dig' || va === 'lift' || va === 'dump') by = Math.sin(ph * 30) * sz * 0.003;
+        if (va === 'dig' || va === 'lift' || va === 'dump' || va.startsWith('collect')) by = Math.sin(ph * 30) * sz * 0.003;
         VEH.setSpin((st.flip ? -1 : 1) * spin); VEH.setPose(va, ph);
       } else if (act === 'walk' || (moving && act === 'idle')) { by = -Math.abs(Math.sin(ph * 7)) * sz * 0.06; rot = Math.sin(ph * 7) * 5; }
       else if (act === 'run') { by = -Math.abs(Math.sin(ph * 13)) * sz * 0.1; rot = 8 + Math.sin(ph * 13) * 6; if (moving) extra += `<g opacity=".6">${emoji(-sz * 0.55 * (st.flip ? -1 : 1), sz * 0.3, '💨', sz * 0.35)}</g>`; }

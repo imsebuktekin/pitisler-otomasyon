@@ -1,0 +1,1537 @@
+{
+ "date": "2026-12-10",
+ "title": "Çöp Kamyonu Çizgi Film: Çöpleri Topluyor, Renkli Kutulara Ayırıyoruz 🚛 | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Çöp Kamyonu Geldi!",
+ "thumbnail": {
+  "style": "dev",
+  "title": "TOPLAR!",
+  "hero": "@cop",
+  "props": [
+   "@kutu_mavi",
+   "@kutu_yesil"
+  ],
+  "bg": "road",
+  "badge": "{DK} DAKİKA • 3 RENKLİ KUTU"
+ },
+ "playlists": [
+  "tasitlar",
+  "aliskanliklar"
+ ],
+ "description": {
+  "greeting_emoji": "🚛♻️",
+  "hook": "Çöp kamyonu sabah turunda! Kutuları topluyor, kedinin devirdiği çöpleri temizliyor, renkli kutulara ayırıyoruz!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras sokakta çöp kamyonunu karşılıyor. Çöp kamyonunun ne yaptığını ve çöplerin hangi renkli kutuya gittiğini öğreniyoruz!",
+  "bullets": [
+   "🚛 Çöp kamyonu: toplar!",
+   "🔢 Sayılar: Kamyonla 3 çöp kutusu sayıyoruz",
+   "🐱 Eyvah! Kedi çöp kutusunu devirdi: çöpü yere atmayız",
+   "🟦 Mavi kutu: kâğıt",
+   "🟨 Sarı kutu: plastik",
+   "🟩 Yeşil kutu: cam",
+   "🤝 Yardımlaşma: Hep birlikte sokağı temizliyoruz"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Çöp kamyonu önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (toplar) ve çocuğun tekrar etmesi için bekler. Renkli kutular ve çöpler ekranda hareket ederek eşleşir; her kavram hikâyede, bilmecede ve kapanışta olmak üzere en az üç kez tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde üç kutu ya da kâğıt torba hazırlayıp 'mavi kâğıt, sarı plastik, yeşil cam' oyunu oynayın; cam eşyaları büyükler taşısın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "çöpkamyonu",
+  "geridönüşüm",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "çöp kamyonu",
+  "çöp kamyonu çizgi film",
+  "geri dönüşüm çocuklar için",
+  "çöp arabası",
+  "taşıtlar",
+  "renkleri öğreniyorum",
+  "çöpleri ayırma",
+  "geri dönüşüm kutuları",
+  "çocuklar için kamyon",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Çöp Kamyonu Geliyor",
+   "emoji": "🚛",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@cop",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "🗑️",
+        "x": 0.62,
+        "y": 0.9,
+        "size": 120
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Günaydın minik dostum! Bugün sokağa kim gelecek?",
+       "say": "[warm] Günaydın minik dostum! Bugün sokağa kim gelecek?",
+       "model": "eleven_v4",
+       "pause": 2.4,
+       "do": {
+        "1": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Şşş, bir ses var!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Şşş, bir ses var!",
+       "model": "eleven_v4",
+       "sfx": "horn",
+       "pause": 1.7
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Çöp kamyonu geliyor!",
+       "say": "[excited] Çöp kamyonu geliyor!",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.42,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Bu bir çöp kamyonu. Çöp kamyonu toplar.",
+       "say": "Bu bir çöp kamyonu. Çöp kamyonu toplar.",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Düt düt!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Sen de söyle: çöp kamyonu!",
+       "say": "Sen de söyle: çöp kamyonu!",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "0": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Sayalım: Bir, İki, Üç!",
+   "emoji": "🔢",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@cop",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "🗑️",
+        "x": 0.2,
+        "y": 0.9,
+        "size": 120
+       },
+       {
+        "e": "🗑️",
+        "x": 0.47,
+        "y": 0.9,
+        "size": 120
+       },
+       {
+        "e": "🗑️",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 120
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bakın, çöp kutuları sırada bekliyor.",
+       "say": "Bakın, çöp kutuları sırada bekliyor.",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.34,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "0": {
+         "act": "collect"
+        },
+        "1": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "İlerle kamyon!",
+       "say": "İlerle kamyon!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle",
+         "to": 0.61
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "0": {
+         "act": "collect"
+        },
+        "2": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Bir kutu daha var!",
+       "say": "Bir kutu daha var!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle",
+         "to": 0.88
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "0": {
+         "act": "collect"
+        },
+        "3": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l6",
+       "who": "anne",
+       "text": "Üç kutu! Çöp kamyonu toplar.",
+       "say": "[proud] Üç kutu! Çöp kamyonu toplar.",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l7",
+       "who": "anne",
+       "text": "Sen de söyle: toplar!",
+       "say": "Sen de söyle: toplar!",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "0": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eyvah! Kedi Çöpü Devirdi",
+   "emoji": "🐱",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "🗑️",
+        "x": 0.52,
+        "y": 0.9,
+        "size": 140
+       },
+       {
+        "e": "@kedi",
+        "x": 0.25,
+        "y": 0.86,
+        "size": 170
+       },
+       {
+        "e": "📰",
+        "x": 0.52,
+        "y": 0.86,
+        "size": 90,
+        "hidden": true
+       },
+       {
+        "e": "🧴",
+        "x": 0.52,
+        "y": 0.86,
+        "size": 90,
+        "hidden": true
+       },
+       {
+        "e": "🫙",
+        "x": 0.52,
+        "y": 0.86,
+        "size": 90,
+        "hidden": true
+       },
+       {
+        "e": "@cop",
+        "x": 1.4,
+        "y": 0.86,
+        "size": 220,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Aaa, kedicik ne yapıyor?",
+       "say": "[curious] Aaa, kedicik ne yapıyor?",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.42
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "uras",
+       "text": "Eyvah! Kedi kutuyu devirdi!",
+       "say": "[gasps] Eyvah! Kedi kutuyu devirdi!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "0": {
+         "act": "shake"
+        },
+        "1": {
+         "act": "jump"
+        },
+        "2": {
+         "enter": 1,
+         "to": 0.34,
+         "toy": 0.9
+        },
+        "3": {
+         "enter": 1,
+         "to": 0.66,
+         "toy": 0.9
+        },
+        "4": {
+         "enter": 1,
+         "to": 0.78,
+         "toy": 0.9
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Kâğıt, şişe, kavanoz... Hepsi yola döküldü.",
+       "say": "Kâğıt, şişe, kavanoz... Hepsi yola döküldü.",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "sad",
+         "say": "Miyav!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "baba",
+       "text": "Eyvah, kamyon geçemiyor!",
+       "say": "[playful] Eyvah, kamyon geçemiyor!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "5": {
+         "enter": 1,
+         "to": 1.0,
+         "dur": 2.5
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Çöpü yere atmayız. Hadi toplayalım!",
+       "say": "[warm] Çöpü yere atmayız. Hadi toplayalım!",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "1": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "🗑️",
+        "x": 0.52,
+        "y": 0.9,
+        "size": 140
+       },
+       {
+        "e": "@kedi",
+        "x": 0.42,
+        "y": 0.86,
+        "size": 170
+       },
+       {
+        "e": "📰",
+        "x": 0.34,
+        "y": 0.9,
+        "size": 90
+       },
+       {
+        "e": "🧴",
+        "x": 0.66,
+        "y": 0.9,
+        "size": 90
+       },
+       {
+        "e": "🫙",
+        "x": 0.78,
+        "y": 0.9,
+        "size": 90
+       },
+       {
+        "e": "@cop",
+        "x": 1.0,
+        "y": 0.86,
+        "size": 220,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s1l0",
+       "who": "uras",
+       "text": "Kâğıdı ben alıyorum!",
+       "say": "[excited] Kâğıdı ben alıyorum!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "to": 0.52,
+         "toy": 0.76
+        }
+       }
+      },
+      {
+       "id": "c2s1l1",
+       "who": "ada",
+       "text": "Şişeyi de ben!",
+       "say": "Şişeyi de ben!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "exit": 1
+        },
+        "3": {
+         "to": 0.52,
+         "toy": 0.76
+        }
+       }
+      },
+      {
+       "id": "c2s1l2",
+       "who": "anne",
+       "text": "Cam kavanozu ben alayım.",
+       "say": "Cam kavanozu ben alayım.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "4": {
+         "to": 0.52,
+         "toy": 0.76
+        }
+       }
+      },
+      {
+       "id": "c2s1l3",
+       "who": "anne",
+       "text": "Yol tertemiz! Aferin size.",
+       "say": "[proud] Yol tertemiz! Aferin size.",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "4": {
+         "exit": 1
+        },
+        "1": {
+         "act": "happy",
+         "say": "Miyav!"
+        }
+       }
+      },
+      {
+       "id": "c2s1l4",
+       "who": "anne",
+       "text": "Sen de söyle: çöpü yere atmayız!",
+       "say": "Sen de söyle: çöpü yere atmayız!",
+       "model": "eleven_v4",
+       "pause": 3.9,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "5": {
+         "to": 0.38,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c2s1l5",
+       "who": "uras",
+       "text": "Kamyon kutuyu alıyor!",
+       "say": "[excited] Kamyon kutuyu alıyor!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "5": {
+         "act": "collect"
+        },
+        "0": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c2s1l6",
+       "who": "ada",
+       "text": "Teşekkürler çöp kamyonu!",
+       "say": "[cheering] Teşekkürler çöp kamyonu!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.9,
+       "do": {
+        "5": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Çöp Toplar?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@cop",
+        "label": "Çöp kamyonu"
+       },
+       {
+        "emoji": "@vinc",
+        "label": "Vinç"
+       },
+       {
+        "emoji": "@kepce",
+        "label": "Kepçe"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Hangisi çöp toplar?",
+       "say": "[curious] Hangisi çöp toplar?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c3s0l2",
+       "who": "ada",
+       "text": "Çöp kamyonu!",
+       "say": "[excited] Çöp kamyonu!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Bravo! Çöp kamyonu toplar.",
+       "say": "[proud] Bravo! Çöp kamyonu toplar.",
+       "model": "eleven_v4",
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Renkli Kutular",
+   "emoji": "🌈",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kutu_mavi",
+        "x": 0.3,
+        "y": 0.86,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@kutu_sari",
+        "x": 0.5,
+        "y": 0.86,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@kutu_yesil",
+        "x": 0.7,
+        "y": 0.86,
+        "size": 190,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Mavi kutu kâğıdı sever.",
+       "say": "Mavi kutu kâğıdı sever.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "enter": 1,
+         "say": "Kâğıt!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "uras",
+       "text": "Mavi kutu, kâğıt!",
+       "say": "Mavi kutu, kâğıt!",
+       "model": "eleven_v4",
+       "pause": 2.1,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Sarı kutu plastiği sever.",
+       "say": "Sarı kutu plastiği sever.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "enter": 1,
+         "say": "Plastik!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "ada",
+       "text": "Sarı kutu, plastik!",
+       "say": "Sarı kutu, plastik!",
+       "model": "eleven_v4",
+       "pause": 2.1,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Yeşil kutu camı sever.",
+       "say": "Yeşil kutu camı sever.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "enter": 1,
+         "say": "Cam!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l5",
+       "who": "uras",
+       "text": "Yeşil kutu, cam!",
+       "say": "Yeşil kutu, cam!",
+       "model": "eleven_v4",
+       "pause": 2.1,
+       "do": {
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l6",
+       "who": "anne",
+       "text": "Sen de söyle: mavi, sarı, yeşil!",
+       "say": "Sen de söyle: mavi, sarı, yeşil!",
+       "model": "eleven_v4",
+       "pause": 3.3,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Çöpleri Ayırıyoruz",
+   "emoji": "♻️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kutu_mavi",
+        "x": 0.3,
+        "y": 0.86,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "@kutu_sari",
+        "x": 0.5,
+        "y": 0.86,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "@kutu_yesil",
+        "x": 0.7,
+        "y": 0.86,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "📰",
+        "x": 0.5,
+        "y": 0.42,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🧴",
+        "x": 0.5,
+        "y": 0.42,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🫙",
+        "x": 0.5,
+        "y": 0.42,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🗞️",
+        "x": 0.5,
+        "y": 0.42,
+        "size": 110,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Gazete kâğıttır. Hangi kutuya?",
+       "say": "Gazete kâğıttır. Hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "3": {
+         "enter": 1,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "ada",
+       "text": "Mavi kutuya!",
+       "say": "[excited] Mavi kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "3": {
+         "act": "idle",
+         "to": 0.3,
+         "toy": 0.74
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Plastik şişe hangi kutuya?",
+       "say": "Plastik şişe hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "0": {
+         "act": "happy",
+         "say": "Hap!"
+        },
+        "4": {
+         "enter": 1,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "uras",
+       "text": "Sarı kutuya!",
+       "say": "Sarı kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "idle",
+         "to": 0.5,
+         "toy": 0.74
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Cam kavanoz hangi kutuya?",
+       "say": "Cam kavanoz hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "4": {
+         "exit": 1
+        },
+        "1": {
+         "act": "happy",
+         "say": "Hap!"
+        },
+        "5": {
+         "enter": 1,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l5",
+       "who": "ada",
+       "text": "Yeşil kutuya!",
+       "say": "Yeşil kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle",
+         "to": 0.7,
+         "toy": 0.74
+        }
+       }
+      },
+      {
+       "id": "c5s0l6",
+       "who": "anne",
+       "text": "Hepsi doğru kutuda!",
+       "say": "[proud] Hepsi doğru kutuda!",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "5": {
+         "exit": 1
+        },
+        "2": {
+         "act": "happy",
+         "say": "Hap!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l7",
+       "who": "baba",
+       "text": "Gazeteyi yeşil kutuya atıyorum!",
+       "say": "[playful] Gazeteyi yeşil kutuya atıyorum!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "6": {
+         "enter": 1,
+         "to": 0.66,
+         "toy": 0.7
+        }
+       }
+      },
+      {
+       "id": "c5s0l8",
+       "who": "ada",
+       "text": "Dur babacığım! Mavi kutuya!",
+       "say": "[giggles] Dur babacığım! Mavi kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "6": {
+         "act": "shake"
+        },
+        "2": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c5s0l9",
+       "who": "baba",
+       "text": "Haklısın kızım!",
+       "say": "[laughs] Haklısın kızım!",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "idle",
+         "to": 0.3,
+         "toy": 0.74
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kavanoz Hangi Kutuya?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kutu_mavi",
+        "label": "Mavi"
+       },
+       {
+        "emoji": "@kutu_sari",
+        "label": "Sarı"
+       },
+       {
+        "emoji": "@kutu_yesil",
+        "label": "Yeşil"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Cam kavanoz hangi kutuya?",
+       "say": "[curious] Cam kavanoz hangi kutuya?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s0l2",
+       "who": "uras",
+       "text": "Yeşil kutuya!",
+       "say": "[excited] Yeşil kutuya!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Bravo! Cam, yeşil kutuya.",
+       "say": "[proud] Bravo! Cam, yeşil kutuya.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Güle Güle Çöp Kamyonu",
+   "emoji": "👋",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kutu_mavi",
+        "x": 0.2,
+        "y": 0.9,
+        "size": 130
+       },
+       {
+        "e": "@kutu_sari",
+        "x": 0.47,
+        "y": 0.9,
+        "size": 130
+       },
+       {
+        "e": "@kutu_yesil",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 130
+       },
+       {
+        "e": "@cop",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 220,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Çöp kamyonu geri geldi!",
+       "say": "Çöp kamyonu geri geldi!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "3": {
+         "enter": 1,
+         "to": 0.34,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Önce mavi kutu.",
+       "say": "Önce mavi kutu.",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "3": {
+         "act": "collect_mavi"
+        },
+        "0": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "uras",
+       "text": "Sarı kutu!",
+       "say": "Sarı kutu!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "3": {
+         "act": "idle",
+         "to": 0.61
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Tamam!",
+       "say": "Tamam!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "3": {
+         "act": "collect_sari"
+        },
+        "1": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "ada",
+       "text": "Şimdi yeşil kutu!",
+       "say": "Şimdi yeşil kutu!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "3": {
+         "act": "idle",
+         "to": 0.88
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Yeşil kutu da tamam!",
+       "say": "Yeşil kutu da tamam!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "3": {
+         "act": "collect_yesil"
+        },
+        "2": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l6",
+       "who": "baba",
+       "text": "Teşekkürler çöp kamyonu!",
+       "say": "[cheerful] Teşekkürler çöp kamyonu!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "3": {
+         "act": "happy",
+         "say": "Düt düt!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l7",
+       "who": "anne",
+       "text": "El salla: güle güle!",
+       "say": "El salla: güle güle!",
+       "model": "eleven_v4",
+       "pause": 2.9,
+       "do": {
+        "3": {
+         "act": "idle",
+         "to": 1.45,
+         "dur": 3.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": "anne",
+      "actors": [
+       {
+        "e": "@cop",
+        "x": 0.3,
+        "y": 0.86,
+        "size": 240
+       },
+       {
+        "e": "@kutu_mavi",
+        "x": 0.55,
+        "y": 0.9,
+        "size": 140
+       },
+       {
+        "e": "@kutu_sari",
+        "x": 0.68,
+        "y": 0.9,
+        "size": 140
+       },
+       {
+        "e": "@kutu_yesil",
+        "x": 0.81,
+        "y": 0.9,
+        "size": 140
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Bugün çöp kamyonunu tanıdık.",
+       "say": "[warm] Bugün çöp kamyonunu tanıdık.",
+       "model": "eleven_v4",
+       "pause": 1.4,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "uras",
+       "text": "Çöp kamyonu toplar!",
+       "say": "Çöp kamyonu toplar!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "0": {
+         "act": "collect"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "ada",
+       "text": "Kâğıt, mavi kutuya!",
+       "say": "Kâğıt, mavi kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "uras",
+       "text": "Plastik, sarı kutuya!",
+       "say": "Plastik, sarı kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l4",
+       "who": "ada",
+       "text": "Cam, yeşil kutuya!",
+       "say": "Cam, yeşil kutuya!",
+       "model": "eleven_v4",
+       "pause": 1.7,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l5",
+       "who": "anne",
+       "text": "Çöpü yere atmayız!",
+       "say": "[proud] Çöpü yere atmayız!",
+       "model": "eleven_v4",
+       "pause": 1.9,
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l6",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.9,
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 3,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|ÇÖP TOPLAR?",
+  "cover": {
+   "who": "uras",
+   "word": "TOPLAR!",
+   "color": "#2EC4B6",
+   "pattern": "star",
+   "hero": "@cop"
+  },
+  "title": "Hangisi Çöp Toplar? 🚛 Çöp Kamyonu mu, Vinç mi, Kepçe mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🚛❓",
+   "hook": "Hangisi çöp toplar? Çöp kamyonu mu, vinç mi, kepçe mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi çöp toplar? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🚛 Taşıtları tanıyoruz",
+    "❓ Minik bilmece: Hangisi çöp toplar?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "çöpkamyonu",
+   "taşıtlar",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece"
+  ]
+ }
+}

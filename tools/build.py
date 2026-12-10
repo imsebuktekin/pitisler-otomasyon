@@ -81,7 +81,7 @@ def story_sfx(scene, lines):
                     out += [x for x in [("engine_drive", a + 0.1, 0.4, min(d, 4))] if has_sfx(x[0])]
                 elif act in ("happy", "cheer"):
                     out += [x for x in [("horn", a + 0.15, 0.4, 2)] if has_sfx(x[0])]
-                elif act in ("dig", "lift", "dump"):
+                elif act in ("dig", "lift", "dump") or str(act).startswith("collect"):
                     out += [x for x in [("engine_drive", a + 0.1, 0.3, min(d, 4))] if has_sfx(x[0])]
                 continue
             if act == "run":
