@@ -101,8 +101,9 @@ def main():
             for ci, ch in enumerate(e["chapters"]):
                 if ch["title"].startswith("Bugün Neler Öğrendik") and k < len(src) - 1:
                     continue  # aradaki vedalar çıkar, en sondaki kalır
-                if any(sc.get("audio") for sc in ch["scenes"]):
-                    continue  # şarkı bölümleri alınmaz (kullanıcı, 2026-12-07: şarkılar kesik ve sözler tutmuyor)
+                if any(sc.get("audio") for sc in ch["scenes"]) and not e.get("sarki_gunu"):
+                    continue  # bölüm içi eski şarkılar alınmaz (kullanıcı, 2026-12-07); CUMA ŞARKISI pazar derlemesine girer
+                    # (kullanıcı, 2026-12-10: "pazar = hafta boyunca yayınlanan TÜM videoların uzun derlemesi")
                 sec = chapter_seconds(os.path.join(EP, d), ch)
                 picked.append((d, e, ci, ch, sec)); total += sec
     # Acil mod: her bölümden sırayla birer kısım al (çeşitlilik), hedef süreye ulaşınca dur

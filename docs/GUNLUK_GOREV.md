@@ -13,7 +13,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   - **Cuma = ŞARKI GÜNÜ:** video YALNIZCA bir şarkıdır; şarkı, çocukların sevdiği bir kahraman hakkındadır ve kahraman
     **Pitişler'in kendi özgün kahramanıdır** (lisanslı karakter YOK). Aşağıdaki "Cuma: Şarkı günü" bölümünü uygula.
 - **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07). Masallardan biri yoksa betik uyarır ve olanı kullanır.
-- **Pazar:** YALNIZCA hafta içi **5 günün (pazartesi-cuma) bütün bölümlerinin** tek videoda birleşimi.
+- **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 2 masal, cuma şarkısı) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
@@ -244,7 +244,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 - **Kapak / başlık:** `thumbnail` = kahraman büyük + şarkının adı, `badge="{DK} DAKİKA • ŞARKI"`; başlık:
   `Süper Kepçe Şarkısı 🦸 | Çocuk Şarkıları | Pitişler`. `playlists`: ["sarkilar", konuya göre ...].
 - Göndermeden önce şarkıyı baştan sona dinle (ffmpeg ile sessizlik/kesinti kontrolü: `silencedetect`), 6 kare çizip bak.
-- Pazar derlemesi: `make_compilation.py` şarkı bölümlerini atlar; cuma şarkısı derlemeye girmez (kullanıcı aksini söylerse değiştir).
+- `EP["sarki_gunu"] = True` yaz: pazar derlemesi (hafta boyunca yayınlanan TÜM videolar, kullanıcı 2026-12-10) cuma şarkısını bu işaretle alır.
 
 ## Masal günleri (salı, çarşamba) — kullanıcı, 2026-12-06
 - **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda
@@ -421,7 +421,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 bölümün tamamını**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 videonun tamamını (cuma şarkısı dahil)**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
