@@ -1,7 +1,7 @@
 name: Oynatma listelerini eşitle
 
 # config/playlists.json'daki liste adlarını YouTube'a yazar ve yayınlanmış bütün masalları
-# "Masallarımız" listesinde toplar (kullanıcı, 2026-12-10).
+# "Çocuk Masalları" listesinde toplar (kullanıcı, 2026-12-10).
 on:
   workflow_dispatch:
   push:
