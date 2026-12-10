@@ -128,6 +128,13 @@ def create_playlist(title, description):
     return r["id"]
 
 
+def update_playlist(playlist_id, title, description):
+    tok = access_token()
+    _, r = _req("PUT", f"{API}/playlists?part=snippet", tok,
+                {"id": playlist_id, "snippet": {"title": title[:150], "description": description[:5000], "defaultLanguage": "tr"}})
+    return r
+
+
 def playlist_video_ids(playlist_id):
     tok = access_token()
     ids, page = [], ""

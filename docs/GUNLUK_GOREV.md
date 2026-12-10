@@ -260,7 +260,7 @@ hikâyemizi yaz. Sitelerin metnini hiçbir yere yapıştırma.
 kahramanların sahnede o an anlatılanı **yaparak** oynadığı bir canlandırma animasyonudur.
 
 **Zorunlu ayarlar:** `EP["masal"] = True` (bölüm geçişi kısa "masal başlığı" kartıdır: sahnenin arka planı + bölüm emojisi + başlık;
-anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", ...]`. Örnek: `episodes/2026-12-08/source.py`.
+anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", ...]`. **Bütün yayınlanan masallar (uzun, Shorts ve cumartesi masal videosu) tek listede: "Masallarımız"** (anahtar `masallar`; kullanıcı, 2026-12-10). `playlists.py` masal bölümlerini bu listeye kendisi ekler; pazar karışık videosu girmez. Örnek: `episodes/2026-12-08/source.py`.
 
 **Anlatıcı = Anne'nin SESİ (görüntüde yok):**
 - Masal repliklerinin tamamına yakını Anne (`"anne"`); Ada/Uras/İbrahim masal videosunda kullanılmaz (gerekirse tahmin sorusunda

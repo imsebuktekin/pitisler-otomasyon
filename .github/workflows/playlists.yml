@@ -1,0 +1,34 @@
+name: Oynatma listelerini eşitle
+
+# config/playlists.json'daki liste adlarını YouTube'a yazar ve yayınlanmış bütün masalları
+# "Masallarımız" listesinde toplar (kullanıcı, 2026-12-10).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["config/playlists.json", "tools/playlists.py", ".github/workflows/playlists.yml"]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listeleri eşitle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/playlists.py sync
+      - name: Depoya yaz
+        run: |
+          git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
+          git add config/playlists.json; git commit -m "Oynatma listeleri eşitlendi" || exit 0
+          git pull --rebase -q && git push

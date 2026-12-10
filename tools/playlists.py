@@ -3,6 +3,7 @@
 python3 tools/playlists.py add <anahtar> <video_id> [<video_id> ...]   -> listeye ekler (liste yoksa oluşturur), tekrarı engeller
 python3 tools/playlists.py show                                         -> listeleri ve video sayılarını gösterir
 python3 tools/playlists.py audit                                        -> kanaldaki her videonun uygun listelerde olduğunu denetler, eksikleri ekler
+python3 tools/playlists.py sync                                         -> config'deki liste adlarını YouTube'a yazar + bütün masalları "Masallarımız"a toplar
 
 Kurallar (kullanıcı, 2026-12-03): her uzun video, Shorts ve derleme alakalı en az bir konu listesinde olmalı; uygun liste yoksa yeni liste
 açılır; listeler mümkün olduğunca uzun tutulur (geniş konu listeleri, derlemeler kaynak bölümlerin bütün konu listelerine de eklenir,
@@ -47,13 +48,19 @@ def guess(text):
 def episode_keys(ep, episodes_dir=None):
     """Bir bölümün konu listeleri. Derlemede: kaynak bölümlerin bütün konu listeleri + derlemeler."""
     if ep.get("type") == "compilation":
-        keys = []
+        keys, all_tales = [], True
         for d in ep.get("sources", []):
             f = os.path.join(episodes_dir or "", d, "episode.json")
             if os.path.exists(f):
-                keys += episode_keys(json.load(open(f)))
+                se = json.load(open(f))
+                all_tales = all_tales and bool(se.get("masal"))
+                keys += episode_keys(se)
+        if not all_tales:  # "Masallarımız"a yalnızca tamamı masal olan video girer (pazar karışık derlemesi girmez)
+            keys = [k for k in keys if k != "masallar"]
         return list(dict.fromkeys(keys + ["derlemeler"]))
     keys = list(ep.get("playlists") or [])
+    if ep.get("masal") and "masallar" not in keys:
+        keys.insert(0, "masallar")  # her masal "Masallarımız" listesine girer (kullanıcı, 2026-12-10)
     if not keys:
         keys = guess(ep.get("title", "") + " " + " ".join(c["title"] for c in ep.get("chapters", []) if "şarkı" not in c["title"].lower()))[:3]
     return keys
@@ -96,6 +103,32 @@ def add(key, video_ids):
             print(f"  + {key} <- {vid}")
 
 
+def sync_titles():
+    """config/playlists.json'daki ad ve açıklamaları YouTube'daki listelere yazar (ad değiştirmek için)."""
+    c = load()
+    live = {pid: t for t, pid in Y.list_playlists().items()}
+    for k, v in c.items():
+        if k.startswith("_") or not v.get("id"):
+            continue
+        if live.get(v["id"]) != v["title"]:
+            Y.update_playlist(v["id"], v["title"], v.get("description", ""))
+            print(f"Liste adı güncellendi: {live.get(v['id'])} -> {v['title']}")
+
+
+def collect_tales(episodes_dir=None):
+    """Yayınlanmış bütün masalları (uzun + Shorts) ve masal derlemelerini "masallar" listesine ekler (kullanıcı, 2026-12-10)."""
+    ed = episodes_dir or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "episodes")
+    ids = []
+    for d in sorted(os.listdir(ed)):
+        pe, pp = os.path.join(ed, d, "episode.json"), os.path.join(ed, d, "published.json")
+        if not (os.path.exists(pe) and os.path.exists(pp)):
+            continue
+        ep, pub = json.load(open(pe)), json.load(open(pp))
+        if "masallar" in episode_keys(ep, ed):
+            ids += [pub.get("long"), pub.get("short")]
+    add("masallar", [i for i in ids if i])
+
+
 def audit():
     """Kanaldaki her videoyu denetler: uzun videolar tum_bolumler + konu listesinde, Shorts shorts + konu listesinde olmalı."""
     import re
@@ -130,6 +163,9 @@ if __name__ == "__main__":
         add(sys.argv[2], sys.argv[3:])
     elif sys.argv[1] == "audit":
         audit()
+    elif sys.argv[1] == "sync":
+        sync_titles()
+        collect_tales()
     elif sys.argv[1] == "show":
         for k, v in load().items():
             if not k.startswith("_"):
