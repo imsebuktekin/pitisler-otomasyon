@@ -1,0 +1,170 @@
+{
+ "sections": [
+  {
+   "id": "s1",
+   "chapter": "İhanet öpücüğü",
+   "images": [
+    [
+     "m01_sofra",
+     0
+    ],
+    [
+     "m02_gumus",
+     33.9
+    ],
+    [
+     "m03_getsemani",
+     41.9
+    ],
+    [
+     "m04_mezar",
+     66.6
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "chapter": "Antakya ve ilk Hristiyanlar",
+   "images": [
+    [
+     "m05_antakya",
+     0
+    ],
+    [
+     "m06_yolcular",
+     44.1
+    ],
+    [
+     "m07_roma",
+     67.1
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "chapter": "Konstantin ve İznik Konsili",
+   "images": [
+    [
+     "m08_konstantin",
+     0
+    ],
+    [
+     "m09_iznik",
+     29.6
+    ],
+    [
+     "m10_kitaplar",
+     45.0
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "chapter": "Şarlman ve Papa'nın tacı",
+   "images": [
+    [
+     "m11_sarlman",
+     0
+    ],
+    [
+     "m12_sakson",
+     41.0
+    ],
+    [
+     "m13_tac",
+     54.0
+    ],
+    [
+     "m14_hazine",
+     94.5
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "chapter": "Büyük Ayrılık: Katolik ve Ortodoks",
+   "images": [
+    [
+     "m15_ayasofya",
+     0
+    ],
+    [
+     "m16_ayrilik",
+     36.8
+    ],
+    [
+     "m14_hazine",
+     81.7
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "chapter": "Luther ve Protestanlık",
+   "images": [
+    [
+     "m17_endulujans",
+     0
+    ],
+    [
+     "m18_luther",
+     19.5
+    ],
+    [
+     "m19_worms",
+     33.7
+    ],
+    [
+     "m20_wartburg",
+     39.9
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "chapter": "Sekizinci Henry ve Anglikan Kilisesi",
+   "images": [
+    [
+     "m21_henry",
+     0
+    ],
+    [
+     "m22_manastir",
+     41.7
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "chapter": "Kanlı Mary",
+   "images": [
+    [
+     "m23_mary",
+     0
+    ],
+    [
+     "m24_elizabeth",
+     36.7
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "chapter": "Bugün ve bir sonraki hikâye",
+   "images": [
+    [
+     "m25_vatikan",
+     0
+    ],
+    [
+     "kapak_zemin",
+     12.4
+    ],
+    [
+     "i02_kitap",
+     27.7
+    ]
+   ]
+  }
+ ]
+}

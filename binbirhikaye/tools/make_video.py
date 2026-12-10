@@ -111,7 +111,12 @@ def main():
     assemble(shots, 1920, 1080, concat, os.path.join(build, "long.mp4"), build, "L")
     json.dump(chapters, open(os.path.join(build, "chapters.json"), "w"), ensure_ascii=False, indent=1)
 
-    # --- Shorts: dikey, altyazılı
+    # --- Shorts: dikey, altyazılı (plan'da "short" yoksa atlanır)
+    if "short" not in plan:
+        print("Uzun:", round(dur(os.path.join(build, "long.mp4")), 1), "sn | Shorts: yok")
+        for c in chapters:
+            print(f"{int(c['start'] // 60)}:{int(c['start'] % 60):02d} {c['title']}")
+        return
     sh = plan["short"]
     a = os.path.join(d, "audio", "short.mp3")
     L = dur(a) + 0.8
