@@ -82,8 +82,8 @@ def main():
     weekend = "--hedef" not in sys.argv and day.weekday() in (5, 6)
     if weekend:
         week = [(day - dt.timedelta(days=o)).isoformat() for o in ((5, 4, 3, 2, 1) if day.weekday() == 5 else (6, 5, 4, 3, 2))]
-        # Paz: haftanın 5 günü (Pzt-Cum) | Cmt: haftanın iki masalı, Salı + Çarşamba (kullanıcı, 2026-12-07)
-        want = week[1:3] if day.weekday() == 5 else week
+        # Paz: haftanın 5 günü (Pzt-Cum) | Cmt: haftanın üç masalı, Salı + Çarşamba + Cuma (kullanıcı, 2026-12-07 ve 2026-12-10)
+        want = [week[1], week[2], week[4]] if day.weekday() == 5 else week
         src = []
         for d in want:
             p = os.path.join(EP, d, "episode.json")
@@ -151,7 +151,7 @@ def main():
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
     dk = round(total / 60)
     heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
-    days_tr = "Haftanın iki masalı" if day.weekday() == 5 else "Pazartesiden cumaya"
+    days_tr = "Haftanın üç masalı" if day.weekday() == 5 else "Pazartesiden cumaya"
     if weekend:
         import re
         def short_name(t):

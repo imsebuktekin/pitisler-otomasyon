@@ -1,6 +1,6 @@
 """Kanal videolarının izlenme sayılarını config/video_stats.json dosyasına yazar.
 
-Cumartesi derlemesi artık haftanın iki masalıdır (kullanıcı, 2026-12-07); izlenme sayıları raporlama ve acil mod için tutulur.
+Cumartesi derlemesi haftanın üç masalıdır: salı, çarşamba, cuma (kullanıcı, 2026-12-07 ve 2026-12-10); izlenme sayıları raporlama ve acil mod için tutulur.
 GitHub Actions'ta .github/workflows/stats.yml ile çalışır (gizli değerler: YT_*).
 """
 import datetime as dt, json, os, sys

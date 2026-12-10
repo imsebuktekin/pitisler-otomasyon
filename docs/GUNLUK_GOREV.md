@@ -1,6 +1,6 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın iki masalının (salı + çarşamba bölümleri)** birleşimi (kullanıcı, 2026-12-07), **pazar = hafta içi 5 günün (pazartesi-cuma) bütün bölümlerinin birleşimi** (kullanıcı, 2026-12-05) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "cumartesi: en çok izlenen 3 bölüm" ya da "pazar: perşembe + cuma" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın üç masalının (salı + çarşamba + cuma bölümleri)** birleşimi (kullanıcı, 2026-12-07 ve 2026-12-10), **pazar = hafta boyunca yayınlanan tüm videoların (pazartesi-cuma) birleşimi** (kullanıcı, 2026-12-05 ve 2026-12-10) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "cumartesi: en çok izlenen 3 bölüm" ya da "pazar: perşembe + cuma" ya da "cumartesi: salı + çarşamba" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
@@ -8,12 +8,11 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - **HAFTALIK PROGRAM (kullanıcı, 2026-12-10):**
   - **Pazartesi ve perşembe = ÖĞRETİCİ VİDEO** (7-8 dk bölüm + Shorts) + **videonun sonunda PEKİŞTİRME SORULARI**; soru sayısı
     kapaktaki süre etiketine yazılır (`badge="{DK} DAKİKA • 4 SORU"`). Aşağıdaki "Pekiştirme soruları" bölümünü uygula.
-  - **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; ilk masal 2026-12-08 salı): bölüm bir çocuk masalıdır. Süre, kredi, sesler,
-    Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula.
-  - **Cuma = ŞARKI GÜNÜ:** video YALNIZCA bir şarkıdır; şarkı, çocukların sevdiği bir kahraman hakkındadır ve kahraman
-    **Pitişler'in kendi özgün kahramanıdır** (lisanslı karakter YOK). Aşağıdaki "Cuma: Şarkı günü" bölümünü uygula.
-- **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07). Masallardan biri yoksa betik uyarır ve olanı kullanır.
-- **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 2 masal, cuma şarkısı) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
+  - **Salı, çarşamba ve cuma = MASAL GÜNÜ** (kullanıcı, 2026-12-06; cuma 2026-12-10'dan itibaren): bölüm bir çocuk masalıdır.
+    Süre, kredi, sesler, Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Aynı hafta üç farklı masal.
+  - (Cuma şarkı günü planı iptal edildi, kullanıcı 2026-12-10: telifli karakter kullanılamadığı için cuma da masal.)
+- **Cumartesi:** YALNIZCA haftanın **üç masalının (salı + çarşamba + cuma bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07 ve 2026-12-10). Masallardan biri yoksa betik uyarır ve olanları kullanır.
+- **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 3 masal) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
@@ -56,11 +55,9 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    aksiyonu izlet), izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
    Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
 4. **Günlük bölümlerde ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
-   tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **pazartesi-perşembe bölümlerine şarkı sahnesi, şarkı daveti,
+   tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
    "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**. Önceden yazılmış bir `source.py`'de şarkı varsa çıkar.
-   **İstisna: CUMA ŞARKI GÜNÜ** (kullanıcı, 2026-12-10) — yalnızca "Cuma: Şarkı günü" bölümündeki yöntemle (şarkı tek parça,
-   kesilmeden; ekrandaki sözler şarkının yazıya dökümünden). Aşağıda şarkıyla ilgili eski maddeler (yapı, adım 7, MiniBebe şarkı
-   önerileri) yalnızca cuma için ve o bölümle çelişmediği ölçüde geçerlidir.
+   Hiçbir günde şarkı yok (cuma da masal günüdür, kullanıcı 2026-12-10). Aşağıda şarkıyla ilgili eski maddeler ASKIDADIR.
 5. Ücretli yazıya dökmeyi (scribe) yalnızca yeni şarkılar ve sessizlikten bölünemeyen seslendirme grupları için kullan.
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
@@ -219,34 +216,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
   Açıklamaya bir madde ekle: "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
 - Bu bölüm 7-8 dakikalık sürenin İÇİNDEdir (~1-1,5 dk); süre aşılırsa diğer bölümlerden kısalt.
 
-## Cuma: Şarkı günü — kullanıcı, 2026-12-10
-"Cuma günü sevilen bir çocuk kahramanının şarkısını yapacaksın ve sadece şarkı olacak; fotoğraflar üzerinden canlandırma ve
-ışıklandırma ya da animasyon, hangisi daha kaliteliyse."
-- **TELİF (kesin):** Minecraft, Sonic, Pikachu/Pokémon, Super Bear Adventure, PAW Patrol, Maşa, Pepper vb. lisanslı karakterlerin
-  adı, görseli, animasyonu, sesi, şarkısı ya da onları andıran benzer çizimi KULLANILMAZ. YouTube Content ID videoyu engeller ya da
-  telif ihtarı verir (3 ihtarda kanal kapanır, para kazanma durur). Kahraman Pitişler'in KENDİ özgün kahramanıdır.
-- **Kahramanlar (sırayla döndür, `docs/KONU_HAVUZU.md` "Cuma şarkıları" bölümüne işle):** Süper Kepçe (bizim `@kepce`, kırmızı
-  pelerinli; ilk cuma), Pırıl Çöp Kamyonu (`@cop`), Hızlı Tavşan Zıpzıp (`heroes.js` tavsan), Kahraman Vinç (`@vinc`), Uyku Baykuşu
-  Hu Hu (baykus), Uras Süper Kahraman (Uras pelerinli), Ada ile Uğur Böceği, Cesur Kaplumbağa Tospi. Çok izlenen çocuk
-  şarkılarındaki TEMA (süper kahraman, yardım etme, hız, kurtarma) alınabilir; sözler, ezgi ve karakter tamamen bizim.
-- **Görsel:** canlandırma = mevcut vektör motorumuz (3D görünümlü kahraman, `story` sahneleri, ışık huzmeleri, konfeti, kamera
-  yakınlaşmaları). Kahraman her dizede o dizede söyleneni YAPAR (kazar, uçar, kurtarır, zıplar). Fotoğraf ve başka kanaldan görsel yok.
-- **Şarkı (kesik kesik olmasın, sözler tutsun):** ElevenLabs `eleven_music_v2_5`, `generations_count=1`, 1:30-2:30 dk, neşeli
-  çocuk pop'u, net Türkçe kadın/çocuk vokali, 2 kıta + nakarat (nakarat 3 kez). Şarkı TEK PARÇA kullanılır: KIRPMA, BİRLEŞTİRME,
-  BÖLME YOK (başta/sonda yalnızca sessizlik kırpılabilir + 0,3 sn yumuşak giriş/çıkış). Ardından `eleven_scribe_v1` ile yazıya dök;
-  ekrandaki karaoke sözleri ve zamanlama YAZIYA DÖKÜMDEN gelir (bizim yazdığımız sözlerden değil), böylece yazı ile ses birebir
-  tutar. Döküm sözlerimizden çok saparsa (anlamsız kelime, eksik nakarat) şarkıyı kullanma; ikinci üretim yapma, raporla ve o
-  cuma normal öğretici bölüm (pekiştirme sorularıyla) yayınla.
-- **Yapı:** Pitişler logo girişi → şarkı (tek bölüm, YouTube bölümleri: "1. Kıta", "Nakarat", "2. Kıta"...) → abone ol kapanışı.
-  Konuşma/seslendirme yok (logo ve kapanış sesleri hariç). Kredi: şarkı + yazıya dökme ≤ ~1.200.
-- **Shorts:** nakaratın 20-30 sn'si; kesme noktaları yazıya dökümdeki satır sonları (kelime ortasında kesme yok), 0,3 sn yumuşak
-  giriş/çıkış. Kapak (`EP["short"]["cover"]`) = kahraman + tek kelime (ör. "SÜPER KEPÇE!").
-- **Kapak / başlık:** `thumbnail` = kahraman büyük + şarkının adı, `badge="{DK} DAKİKA • ŞARKI"`; başlık:
-  `Süper Kepçe Şarkısı 🦸 | Çocuk Şarkıları | Pitişler`. `playlists`: ["sarkilar", konuya göre ...].
-- Göndermeden önce şarkıyı baştan sona dinle (ffmpeg ile sessizlik/kesinti kontrolü: `silencedetect`), 6 kare çizip bak.
-- `EP["sarki_gunu"] = True` yaz: pazar derlemesi (hafta boyunca yayınlanan TÜM videolar, kullanıcı 2026-12-10) cuma şarkısını bu işaretle alır.
-
-## Masal günleri (salı, çarşamba) — kullanıcı, 2026-12-06
+## Masal günleri (salı, çarşamba, cuma) — kullanıcı, 2026-12-06 ve 2026-12-10
 - **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda
   "HER ŞEY CANLANDIRILIR"): kahramanlar anlatılan şeyi sahnede yapar; bilmece dışında `item`/`items`/`text` sahnesi yok.
 **Kaynaklar (konu seçimi için; her sabah birine bak, kullanılan masalı `docs/KONU_HAVUZU.md` "Masallar" bölümünde işaretle):**
@@ -421,7 +391,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 videonun tamamını (cuma şarkısı dahil)**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **üç masalını (salı + çarşamba + cuma)**, pazarsa **pazartesiden cumaya 5 videonun tamamını**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
