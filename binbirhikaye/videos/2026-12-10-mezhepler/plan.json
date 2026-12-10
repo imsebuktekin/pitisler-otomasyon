@@ -166,5 +166,112 @@
     ]
    ]
   }
- ]
+ ],
+ "short": {
+  "images": [
+   [
+    "m13_tac",
+    0
+   ],
+   [
+    "m05_antakya",
+    9.0
+   ],
+   [
+    "m17_endulujans",
+    14.2
+   ],
+   [
+    "m16_ayrilik",
+    19.0
+   ],
+   [
+    "kapak_zemin",
+    22.4
+   ]
+  ],
+  "captions": [
+   [
+    0.02,
+    1.65,
+    "Bir kral, tacını neden"
+   ],
+   [
+    1.67,
+    3.5,
+    "bir din adamının elinden aldı?",
+    "Gold"
+   ],
+   [
+    3.62,
+    5.61,
+    "800 yılının Noel gününde"
+   ],
+   [
+    5.63,
+    7.15,
+    "Papa, Şarlman'ın başına"
+   ],
+   [
+    7.17,
+    8.95,
+    "imparatorluk tacını koydu.",
+    "Gold"
+   ],
+   [
+    9.02,
+    10.8,
+    "Antakya'daki bir mağarada"
+   ],
+   [
+    10.82,
+    12.04,
+    "başlayan küçük bir topluluk,"
+   ],
+   [
+    12.06,
+    14.25,
+    "artık KRALLARI taçlandırıyordu.",
+    "Gold"
+   ],
+   [
+    14.27,
+    15.59,
+    "Sonra para geldi..."
+   ],
+   [
+    15.61,
+    17.18,
+    "Günah cezalarından kurtuluş"
+   ],
+   [
+    17.2,
+    18.95,
+    "bile parayla satılır oldu.",
+    "Gold"
+   ],
+   [
+    18.97,
+    20.99,
+    "Hristiyanlık önce ikiye,"
+   ],
+   [
+    21.01,
+    22.41,
+    "sonra ÜÇE bölündü.",
+    "Gold"
+   ],
+   [
+    22.45,
+    24.15,
+    "Papalığın bu kadar güçlenmesinin"
+   ],
+   [
+    24.17,
+    26.34,
+    "hikâyesi kanalımızda.",
+    "Gold"
+   ]
+  ]
+ }
 }

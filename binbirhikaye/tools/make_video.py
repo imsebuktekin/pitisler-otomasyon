@@ -90,9 +90,10 @@ def main():
     build = os.path.join(d, "build"); os.makedirs(build, exist_ok=True)
     img = lambda n: os.path.join(d, "img", n + ".png")
 
+    only_short = "--short-only" in sys.argv  # uzun videoyu yeniden derlemeden yalnızca Shorts
     # --- uzun video: bölüm sesleri araya boşluk koyarak birleştirilir
     shots, parts, chapters, t = [], [], [], 0.0
-    for i, sec in enumerate(plan["sections"]):
+    for i, sec in enumerate([] if only_short else plan["sections"]):
         a = os.path.join(d, "audio", sec["id"] + ".mp3")
         L = dur(a)
         span = L + (GAP if i < len(plan["sections"]) - 1 else 1.2)
@@ -103,13 +104,16 @@ def main():
             shots.append((img(name), en - st))
         parts.append((a, span))
         t += span
-    concat = os.path.join(build, "narration.wav")
-    fl = "".join(f"[{i}:a]apad=whole_dur={s:.3f}[a{i}];" for i, (_, s) in enumerate(parts))
-    ins = sum([["-i", a] for a, _ in parts], [])
-    run(["ffmpeg", "-y", *ins, "-filter_complex", fl + "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]",
-         "-map", "[out]", "-ar", "44100", "-ac", "2", concat])
-    assemble(shots, 1920, 1080, concat, os.path.join(build, "long.mp4"), build, "L")
-    json.dump(chapters, open(os.path.join(build, "chapters.json"), "w"), ensure_ascii=False, indent=1)
+    if not only_short:
+        concat = os.path.join(build, "narration.wav")
+        fl = "".join(f"[{i}:a]apad=whole_dur={s:.3f}[a{i}];" for i, (_, s) in enumerate(parts))
+        ins = sum([["-i", a] for a, _ in parts], [])
+        run(["ffmpeg", "-y", *ins, "-filter_complex", fl + "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]",
+             "-map", "[out]", "-ar", "44100", "-ac", "2", concat])
+        assemble(shots, 1920, 1080, concat, os.path.join(build, "long.mp4"), build, "L")
+        json.dump(chapters, open(os.path.join(build, "chapters.json"), "w"), ensure_ascii=False, indent=1)
+    else:
+        chapters = json.load(open(os.path.join(build, "chapters.json")))
 
     # --- Shorts: dikey, altyazılı (plan'da "short" yoksa atlanır)
     if "short" not in plan:
