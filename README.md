@@ -1,6 +1,6 @@
 # Pitişler Otomasyon
 
-Pitişler YouTube kanalı için her gün 7-8 dakikalık eğitici bir çizgi film ve bir Shorts, cumartesi (haftanın iki masalı: salı + çarşamba) ve pazar (pazartesi-cuma 5 bölüm) günleri ise derleme videolarını üretir ve yayınlar.
+Pitişler YouTube kanalı için her gün 7-8 dakikalık eğitici bir çizgi film ve bir Shorts, cumartesi (haftanın üç masalı: salı + çarşamba + cuma) ve pazar (pazartesi-cuma 5 bölüm) günleri ise derleme videolarını üretir ve yayınlar.
 
 ## Akış
 1. **Her sabah (Türkiye saatiyle ~05:40)** Claude zamanlanmış görevi trendleri tarar, `episodes/<tarih>/source.py` senaryosunu yazar,

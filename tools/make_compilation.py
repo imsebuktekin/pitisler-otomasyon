@@ -1,5 +1,5 @@
 """Hafta sonu derlemeleri (yeni seslendirme yok, 0 kredi):
-  - Cumartesi: o haftanın iki MASALI (SALI + ÇARŞAMBA bölümleri) birleşimi (kullanıcı, 2026-12-07)
+  - Cumartesi: o haftanın üç MASALI (SALI + ÇARŞAMBA + CUMA bölümleri) birleşimi (kullanıcı, 2026-12-07 ve 2026-12-10)
   - Pazar:     o haftanın PAZARTESİ-CUMA 5 bölümünün tamamı (kullanıcı, 2026-12-05)
 Bölümler baştan sona birleştirilir; yalnızca aradaki "Bugün Neler Öğrendik" vedaları (sonuncusu hariç) ve
 tekrar eden şarkılar çıkarılır.

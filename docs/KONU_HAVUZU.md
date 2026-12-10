@@ -56,7 +56,7 @@ Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve 
 - [ ] Ce-ee! Saklambaç Oynuyoruz: Bebek Nerede? — "Ce-eee Şarkısı" 141M
 - [ ] Zıpla, Koş, Dön: Hareket ve Spor Günü — "ZIPLA! Spor Şarkısı" 242M
 
-## Masallar (salı ve çarşamba; kullanıcı, 2026-12-06)
+## Masallar (salı, çarşamba ve cuma; kullanıcı, 2026-12-06 ve 2026-12-10)
 Kaynaklar: masal.org (çocuk/Ezop/La Fontaine/Keloğlan/Türk masalları), uykumasallari.com (2 yaş, hayvan, kısa masallar),
 TRT Çocuk Ebeveyn Akademisi masallar. **Klasik masallar** (herkesin): olay örgüsünü kendi sözlerimizle anlat.
 **Site yazarlarının modern masalları:** yalnızca tema; kendi hikâyemizi yaz. Kullanılanı `[kullanıldı: TARİH]` diye işaretle.

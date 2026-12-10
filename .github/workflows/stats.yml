@@ -1,6 +1,6 @@
 name: İzlenme sayılarını güncelle
 
-# İzlenme sayılarını config/video_stats.json'a yazar (cumartesi 04:37 TR). Cumartesi derlemesi artık haftanın iki masalıdır
+# İzlenme sayılarını config/video_stats.json'a yazar (cumartesi 04:37 TR). Cumartesi derlemesi haftanın üç masalıdır (salı, çarşamba, cuma)
 # (kullanıcı, 2026-12-07); bu sayılar yalnızca raporlama ve acil mod için tutulur.
 on:
   schedule:
