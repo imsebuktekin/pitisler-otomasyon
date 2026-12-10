@@ -3,7 +3,7 @@
 python3 tools/playlists.py add <anahtar> <video_id> [<video_id> ...]   -> listeye ekler (liste yoksa oluşturur), tekrarı engeller
 python3 tools/playlists.py show                                         -> listeleri ve video sayılarını gösterir
 python3 tools/playlists.py audit                                        -> kanaldaki her videonun uygun listelerde olduğunu denetler, eksikleri ekler
-python3 tools/playlists.py sync                                         -> config'deki liste adlarını YouTube'a yazar + bütün masalları "Çocuk Masalları"a toplar
+python3 tools/playlists.py sync                                         -> config'deki liste adlarını YouTube'a yazar + bütün masalları "Çocuk Masalları" listesine toplar
 
 Kurallar (kullanıcı, 2026-12-03): her uzun video, Shorts ve derleme alakalı en az bir konu listesinde olmalı; uygun liste yoksa yeni liste
 açılır; listeler mümkün olduğunca uzun tutulur (geniş konu listeleri, derlemeler kaynak bölümlerin bütün konu listelerine de eklenir,
@@ -55,7 +55,7 @@ def episode_keys(ep, episodes_dir=None):
                 se = json.load(open(f))
                 all_tales = all_tales and bool(se.get("masal"))
                 keys += episode_keys(se)
-        if not all_tales:  # "Çocuk Masalları"a yalnızca tamamı masal olan video girer (pazar karışık derlemesi girmez)
+        if not all_tales:  # "Çocuk Masalları" listesine yalnızca tamamı masal olan video girer (pazar karışık derlemesi girmez)
             keys = [k for k in keys if k != "masallar"]
         return list(dict.fromkeys(keys + ["derlemeler"]))
     keys = list(ep.get("playlists") or [])
