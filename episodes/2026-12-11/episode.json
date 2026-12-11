@@ -1,0 +1,1515 @@
+{
+ "date": "2026-12-11",
+ "masal": true,
+ "title": "Tilki ile Üzümler Masalı 🦊🍇 | Yetişemeyince Ekşi mi Denir? | Pitişler ile Masal Zamanı",
+ "intro_title": "Tilki ile Üzümler Masalı",
+ "thumbnail": {
+  "style": "masal",
+  "title": "TİLKİ İLE|ÜZÜMLER",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.62,
+  "scene": [
+   {
+    "e": "🌳",
+    "x": 0.62,
+    "y": 0.44,
+    "size": 560
+   },
+   {
+    "e": "🍇",
+    "x": 0.7,
+    "y": 0.2,
+    "size": 200,
+    "act": "love"
+   },
+   {
+    "e": "@tilki",
+    "x": 0.56,
+    "y": 0.66,
+    "size": 520,
+    "act": "think"
+   },
+   {
+    "e": "@sincap",
+    "x": 0.88,
+    "y": 0.5,
+    "size": 220,
+    "act": "happy"
+   },
+   {
+    "e": "@baykus",
+    "x": 0.36,
+    "y": 0.24,
+    "size": 170,
+    "act": "cheer"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🦊🍇",
+  "hook": "Tilki mor üzümlere yetişemeyince 'Zaten ekşidir!' dedi. Sonra ne oldu? Anne'nin anlattığı, kahramanlarla canlandırılan bir masal.",
+  "intro": "Anne bugün sana Tilki ile Üzümler masalını anlatıyor. Acıkan tilki yüksekteki üzümlere zıplıyor, yetişemeyince küsüyor; sincap ve baykuş ona yeniden denemeyi öğretiyor!",
+  "bullets": [
+   "🦊 Meraklı tilki acıkıyor",
+   "🍇 Asmanın en yüksek dalında mor üzümler",
+   "🐾 Hop, hop, hop! Tilki zıplıyor ama yetişemiyor",
+   "😝 'Zaten ekşidir!' diyen tilki",
+   "🦉 Bilge baykuş: Yeniden deneyelim, yardım isteyelim",
+   "🐿️ Sincap yardım ediyor, üç arkadaş üzümleri paylaşıyor",
+   "⭐ Masalın dersi: Yetişemediğimize ekşi demeyiz, yeniden deneriz!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Tilki ne yapacak? Üzümler ekşi mi, tatlı mı?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Masalın sonunda ders tekrar edilir, çocuğun da söylemesi için beklenir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra çocuğunuzla zorlandığı bir şeyi (ayakkabı bağlamak, yapboz) birlikte yeniden deneyin ve 'yardım eder misin?' demenin de güzel olduğunu konuşun. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "tilkileüzümler",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi",
+  "ezopmasalları"
+ ],
+ "tags": [
+  "tilki ile üzümler",
+  "tilki ile üzümler masalı",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "ezop masalları",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🌳 Ormanın Kenarı",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.2,
+        "y": 0.74,
+        "size": 240,
+        "hidden": true
+       },
+       {
+        "e": "@sincap",
+        "x": 0.86,
+        "y": 0.8,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "say": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "fly"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Meraklı bir tilkinin ve mor üzümlerin masalını dinleyeceğiz.",
+       "say": "Meraklı bir tilkinin ve mor üzümlerin masalını dinleyeceğiz.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.3
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "jump"
+        },
+        "4": {
+         "act": "wave"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Acıkan Tilki",
+   "emoji": "🦊",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": true
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.16,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false,
+        "act": "sleep"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.86,
+        "y": 0.8,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Ormanın kenarında, kırmızı kuyruklu, meraklı bir tilki yaşarmış.",
+       "say": "Ormanın kenarında, kırmızı kuyruklu, meraklı bir tilki yaşarmış.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "sleep"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Bir sonbahar sabahı tilki uyanmış ve karnı gurul gurul guruldamış.",
+       "say": "Bir sonbahar sabahı tilki uyanmış ve karnı gurul gurul guruldamış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Ah, çok acıktım! Bugün ne yesem acaba? demiş tilki.",
+       "say": "Ah, çok acıktım! Bugün ne yesem acaba? demiş tilki.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "tired",
+         "say": "Çok acıktım!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Az gitmiş, uz gitmiş, dere tepe düz gitmiş.",
+       "say": "Az gitmiş, uz gitmiş, dere tepe düz gitmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "run",
+         "to": 0.7
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Derken kocaman, yeşil bir asmanın altına gelmiş.",
+       "say": "Derken kocaman, yeşil bir asmanın altına gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 1.1,
+         "exit": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mor Üzümler",
+   "emoji": "🍇",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.12,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.86,
+        "y": 0.8,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Asmanın en yüksek dalında mor mor üzümler sallanıyormuş.",
+       "say": "Asmanın en yüksek dalında mor mor üzümler sallanıyormuş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.4
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Üzümler güneşte parıl parıl parlıyormuş.",
+       "say": "Üzümler güneşte parıl parıl parlıyormuş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Mmm, ne güzel üzümler! Hepsini yiyeceğim! demiş tilki.",
+       "say": "Mmm, ne güzel üzümler! Hepsini yiyeceğim! demiş tilki.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "Ne güzel üzümler!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Tilki ayak parmaklarının ucunda yükselmiş, uzanmış da uzanmış.",
+       "say": "Tilki ayak parmaklarının ucunda yükselmiş, uzanmış da uzanmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.55,
+         "toy": 0.7
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Ama üzümler çok yüksekteymiş; burnu bile yetişmemiş.",
+       "say": "Ama üzümler çok yüksekteymiş; burnu bile yetişmemiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "sad",
+         "toy": 0.74
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hop! Hop! Hop!",
+   "emoji": "🐾",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.55,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.86,
+        "y": 0.8,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Tilki biraz geri çekilmiş, koşmuş ve hop diye zıplamış!",
+       "say": "Tilki biraz geri çekilmiş, koşmuş ve hop diye zıplamış!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "jump",
+         "say": "Hop!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Olmamış. Bir daha zıplamış, bu sefer daha yükseğe!",
+       "say": "Olmamış. Bir daha zıplamış, bu sefer daha yükseğe!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "jump",
+         "to": 0.5,
+         "say": "Hop hop!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Yine olmamış. Üçüncü kez zıplamış, kuyruğunu sallaya sallaya!",
+       "say": "Yine olmamış. Üçüncü kez zıplamış, kuyruğunu sallaya sallaya!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "jump",
+         "to": 0.58
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Ama minik patileri bir türlü üzümlere yetişememiş.",
+       "say": "Ama minik patileri bir türlü üzümlere yetişememiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "tired"
+        },
+        "1": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Puf! Çok yoruldum, demiş tilki ve yere oturmuş.",
+       "say": "Puf! Çok yoruldum, demiş tilki ve yere oturmuş.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "tired",
+         "say": "Puf, yoruldum!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sence Tilki Ne Yapacak?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🔁",
+        "label": "Yeniden dener"
+       },
+       {
+        "emoji": "🚶",
+        "label": "Vazgeçer"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Tilki çok yoruldu. Sence ne yapacak? Yeniden mi deneyecek, vazgeçecek mi?",
+       "say": "Tilki çok yoruldu. Sence ne yapacak? Yeniden mi deneyecek, vazgeçecek mi?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "uras",
+       "text": "Bence vazgeçecek!",
+       "say": "[curious] Bence vazgeçecek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Hadi görelim...",
+       "say": "Hadi görelim...",
+       "model": "eleven_flash_v2_5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Zaten Ekşidir!",
+   "emoji": "😝",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.55,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false,
+        "act": "tired"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.86,
+        "y": 0.8,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Tilki ayağa kalkmış, burnunu havaya dikmiş ve arkasını dönmüş.",
+       "say": "Tilki ayağa kalkmış, burnunu havaya dikmiş ve arkasını dönmüş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "shake",
+         "face": "left"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Zaten o üzümler ekşidir! Ben ekşi üzüm sevmem! demiş.",
+       "say": "Zaten o üzümler ekşidir! Ben ekşi üzüm sevmem! demiş.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "idle",
+         "say": "Zaten ekşidir!",
+         "to": 0.4
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "O sırada çimenlerde oynayan küçük sincap bunu duymuş.",
+       "say": "O sırada çimenlerde oynayan küçük sincap bunu duymuş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "3": {
+         "act": "jump",
+         "to": 0.74
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Ekşi mi? Ama sen onları hiç tatmadın ki! demiş sincap.",
+       "say": "Ekşi mi? Ama sen onları hiç tatmadın ki! demiş sincap.",
+       "model": "eleven_flash_v2_5",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "wave",
+         "say": "Tatmadın ki!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Tilki biraz utanmış, kulakları aşağı düşmüş.",
+       "say": "Tilki biraz utanmış, kulakları aşağı düşmüş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "sad",
+         "face": "right"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bilge Baykuş",
+   "emoji": "🦉",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.4,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@sincap",
+        "x": 0.74,
+        "y": 0.8,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.82,
+        "y": 0.22,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Ağacın tepesindeki yaşlı baykuş da her şeyi görmüş.",
+       "say": "Ağacın tepesindeki yaşlı baykuş da her şeyi görmüş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "fly",
+         "to": 0.7,
+         "toy": 0.26
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Baykuş yumuşacık bir sesle demiş ki: Tilki kardeş, üzülme.",
+       "say": "Baykuş yumuşacık bir sesle demiş ki: Tilki kardeş, üzülme.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "wave",
+         "say": "Üzülme!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Yetişemediğimiz şeye ekşi demeyelim. Biraz düşünelim, yeniden deneyelim.",
+       "say": "Yetişemediğimiz şeye ekşi demeyelim. Biraz düşünelim, yeniden deneyelim.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "happy",
+         "say": "Yeniden dene!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Tek başına olmazsa da arkadaşlarımızdan yardım isteriz.",
+       "say": "Tek başına olmazsa da arkadaşlarımızdan yardım isteriz.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "wave"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Tilki bir an düşünmüş ve gülümsemiş: Haklısın baykuş!",
+       "say": "Tilki bir an düşünmüş ve gülümsemiş: Haklısın baykuş!",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "Haklısın!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yeniden Deniyoruz",
+   "emoji": "💪",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.6,
+        "y": 0.12,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.4,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.86,
+        "y": 0.24,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Tilki etrafa bakmış ve çimenlerin arasında bir kütük bulmuş.",
+       "say": "Tilki etrafa bakmış ve çimenlerin arasında bir kütük bulmuş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.32,
+         "face": "left"
+        },
+        "5": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Kütüğü itmiş de itmiş, tam asmanın altına getirmiş.",
+       "say": "Kütüğü itmiş de itmiş, tam asmanın altına getirmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "5": {
+         "act": "idle",
+         "to": 0.55,
+         "toy": 0.84
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.46
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Hop diye kütüğün üstüne çıkmış ve patilerini uzatmış.",
+       "say": "Hop diye kütüğün üstüne çıkmış ve patilerini uzatmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "jump",
+         "to": 0.55,
+         "toy": 0.72
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Ama üzümler hâlâ biraz yüksekteymiş.",
+       "say": "Ama üzümler hâlâ biraz yüksekteymiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "sad"
+        },
+        "1": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Sincap kardeş, bana yardım eder misin? demiş tilki kibarca.",
+       "say": "Sincap kardeş, bana yardım eder misin? demiş tilki kibarca.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "idle",
+         "say": "Yardım eder misin?"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Tabii ki! demiş sincap ve ağaca tırmanmış, tırmanmış.",
+       "say": "Tabii ki! demiş sincap ve ağaca tırmanmış, tırmanmış.",
+       "model": "eleven_flash_v2_5",
+       "actor": 3,
+       "do": {
+        "3": {
+         "act": "run",
+         "to": 0.66,
+         "toy": 0.16,
+         "say": "Tabii ki!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l6",
+       "who": "anne",
+       "text": "Sincap üzüm salkımını minik dişleriyle dalından koparmış.",
+       "say": "Sincap üzüm salkımını minik dişleriyle dalından koparmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "3": {
+         "act": "shake"
+        },
+        "1": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c7s0l7",
+       "who": "anne",
+       "text": "Ve salkımı hop diye tilkinin patilerine bırakmış!",
+       "say": "Ve salkımı hop diye tilkinin patilerine bırakmış!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "1": {
+         "act": "idle",
+         "to": 0.56,
+         "toy": 0.54
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ekşi mi, Tatlı mı?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🍋",
+        "label": "Ekşi"
+       },
+       {
+        "emoji": "🍯",
+        "label": "Tatlı"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Tilki şimdi üzümü tadacak. Sence üzümler ekşi mi, tatlı mı?",
+       "say": "Tilki şimdi üzümü tadacak. Sence üzümler ekşi mi, tatlı mı?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l2",
+       "who": "ada",
+       "text": "Tatlı!",
+       "say": "[excited] Tatlı!",
+       "model": "eleven_v4",
+       "answer": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Paylaşınca Daha Tatlı",
+   "emoji": "🤝",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.46,
+        "y": 0.62,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.4,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.66,
+        "y": 0.33999999999999997,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.86,
+        "y": 0.24,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Tilki bir üzüm tanesi tatmış ve gözleri kocaman açılmış.",
+       "say": "Tilki bir üzüm tanesi tatmış ve gözleri kocaman açılmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Mmm! Bu üzümler hiç ekşi değil, bal gibi tatlıymış! demiş.",
+       "say": "Mmm! Bu üzümler hiç ekşi değil, bal gibi tatlıymış! demiş.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "Bal gibi tatlı!"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Tilki üzümleri sincapla ve baykuşla paylaşmış.",
+       "say": "Tilki üzümleri sincapla ve baykuşla paylaşmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "3": {
+         "act": "run",
+         "to": 0.6,
+         "toy": 0.8
+        },
+        "4": {
+         "act": "fly",
+         "to": 0.74,
+         "toy": 0.6
+        }
+       }
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Üç arkadaş asmanın altında oturup mis gibi üzümleri yemişler.",
+       "say": "Üç arkadaş asmanın altında oturup mis gibi üzümleri yemişler.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "3": {
+         "act": "happy"
+        },
+        "4": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Teşekkürler arkadaşlar! Bir daha asla ekşi demeyeceğim! demiş tilki.",
+       "say": "Teşekkürler arkadaşlar! Bir daha asla ekşi demeyeceğim! demiş tilki.",
+       "model": "eleven_flash_v2_5",
+       "actor": 2,
+       "do": {
+        "2": {
+         "act": "cheer",
+         "say": "Teşekkürler!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.56,
+        "y": 0.44,
+        "size": 440,
+        "hidden": false
+       },
+       {
+        "e": "🍇",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.36,
+        "y": 0.74,
+        "size": 240,
+        "hidden": false
+       },
+       {
+        "e": "@sincap",
+        "x": 0.64,
+        "y": 0.8,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@baykus",
+        "x": 0.8,
+        "y": 0.56,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🪵",
+        "x": 0.24,
+        "y": 0.84,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🌲",
+        "x": 0.12,
+        "y": 0.5,
+        "size": 300,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Tilki önce vazgeçti ve üzümlere ekşi dedi.",
+       "say": "Tilki önce vazgeçti ve üzümlere ekşi dedi.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Ama sonra düşündü, yeniden denedi ve arkadaşından yardım istedi.",
+       "say": "Ama sonra düşündü, yeniden denedi ve arkadaşından yardım istedi.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Masalın dersi şu: Yetişemediğimize ekşi demeyiz, yeniden deneriz!",
+       "say": "Masalın dersi şu: Yetişemediğimize ekşi demeyiz, yeniden deneriz!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Yeniden denerim!",
+       "say": "Şimdi sen söyle: Yeniden denerim!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0,
+       "do": {
+        "2": {
+         "act": "cheer"
+        },
+        "3": {
+         "act": "cheer"
+        },
+        "4": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c10s0l4",
+       "who": "anne",
+       "text": "Gökten üç salkım üzüm düşmüş: biri tilkiye, biri sincaba, biri de bu masalı dinleyen sana!",
+       "say": "Gökten üç salkım üzüm düşmüş: biri tilkiye, biri sincaba, biri de bu masalı dinleyen sana!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "jump"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 3,
+  "scenes": [
+   0
+  ],
+  "hook": "YETİŞEBİLECEK|Mİ?",
+  "cover": {
+   "who": "uras",
+   "word": "HOP!",
+   "color": "#8E5CE6",
+   "pattern": "star",
+   "hero": "@tilki"
+  },
+  "title": "Tilki Üzümlere Yetişebilecek mi? 🦊🍇 Hop Hop Hop! | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🦊🍇",
+   "hook": "Acıkan tilki yüksekteki mor üzümlere zıplıyor: hop, hop, hop! Yetişebilecek mi?",
+   "intro": "Tilki ile Üzümler masalının en heyecanlı anı.",
+   "bullets": [
+    "🍇 Üzümler en yüksek dalda",
+    "🐾 Tilki üç kez zıplıyor"
+   ],
+   "question": "❓ Sence tilki üzümlere yetişebilecek mi?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "tilkileüzümler",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}
