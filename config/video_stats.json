@@ -1,104 +1,119 @@
 {
- "updated": "2026-12-10T08:17:15+00:00",
+ "updated": "2026-12-12T03:09:13+00:00",
  "videos": {
   "rU1UhpVSZuI": {
    "date": "2026-11-30",
    "kind": "long",
-   "views": 140
+   "views": 153
   },
   "2W7S8rEVBYw": {
    "date": "2026-11-30",
    "kind": "short",
-   "views": 11
+   "views": 19
   },
   "J5VkjVIITbs": {
    "date": "2026-12-01",
    "kind": "long",
-   "views": 697
+   "views": 701
   },
   "8BuBDCW-ecw": {
    "date": "2026-12-01",
    "kind": "short",
-   "views": 39
+   "views": 42
   },
   "ilayFIUQx-c": {
    "date": "2026-12-02",
    "kind": "long",
-   "views": 472
+   "views": 488
   },
   "T1FnHE3zlLc": {
    "date": "2026-12-02",
    "kind": "short",
-   "views": 97
+   "views": 102
   },
   "mPZ-cyUcRzc": {
    "date": "2026-12-03",
    "kind": "long",
-   "views": 152
+   "views": 176
   },
   "BhOkifvaIQE": {
    "date": "2026-12-03",
    "kind": "short",
-   "views": 261
+   "views": 758
   },
   "DPOEzFFIcT4": {
    "date": "2026-12-04",
    "kind": "long",
-   "views": 71
+   "views": 90
   },
   "SrGBpi-jL3c": {
    "date": "2026-12-04",
    "kind": "short",
-   "views": 35
+   "views": 55
   },
   "MlGuLI6QzKs": {
    "date": "2026-12-05",
    "kind": "long",
-   "views": 434
+   "views": 449
   },
   "x33WNlIkZpA": {
    "date": "2026-12-06",
    "kind": "long",
-   "views": 481
+   "views": 493
   },
   "YFzjWntc02Y": {
    "date": "2026-12-07",
    "kind": "long",
-   "views": 85
+   "views": 88
   },
   "oNjbfNtqdxQ": {
    "date": "2026-12-07",
    "kind": "short",
-   "views": 1
+   "views": 12
   },
   "7IqilmWdzo8": {
    "date": "2026-12-08",
    "kind": "long",
-   "views": 63
+   "views": 559
   },
   "h1YyZ_z_iRw": {
    "date": "2026-12-08",
    "kind": "short",
-   "views": 0
+   "views": 6
   },
   "tKDOBGRSRxI": {
    "date": "2026-12-09",
    "kind": "long",
-   "views": 87
+   "views": 399
   },
   "eeGOD7B0pGw": {
    "date": "2026-12-09",
    "kind": "short",
-   "views": 0
+   "views": 2
   },
   "MzQS0U-SzUY": {
    "date": "2026-12-10",
    "kind": "long",
-   "views": 2
+   "views": 453
   },
   "hvIRG9mT0Yo": {
    "date": "2026-12-10",
    "kind": "short",
+   "views": 4
+  },
+  "pM8bEOooua0": {
+   "date": "2026-12-11",
+   "kind": "long",
+   "views": 21
+  },
+  "J29wETNfWEY": {
+   "date": "2026-12-11",
+   "kind": "short",
+   "views": 5
+  },
+  "20czEzpYyZQ": {
+   "date": "2026-12-12",
+   "kind": "long",
    "views": 0
   }
  }
