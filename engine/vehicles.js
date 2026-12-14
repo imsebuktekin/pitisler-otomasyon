@@ -100,6 +100,11 @@ const V = {
     <path d="M -112 10 q 0 14 10 14 q 8 0 8 -8" fill="none" stroke="#6B6F7D" stroke-width="6" stroke-linecap="round"/>
     ${cab(34, -40, 66, 84, '#3AA0F0')}${light(67, -40)}
     ${tire(-58, 54, 24)}${tire(70, 54, 24)}</g>`,
+  // Kum yığını (kum havuzu): içinde saklı oyuncaklar için; kepçe kazınca toz/kum taneleri sıçrar (act="dig" kepçede)
+  kum: () => `<g><path d="M -130 60 Q -110 -10 -40 -38 Q 0 -54 40 -38 Q 110 -10 130 60 Z" fill="#F2C76E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -80 10 Q -40 -18 0 -24" fill="none" stroke="#FFE3A3" stroke-width="10" stroke-linecap="round"/>
+    ${[[-70, 30], [-30, 8], [20, 30], [60, 12], [90, 40], [-100, 48], [0, 50], [40, -14]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#D9A84A"/>`).join('')}
+    <rect x="-140" y="56" width="280" height="10" rx="5" fill="#E0B45C" stroke="${DK}" stroke-width="4"/></g>`,
   // Çamur birikintisi
   camur: () => `<g><ellipse cx="0" cy="40" rx="120" ry="38" fill="#7A5230" stroke="${DK}" stroke-width="5"/>
     <ellipse cx="-30" cy="32" rx="40" ry="10" fill="#9A6B3F"/><ellipse cx="45" cy="48" rx="26" ry="7" fill="#9A6B3F"/>

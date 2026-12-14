@@ -1,0 +1,1687 @@
+{
+ "date": "2026-12-14",
+ "title": "Kepçe Kumda Saklı Oyuncakları Buluyor 🚜 Renkleri ve Sayıları Öğreniyoruz | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Kumda Ne Saklı?",
+ "thumbnail": {
+  "title": "KUMDA|NE VAR?",
+  "hero": "@kepce",
+  "hero_label": "KAZAR!",
+  "props": [
+   "🦖",
+   "🚙"
+  ],
+  "kids": [
+   "uras",
+   "ada"
+  ],
+  "mood": [
+   "wow",
+   "happy"
+  ],
+  "outfit": "builder",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • 4 SORU"
+ },
+ "playlists": [
+  "tasitlar",
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🚜🏖️",
+  "hook": "Kepçe kum havuzunu kazıyor ve saklı oyuncakları buluyor! Kırmızı top, mavi araba, sarı civciv, yeşil dinozor: renkleri ve sayıları öğreniyoruz.",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras parktaki kum havuzunda. Kepçe kazdıkça kumun içinden renkli oyuncaklar çıkıyor; her oyuncağın rengini söylüyor, sonra hep birlikte sayıyoruz!",
+  "bullets": [
+   "🚜 Kepçe: kazar, hap hap!",
+   "🔴 Kırmızı top",
+   "🚙 Mavi araba",
+   "🐤 Sarı civciv",
+   "🦖 Yeşil dinozor",
+   "🔢 Sayılar: Bulduğumuz 4 oyuncağı sayıyoruz",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Kepçe önce ekranda görünür, Anne adını ve ne yaptığını tek kelimeyle söyler (kazar). Her oyuncak kumdan çıkınca önce görünür, sonra rengi söylenir ve çocuğun tekrar etmesi için beklenir. Renkler hikâyede, saymada ve sondaki pekiştirme sorularında en az üç kez tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra bir kaba pirinç ya da kum koyup içine küçük oyuncaklar saklayın; çocuğunuz bulduğu her oyuncağın rengini söylesin ve sonunda birlikte sayın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "kepçe",
+  "renkleriöğreniyorum",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "kepçe",
+  "kepçe çizgi film",
+  "kepçe kumda oyuncak buluyor",
+  "renkleri öğreniyorum",
+  "sayıları öğreniyorum",
+  "iş makineleri",
+  "kum havuzu",
+  "çocuklar için kepçe",
+  "saklı oyuncaklar",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Kum Havuzu",
+   "emoji": "🏖️",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 1.3,
+        "y": 0.86,
+        "size": 260,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Günaydın minik dostum! Bugün parktaki kum havuzundayız.",
+       "say": "[warm] Günaydın minik dostum! Bugün parktaki kum havuzundayız.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Bakın, kocaman bir kum yığını!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Bakın, kocaman bir kum yığını!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Bir de kepçe geliyor!",
+       "say": "[excited] Bir de kepçe geliyor!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "enter": 1,
+         "to": 0.66,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Bu bir kepçe. Kepçe kazar.",
+       "say": "Bu bir kepçe. Kepçe kazar.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "dig",
+         "say": "Hap hap!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Sen de söyle: kepçe kazar!",
+       "say": "[to the viewer] Sen de söyle: kepçe kazar!",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "ada",
+       "text": "Anneciğim, kumun içinde bir şeyler saklıymış!",
+       "say": "[whispering] Anneciğim, kumun içinde bir şeyler saklıymış!",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c0s0l6",
+       "who": "anne",
+       "text": "Öyle mi? Hadi kepçe, kaz bakalım!",
+       "say": "[curious] Öyle mi? Hadi kepçe, kaz bakalım!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "1": {
+         "act": "dig"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı Top",
+   "emoji": "🔴",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "🔴",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🚙",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🐤",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🦖",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Kepçe kazıyor, kazıyor...",
+       "say": "Kepçe kazıyor, kazıyor...",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "dig"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "uras",
+       "text": "Bir şey çıktı!",
+       "say": "[gasps] Bir şey çıktı!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "3": {
+         "enter": 1,
+         "to": 0.44,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Bu bir top. Top kırmızı.",
+       "say": "Bu bir top. Top kırmızı.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Sen de söyle: kırmızı!",
+       "say": "Sen de söyle: kırmızı!",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c1s0l4",
+       "who": "baba",
+       "text": "Topu sepete koyalım.",
+       "say": "[playful] Topu sepete koyalım.",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "2": {
+         "enter": 1
+        },
+        "3": {
+         "act": "idle",
+         "to": 0.24,
+         "toy": 0.76
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mavi Araba",
+   "emoji": "🚙",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🐤",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🦖",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Kepçe yine kazıyor. Hap hap hap!",
+       "say": "Kepçe yine kazıyor. Hap hap hap!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "dig",
+         "say": "Hap hap!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "ada",
+       "text": "Bir araba çıktı!",
+       "say": "[excited] Bir araba çıktı!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "4": {
+         "enter": 1,
+         "to": 0.44,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Bu bir araba. Araba mavi.",
+       "say": "Bu bir araba. Araba mavi.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "4": {
+         "act": "happy",
+         "say": "Vın vın!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Sen de söyle: mavi!",
+       "say": "Sen de söyle: mavi!",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c2s0l4",
+       "who": "uras",
+       "text": "Arabayı da sepete koyuyorum!",
+       "say": "Arabayı da sepete koyuyorum!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "4": {
+         "act": "idle",
+         "to": 0.29,
+         "toy": 0.76
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Kırmızı?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚙",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🔴",
+        "label": "Top"
+       },
+       {
+        "emoji": "🐤",
+        "label": "Civciv"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Hangisi kırmızı? Araba mı, top mu, civciv mi?",
+       "say": "[curious] Hangisi kırmızı? Araba mı, top mu, civciv mi?",
+       "model": "eleven_v4",
+       "pause": 3.3
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c3s0l2",
+       "who": "uras",
+       "text": "Top!",
+       "say": "[excited] Top!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Bravo! Top kırmızı.",
+       "say": "[proud] Bravo! Top kırmızı.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı Civciv",
+   "emoji": "🐤",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.29,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🐤",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       },
+       {
+        "e": "🦖",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Kepçe daha derine kazıyor.",
+       "say": "Kepçe daha derine kazıyor.",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "dig"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "uras",
+       "text": "Cik cik! Bir civciv çıktı!",
+       "say": "[giggles] Cik cik! Bir civciv çıktı!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "5": {
+         "enter": 1,
+         "to": 0.44,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Bu bir oyuncak civciv. Civciv sarı.",
+       "say": "Bu bir oyuncak civciv. Civciv sarı.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "5": {
+         "act": "happy",
+         "say": "Cik cik!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Sen de söyle: sarı!",
+       "say": "Sen de söyle: sarı!",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c4s0l4",
+       "who": "baba",
+       "text": "Civciv uçuyor... sepete kondu!",
+       "say": "[playful] Civciv uçuyor... sepete kondu!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "5": {
+         "act": "idle",
+         "to": 0.34,
+         "toy": 0.76
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yeşil Dinozor",
+   "emoji": "🦖",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.29,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🐤",
+        "x": 0.34,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🦖",
+        "x": 0.44,
+        "y": 0.84,
+        "size": 110,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "ada",
+       "text": "Kumda başka oyuncak var mı?",
+       "say": "[curious] Kumda başka oyuncak var mı?",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Bakalım. Kepçe son kez kazıyor!",
+       "say": "Bakalım. Kepçe son kez kazıyor!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "dig",
+         "say": "Hap hap!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Eyvah, bu bir dinozor!",
+       "say": "[gasps] Eyvah, bu bir dinozor!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "6": {
+         "enter": 1,
+         "to": 0.44,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "baba",
+       "text": "Korkma, oyuncak dinozor. Rrrr!",
+       "say": "[laughs] Korkma, oyuncak dinozor. Rrrr!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "6": {
+         "act": "shake",
+         "say": "Rrrr!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Bu bir dinozor. Dinozor yeşil.",
+       "say": "Bu bir dinozor. Dinozor yeşil.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "6": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l5",
+       "who": "anne",
+       "text": "Sen de söyle: yeşil!",
+       "say": "Sen de söyle: yeşil!",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c5s0l6",
+       "who": "ada",
+       "text": "Dinozor da sepete!",
+       "say": "Dinozor da sepete!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "6": {
+         "act": "idle",
+         "to": 0.39,
+         "toy": 0.76
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Sayalım!",
+   "emoji": "🔢",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.29,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🐤",
+        "x": 0.34,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🦖",
+        "x": 0.39,
+        "y": 0.76,
+        "size": 100
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Sepette kaç oyuncak var? Hadi birlikte sayalım!",
+       "say": "[warm] Sepette kaç oyuncak var? Hadi birlikte sayalım!",
+       "model": "eleven_v4",
+       "pause": 1.8
+      },
+      {
+       "id": "c6s0l1",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "3": {
+         "act": "jump",
+         "say": "1"
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "jump",
+         "say": "2"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "jump",
+         "say": "3"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "ada",
+       "text": "Dört!",
+       "say": "[excited] Dört!",
+       "model": "eleven_v4",
+       "pause": 1.8,
+       "do": {
+        "5": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "jump",
+         "say": "4"
+        }
+       }
+      },
+      {
+       "id": "c6s0l5",
+       "who": "anne",
+       "text": "Dört oyuncak buldu kepçe! Aferin.",
+       "say": "[proud] Dört oyuncak buldu kepçe! Aferin.",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "6": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c6s0l6",
+       "who": "baba",
+       "text": "Teşekkürler kepçe! Sen çok iyi kazıyorsun.",
+       "say": "[warm] Teşekkürler kepçe! Sen çok iyi kazıyorsun.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "dig",
+         "say": "Hap hap!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Saklambaç: Yeniden Bul!",
+   "emoji": "🙈",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.29,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🐤",
+        "x": 0.34,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🦖",
+        "x": 0.39,
+        "y": 0.76,
+        "size": 100
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Şimdi oyuncakları yeniden kuma saklayalım. Sen de gözlerini kapat!",
+       "say": "[playful] Şimdi oyuncakları yeniden kuma saklayalım. Sen de gözlerini kapat!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "3": {
+         "to": 0.44,
+         "toy": 0.86,
+         "exit": 1
+        },
+        "4": {
+         "to": 0.44,
+         "toy": 0.86,
+         "exit": 1
+        },
+        "5": {
+         "to": 0.44,
+         "toy": 0.86,
+         "exit": 1
+        },
+        "6": {
+         "to": 0.44,
+         "toy": 0.86,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "ada",
+       "text": "Bir, iki, üç... Gözlerimi kapattım!",
+       "say": "[giggles] Bir, iki, üç... Gözlerimi kapattım!",
+       "model": "eleven_v4",
+       "pause": 2.8
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Kepçe, kırmızı topu bul!",
+       "say": "Kepçe, kırmızı topu bul!",
+       "model": "eleven_v4",
+       "pause": 2.8,
+       "do": {
+        "1": {
+         "act": "dig",
+         "say": "Hap hap!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "uras",
+       "text": "Kırmızı top burada!",
+       "say": "[excited] Kırmızı top burada!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "3": {
+         "enter": 1,
+         "x": 0.44,
+         "y": 0.84,
+         "to": 0.36,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Şimdi mavi arabayı bul!",
+       "say": "Şimdi mavi arabayı bul!",
+       "model": "eleven_v4",
+       "pause": 2.8,
+       "do": {
+        "1": {
+         "act": "dig"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "ada",
+       "text": "Mavi araba da burada!",
+       "say": "[excited] Mavi araba da burada!",
+       "model": "eleven_v4",
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "4": {
+         "enter": 1,
+         "x": 0.44,
+         "y": 0.84,
+         "to": 0.5,
+         "toy": 0.52,
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c7s0l6",
+       "who": "anne",
+       "text": "Kepçe hepsini buldu. Yaşasın!",
+       "say": "[proud] Kepçe hepsini buldu. Yaşasın!",
+       "model": "eleven_v4",
+       "pause": 2.6,
+       "do": {
+        "1": {
+         "act": "dig"
+        },
+        "5": {
+         "enter": 1,
+         "x": 0.44,
+         "y": 0.84,
+         "to": 0.42,
+         "toy": 0.42,
+         "act": "happy"
+        },
+        "6": {
+         "enter": 1,
+         "x": 0.44,
+         "y": 0.84,
+         "to": 0.56,
+         "toy": 0.42,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l7",
+       "who": "baba",
+       "text": "Kepçe kazar, biz buluruz!",
+       "say": "[cheerful] Kepçe kazar, biz buluruz!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 2.3,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🕊️",
+        "label": "Uçar"
+       },
+       {
+        "emoji": "@kepce",
+        "label": "Kazar"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "model": "eleven_v4",
+       "pause": 2.3
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Kepçe ne yapar? Uçar mı, kazar mı?",
+       "say": "Kepçe ne yapar? Uçar mı, kazar mı?",
+       "model": "eleven_v4",
+       "pause": 3.8
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l3",
+       "who": "ada",
+       "text": "Kazar!",
+       "say": "[excited] Kazar!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s0l4",
+       "who": "anne",
+       "text": "Bravo! Kepçe kazar.",
+       "say": "[proud] Bravo! Kepçe kazar.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟢",
+        "label": "Yeşil"
+       },
+       {
+        "emoji": "🔵",
+        "label": "Mavi"
+       },
+       {
+        "emoji": "🔴",
+        "label": "Kırmızı"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s1l0",
+       "who": "anne",
+       "text": "Araba ne renkti?",
+       "say": "Araba ne renkti?",
+       "model": "eleven_v4",
+       "pause": 3.8
+      },
+      {
+       "id": "c8s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s1l2",
+       "who": "uras",
+       "text": "Mavi!",
+       "say": "Mavi!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s1l3",
+       "who": "anne",
+       "text": "Bravo! Araba mavi.",
+       "say": "[proud] Bravo! Araba mavi.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚙",
+        "label": "Araba"
+       },
+       {
+        "emoji": "🐤",
+        "label": "Civciv"
+       },
+       {
+        "emoji": "🦖",
+        "label": "Dinozor"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "c8s2l0",
+       "who": "anne",
+       "text": "Hangisi yeşil?",
+       "say": "[curious] Hangisi yeşil?",
+       "model": "eleven_v4",
+       "pause": 3.8
+      },
+      {
+       "id": "c8s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s2l2",
+       "who": "ada",
+       "text": "Dinozor!",
+       "say": "Dinozor!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s2l3",
+       "who": "anne",
+       "text": "Bravo! Dinozor yeşil.",
+       "say": "[proud] Bravo! Dinozor yeşil.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "3️⃣",
+        "label": "Üç"
+       },
+       {
+        "emoji": "4️⃣",
+        "label": "Dört"
+       },
+       {
+        "emoji": "5️⃣",
+        "label": "Beş"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c8s3l0",
+       "who": "anne",
+       "text": "Kepçe kaç oyuncak buldu?",
+       "say": "[curious] Kepçe kaç oyuncak buldu?",
+       "model": "eleven_v4",
+       "pause": 3.8
+      },
+      {
+       "id": "c8s3l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s3l2",
+       "who": "uras",
+       "text": "Dört!",
+       "say": "[excited] Dört!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c8s3l3",
+       "who": "anne",
+       "text": "Bravo! Dört oyuncak.",
+       "say": "[proud] Bravo! Dört oyuncak.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c8s3l4",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[proud] Dört soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 2.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": "anne",
+      "actors": [
+       {
+        "e": "@kum",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 300
+       },
+       {
+        "e": "@kepce",
+        "x": 0.66,
+        "y": 0.86,
+        "size": 260
+       },
+       {
+        "e": "🧺",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🔴",
+        "x": 0.24,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🚙",
+        "x": 0.29,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🐤",
+        "x": 0.34,
+        "y": 0.76,
+        "size": 100
+       },
+       {
+        "e": "🦖",
+        "x": 0.39,
+        "y": 0.76,
+        "size": 100
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Bugün kepçe kumda saklı oyuncakları buldu.",
+       "say": "[warm] Bugün kepçe kumda saklı oyuncakları buldu.",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "dig"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "uras",
+       "text": "Top kırmızı!",
+       "say": "Top kırmızı!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "ada",
+       "text": "Araba mavi!",
+       "say": "Araba mavi!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l3",
+       "who": "uras",
+       "text": "Civciv sarı!",
+       "say": "Civciv sarı!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l4",
+       "who": "ada",
+       "text": "Dinozor yeşil!",
+       "say": "Dinozor yeşil!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "5": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l5",
+       "who": "anne",
+       "text": "Ve kepçe kazar!",
+       "say": "[proud] Ve kepçe kazar!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "6": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c9s0l6",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.8,
+       "do": {
+        "3": {
+         "act": "happy"
+        },
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 3,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|KIRMIZI?",
+  "cover": {
+   "who": "ada",
+   "word": "KIRMIZI!",
+   "color": "#EC5C9A",
+   "pattern": "heart",
+   "hero": "🔴"
+  },
+  "title": "Hangisi Kırmızı? 🔴 Araba mı, Top mu, Civciv mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🔴❓",
+   "hook": "Hangisi kırmızı? Araba mı, top mu, civciv mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi kırmızı? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🎨 Renkleri öğreniyoruz",
+    "❓ Minik bilmece: Hangisi kırmızı?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "renkler",
+   "kepçe",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece"
+  ]
+ }
+}

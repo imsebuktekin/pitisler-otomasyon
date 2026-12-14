@@ -175,7 +175,7 @@ function drawShow(seg, t) {
         else if (d.to !== undefined && Math.abs(d.to - st.x) > 0.02) st.flip = faceTo(d.to > st.x ? 'right' : 'left');
         if (d.size) st.size = d.size;
         if (d.x !== undefined) st.x = d.x;
-        if (d.enter) { st.vis = 1; st.t0 = l.start; }
+        if (d.enter) { st.vis = 1; st.t0 = l.start; st.exitAt = undefined; }
         if (d.exit) st.exitAt = l.start;
         if (d.tow !== undefined) st.tow = d.tow;
         if (d.untow) st.tow = undefined;
