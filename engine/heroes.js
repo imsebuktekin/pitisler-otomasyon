@@ -119,7 +119,7 @@ const PAL = {
   orange: ['#FFC27A', '#F08A2E', '#B4511A'], cream: ['#FFFFFF', '#F4EBDD', '#CDBFA6'], dark: ['#6C6F80', '#3F4253', '#1F2130'],
   yellow: ['#FFF6A8', '#FFD93D', '#D9A400'], green: ['#C8F08A', '#6CC04A', '#2E7D32'], elephant: ['#D5DAE6', '#9AA3B8', '#626B82'],
   pink: ['#FFD6E2', '#F7A1BA', '#D4708E'], white: ['#FFFFFF', '#EEF0F6', '#B9BED0'], red: ['#C7643F', '#8E3B1F', '#55200F'],
-  blue: ['#9FE4FF', '#38B6F0', '#1272B0'], fish: ['#FFD27A', '#FF8A3D', '#D64F1C'],
+  blue: ['#9FE4FF', '#38B6F0', '#1272B0'], crow: ['#8A93AE', '#454B66', '#1E2233'], fish: ['#FFD27A', '#FF8A3D', '#D64F1C'],
 };
 const PDEF = '<defs>' + Object.entries(PAL).map(([k, [a, b, c]]) => `<radialGradient id="hp_${k}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('') + '</defs>';
 const F = k => `url(#hp_${k})`;
@@ -196,6 +196,7 @@ function bird(c) {
     s += eye(hx + 5, hy - 3, 7, t, m, c.seed || 0) + R(hx + 7, hy + 7, 4, 2.6, '#FF9FB5', 'opacity=".7"');
     const op = talk ? Math.abs(Math.sin(t * 11)) * 5 : 0;
     if (c.bill === 'flat') s += `<path d="M ${hx + 12} ${hy + 1} q 14 -2 16 4 q -8 4 -16 2 Z" fill="#F5A33A" ${OUT}/><path d="M ${hx + 12} ${hy + 6} q 12 ${2 + op} 14 ${1 + op}" fill="none" stroke="#B4511A" stroke-width="1.5"/>`;
+    else if (c.bill === 'long') s += `<path d="M ${hx + 12} ${hy - 3} q 14 1 20 6 q -9 ${3 + op * 0.4} -20 ${4 + op * 0.4} Z" fill="#4A4F5E" ${OUT}/><path d="M ${hx + 14} ${hy + 1} l 14 2" stroke="#2A2D38" stroke-width="1.2"/>`;
     else s += `<path d="M ${hx + 13} ${hy - 1} l 10 4 l -10 ${3 + op * 0.4} Z" fill="#F5A33A" ${OUT}/>`;
     if (c.wattle) s += R(hx + 14, hy + 11, 3.5, 5, '#E63946', OUT);
     return s;
@@ -233,6 +234,7 @@ Object.assign(H, {
   },
   civciv: bird({ body: 'yellow', tuft: 1, seed: 0.5 }),
   ordek: bird({ body: 'white', bill: 'flat', neck: 1, headR: 15, seed: 1.4 }),
+  karga: bird({ body: 'crow', tail: 'crow', bill: 'long', headR: 16, seed: 0.8 }),
   horoz: bird({ body: 'white', comb: 1, wattle: 1, tail: 'rooster', neck: 1, headR: 14, seed: 2.2 }),
   kurbaga(t, act, talk) {
     const m = moodOf(act), j = act === 'jump' || act === 'happy' || act === 'cheer' ? Math.abs(Math.sin(t * 6)) : 0;
@@ -279,7 +281,7 @@ Object.assign(H, {
 const EMAP = { '🐇': 'tavsan', '🐰': 'tavsan', '🐢': 'kaplumbaga', '🦉': 'baykus', '🐿️': 'sincap', '🐿': 'sincap', '🐱': 'kedi', '🐈': 'kedi',
   '🐶': 'kopek', '🐕': 'kopek', '🐄': 'inek', '🐮': 'inek', '🐑': 'kuzu', '🐏': 'kuzu', '🦁': 'aslan', '🐘': 'fil', '🐻': 'ayi', '🦊': 'tilki',
   '🐭': 'fare', '🐁': 'fare', '🐴': 'at', '🐎': 'at', '🐥': 'civciv', '🐤': 'civciv', '🐣': 'civciv', '🦆': 'ordek', '🐓': 'horoz', '🐔': 'horoz',
-  '🐸': 'kurbaga', '🐝': 'ari', '🐟': 'balik', '🐠': 'balik', '🐜': 'karinca' };
+  '🐸': 'kurbaga', '🐝': 'ari', '🐟': 'balik', '🐠': 'balik', '🐜': 'karinca', '🐦‍⬛': 'karga' };
 const key = e => (typeof e !== 'string' ? null : e[0] === '@' ? (H[e.slice(1)] ? e.slice(1) : null) : (EMAP[e] || null));
 let NOW = 0;
 function has(e) { return !!key(e); }

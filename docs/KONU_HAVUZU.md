@@ -68,7 +68,7 @@ Klasik (öncelik; 2-5 yaş, hayvan kahramanlı):
 - Güvercin ile Karınca (La Fontaine; masal.org) — iyilik iyilik getirir. 🕊️🐜 · park
 - Tilki ile Üzümler (Ezop; masal.org) — ulaşamadığımıza "ekşi" demeyelim, yeniden deneyelim (yumuşak ders). 🦊🍇 [kullanıldı: 2026-12-11]
 - Açgözlü Köpek (Ezop; masal.org) — sudaki yansıma; elindekinin kıymetini bil. 🐶🦴 · sea/park
-- Karga ile Testi (Ezop) — akıl ve sabırla çözüm (taş taş su yükselir; sayma ile birleşir). 🐦‍⬛🫙
+- Karga ile Testi (Ezop) — akıl ve sabırla çözüm (taş taş su yükselir; sayma ile birleşir). 🐦‍⬛🫙 [kullanıldı: 2026-12-15]
 - Geveze Kaplumbağa (Kelile ve Dimne; masal.org) — dinlemek de önemlidir (düşme yumuşatılır, göle "pat" diye iner). 🐢🦆
 - Kuruyan Gölün Kurbağaları (masal.org) — birlikte düşünüp karar verelim. 🐸
 - Karınca ile Fil (masal.org) — küçük-büyük dostluğu. 🐜🐘
