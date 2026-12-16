@@ -166,6 +166,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "sync":
         sync_titles()
         collect_tales()
+        # Elle yüklenen videolar: config'de listenin "videos" alanına yazılır (ör. süper kahraman şarkıları, kullanıcı 2026-12-16)
+        for k, v in load().items():
+            if not k.startswith("_") and v.get("videos"):
+                add(k, v["videos"])
     elif sys.argv[1] == "show":
         for k, v in load().items():
             if not k.startswith("_"):
