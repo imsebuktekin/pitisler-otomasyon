@@ -1,0 +1,2245 @@
+{
+ "date": "2026-12-16",
+ "masal": true,
+ "title": "Kocaman Havuç Masalı 🥕🐰 | Hep Birlikte Çekelim! | Pitişler ile Masal Zamanı",
+ "intro_title": "Kocaman Havuç Masalı",
+ "thumbnail": {
+  "style": "masal",
+  "title": "KOCAMAN|HAVUÇ",
+  "bg": "farm",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.66,
+  "scene": [
+   {
+    "e": "🥕",
+    "x": 0.78,
+    "y": 0.46,
+    "size": 460,
+    "act": "happy"
+   },
+   {
+    "e": "@tavsan",
+    "x": 0.6,
+    "y": 0.66,
+    "size": 330,
+    "act": "cheer"
+   },
+   {
+    "e": "@ayi",
+    "x": 0.42,
+    "y": 0.66,
+    "size": 330,
+    "act": "happy"
+   },
+   {
+    "e": "@kopek",
+    "x": 0.27,
+    "y": 0.76,
+    "size": 230,
+    "act": "happy"
+   },
+   {
+    "e": "@kedi",
+    "x": 0.15,
+    "y": 0.8,
+    "size": 200,
+    "act": "happy"
+   },
+   {
+    "e": "@fare",
+    "x": 0.93,
+    "y": 0.62,
+    "size": 150,
+    "act": "cheer"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🥕🐰",
+  "hook": "Tavşanın bahçesinde kocaman bir havuç büyüdü ama bir türlü çıkmıyor! Kim yardım edecek? Anne'nin anlattığı, kahramanlarla canlandırılan bir masal.",
+  "intro": "Anne bugün sana Kocaman Havuç masalını anlatıyor. Tavşan çeker, ayı çeker, köpek ve kedi de çeker... Havuç ancak minik fare de gelince çıkıyor!",
+  "bullets": [
+   "🐰 Tavşan bahçesine bir havuç tohumu ekiyor",
+   "🥕 Havuç büyüyor, büyüyor, kocaman oluyor",
+   "🐻🐶🐱 Ayı, köpek ve kedi yardıma geliyor",
+   "❓ Tahmin sorusu: Havuç çıkacak mı?",
+   "🐭 Minik fare de çekince hooop!",
+   "🥣 Hep birlikte havuç çorbası",
+   "⭐ Masalın dersi: Birlikte çalışınca başarırız!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Kim yardım edecek, havuç çıkacak mı?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Tekrar eden 'Çekmiş, çekmiş ama çıkaramamış' kalıbı çocuğun anlatıya katılmasını kolaylaştırır; sonunda ders tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde oyuncaklarla 'kocaman havuç' oyunu oynayın: bir yastığı birlikte çekin, her yeni katılan aile üyesiyle 'hep birlikte, hooop!' deyin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "kocamanhavuç",
+  "kocamanşalgam",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi"
+ ],
+ "tags": [
+  "kocaman havuç masalı",
+  "kocaman şalgam masalı",
+  "dev şalgam",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "yardımlaşma masalı",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "sign": "🌻 Tavşanın Bahçesi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.68,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.74,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "say": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "9": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Bugün kocaman bir havucun masalını dinleyeceğiz.",
+       "say": "Bugün kocaman bir havucun masalını dinleyeceğiz.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "enter": 1,
+         "x": 0.3,
+         "act": "run",
+         "to": 0.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tavşan Havuç Ekti",
+   "emoji": "🌱",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.68,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.3,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bir zamanlar, küçük bir bahçede çalışkan bir tavşan yaşarmış.",
+       "say": "Bir zamanlar, küçük bir bahçede çalışkan bir tavşan yaşarmış.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "walk",
+         "to": 0.5
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Bir sabah tavşan toprağa minicik bir havuç tohumu ekmiş.",
+       "say": "Bir sabah tavşan toprağa minicik bir havuç tohumu ekmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "happy",
+         "to": 0.6
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Her gün suyunu vermiş, güneşe bakmış ve beklemiş.",
+       "say": "Her gün suyunu vermiş, güneşe bakmış ve beklemiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "wave"
+        },
+        "9": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Derken topraktan yeşil yapraklar çıkmış!",
+       "say": "Derken topraktan yeşil yapraklar çıkmış!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "enter": 1,
+         "size": 90,
+         "toy": 0.7200000000000001
+        },
+        "4": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Havuç büyümüş, büyümüş, kocaman olmuş!",
+       "say": "Havuç büyümüş, büyümüş, kocaman olmuş!",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "2": {
+         "size": 300,
+         "toy": 0.7000000000000001,
+         "act": "happy"
+        },
+        "4": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tavşan Çekti",
+   "emoji": "🐰",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.7000000000000001,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.5,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Tavşan sevinçle havucun yapraklarından tutmuş.",
+       "say": "Tavşan sevinçle havucun yapraklarından tutmuş.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "walk",
+         "to": 0.6
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Çekmiş, çekmiş... ama havucu çıkaramamış.",
+       "say": "Çekmiş, çekmiş... ama havucu çıkaramamış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Bu havuç çok büyük! Yardım lazım! demiş tavşan.",
+       "say": "Bu havuç çok büyük! Yardım lazım! demiş tavşan.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "tired",
+         "say": "Yardım lazım!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "O sırada kocaman bir ayı oradan geçiyormuş.",
+       "say": "O sırada kocaman bir ayı oradan geçiyormuş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "5": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "walk",
+         "to": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ayı da Geldi",
+   "emoji": "🐻",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.7000000000000001,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Ben yardım ederim! demiş ayı.",
+       "say": "Ben yardım ederim! demiş ayı.",
+       "model": "eleven_flash_v2_5",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "happy",
+         "to": 0.48,
+         "say": "Ben yardım ederim!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Ayı tavşanı tutmuş, tavşan havucu tutmuş.",
+       "say": "Ayı tavşanı tutmuş, tavşan havucu tutmuş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "5": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Çekmişler, çekmişler... ama havucu çıkaramamışlar.",
+       "say": "Çekmişler, çekmişler... ama havucu çıkaramamışlar.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Ayı köpeği çağırmış: Köpek kardeş, gel yardım et!",
+       "say": "Ayı köpeği çağırmış: Köpek kardeş, gel yardım et!",
+       "model": "eleven_flash_v2_5",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "wave",
+         "say": "Gel yardım et!"
+        },
+        "6": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "run",
+         "to": 0.37
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Köpek ve Kedi",
+   "emoji": "🐶",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.7000000000000001,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Köpek ayıyı tutmuş. Hav hav, hadi çekelim!",
+       "say": "Köpek ayıyı tutmuş. Hav hav, hadi çekelim!",
+       "model": "eleven_flash_v2_5",
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "jump",
+         "say": "Hav hav!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Çekmişler, çekmişler... ama havucu yine çıkaramamışlar.",
+       "say": "Çekmişler, çekmişler... ama havucu yine çıkaramamışlar.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Köpek kediyi çağırmış. Kedi miyavlayarak koşup gelmiş.",
+       "say": "Köpek kediyi çağırmış. Kedi miyavlayarak koşup gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "6": {
+         "act": "tired"
+        },
+        "7": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "run",
+         "to": 0.28,
+         "say": "Miyav!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Kedi köpeği tutmuş, hep birlikte çekmişler.",
+       "say": "Kedi köpeği tutmuş, hep birlikte çekmişler.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        },
+        "7": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Ama havuç yerinden kıpırdamamış bile.",
+       "say": "Ama havuç yerinden kıpırdamamış bile.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "tired"
+        },
+        "5": {
+         "act": "sad"
+        },
+        "6": {
+         "act": "tired"
+        },
+        "7": {
+         "act": "sad"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Havuç Çıkacak mı?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "farm",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🐘",
+        "label": "Fil"
+       },
+       {
+        "emoji": "🐭",
+        "label": "Minik Fare"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Dört arkadaş çekti ama havuç çıkmadı. Sence kim yardıma gelecek?",
+       "say": "Dört arkadaş çekti ama havuç çıkmadı. Sence kim yardıma gelecek?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Minik fare!",
+       "say": "[excited] Minik fare!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Hadi görelim...",
+       "say": "Hadi görelim...",
+       "model": "eleven_flash_v2_5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Minik Fare",
+   "emoji": "🐭",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.7000000000000001,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "O sırada minicik bir fare tıpış tıpış gelmiş.",
+       "say": "O sırada minicik bir fare tıpış tıpış gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "8": {
+         "enter": 1,
+         "x": -0.05,
+         "act": "run",
+         "to": 0.2
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Ben de yardım edebilir miyim? demiş fare.",
+       "say": "Ben de yardım edebilir miyim? demiş fare.",
+       "model": "eleven_flash_v2_5",
+       "actor": 8,
+       "do": {
+        "8": {
+         "act": "wave",
+         "say": "Ben de yardım ederim!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Ayı gülümsemiş: Elbette! Herkesin yardımı değerlidir.",
+       "say": "Ayı gülümsemiş: Elbette! Herkesin yardımı değerlidir.",
+       "model": "eleven_flash_v2_5",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "happy",
+         "say": "Elbette!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Fare kediyi tutmuş, kedi köpeği, köpek ayıyı, ayı tavşanı, tavşan da havucu.",
+       "say": "Fare kediyi tutmuş, kedi köpeği, köpek ayıyı, ayı tavşanı, tavşan da havucu.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "8": {
+         "act": "idle"
+        },
+        "7": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte: Hooop!",
+   "emoji": "💪",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.7000000000000001,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.48,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.28,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 120,
+        "hidden": false
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Hep birlikte saymışlar: Bir, iki, üç... Çekin!",
+       "say": "Hep birlikte saymışlar: Bir, iki, üç... Çekin!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        },
+        "7": {
+         "act": "shake"
+        },
+        "8": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Çekmişler, çekmişler... ve hooop!",
+       "say": "Çekmişler, çekmişler... ve hooop!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "spin",
+         "toy": 0.34
+        },
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        },
+        "7": {
+         "act": "shake"
+        },
+        "8": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Kocaman havuç topraktan fırlamış!",
+       "say": "Kocaman havuç topraktan fırlamış!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "sfx": "boing",
+       "do": {
+        "2": {
+         "act": "happy",
+         "to": 0.6,
+         "toy": 0.52
+        },
+        "4": {
+         "act": "jump",
+         "to": 0.56
+        },
+        "5": {
+         "act": "jump",
+         "to": 0.44
+        },
+        "6": {
+         "act": "jump",
+         "to": 0.33
+        },
+        "7": {
+         "act": "jump",
+         "to": 0.24
+        },
+        "8": {
+         "act": "jump",
+         "to": 0.16
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Herkes yere düşmüş ama hepsi kahkahalarla gülmüş.",
+       "say": "Herkes yere düşmüş ama hepsi kahkahalarla gülmüş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        },
+        "8": {
+         "act": "cheer"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Havuç Çorbası",
+   "emoji": "🥣",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.52,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.56,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.44,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.33,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.24,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.16,
+        "y": 0.82,
+        "size": 120,
+        "hidden": false
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Tavşan kocaman havuçtan bir tencere çorba yapmış.",
+       "say": "Tavşan kocaman havuçtan bir tencere çorba yapmış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "walk",
+         "to": 0.7
+        },
+        "2": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Hepiniz buyurun, birlikte çıkardık, birlikte yiyelim! demiş tavşan.",
+       "say": "Hepiniz buyurun, birlikte çıkardık, birlikte yiyelim! demiş tavşan.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "wave",
+         "say": "Buyurun!"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Ayı, köpek, kedi ve minik fare çorbayı afiyetle içmişler.",
+       "say": "Ayı, köpek, kedi ve minik fare çorbayı afiyetle içmişler.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        },
+        "8": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "En küçük bendim ama ben de yardım ettim! demiş fare.",
+       "say": "En küçük bendim ama ben de yardım ettim! demiş fare.",
+       "model": "eleven_flash_v2_5",
+       "actor": 8,
+       "do": {
+        "8": {
+         "act": "cheer",
+         "say": "Ben de yardım ettim!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte Ektiler",
+   "emoji": "🌱",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.72,
+        "y": 0.68,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.86,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.3,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.42,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.54,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 120,
+        "hidden": false
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Çorbadan sonra tavşan herkese birer havuç tohumu vermiş.",
+       "say": "Çorbadan sonra tavşan herkese birer havuç tohumu vermiş.",
+       "model": "eleven_flash_v2_5",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "wave",
+         "say": "Al bakalım!"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Ayı bir tohum ekmiş, köpek de bir tohum ekmiş.",
+       "say": "Ayı bir tohum ekmiş, köpek de bir tohum ekmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Kedi de ekmiş, minik fare de ekmiş.",
+       "say": "Kedi de ekmiş, minik fare de ekmiş.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "7": {
+         "act": "shake"
+        },
+        "8": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Hep birlikte tohumların suyunu vermişler. Şırıl şırıl!",
+       "say": "Hep birlikte tohumların suyunu vermişler. Şırıl şırıl!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "splash",
+       "do": {
+        "5": {
+         "act": "wave"
+        },
+        "6": {
+         "act": "wave"
+        },
+        "7": {
+         "act": "wave"
+        },
+        "8": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Bahar gelince bahçede tam beş havuç büyümüş!",
+       "say": "Bahar gelince bahçede tam beş havuç büyümüş!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "10": {
+         "enter": 1,
+         "act": "happy"
+        },
+        "11": {
+         "enter": 1,
+         "act": "happy"
+        },
+        "12": {
+         "enter": 1,
+         "act": "happy"
+        },
+        "13": {
+         "enter": 1,
+         "act": "happy"
+        },
+        "14": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c9s0l5",
+       "who": "anne",
+       "text": "Bu sefer kimse tek başına çekmeye çalışmamış.",
+       "say": "Bu sefer kimse tek başına çekmeye çalışmamış.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "4": {
+         "act": "happy",
+         "to": 0.8
+        }
+       }
+      },
+      {
+       "id": "c9s0l6",
+       "who": "anne",
+       "text": "Her havucu hep birlikte, gülerek çıkarmışlar.",
+       "say": "Her havucu hep birlikte, gülerek çıkarmışlar.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "10": {
+         "toy": 0.78
+        },
+        "11": {
+         "toy": 0.78
+        },
+        "12": {
+         "toy": 0.78
+        },
+        "13": {
+         "toy": 0.78
+        },
+        "14": {
+         "toy": 0.78
+        },
+        "5": {
+         "act": "jump"
+        },
+        "6": {
+         "act": "jump"
+        },
+        "7": {
+         "act": "jump"
+        },
+        "8": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c9s0l7",
+       "who": "anne",
+       "text": "O bahçe, hep birlikte çalışan dostların bahçesi olmuş.",
+       "say": "O bahçe, hep birlikte çalışan dostların bahçesi olmuş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "8": {
+         "act": "cheer"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.1,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.86,
+        "y": 0.56,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.72,
+        "y": 0.8,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.7,
+        "y": 0.74,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@ayi",
+        "x": 0.56,
+        "y": 0.72,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.43,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.32,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@fare",
+        "x": 0.22,
+        "y": 0.82,
+        "size": 120,
+        "hidden": false
+       },
+       {
+        "e": "🌻",
+        "x": 0.05,
+        "y": 0.66,
+        "size": 140,
+        "hidden": false
+       },
+       {
+        "e": "🥕",
+        "x": 0.24,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.36,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.48,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.6,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "🥕",
+        "x": 0.74,
+        "y": 0.9,
+        "size": 70,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Havuç tek başına çıkmadı. Herkes birlikte çekince çıktı.",
+       "say": "Havuç tek başına çıkmadı. Herkes birlikte çekince çıktı.",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "En küçük fare bile çok önemliydi.",
+       "say": "En küçük fare bile çok önemliydi.",
+       "model": "eleven_flash_v2_5",
+       "do": {
+        "8": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Masalın dersi şu: Birlikte çalışınca başarırız!",
+       "say": "Masalın dersi şu: Birlikte çalışınca başarırız!",
+       "model": "eleven_flash_v2_5",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Hep birlikte, hooop!",
+       "say": "Şimdi sen söyle: Hep birlikte, hooop!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0,
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        },
+        "6": {
+         "act": "cheer"
+        },
+        "7": {
+         "act": "cheer"
+        },
+        "8": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c10s0l4",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri tavşana, biri minik fareye, biri de bu masalı dinleyen sana!",
+       "say": "Gökten üç elma düşmüş: biri tavşana, biri minik fareye, biri de bu masalı dinleyen sana!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "spin"
+        },
+        "8": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 7,
+  "scenes": [
+   0
+  ],
+  "hook": "HEP BİRLİKTE|HOOOP!",
+  "cover": {
+   "who": "uras",
+   "word": "HOOOP!",
+   "color": "#F7941D",
+   "pattern": "star",
+   "hero": "🥕"
+  },
+  "title": "Kocaman Havuç Çıktı mı? 🥕🐰 Hep Birlikte Hooop! | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🥕🐰",
+   "hook": "Tavşan, ayı, köpek, kedi ve minik fare hep birlikte çekiyor... Hooop!",
+   "intro": "Kocaman Havuç masalının en heyecanlı anı.",
+   "bullets": [
+    "🥕 Kocaman havuç",
+    "💪 Hep birlikte çekiyoruz"
+   ],
+   "question": "❓ Sen de arkadaşlarınla birlikte bir işi başardın mı?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "kocamanhavuç",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}

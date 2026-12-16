@@ -80,7 +80,7 @@ Klasik (öncelik; 2-5 yaş, hayvan kahramanlı):
 - Gökten Düşen Üç Elma / Akıllı Çoban / Kıymetli Tuz (Türk masalları; masal.org) — 4-5 yaş, sade anlat.
 - Üç Küçük Domuzcuk (halk masalı) — sağlam ev (kurt üfler, kaçar; inşaat makineleriyle birleşebilir). 🐷🐺🧱
 - Kırmızı Tavuk (halk masalı) — işe yardım eden ekmeği paylaşır. 🐔🌾🍞
-- Kocaman Şalgam (halk masalı) — hep birlikte çekince çıkar (sayma + yardımlaşma). 🥕👵🐶🐱🐭
+- Kocaman Şalgam (halk masalı) — hep birlikte çekince çıkar (sayma + yardımlaşma). 🥕👵🐶🐱🐭 [kullanıldı: 2026-12-16, "Kocaman Havuç" adıyla, hayvan kahramanlarla]
 
 Tema (modern site masallarından yalnızca fikir; uykumasallari.com 2 yaş listesi):
 - El yıkamayı unutan hayvan (ayı/timsah) → kendi hikâyemiz: Uras'ın oyuncak ayısı ve sabun köpükleri.
