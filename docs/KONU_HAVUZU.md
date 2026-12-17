@@ -9,7 +9,7 @@ Kullanılan konunun başına tarih yaz. Yeni taramadaki fikirleri ekle.
 - [x] 2026-12-14 Kepçe Kumda Saklı Oyuncakları Buluyor — "Kids Playing with JCB to Uncover Hidden Toys from Sand" 169M
 - [ ] Traktör Bahçede Hasat Yapıyor: Meyve ve Sebze Topluyoruz — "Harvesting Fruits and Vegetables with Tractors" 320M
 - [ ] Traktör Kayıp Sayıları Buluyor (sayılar hikâye içinde) — "Oliver Rides a Tractor and Finds Lost Numbers" 124M
-- [ ] Otobüs Duraktan Durağa: Kim Biniyor, Kim İniyor? — "Otobüsün Tekerleği" 463M, "Bak Otobüs Geliyor" 152M
+- [x] Otobüs Duraktan Durağa: Kim Biniyor, Kim İniyor? — "Otobüsün Tekerleği" 463M, "Bak Otobüs Geliyor" 152M [kullanıldı: 2026-12-17]
 - [ ] Kırmızı Araba Kayboldu, Nerede? — "Kırmızı Araba Nerdesin" 149M
 - [ ] İtfaiye, Polis ve Ambulans Aynı Gün Yardıma Koşuyor — "Excavator, Tractor, Fire Trucks & Police Cars for Kids" 687M
 

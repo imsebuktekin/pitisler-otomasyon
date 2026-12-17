@@ -100,6 +100,15 @@ const V = {
     <path d="M -112 10 q 0 14 10 14 q 8 0 8 -8" fill="none" stroke="#6B6F7D" stroke-width="6" stroke-linecap="round"/>
     ${cab(34, -40, 66, 84, '#3AA0F0')}${light(67, -40)}
     ${tire(-58, 54, 24)}${tire(70, 54, 24)}</g>`,
+  // Otobüs: sarı, yolcu pencereli, ön kabinde yüz (sağa bakar). Kapı pencerelerin yanında.
+  otobus: () => `<g>
+    <rect x="-118" y="-62" width="230" height="108" rx="16" fill="#F5B82E" stroke="${DK}" stroke-width="5"/>
+    ${[-106, -72, -38].map(x => `<rect x="${x}" y="-50" width="28" height="34" rx="6" fill="#BFE6FF" stroke="${DK}" stroke-width="3"/>`).join('')}
+    <rect x="-4" y="-50" width="28" height="82" rx="5" fill="#E9A23B" stroke="${DK}" stroke-width="3"/><line x1="10" y1="-48" x2="10" y2="30" stroke="${DK}" stroke-width="2"/>
+    <rect x="-118" y="4" width="112" height="10" fill="#E63946"/>
+    ${cab(32, -58, 76, 92, '#F5B82E')}${light(70, -62)}
+    <rect x="100" y="14" width="12" height="10" rx="3" fill="#FFF6A8" stroke="${DK}" stroke-width="3"/>
+    ${tire(-78, 50, 22)}${tire(66, 50, 22)}</g>`,
   // Kum yığını (kum havuzu): içinde saklı oyuncaklar için; kepçe kazınca toz/kum taneleri sıçrar (act="dig" kepçede)
   kum: () => `<g><path d="M -130 60 Q -110 -10 -40 -38 Q 0 -54 40 -38 Q 110 -10 130 60 Z" fill="#F2C76E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M -80 10 Q -40 -18 0 -24" fill="none" stroke="#FFE3A3" stroke-width="10" stroke-linecap="round"/>
@@ -128,7 +137,7 @@ function draw(e, x, y, size, t = 0) {
 }
 
 // Sağa bakan çizimler (kabin sağda). Kepçe sola bakar (kova solda). Çamur gibi yönsüzler için fark etmez.
-const RIGHT = new Set(['damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
+const RIGHT = new Set(['otobus', 'damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
 const has = e => typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)];
 const facesRight = e => has(e) && RIGHT.has(e.slice(1));
 const setSpin = a => { SPIN = a; };

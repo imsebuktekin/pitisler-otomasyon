@@ -1,0 +1,1331 @@
+{
+ "date": "2026-12-17",
+ "title": "Otobüs Geldi! Kim Biniyor, Kim İniyor? 🚌 Sayıları Öğreniyoruz | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Otobüs Geldi!",
+ "thumbnail": {
+  "style": "dev",
+  "title": "KİM BİNİYOR?",
+  "hero": "@otobus",
+  "props": [
+   "@kedi",
+   "@tavsan"
+  ],
+  "bg": "road",
+  "badge": "{DK} DAKİKA • 4 SORU"
+ },
+ "playlists": [
+  "tasitlar",
+  "sayilar"
+ ],
+ "description": {
+  "greeting_emoji": "🚌🚏",
+  "hook": "Otobüs durakta! Kedi, köpek ve tavşan sırayla biniyor, ayı ve fare de yetişiyor. Kim biniyor, kim iniyor? Birlikte sayıyoruz!",
+  "intro": "Anne, Baba İbrahim, Ada ve Uras otobüs durağında. Sarı otobüs duraktan durağa gidiyor; yolcuları sayıyor, sırayla binmeyi öğreniyoruz!",
+  "bullets": [
+   "🚌 Otobüs: yolcu taşır!",
+   "🚏 Durak: otobüs durakta durur",
+   "🐱🐶🐰 Sırayla biniyoruz: bir, iki, üç!",
+   "🐻🐭 Kim iniyor, kim biniyor? Yolcuları sayıyoruz",
+   "🏃 Koşarak binmeyiz, durağa erken geliriz",
+   "🙏 Şoföre teşekkür ederiz",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Otobüs önce ekranda görünür, sonra Anne adını ve ne yaptığını tek kelimeyle söyler (taşır). Yolcular tek tek biner ve iner; her seferinde birlikte sayılır, çocuğa saymak için zaman bırakılır. Sırayla binme kuralı hikâyede gösterilir, sonda pekiştirme sorularıyla tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra sandalyeleri dizip evde otobüs oyunu oynayın: oyuncaklar sırayla binsin, her durakta kaç yolcu olduğunu birlikte sayın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izleyip evde tekrar etmek."
+ },
+ "hashtags": [
+  "otobüs",
+  "sayılarıöğreniyorum",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "taşıtlar",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "otobüs",
+  "otobüs çizgi film",
+  "otobüsün tekerleği",
+  "bak otobüs geliyor",
+  "sayıları öğreniyorum",
+  "taşıtlar",
+  "çocuklar için otobüs",
+  "sırayla binmek",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Günaydın! Otobüs Durağı",
+   "emoji": "🚏",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "🚏",
+        "x": 0.4,
+        "y": 0.78,
+        "size": 170
+       },
+       {
+        "e": "@otobus",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 300,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Günaydın minik dostum! Bugün otobüs durağındayız.",
+       "say": "[warm] Günaydın minik dostum! Bugün otobüs durağındayız.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c0s0l1",
+       "who": "baba",
+       "text": "Merhaba, ben İbrahim! Dinleyin, bir korna sesi!",
+       "say": "[cheerful] Merhaba, ben İbrahim! Dinleyin, bir korna sesi!",
+       "model": "eleven_v4",
+       "sfx": "horn",
+       "pause": 1.0
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Otobüs geliyor!",
+       "say": "[excited] Otobüs geliyor!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "enter": 1,
+         "to": 0.6,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Bu bir otobüs. Otobüs taşır.",
+       "say": "Bu bir otobüs. Otobüs taşır.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Düt düt!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Sen de söyle: otobüs!",
+       "say": "[to the viewer] Sen de söyle: otobüs!",
+       "model": "eleven_v4",
+       "pause": 2.2,
+       "do": {
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "ada",
+       "text": "Otobüs neyi taşır, anneciğim?",
+       "say": "[curious] Otobüs neyi taşır, anneciğim?",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c0s0l6",
+       "who": "anne",
+       "text": "Yolcuları taşır. Hadi bakalım, bugün kimler binecek?",
+       "say": "[warm] Yolcuları taşır. Hadi bakalım, bugün kimler binecek?",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "İlk Durak: Kim Biniyor?",
+   "emoji": "🐱",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@otobus",
+        "x": 0.6,
+        "y": 0.86,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "🚏",
+        "x": 0.4,
+        "y": 0.78,
+        "size": 170
+       },
+       {
+        "e": "@kedi",
+        "x": 0.24,
+        "y": 0.88,
+        "size": 130
+       },
+       {
+        "e": "@kopek",
+        "x": 0.31,
+        "y": 0.88,
+        "size": 140
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.38,
+        "y": 0.88,
+        "size": 130
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Durakta kimler bekliyor? Kedi, köpek ve tavşan.",
+       "say": "Durakta kimler bekliyor? Kedi, köpek ve tavşan.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "2": {
+         "act": "wave"
+        },
+        "3": {
+         "act": "wave"
+        },
+        "4": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Sırayla biniyorlar. Önce kedi.",
+       "say": "Sırayla biniyorlar. Önce kedi.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.6,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "uras",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Sonra köpek.",
+       "say": "Sonra köpek.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "walk",
+         "to": 0.6,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "anne",
+       "text": "En son tavşan.",
+       "say": "En son tavşan.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "walk",
+         "to": 0.6,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l6",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l7",
+       "who": "anne",
+       "text": "Üç yolcu bindi! Kimse itişmedi, sırayla bindiler.",
+       "say": "[proud] Üç yolcu bindi! Kimse itişmedi, sırayla bindiler.",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c1s0l8",
+       "who": "anne",
+       "text": "Sen de söyle: sırayla bineriz!",
+       "say": "[to the viewer] Sen de söyle: sırayla bineriz!",
+       "model": "eleven_v4",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l9",
+       "who": "baba",
+       "text": "Kapılar kapanıyor. Hadi otobüs!",
+       "say": "[cheerful] Kapılar kapanıyor. Hadi otobüs!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "to": 1.4,
+         "dur": 3.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Yolcu Taşır?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kepce",
+        "label": "Kepçe"
+       },
+       {
+        "emoji": "@otobus",
+        "label": "Otobüs"
+       },
+       {
+        "emoji": "@vinc",
+        "label": "Vinç"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Hangisi yolcu taşır? Kepçe mi, otobüs mü, vinç mi?",
+       "say": "[curious] Hangisi yolcu taşır? Kepçe mi, otobüs mü, vinç mi?",
+       "model": "eleven_v4",
+       "pause": 2.5
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c2s0l2",
+       "who": "ada",
+       "text": "Otobüs!",
+       "say": "[excited] Otobüs!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Bravo! Otobüs yolcu taşır.",
+       "say": "[proud] Bravo! Otobüs yolcu taşır.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "İkinci Durak: Kim İniyor?",
+   "emoji": "🐶",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@otobus",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "🚏",
+        "x": 0.4,
+        "y": 0.78,
+        "size": 170
+       },
+       {
+        "e": "@kopek",
+        "x": 0.6,
+        "y": 0.88,
+        "size": 140,
+        "hidden": true
+       },
+       {
+        "e": "@ayi",
+        "x": 0.3,
+        "y": 0.87,
+        "size": 160
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Otobüs ikinci durağa geldi.",
+       "say": "Otobüs ikinci durağa geldi.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.6,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Köpek burada iniyor. Hoşça kal köpek!",
+       "say": "Köpek burada iniyor. Hoşça kal köpek!",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "enter": 1,
+         "x": 0.6,
+         "act": "walk",
+         "to": 0.2
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "uras",
+       "text": "Hav hav! Hoşça kal!",
+       "say": "[giggles] Hav hav! Hoşça kal!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "2": {
+         "act": "wave",
+         "say": "Hav hav!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Otobüste kaç yolcu kaldı? Kedi ve tavşan.",
+       "say": "[curious] Otobüste kaç yolcu kaldı? Kedi ve tavşan.",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c3s0l4",
+       "who": "ada",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "Durakta kocaman bir ayı bekliyor. Ayı da biniyor.",
+       "say": "Durakta kocaman bir ayı bekliyor. Ayı da biniyor.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "walk",
+         "to": 0.6,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c3s0l6",
+       "who": "anne",
+       "text": "Şimdi otobüste kaç yolcu var?",
+       "say": "[curious] Şimdi otobüste kaç yolcu var?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c3s0l7",
+       "who": "uras",
+       "text": "Üç!",
+       "say": "[excited] Üç!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eyvah! Fare Koşuyor",
+   "emoji": "🐭",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@otobus",
+        "x": 0.6,
+        "y": 0.86,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "🚏",
+        "x": 0.4,
+        "y": 0.78,
+        "size": 170
+       },
+       {
+        "e": "@fare",
+        "x": -0.05,
+        "y": 0.89,
+        "size": 100,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "baba",
+       "text": "Kapılar kapanıyor...",
+       "say": "[cheerful] Kapılar kapanıyor...",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "idle",
+         "to": 0.64
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "ada",
+       "text": "Dur otobüs! Bak, minik fare koşuyor!",
+       "say": "[gasps] Dur otobüs! Bak, minik fare koşuyor!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "run",
+         "to": 0.36,
+         "say": "Bekle!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Otobüs fareyi gördü ve bekledi.",
+       "say": "Otobüs fareyi gördü ve bekledi.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Düt düt!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Fare soluk soluğa bindi.",
+       "say": "[warm] Fare soluk soluğa bindi.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.64,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Otobüse koşarak binmeyiz. Durağa erken geliriz, otobüsü sırayla bekleriz.",
+       "say": "[warm] Otobüse koşarak binmeyiz. Durağa erken geliriz, otobüsü sırayla bekleriz.",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c4s0l5",
+       "who": "anne",
+       "text": "Sen de söyle: durağa erken geliriz!",
+       "say": "[to the viewer] Sen de söyle: durağa erken geliriz!",
+       "model": "eleven_v4",
+       "pause": 2.2
+      },
+      {
+       "id": "c4s0l6",
+       "who": "uras",
+       "text": "Şimdi otobüste dört yolcu var!",
+       "say": "[excited] Şimdi otobüste dört yolcu var!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "act": "happy",
+         "to": 1.4,
+         "dur": 3.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Son Durak: Park",
+   "emoji": "🌳",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@otobus",
+        "x": -0.3,
+        "y": 0.86,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.6,
+        "y": 0.88,
+        "size": 130,
+        "hidden": true
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.88,
+        "size": 130,
+        "hidden": true
+       },
+       {
+        "e": "@ayi",
+        "x": 0.6,
+        "y": 0.87,
+        "size": 160,
+        "hidden": true
+       },
+       {
+        "e": "@fare",
+        "x": 0.6,
+        "y": 0.89,
+        "size": 100,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Otobüs son durağa, parka geldi.",
+       "say": "[warm] Otobüs son durağa, parka geldi.",
+       "model": "eleven_v4",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.6,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Herkes sırayla iniyor. Bir, iki, üç, dört!",
+       "say": "Herkes sırayla iniyor. Bir, iki, üç, dört!",
+       "model": "eleven_v4",
+       "pause": 2.5,
+       "do": {
+        "1": {
+         "enter": 1,
+         "x": 0.6,
+         "act": "walk",
+         "to": 0.22
+        },
+        "2": {
+         "enter": 1,
+         "x": 0.6,
+         "act": "walk",
+         "to": 0.3
+        },
+        "3": {
+         "enter": 1,
+         "x": 0.6,
+         "act": "walk",
+         "to": 0.38
+        },
+        "4": {
+         "enter": 1,
+         "x": 0.6,
+         "act": "walk",
+         "to": 0.46
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "ada",
+       "text": "Teşekkürler şoför amca!",
+       "say": "[sweetly] Teşekkürler şoför amca!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "wave"
+        },
+        "3": {
+         "act": "wave"
+        },
+        "4": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Bravo! Otobüsten inince teşekkür ederiz.",
+       "say": "[proud] Bravo! Otobüsten inince teşekkür ederiz.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Rica ederim!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "baba",
+       "text": "Hadi şimdi hep birlikte parkta oynayalım!",
+       "say": "[warm] Hadi şimdi hep birlikte parkta oynayalım!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "1": {
+         "act": "jump"
+        },
+        "2": {
+         "act": "jump"
+        },
+        "3": {
+         "act": "happy"
+        },
+        "4": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kepce",
+        "label": "Kazar"
+       },
+       {
+        "emoji": "@otobus",
+        "label": "Taşır"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "model": "eleven_v4",
+       "pause": 1.5
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Otobüs ne yapar? Kazar mı, taşır mı?",
+       "say": "Otobüs ne yapar? Kazar mı, taşır mı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s0l3",
+       "who": "uras",
+       "text": "Taşır!",
+       "say": "[excited] Taşır!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Bravo! Otobüs taşır.",
+       "say": "[proud] Bravo! Otobüs taşır.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "2️⃣",
+        "label": "İki"
+       },
+       {
+        "emoji": "3️⃣",
+        "label": "Üç"
+       },
+       {
+        "emoji": "4️⃣",
+        "label": "Dört"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s1l0",
+       "who": "anne",
+       "text": "İlk durakta kaç yolcu bindi?",
+       "say": "[curious] İlk durakta kaç yolcu bindi?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s1l2",
+       "who": "ada",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s1l3",
+       "who": "anne",
+       "text": "Bravo! Kedi, köpek ve tavşan. Üç yolcu.",
+       "say": "[proud] Bravo! Kedi, köpek ve tavşan. Üç yolcu.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "😠",
+        "label": "İtişerek"
+       },
+       {
+        "emoji": "🙂",
+        "label": "Sırayla"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s2l0",
+       "who": "anne",
+       "text": "Otobüse nasıl bineriz? İtişerek mi, sırayla mı?",
+       "say": "[curious] Otobüse nasıl bineriz? İtişerek mi, sırayla mı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s2l2",
+       "who": "uras",
+       "text": "Sırayla!",
+       "say": "Sırayla!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s2l3",
+       "who": "anne",
+       "text": "Bravo! Sırayla bineriz.",
+       "say": "[proud] Bravo! Sırayla bineriz.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "road",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@kopek",
+        "label": "Köpek"
+       },
+       {
+        "emoji": "@kedi",
+        "label": "Kedi"
+       },
+       {
+        "emoji": "@tavsan",
+        "label": "Tavşan"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c6s3l0",
+       "who": "anne",
+       "text": "İkinci durakta kim indi?",
+       "say": "[curious] İkinci durakta kim indi?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s3l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s3l2",
+       "who": "ada",
+       "text": "Köpek!",
+       "say": "[excited] Köpek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s3l3",
+       "who": "anne",
+       "text": "Bravo! Köpek indi.",
+       "say": "[proud] Bravo! Köpek indi.",
+       "model": "eleven_v4",
+       "pause": 1.2
+      },
+      {
+       "id": "c6s3l4",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[proud] Dört soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "road",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": "anne",
+      "actors": [
+       {
+        "e": "@otobus",
+        "x": 0.3,
+        "y": 0.86,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.55,
+        "y": 0.88,
+        "size": 120
+       },
+       {
+        "e": "@kopek",
+        "x": 0.64,
+        "y": 0.88,
+        "size": 130
+       },
+       {
+        "e": "@tavsan",
+        "x": 0.73,
+        "y": 0.88,
+        "size": 120
+       },
+       {
+        "e": "@ayi",
+        "x": 0.83,
+        "y": 0.87,
+        "size": 150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Bugün otobüsle duraktan durağa gittik.",
+       "say": "[warm] Bugün otobüsle duraktan durağa gittik.",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "uras",
+       "text": "Otobüs taşır!",
+       "say": "Otobüs taşır!",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "ada",
+       "text": "Sırayla bineriz!",
+       "say": "Sırayla bineriz!",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "uras",
+       "text": "Durağa erken geliriz!",
+       "say": "Durağa erken geliriz!",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Ve inerken teşekkür ederiz!",
+       "say": "[proud] Ve inerken teşekkür ederiz!",
+       "model": "eleven_v4",
+       "pause": 1.2,
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "ada",
+       "text": "Hoşça kal!",
+       "say": "[sweetly] Hoşça kal!",
+       "model": "eleven_v4",
+       "cheer": true,
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 2,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİSİ|YOLCU TAŞIR?",
+  "cover": {
+   "who": "ada",
+   "word": "DÜT DÜT!",
+   "color": "#F7941D",
+   "pattern": "star",
+   "hero": "@otobus"
+  },
+  "title": "Hangisi Yolcu Taşır? 🚌 Kepçe mi, Otobüs mü, Vinç mi? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🚌❓",
+   "hook": "Hangisi yolcu taşır? Kepçe mi, otobüs mü, vinç mi? 3-2-1'den önce cevabını söyle!",
+   "intro": "Anne soruyor: Hangisi yolcu taşır? Cevabını yüksek sesle söyle!",
+   "bullets": [
+    "🚌 Taşıtları tanıyoruz",
+    "❓ Minik bilmece: Hangisi yolcu taşır?"
+   ],
+   "question": "❓ Sence hangisi? Cevabını yüksek sesle söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Geri sayımdan önce videoyu durdurup çocuğunuza sorun."
+  },
+  "hashtags": [
+   "shorts",
+   "otobüs",
+   "taşıtlar",
+   "pitişler",
+   "çocukvideoları",
+   "bilmece"
+  ]
+ }
+}
