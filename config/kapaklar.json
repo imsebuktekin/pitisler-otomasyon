@@ -1,0 +1,3 @@
+{
+ "_aciklama": "Elle yüklenen videoların kapakları: video kimliği -> depodaki JPG (1280x720). Bu dosya değişince .github/workflows/kapak.yml kapakları YouTube'a yükler. Süper Ayı (7mzE2HRa5P4) kapağı assets/manual/super_ayi_kapak.jpg kullanıcı onayı bekliyor."
+}

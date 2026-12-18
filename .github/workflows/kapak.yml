@@ -1,0 +1,34 @@
+name: Elle yüklenen videolara kapak
+
+# config/kapaklar.json'daki her video için kapağı YouTube'a yükler (ör. Süper Ayı şarkısı, kullanıcı 2026-12-18).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["config/kapaklar.json"]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  kapak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kapakları yükle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          sys.path.insert(0, "tools")
+          import youtube_api as Y
+          for vid, jpg in json.load(open("config/kapaklar.json")).items():
+              if not vid.startswith("_"):
+                  Y.set_thumbnail(vid, jpg)
+                  print("Kapak yüklendi:", vid, jpg)
+          PY
