@@ -31,4 +31,4 @@ jobs:
         run: |
           git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
           git add config/playlists.json; git commit -m "Oynatma listeleri eşitlendi" || exit 0
-          git pull --rebase -q && git push
+          for i in 1 2 3 4; do git pull --rebase -q && git push && break; sleep 5; done
