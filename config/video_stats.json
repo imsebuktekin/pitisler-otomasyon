@@ -1,119 +1,174 @@
 {
- "updated": "2026-12-12T03:09:13+00:00",
+ "updated": "2026-12-18T15:43:33+00:00",
  "videos": {
   "rU1UhpVSZuI": {
    "date": "2026-11-30",
    "kind": "long",
-   "views": 153
+   "views": 184
   },
   "2W7S8rEVBYw": {
    "date": "2026-11-30",
    "kind": "short",
-   "views": 19
+   "views": 72
   },
   "J5VkjVIITbs": {
    "date": "2026-12-01",
    "kind": "long",
-   "views": 701
+   "views": 723
   },
   "8BuBDCW-ecw": {
    "date": "2026-12-01",
    "kind": "short",
-   "views": 42
+   "views": 63
   },
   "ilayFIUQx-c": {
    "date": "2026-12-02",
    "kind": "long",
-   "views": 488
+   "views": 553
   },
   "T1FnHE3zlLc": {
    "date": "2026-12-02",
    "kind": "short",
-   "views": 102
+   "views": 250
   },
   "mPZ-cyUcRzc": {
    "date": "2026-12-03",
    "kind": "long",
-   "views": 176
+   "views": 225
   },
   "BhOkifvaIQE": {
    "date": "2026-12-03",
    "kind": "short",
-   "views": 758
+   "views": 8019
   },
   "DPOEzFFIcT4": {
    "date": "2026-12-04",
    "kind": "long",
-   "views": 90
+   "views": 134
   },
   "SrGBpi-jL3c": {
    "date": "2026-12-04",
    "kind": "short",
-   "views": 55
+   "views": 72
   },
   "MlGuLI6QzKs": {
    "date": "2026-12-05",
    "kind": "long",
-   "views": 449
+   "views": 474
   },
   "x33WNlIkZpA": {
    "date": "2026-12-06",
    "kind": "long",
-   "views": 493
+   "views": 558
   },
   "YFzjWntc02Y": {
    "date": "2026-12-07",
    "kind": "long",
-   "views": 88
+   "views": 110
   },
   "oNjbfNtqdxQ": {
    "date": "2026-12-07",
    "kind": "short",
-   "views": 12
+   "views": 19
   },
   "7IqilmWdzo8": {
    "date": "2026-12-08",
    "kind": "long",
-   "views": 559
+   "views": 681
   },
   "h1YyZ_z_iRw": {
    "date": "2026-12-08",
    "kind": "short",
-   "views": 6
+   "views": 28
   },
   "tKDOBGRSRxI": {
    "date": "2026-12-09",
    "kind": "long",
-   "views": 399
+   "views": 421
   },
   "eeGOD7B0pGw": {
    "date": "2026-12-09",
    "kind": "short",
-   "views": 2
+   "views": 9
   },
   "MzQS0U-SzUY": {
    "date": "2026-12-10",
    "kind": "long",
-   "views": 453
+   "views": 535
   },
   "hvIRG9mT0Yo": {
    "date": "2026-12-10",
    "kind": "short",
-   "views": 4
+   "views": 76
   },
   "pM8bEOooua0": {
    "date": "2026-12-11",
    "kind": "long",
-   "views": 21
+   "views": 85
   },
   "J29wETNfWEY": {
    "date": "2026-12-11",
    "kind": "short",
-   "views": 5
+   "views": 9
   },
   "20czEzpYyZQ": {
    "date": "2026-12-12",
    "kind": "long",
+   "views": 328
+  },
+  "HXTakGsextQ": {
+   "date": "2026-12-13",
+   "kind": "long",
+   "views": 319
+  },
+  "UA-P49rJD8Q": {
+   "date": "2026-12-14",
+   "kind": "long",
+   "views": 256
+  },
+  "d9WtbyzrBks": {
+   "date": "2026-12-14",
+   "kind": "short",
+   "views": 15
+  },
+  "fiB3k3J9dAM": {
+   "date": "2026-12-15",
+   "kind": "long",
+   "views": 427
+  },
+  "rFw_qhXovgY": {
+   "date": "2026-12-15",
+   "kind": "short",
+   "views": 4
+  },
+  "jCFRkPxiqyQ": {
+   "date": "2026-12-16",
+   "kind": "long",
+   "views": 316
+  },
+  "90rxcRLrnR4": {
+   "date": "2026-12-16",
+   "kind": "short",
+   "views": 2
+  },
+  "tlcPVc_vVdA": {
+   "date": "2026-12-17",
+   "kind": "long",
+   "views": 1400
+  },
+  "8IcUBQOhXQ4": {
+   "date": "2026-12-17",
+   "kind": "short",
+   "views": 8
+  },
+  "-TVeR7Ke_Ig": {
+   "date": "2026-12-18",
+   "kind": "long",
+   "views": 132
+  },
+  "cG0XnAe4Ii4": {
+   "date": "2026-12-18",
+   "kind": "short",
    "views": 0
   }
  }
