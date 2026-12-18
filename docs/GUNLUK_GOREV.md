@@ -25,8 +25,8 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
 - Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
 - **Hayvanlar her videoda ve her kapakta 3D görünümlü vektör kahramandır** (kullanıcı, 2026-12-06: "bu 3d yeteneğini gelecekteki
-  tüm video ve kapaklarda kullan"). `engine/heroes.js` 21 hayvan içerir: tavsan, kaplumbaga, baykus, sincap, kedi, kopek, inek, kuzu,
-  aslan, fil, ayi, tilki, fare, at, civciv, ordek, horoz, kurbaga, ari, balik, karinca, karga (2026-12-15). Bu hayvanların emojisi (🐶 🐱 🐄 🦁 🐘 🐰 …)
+  tüm video ve kapaklarda kullan"). `engine/heroes.js` 22 hayvan içerir: tavsan, kaplumbaga, baykus, sincap, kedi, kopek, inek, kuzu,
+  aslan, fil, ayi, tilki, fare, at, civciv, ordek, horoz, kurbaga, ari, balik, karinca, karga (2026-12-15), tavuk (2026-12-18). Bu hayvanların emojisi (🐶 🐱 🐄 🦁 🐘 🐰 …)
   sahnede, şarkı süslerinde, kapakta ve Shorts kapağında OTOMATİK olarak vektör kahramana çevrilir; istersen `"@kedi"` gibi açıkça
   yaz. Bölümde listede olmayan bir hayvan geçiyorsa o sabah `heroes.js`'e aynı stilde ekle (`quad()`/`bird()` şablonları, `EMAP`'e
   emojisini ekle) ve test kâğıdında bak. Araçlar `vehicles.js`'teki `@` çizimleridir; meyve, eşya, dekor emoji kalabilir.

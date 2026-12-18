@@ -120,6 +120,7 @@ const PAL = {
   yellow: ['#FFF6A8', '#FFD93D', '#D9A400'], green: ['#C8F08A', '#6CC04A', '#2E7D32'], elephant: ['#D5DAE6', '#9AA3B8', '#626B82'],
   pink: ['#FFD6E2', '#F7A1BA', '#D4708E'], white: ['#FFFFFF', '#EEF0F6', '#B9BED0'], red: ['#C7643F', '#8E3B1F', '#55200F'],
   blue: ['#9FE4FF', '#38B6F0', '#1272B0'], crow: ['#8A93AE', '#454B66', '#1E2233'], fish: ['#FFD27A', '#FF8A3D', '#D64F1C'],
+  hen: ['#F7B489', '#D65A2A', '#8A3012'],
 };
 const PDEF = '<defs>' + Object.entries(PAL).map(([k, [a, b, c]]) => `<radialGradient id="hp_${k}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('') + '</defs>';
 const F = k => `url(#hp_${k})`;
@@ -235,6 +236,7 @@ Object.assign(H, {
   civciv: bird({ body: 'yellow', tuft: 1, seed: 0.5 }),
   ordek: bird({ body: 'white', bill: 'flat', neck: 1, headR: 15, seed: 1.4 }),
   karga: bird({ body: 'crow', tail: 'crow', bill: 'long', headR: 16, seed: 0.8 }),
+  tavuk: bird({ body: 'hen', comb: 1, wattle: 1, tail: 'red', headR: 16, seed: 1.1 }),
   horoz: bird({ body: 'white', comb: 1, wattle: 1, tail: 'rooster', neck: 1, headR: 14, seed: 2.2 }),
   kurbaga(t, act, talk) {
     const m = moodOf(act), j = act === 'jump' || act === 'happy' || act === 'cheer' ? Math.abs(Math.sin(t * 6)) : 0;

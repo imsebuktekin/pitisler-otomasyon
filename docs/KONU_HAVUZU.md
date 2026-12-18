@@ -79,7 +79,7 @@ Klasik (öncelik; 2-5 yaş, hayvan kahramanlı):
 - Keloğlan ile Sihirli Sofra (masal.org) — paylaşma; Keloğlan bizim çizimimizle değil, anlatıcı Anne'nin kitabındaki resimle (emoji 👦🍲).
 - Gökten Düşen Üç Elma / Akıllı Çoban / Kıymetli Tuz (Türk masalları; masal.org) — 4-5 yaş, sade anlat.
 - Üç Küçük Domuzcuk (halk masalı) — sağlam ev (kurt üfler, kaçar; inşaat makineleriyle birleşebilir). 🐷🐺🧱
-- Kırmızı Tavuk (halk masalı) — işe yardım eden ekmeği paylaşır. 🐔🌾🍞
+- Kırmızı Tavuk (halk masalı) — işe yardım eden ekmeği paylaşır. 🐔🌾🍞 [kullanıldı: 2026-12-18; sonu yumuşatıldı: özür + paylaşma]
 - Kocaman Şalgam (halk masalı) — hep birlikte çekince çıkar (sayma + yardımlaşma). 🥕👵🐶🐱🐭 [kullanıldı: 2026-12-16, "Kocaman Havuç" adıyla, hayvan kahramanlarla]
 
 Tema (modern site masallarından yalnızca fikir; uykumasallari.com 2 yaş listesi):

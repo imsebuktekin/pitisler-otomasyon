@@ -1,0 +1,2231 @@
+{
+ "date": "2026-12-18",
+ "masal": true,
+ "title": "Kırmızı Tavuk Masalı 🐔🍞 | Kim Yardım Edecek? | Pitişler ile Masal Zamanı",
+ "intro_title": "Kırmızı Tavuk Masalı",
+ "thumbnail": {
+  "style": "masal",
+  "title": "KIRMIZI|TAVUK",
+  "bg": "farm",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.66,
+  "scene": [
+   {
+    "e": "@tavuk",
+    "x": 0.62,
+    "y": 0.56,
+    "size": 380,
+    "act": "happy"
+   },
+   {
+    "e": "🍞",
+    "x": 0.85,
+    "y": 0.5,
+    "size": 230,
+    "act": "happy"
+   },
+   {
+    "e": "🌾",
+    "x": 0.93,
+    "y": 0.62,
+    "size": 190
+   },
+   {
+    "e": "@kedi",
+    "x": 0.42,
+    "y": 0.64,
+    "size": 200,
+    "act": "happy"
+   },
+   {
+    "e": "@kopek",
+    "x": 0.27,
+    "y": 0.64,
+    "size": 210,
+    "act": "happy"
+   },
+   {
+    "e": "@ordek",
+    "x": 0.13,
+    "y": 0.66,
+    "size": 170,
+    "act": "cheer"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🐔🍞",
+  "hook": "Kırmızı Tavuk bir buğday tanesi buldu. Kim ekecek, kim sulayacak, kim ekmek yapacak? Anne'nin anlattığı, kahramanlarla canlandırılan bir masal.",
+  "intro": "Anne bugün sana Kırmızı Tavuk masalını anlatıyor. Tavuk her işe 'Kim yardım edecek?' diye sorar; kedi, köpek ve ördek hep 'Ben değil!' der... Peki ekmek pişince ne olacak?",
+  "bullets": [
+   "🐔 Çalışkan Kırmızı Tavuk bir buğday tanesi buluyor",
+   "🌾 Ekiyor, suluyor, biçiyor, un yapıyor",
+   "🐱🐶🦆 Kedi, köpek ve ördek: 'Ben değil!'",
+   "❓ Soru: Buğdaydan ne yapılır?",
+   "🍞 Sıcacık ekmek pişiyor, herkes koşup geliyor",
+   "🙏 Özür dilemek ve paylaşmak",
+   "⭐ Masalın dersi: Birlikte çalışan birlikte sevinir!"
+  ],
+  "question": "❓ Masalın içinde sana iki soru soruyoruz: Buğdaydan ne yapılır? Arkadaşlar ne demeli?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Tekrar eden 'Kim yardım edecek? — Ben değil!' kalıbı çocuğun anlatıya katılmasını kolaylaştırır; buğdaydan ekmeğe giden yol adım adım gösterilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde küçük bir işi birlikte yapın (sofrayı kurmak, oyuncak toplamak) ve 'Kim yardım edecek?' diye sorun; çocuğunuz 'Ben!' desin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "kırmızıtavuk",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi",
+  "yardımlaşma"
+ ],
+ "tags": [
+  "kırmızı tavuk masalı",
+  "küçük kırmızı tavuk",
+  "tavuk masalı",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "yardımlaşma masalı",
+  "buğday ekmek masalı",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "sign": "🐔 Tavuğun Çiftliği",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.5,
+        "y": 0.77,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba minik dostum! Bugün yine masal zamanı.",
+       "say": "[warm] Merhaba minik dostum! Bugün yine masal zamanı.",
+       "model": "eleven_v4",
+       "cam": "wide"
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Bugün çalışkan bir tavuğun masalını dinleyeceğiz: Kırmızı Tavuk!",
+       "say": "Bugün çalışkan bir tavuğun masalını dinleyeceğiz: Kırmızı Tavuk!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "7": {
+         "enter": 1,
+         "x": 1.05,
+         "act": "walk",
+         "to": 0.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "[softly] Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "7": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı Tavuk ve Arkadaşları",
+   "emoji": "🐔",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.5,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bir zamanlar küçük bir çiftlikte kırmızı tüylü bir tavuk yaşarmış.",
+       "say": "[warm] Bir zamanlar küçük bir çiftlikte kırmızı tüylü bir tavuk yaşarmış.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "walk",
+         "to": 0.44
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Kırmızı Tavuk sabahtan akşama kadar çalışırmış, hiç yorulmazmış.",
+       "say": "Kırmızı Tavuk sabahtan akşama kadar çalışırmış, hiç yorulmazmış.",
+       "model": "eleven_v4",
+       "do": {
+        "7": {
+         "act": "run",
+         "to": 0.38
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Tavuğun üç arkadaşı varmış. Biri uykucu bir kediymiş.",
+       "say": "Tavuğun üç arkadaşı varmış. Biri uykucu bir kediymiş.",
+       "model": "eleven_v4",
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "sleep"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Biri oyunbaz bir köpekmiş.",
+       "say": "Biri oyunbaz bir köpekmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "5": {
+         "enter": 1,
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Biri de suda yüzmeyi çok seven bir ördekmiş.",
+       "say": "Biri de suda yüzmeyi çok seven bir ördekmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "6": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "anne",
+       "text": "Kedi uyur, köpek oynar, ördek yüzermiş. Tavuk ise hep çalışırmış.",
+       "say": "[softly] Kedi uyur, köpek oynar, ördek yüzermiş. Tavuk ise hep çalışırmış.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "sleep"
+        },
+        "5": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "idle"
+        },
+        "7": {
+         "act": "walk",
+         "to": 0.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Ekecek?",
+   "emoji": "🌱",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.5,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Bir gün Kırmızı Tavuk yerde minicik bir buğday tanesi bulmuş.",
+       "say": "[excited] Bir gün Kırmızı Tavuk yerde minicik bir buğday tanesi bulmuş.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Bu tohumu kim ekecek? diye sormuş tavuk.",
+       "say": "[warm] Bu tohumu kim ekecek? diye sormuş tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim ekecek?"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Ben değil, uykum var! demiş kedi.",
+       "say": "[sleepy] Ben değil, uykum var! demiş kedi.",
+       "model": "eleven_v4",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "sleep",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Ben değil, oyun oynuyorum! demiş köpek.",
+       "say": "[deep voice] Ben değil, oyun oynuyorum! demiş köpek.",
+       "model": "eleven_v4",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "jump",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Ben değil, yüzmeye gidiyorum! demiş ördek.",
+       "say": "[squeaky] Ben değil, yüzmeye gidiyorum! demiş ördek.",
+       "model": "eleven_v4",
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "happy",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "anne",
+       "text": "Öyleyse kendim ekerim, demiş Kırmızı Tavuk.",
+       "say": "[warm] Öyleyse kendim ekerim, demiş Kırmızı Tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "walk",
+         "to": 0.55,
+         "say": "Kendim ekerim!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l6",
+       "who": "anne",
+       "text": "Toprağı eşelemiş, tohumu güzelce ekmiş.",
+       "say": "Toprağı eşelemiş, tohumu güzelce ekmiş.",
+       "model": "eleven_v4",
+       "do": {
+        "7": {
+         "act": "shake"
+        },
+        "2": {
+         "enter": 1,
+         "size": 60,
+         "toy": 0.76
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Sulayacak?",
+   "emoji": "💧",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.76,
+        "size": 60,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.55,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Tohumun suya ihtiyacı varmış. Kim sulayacak? diye sormuş tavuk.",
+       "say": "[warm] Tohumun suya ihtiyacı varmış. Kim sulayacak? diye sormuş tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim sulayacak?"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Ben değil! demiş kedi. Ben değil! demiş köpek.",
+       "say": "[sleepy] Ben değil! demiş kedi. [deep voice] Ben değil! demiş köpek.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "sleep"
+        },
+        "5": {
+         "act": "idle",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Ben de değil! demiş ördek.",
+       "say": "[squeaky] Ben de değil! demiş ördek.",
+       "model": "eleven_v4",
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "idle",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Öyleyse kendim sularım, demiş Kırmızı Tavuk.",
+       "say": "[warm] Öyleyse kendim sularım, demiş Kırmızı Tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Her sabah tohumu sulamış. Şırıl şırıl!",
+       "say": "Her sabah tohumu sulamış. Şırıl şırıl!",
+       "model": "eleven_v4",
+       "sfx": "splash",
+       "do": {
+        "7": {
+         "act": "shake"
+        },
+        "2": {
+         "size": 110,
+         "toy": 0.73
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "Buğday büyümüş, büyümüş, altın sarısı olmuş!",
+       "say": "[excited] Buğday büyümüş, büyümüş, altın sarısı olmuş!",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "size": 230,
+         "toy": 0.68,
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buğdaydan Ne Yapılır?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "farm",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🍞",
+        "label": "Ekmek"
+       },
+       {
+        "emoji": "🍦",
+        "label": "Dondurma"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Buğday büyüdü. Sence buğdaydan ne yapılır? Ekmek mi, dondurma mı?",
+       "say": "[curious] Buğday büyüdü. Sence buğdaydan ne yapılır? Ekmek mi, dondurma mı?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "ada",
+       "text": "Ekmek!",
+       "say": "[excited] Ekmek!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Bravo! Buğdaydan un, undan da ekmek yapılır.",
+       "say": "[proud] Bravo! Buğdaydan un, undan da ekmek yapılır.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Biçecek?",
+   "emoji": "🌾",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.68,
+        "size": 230,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.55,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Buğdayı biçme zamanı gelmiş. Kim biçecek? diye sormuş tavuk.",
+       "say": "[warm] Buğdayı biçme zamanı gelmiş. Kim biçecek? diye sormuş tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim biçecek?"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Ben değil! Ben değil! Ben değil!",
+       "say": "[sleepy] Ben değil! [deep voice] Ben değil! [squeaky] Ben değil!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "sleep"
+        },
+        "5": {
+         "act": "jump",
+         "say": "Ben değil!"
+        },
+        "6": {
+         "act": "happy",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Öyleyse kendim biçerim, demiş Kırmızı Tavuk.",
+       "say": "[warm] Öyleyse kendim biçerim, demiş Kırmızı Tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Buğdayı biçmiş, demet demet bağlamış.",
+       "say": "Buğdayı biçmiş, demet demet bağlamış.",
+       "model": "eleven_v4",
+       "do": {
+        "7": {
+         "act": "shake"
+        },
+        "2": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Demeti sırtlamış, değirmene doğru yürümüş.",
+       "say": "Demeti sırtlamış, değirmene doğru yürümüş.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "size": 150,
+         "to": 0.9,
+         "toy": 0.62
+        },
+        "7": {
+         "act": "walk",
+         "to": 0.78
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buğday Un Oldu",
+   "emoji": "🥣",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "🌾",
+        "x": 0.86,
+        "y": 0.62,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.6,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Buğdayı un yapmak gerekiyormuş. Kim yardım edecek? diye sormuş tavuk.",
+       "say": "[warm] Buğdayı un yapmak gerekiyormuş. Kim yardım edecek? diye sormuş tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim yardım edecek?"
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Ben değil! demiş kedi, öbür yanına dönmüş.",
+       "say": "[sleepy] Ben değil! demiş kedi, öbür yanına dönmüş.",
+       "model": "eleven_v4",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "sleep",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Ben değil! Ben değil! demiş köpekle ördek.",
+       "say": "[deep voice] Ben değil! [squeaky] Ben değil! demiş köpekle ördek.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "5": {
+         "act": "idle",
+         "say": "Ben değil!"
+        },
+        "6": {
+         "act": "idle",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Öyleyse kendim yaparım, demiş Kırmızı Tavuk.",
+       "say": "[warm] Öyleyse kendim yaparım, demiş Kırmızı Tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Buğdayı değirmende öğütmüş, öğütmüş. Bembeyaz un olmuş!",
+       "say": "Buğdayı değirmende öğütmüş, öğütmüş. Bembeyaz un olmuş!",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "spin",
+         "size": 60,
+         "to": 0.72,
+         "toy": 0.66
+        },
+        "9": {
+         "enter": 1,
+         "act": "happy"
+        },
+        "7": {
+         "act": "shake"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ekmek Pişiyor",
+   "emoji": "🍞",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.56,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Sıra ekmek yapmaya gelmiş. Kim ekmek yapacak? diye sormuş tavuk.",
+       "say": "[warm] Sıra ekmek yapmaya gelmiş. Kim ekmek yapacak? diye sormuş tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim ekmek yapacak?"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Ben değil! Ben değil! Ben değil!",
+       "say": "[sleepy] Ben değil! [deep voice] Ben değil! [squeaky] Ben değil!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "sleep"
+        },
+        "5": {
+         "act": "idle",
+         "say": "Ben değil!"
+        },
+        "6": {
+         "act": "idle",
+         "say": "Ben değil!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Öyleyse kendim yaparım, demiş Kırmızı Tavuk.",
+       "say": "[warm] Öyleyse kendim yaparım, demiş Kırmızı Tavuk.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Unu suyla karıştırmış, hamuru yoğurmuş, yoğurmuş.",
+       "say": "Unu suyla karıştırmış, hamuru yoğurmuş, yoğurmuş.",
+       "model": "eleven_v4",
+       "do": {
+        "7": {
+         "act": "shake"
+        },
+        "9": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Hamuru fırına koymuş. Fırından sıcacık bir ekmek çıkmış!",
+       "say": "Hamuru fırına koymuş. Fırından sıcacık bir ekmek çıkmış!",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "do": {
+        "9": {
+         "exit": 1
+        },
+        "8": {
+         "enter": 1,
+         "size": 150,
+         "toy": 0.55,
+         "act": "happy"
+        },
+        "7": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Mis gibi ekmek kokusu bütün çiftliğe yayılmış.",
+       "say": "[softly] Mis gibi ekmek kokusu bütün çiftliğe yayılmış.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "8": {
+         "act": "spin"
+        },
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle"
+        },
+        "6": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Yiyecek?",
+   "emoji": "😋",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.6,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Kırmızı Tavuk sormuş: Peki bu ekmeği kim yiyecek?",
+       "say": "[curious] Kırmızı Tavuk sormuş: Peki bu ekmeği kim yiyecek?",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim yiyecek?"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Ben! Ben! Ben! diye koşup gelmiş üç arkadaş.",
+       "say": "[excited] Ben! Ben! Ben! diye koşup gelmiş üç arkadaş.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "run",
+         "to": 0.12,
+         "say": "Ben!"
+        },
+        "5": {
+         "act": "run",
+         "to": 0.28,
+         "say": "Ben!"
+        },
+        "6": {
+         "act": "run",
+         "to": 0.44,
+         "say": "Ben!"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Tavuk onlara bakmış ve yavaşça sormuş:",
+       "say": "[softly] Tavuk onlara bakmış ve yavaşça sormuş:",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Tohumu kim ekti? Kim suladı? Kim biçti? Ekmeği kim yaptı?",
+       "say": "[warm] Tohumu kim ekti? Kim suladı? Kim biçti? Ekmeği kim yaptı?",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim yaptı?"
+        }
+       }
+      },
+      {
+       "id": "c8s0l4",
+       "who": "anne",
+       "text": "Üç arkadaş başlarını öne eğmiş. Hiçbiri yardım etmemiş.",
+       "say": "[softly] Üç arkadaş başlarını öne eğmiş. Hiçbiri yardım etmemiş.",
+       "model": "eleven_v4",
+       "do": {
+        "4": {
+         "act": "sad"
+        },
+        "5": {
+         "act": "sad"
+        },
+        "6": {
+         "act": "sad"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Arkadaşlar Ne Demeli?",
+   "emoji": "❓",
+   "scenes": [
+    {
+     "bg": "farm",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🙏",
+        "label": "Özür dileriz"
+       },
+       {
+        "emoji": "😠",
+        "label": "Ver bana!"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Arkadaşlar hiç yardım etmedi. Sence şimdi ne demeliler?",
+       "say": "[curious] Arkadaşlar hiç yardım etmedi. Sence şimdi ne demeliler?",
+       "model": "eleven_v4",
+       "pause": 2.0
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c9s0l2",
+       "who": "uras",
+       "text": "Özür dileriz!",
+       "say": "[sweetly] Özür dileriz!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Aferin! Bir hata yapınca özür dileriz.",
+       "say": "[proud] Aferin! Bir hata yapınca özür dileriz.",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Özür Dileriz",
+   "emoji": "🙏",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.12,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.28,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.44,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.6,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 150,
+        "hidden": false
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Haklısın tavuk, hiç yardım etmedik. Özür dileriz, demiş kedi.",
+       "say": "[sadly] Haklısın tavuk, hiç yardım etmedik. Özür dileriz, demiş kedi.",
+       "model": "eleven_v4",
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "sad",
+         "say": "Özür dileriz!"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Bir dahaki sefere biz de yardım edeceğiz! demiş köpek.",
+       "say": "[deep voice] Bir dahaki sefere biz de yardım edeceğiz! demiş köpek.",
+       "model": "eleven_v4",
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "wave",
+         "say": "Yardım edeceğiz!"
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Kırmızı Tavuk gülümsemiş: Özrünüzü kabul ediyorum.",
+       "say": "[warm] Kırmızı Tavuk gülümsemiş: Özrünüzü kabul ediyorum.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy",
+         "say": "Kabul!"
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "anne",
+       "text": "Bu ekmeği paylaşalım. Ama bundan sonra her işi birlikte yapalım.",
+       "say": "Bu ekmeği paylaşalım. Ama bundan sonra her işi birlikte yapalım.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave"
+        },
+        "8": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c10s0l4",
+       "who": "anne",
+       "text": "Dört arkadaş sıcacık ekmeği afiyetle yemişler. Ham ham!",
+       "say": "[excited] Dört arkadaş sıcacık ekmeği afiyetle yemişler. Ham ham!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "jump"
+        },
+        "7": {
+         "act": "cheer"
+        },
+        "8": {
+         "size": 90
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte Çalıştılar",
+   "emoji": "🤝",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.08,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.21,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.34,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.84,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.74,
+        "y": 0.55,
+        "size": 60,
+        "hidden": true
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c11s0l0",
+       "who": "anne",
+       "text": "Bahar gelince Kırmızı Tavuk yine buğday taneleri bulmuş.",
+       "say": "[warm] Bahar gelince Kırmızı Tavuk yine buğday taneleri bulmuş.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c11s0l1",
+       "who": "anne",
+       "text": "Bu tohumları kim ekecek? diye sormuş.",
+       "say": "Bu tohumları kim ekecek? diye sormuş.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "wave",
+         "say": "Kim ekecek?"
+        }
+       }
+      },
+      {
+       "id": "c11s0l2",
+       "who": "anne",
+       "text": "Ben! Ben! Ben! diye bağırmış üç arkadaş.",
+       "say": "[excited] Ben! Ben! Ben! diye bağırmış üç arkadaş.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "cheer",
+         "say": "Ben!"
+        },
+        "5": {
+         "act": "cheer",
+         "say": "Ben!"
+        },
+        "6": {
+         "act": "cheer",
+         "say": "Ben!"
+        }
+       }
+      },
+      {
+       "id": "c11s0l3",
+       "who": "anne",
+       "text": "Kedi tohumları ekmiş, köpek de toprağı sulamış. Şırıl şırıl!",
+       "say": "Kedi tohumları ekmiş, köpek de toprağı sulamış. Şırıl şırıl!",
+       "model": "eleven_v4",
+       "sfx": "splash",
+       "do": {
+        "4": {
+         "act": "walk",
+         "to": 0.55
+        },
+        "5": {
+         "act": "shake",
+         "to": 0.42
+        },
+        "6": {
+         "act": "walk",
+         "to": 0.26
+        },
+        "2": {
+         "enter": 1,
+         "size": 80,
+         "toy": 0.75
+        }
+       }
+      },
+      {
+       "id": "c11s0l4",
+       "who": "anne",
+       "text": "Buğday kocaman olunca ördek de biçmiş!",
+       "say": "[excited] Buğday kocaman olunca ördek de biçmiş!",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "size": 230,
+         "toy": 0.68,
+         "act": "happy"
+        },
+        "6": {
+         "act": "run",
+         "to": 0.55
+        },
+        "4": {
+         "act": "walk",
+         "to": 0.1
+        },
+        "5": {
+         "act": "walk",
+         "to": 0.26
+        }
+       }
+      },
+      {
+       "id": "c11s0l5",
+       "who": "anne",
+       "text": "Hep birlikte un yapmışlar, hep birlikte hamur yoğurmuşlar.",
+       "say": "Hep birlikte un yapmışlar, hep birlikte hamur yoğurmuşlar.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "2": {
+         "exit": 1
+        },
+        "9": {
+         "enter": 1,
+         "x": 0.42,
+         "act": "shake"
+        },
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        },
+        "7": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c11s0l6",
+       "who": "anne",
+       "text": "Bu sefer fırından kocaman bir ekmek çıkmış!",
+       "say": "[excited] Bu sefer fırından kocaman bir ekmek çıkmış!",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "9": {
+         "exit": 1
+        },
+        "8": {
+         "enter": 1,
+         "x": 0.42,
+         "size": 210,
+         "toy": 0.5,
+         "act": "happy"
+        },
+        "7": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c11s0l7",
+       "who": "anne",
+       "text": "Birlikte yapılan ekmek, en lezzetli ekmek olmuş.",
+       "say": "[warm] Birlikte yapılan ekmek, en lezzetli ekmek olmuş.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        },
+        "8": {
+         "act": "spin"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "scenes": [
+    {
+     "bg": "farm",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.06,
+        "y": 0.44,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@camur",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "🌾",
+        "x": 0.65,
+        "y": 0.7000000000000001,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@camur_on",
+        "x": 0.65,
+        "y": 0.8,
+        "size": 260,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.24,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.37,
+        "y": 0.76,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@ordek",
+        "x": 0.5,
+        "y": 0.78,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@tavuk",
+        "x": 0.66,
+        "y": 0.77,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "🍞",
+        "x": 0.84,
+        "y": 0.56,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "🥣",
+        "x": 0.7,
+        "y": 0.72,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c12s0l0",
+       "who": "anne",
+       "text": "Kırmızı Tavuk her işi tek başına yaptı. Çok yoruldu.",
+       "say": "[warm] Kırmızı Tavuk her işi tek başına yaptı. Çok yoruldu.",
+       "model": "eleven_v4",
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "tired"
+        }
+       }
+      },
+      {
+       "id": "c12s0l1",
+       "who": "anne",
+       "text": "Arkadaşları özür diledi, sonra hep birlikte çalıştılar.",
+       "say": "Arkadaşları özür diledi, sonra hep birlikte çalıştılar.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c12s0l2",
+       "who": "anne",
+       "text": "Masalın dersi şu: Birlikte çalışan, birlikte sevinir!",
+       "say": "[warm] Masalın dersi şu: Birlikte çalışan, birlikte sevinir!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "7": {
+         "act": "cheer"
+        },
+        "8": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c12s0l3",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Kim yardım edecek? Ben!",
+       "say": "[to the viewer] Şimdi sen söyle: Kim yardım edecek? Ben!",
+       "model": "eleven_v4",
+       "pause": 2.0,
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        },
+        "6": {
+         "act": "cheer"
+        },
+        "7": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c12s0l4",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri Kırmızı Tavuğa, biri arkadaşlarına, biri de bu masalı dinleyen sana!",
+       "say": "[warm] Gökten üç elma düşmüş: biri Kırmızı Tavuğa, biri arkadaşlarına, biri de bu masalı dinleyen sana!",
+       "model": "eleven_v4",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "7": {
+         "act": "spin"
+        },
+        "6": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 8,
+  "scenes": [
+   0
+  ],
+  "hook": "KİM YİYECEK?|BEN! BEN!",
+  "cover": {
+   "who": "ada",
+   "word": "BEN!",
+   "color": "#E63946",
+   "pattern": "star",
+   "hero": "@tavuk"
+  },
+  "title": "Ekmeği Kim Yiyecek? 🐔🍞 Kırmızı Tavuk | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🐔🍞",
+   "hook": "Hiç yardım etmeyen arkadaşlar ekmek pişince koşup geldi: Ben! Ben! Ben!",
+   "intro": "Kırmızı Tavuk masalının en meraklı anı.",
+   "bullets": [
+    "🍞 Sıcacık ekmek",
+    "🙋 Kim yardım etti?"
+   ],
+   "question": "❓ Sen evde hangi işe yardım ediyorsun?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "kırmızıtavuk",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}
