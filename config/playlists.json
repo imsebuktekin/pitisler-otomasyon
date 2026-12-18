@@ -52,7 +52,7 @@
  },
  "masallar": {
   "title": "Çocuk Masalları",
-  "description": "Pitişler'in bütün masalları tek listede: Anne'nin anlattığı, kahramanların canlandırdığı 2-5 yaş çocuk masalları. Her salı, çarşamba ve cuma yeni masal; cumartesi haftanın üç masalı bir arada.",
+  "description": "Pitişler'in bütün masalları tek listede: Anne'nin anlattığı, kahramanların canlandırdığı 2-5 yaş çocuk masalları. Her salı ve çarşamba yeni masal; cumartesi haftanın iki masalı bir arada.",
   "id": "PLVXC_-C9w-MQ"
  },
  "sarkilar": {
@@ -83,5 +83,11 @@
    "rFw_qhXovgY",
    "7mzE2HRa5P4"
   ]
+ },
+ "yaratici": {
+  "title": "Yaratıcı Videolar",
+  "description": "Pitişler ile hayal et, tasarla, yap! Renkleri karıştırıyor, şekillerden araba yapıyor, atıklardan oyuncak üretiyoruz. Her cuma 10 dakikayı aşan uzun yaratıcılık videosu ve evde birlikte yapılacak etkinlikler. 2-5 yaş için.",
+  "id": "",
+  "olustur": true
  }
 }

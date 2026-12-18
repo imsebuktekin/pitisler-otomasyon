@@ -24,6 +24,9 @@ EP = runpy.run_path(os.path.join(ep_dir, "source.py"))["EP"]
 # Masal günü: şarkı üretilmez, yazıya dökme yok -> tüm 3.000 kredi anlatıma gider
 if EP.get("masal") and "--yeni-sarki" not in sys.argv:
     VOICE_CAP = 3000
+# Cuma yaratıcılık günü: 10 dakikayı geçen uzun bölüm (kullanıcı, 2026-12-18) -> seslendirme en fazla 4.300 (toplam ≤ 4.500)
+if EP.get("yaratici"):
+    VOICE_CAP = 4300
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):
@@ -47,6 +50,6 @@ words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] 
 SEP_LEN = {CHEAP: len("\n\n<break time=\"1.5s\" />\n\n")}
 cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
-print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000)")
+print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000; cuma yaratıcılık 4.500)")
 if cost > VOICE_CAP:
     print("UYARI: Bütçe aşılıyor. Replikleri kısalt ya da kütüphaneden şarkı/izleyici beklemeleriyle süreyi doldur.")

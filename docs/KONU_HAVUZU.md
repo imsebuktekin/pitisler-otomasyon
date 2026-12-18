@@ -14,23 +14,27 @@ yapma, inşa etme, ritim/dans icat etme, atıktan oyuncak). Bölümün sonunda i
 (evdeki malzemeyle, güvenli). Sırayla kullan, kullanılanı `[kullanıldı: TARİH]` diye işaretle; listede atlanacaksa nedenini raporda yaz.
 Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): domuz, keçi, eşek, kurt, kuğu.
 
-Öğretici günler (pazartesi, perşembe) sırası:
-1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M
-2. ★ Şekillerden araba ve ev yapalım: daire tekerlek, kare kabin, üçgen çatı — şekiller 169M
-3. ★ Atıktan oyuncak: çöp kamyonu ayırıyor, kutulardan robot/araba yapıyoruz — geri dönüşüm 314M
-4. ★ Kepçe ile hayalimizdeki parkı kuralım: çocuklar çizer, makineler yapar — iş makineleri 688M
-5. ★ Gökkuşağını onaralım: yağmurdan sonra eksik renkleri buluyoruz — renkler 1189M (yorum 2)
-6. ★ Hayvanlarla dans icat edelim: her hayvan bir hareket, sonunda hep birlikte — hareket 246M/181M
-7. ★ Sebzelerden yüzlü tabak yapalım (yemek + sanat) — yemek yeme 62M
-8. Roketle gezegen turu — 564M
-9. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
-10. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
-11. Çiftlikte saklambaç: sesinden bil — 523M/197M
-12. Traktörle tohum sayma — 288M/123M
-13. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
-14. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
+Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-12-18):
+1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M · listeler: yaratici, renkler
+2. ★ Şekillerden araba ve ev yapalım: daire tekerlek, kare kabin, üçgen çatı — şekiller 169M · yaratici, sekiller, tasitlar
+3. ★ Atıktan oyuncak: çöp kamyonu ayırıyor, kutulardan robot/araba yapıyoruz — geri dönüşüm 314M · yaratici, tasitlar
+4. ★ Kepçe ile hayalimizdeki parkı kuralım: çocuklar çizer, makineler yapar — iş makineleri 688M · yaratici, tasitlar
+5. ★ Gökkuşağını onaralım: yağmurdan sonra eksik renkleri buluyoruz — renkler 1189M (yorum 2) · yaratici, renkler
+6. ★ Hayvanlarla dans icat edelim: her hayvan bir hareket, sonunda hep birlikte — hareket 246M/181M · yaratici, hayvanlar
+7. ★ Sebzelerden yüzlü tabak yapalım (yemek + sanat) — yemek yeme 62M · yaratici, meyve_sebze
+8. ★ Kendi kurabiyeni süsle (Zencefilli Kurabiye teması, 101M; hikâyesi masal günü anlatılmadıysa) · yaratici
+9. ★ Karton kutudan roket yapıp gezegen turu — gezegenler 564M · yaratici
 
-Masal günleri (salı, çarşamba, cuma) sırası:
+Pazartesi/perşembe öğretici sırası:
+1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim)
+2. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
+3. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
+4. Çiftlikte saklambaç: sesinden bil — 523M/197M
+5. Traktörle tohum sayma — 288M/123M
+6. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
+7. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
+
+Masal günleri (salı ve çarşamba) sırası:
 1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M
 2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M
 3. ★ Zencefilli Kurabiye Adam: çocukların süslediği kurabiye fırından kaçar, kovalamaca, sonunda arkadaş olur (yenmez) — 101M
@@ -42,7 +46,7 @@ Masal günleri (salı, çarşamba, cuma) sırası:
 9. Holle Anne: yardımseverlik — 19M
 (★ = yaratıcılık)
 
-**Masal temaları (salı, çarşamba, cuma):**
+**Masal temaları (salı ve çarşamba):**
 | Tema (kaynak izlenme) | Bizim yorum fikirleri |
 |---|---|
 | Zencefilli Kurabiye Adam (101M, 86M, 32M) | Fırından kaçan kurabiye taşıt yarışına karışır, sonunda herkesle paylaşılır (kimse yenmez) · Kaçan top/balon kovalamacası |
@@ -56,7 +60,7 @@ Masal günleri (salı, çarşamba, cuma) sırası:
 | Pinokyo / Jack ve Fasulye Sırığı (33M, 34M) | Doğruyu söyleyince burnu değil fidan büyür (dürüstlük) · Sihirli fasulye: bitki büyütme |
 | Holle Anne / Tembel Kız (19M, 16M) | Çalışkanlık ve yardımseverlik: yardım eden hayvana altın yaprak yağar |
 
-**Öğretici temalar (pazartesi, perşembe):**
+**Öğretici ve yaratıcılık temaları (pazartesi, perşembe, cuma):**
 | Tema (kaynak izlenme) | Bizim yorum fikirleri |
 |---|---|
 | Renkler (parmak ailesi 1189M) | Boya kovaları devrilen kamyonlar: renkleri karıştır · Yağmurdan sonra gökkuşağı tamiri |
@@ -128,7 +132,7 @@ Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve 
 - [ ] Ce-ee! Saklambaç Oynuyoruz: Bebek Nerede? — "Ce-eee Şarkısı" 141M
 - [ ] Zıpla, Koş, Dön: Hareket ve Spor Günü — "ZIPLA! Spor Şarkısı" 242M
 
-## Masallar (salı, çarşamba ve cuma; kullanıcı, 2026-12-06 ve 2026-12-10)
+## Masallar (salı ve çarşamba; kullanıcı, 2026-12-06 ve 2026-12-18)
 Kaynaklar: masal.org (çocuk/Ezop/La Fontaine/Keloğlan/Türk masalları), uykumasallari.com (2 yaş, hayvan, kısa masallar),
 TRT Çocuk Ebeveyn Akademisi masallar. **Klasik masallar** (herkesin): olay örgüsünü kendi sözlerimizle anlat.
 **Site yazarlarının modern masalları:** yalnızca tema; kendi hikâyemizi yaz. Kullanılanı `[kullanıldı: TARİH]` diye işaretle.

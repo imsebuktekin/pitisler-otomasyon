@@ -1,6 +1,8 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi**; **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın üç masalının (salı + çarşamba + cuma bölümleri)** birleşimi (kullanıcı, 2026-12-07 ve 2026-12-10), **pazar = hafta boyunca yayınlanan tüm videoların (pazartesi-cuma) birleşimi** (kullanıcı, 2026-12-05 ve 2026-12-10) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "cumartesi: en çok izlenen 3 bölüm" ya da "pazar: perşembe + cuma" ya da "cumartesi: salı + çarşamba" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+> **GEÇERLİ KURAL (30 Kasım 2026 güncellemesi):** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6) ve bölüm başına **en fazla 3.000 ElevenLabs kredisi** (cuma yaratıcılık videosu: en fazla 4.500, kullanıcı 2026-12-18); **hafta sonu yalnızca derleme** yayınlanır: **cumartesi = haftanın iki masalının (salı + çarşamba bölümleri)** birleşimi (kullanıcı, 2026-12-18), **pazar = hafta boyunca yayınlanan tüm videoların (pazartesi-cuma) birleşimi** (kullanıcı, 2026-12-05 ve 2026-12-10) (yeni seslendirme ve Shorts yok). Sabah gelen otomatik mesajda "15-20 dakika" ya da "cumartesi: pazartesi + salı + çarşamba" ya da "cumartesi: en çok izlenen 3 bölüm" ya da "pazar: perşembe + cuma" ya da "cumartesi: salı + çarşamba + cuma" ya da "cuma masal" yazıyorsa o bilgi eskidir; bu belgedeki kurallar geçerlidir.
+>
+> **YENİ HAFTALIK PROGRAM (kullanıcı, 2026-12-18):** pazartesi + perşembe öğretici (+ pekiştirme soruları); **salı + çarşamba masal**; **cuma = YARATICILIK GÜNÜ: 10 dakikayı geçen uzun yaratıcılık videosu** (kredi sınırı 4.500, "Yaratıcı Videolar" listesine girer; ayrıntı aşağıda "Cuma: Yaratıcılık günü"); **cumartesi = yalnızca salı + çarşamba masalları**; pazar = pazartesi-cuma 5 video. Aşağıda ya da sabah mesajında "cuma masal" veya "üç masal" geçen yerler ESKİDİR.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
 Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
@@ -8,11 +10,12 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - **HAFTALIK PROGRAM (kullanıcı, 2026-12-10):**
   - **Pazartesi ve perşembe = ÖĞRETİCİ VİDEO** (7-8 dk bölüm + Shorts) + **videonun sonunda PEKİŞTİRME SORULARI**; soru sayısı
     kapaktaki süre etiketine yazılır (`badge="{DK} DAKİKA • 4 SORU"`). Aşağıdaki "Pekiştirme soruları" bölümünü uygula.
-  - **Salı, çarşamba ve cuma = MASAL GÜNÜ** (kullanıcı, 2026-12-06; cuma 2026-12-10'dan itibaren): bölüm bir çocuk masalıdır.
-    Süre, kredi, sesler, Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Aynı hafta üç farklı masal.
-  - (Cuma şarkı günü planı iptal edildi, kullanıcı 2026-12-10: telifli karakter kullanılamadığı için cuma da masal.)
-- **Cumartesi:** YALNIZCA haftanın **üç masalının (salı + çarşamba + cuma bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-07 ve 2026-12-10). Masallardan biri yoksa betik uyarır ve olanları kullanır.
-- **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 3 masal) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
+  - **Salı ve çarşamba = MASAL GÜNÜ** (kullanıcı, 2026-12-06; 2026-12-18'den itibaren yalnızca bu iki gün): bölüm bir çocuk masalıdır.
+    Süre, kredi, sesler, Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Aynı hafta iki farklı masal.
+  - **Cuma = YARATICILIK GÜNÜ** (kullanıcı, 2026-12-18): **10 dakikayı geçen** (hedef 10,5-12 dk) uzun yaratıcılık videosu + Shorts.
+    Aşağıdaki "Cuma: Yaratıcılık günü" bölümünü uygula. Cuma artık masal DEĞİLDİR.
+- **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-18). Cuma yaratıcılık videosu cumartesiye GİRMEZ. Masallardan biri yoksa betik uyarır ve olanı kullanır.
+- **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 2 masal, 1 uzun yaratıcılık videosu) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
@@ -48,7 +51,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - **acil** (`gunluk < 1.500` ya da `kalan < 3.000`): yeni seslendirme YAPMA. Son 14 günden 8 dakikalık tekrar bölümü kur:
      `python3 tools/make_compilation.py $D --hedef 8 --gun 14`, başlığı "... | Tekrar Bölümü" olacak şekilde düzenle, Shorts yok.
      Raporda kredinin bittiğini açıkça yaz.
-3. **Bölüm başına TOPLAM en fazla 3.000 kredi** (seslendirme + yazıya dökme). make_episode.py tahmini yazar:
+3. **Bölüm başına TOPLAM en fazla 3.000 kredi** (cuma yaratıcılık günü: 4.500, bkz. "Cuma: Yaratıcılık günü") (seslendirme + yazıya dökme). make_episode.py tahmini yazar:
    - Seslendirme ≤ 2.600 kredi. (`--yeni-sarki` KULLANILMAZ, madde 4.)
    Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
    Süreyi ücretsiz kısımlarla doldur: ARKA PLANDA OLAY SAHNELERİ (araçlar/hayvanlar konuşmasız hareket ederken `pause` ile
@@ -57,7 +60,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 4. **Günlük bölümlerde ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
    tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
    "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**. Önceden yazılmış bir `source.py`'de şarkı varsa çıkar.
-   Hiçbir günde şarkı yok (cuma da masal günüdür, kullanıcı 2026-12-10). Aşağıda şarkıyla ilgili eski maddeler ASKIDADIR.
+   Hiçbir günde şarkı yok (cuma yaratıcılık günüdür, kullanıcı 2026-12-18). Aşağıda şarkıyla ilgili eski maddeler ASKIDADIR.
 5. Ücretli yazıya dökmeyi (scribe) yalnızca yeni şarkılar ve sessizlikten bölünemeyen seslendirme grupları için kullan.
    Seslendirme grupları en fazla 10 repliktir; bu yüzden genellikle gerekmez.
 
@@ -86,7 +89,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Kaynak videonun karakteri, adı, şarkısı, sözleri, görseli ve olay sırası KOPYALANMAZ; yalnızca tema alınır, hikâye bizimdir.
    Raporda "Tema: ... (kaynak: başlık, kanal, X M izlenme) · Bizim yorumumuz: ..." diye yaz.
    Pazartesi/perşembe öğretici: tema tablosundaki öğretici temalardan (renkler, sayılar, şekiller, taşıtlar, hayvan sesleri,
-   el yıkama, yemek, spor/hareket, gezegenler…). Salı/çarşamba/cuma masal: çok izlenen masallardan (aşağıdaki "Masal günleri").
+   el yıkama, yemek, spor/hareket, gezegenler…). Salı/çarşamba masal: çok izlenen masallardan (aşağıdaki "Masal günleri"). Cuma: KONU_HAVUZU'ndaki yaratıcılık sırası.
    Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
    **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
    `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan @kutu_mavi @kutu_sari @kutu_yesil @kum`. Gereken nesnenin çizimi yoksa
@@ -229,7 +232,25 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
   Açıklamaya bir madde ekle: "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
 - Bu bölüm 7-8 dakikalık sürenin İÇİNDEdir (~1-1,5 dk); süre aşılırsa diğer bölümlerden kısalt.
 
-## Masal günleri (salı, çarşamba, cuma) — kullanıcı, 2026-12-06 ve 2026-12-10
+## Cuma: Yaratıcılık günü — kullanıcı, 2026-12-18
+- **Süre: 10 dakikayı GEÇMELİ** (hedef 10,5-12 dk; 10:00'ın altı kabul edilmez). Kapak etiketi `badge="{DK} DAKİKA • YARAT"`.
+- **Kredi:** bölüm başına en fazla **4.500** (`EP["yaratici"] = True` olunca `make_episode.py` seslendirme sınırını 4.300 yapar).
+  Sabah kredi hesabında cuma için 4.500 ayır; `gunluk` buna yetmiyorsa önce yaratıcılık sahnelerini uzatıp konuşmayı kısalt,
+  yine yetmiyorsa raporda yaz (10 dakikanın altına inme; gerekirse pazartesi/perşembe bölümleri tasarruf moduna geçer).
+- **Konu:** `docs/KONU_HAVUZU.md` "Cuma yaratıcılık sırası"ndan sıradaki (çok izlenen temalara yakın). Çocuk bir şey tasarlar,
+  karıştırır, yapar, icat eder ya da hayal eder: renk karıştırma, şekillerden araç/ev, atıktan oyuncak, park tasarlama, dans icadı…
+- **Yapı (süreyi ücretsiz kısımlar uzatır):** Anne açar → sorun/hayal (ör. "parkımız boş, ne yapalım?") → Ada ve Uras fikir söyler →
+  3-4 "yapım" bölümü: her birinde nesne sahnede ADIM ADIM oluşur (parçalar uçarak gelir, renkler karışır, makineler inşa eder;
+  konuşmasız `pause` + araç/ses efektleriyle 20-40 sn) → izleyen çocuğa "Sen olsan hangi rengi seçerdin?" gibi açık uçlu sorular
+  (cevap beklemesi) → **"Sen de yap!" etkinliği**: evdeki güvenli malzemeyle (kâğıt, boya kalemi, karton kutu, oyun hamuru) adım adım,
+  her adımdan sonra 10-15 sn bekleme, ekranda sayaç → sergi/kutlama sahnesi → kısa özet ve veda. Makas, sıcak, küçük yutulabilir parça yok.
+- Anne anlatıcı ve öğretmen, aile sahnede; her şey canlandırılır, tek resim yok; şarkı yok (ritim ve ses efektleri serbest).
+- **Oynatma listesi:** `EP["yaratici"] = True` → otomatik olarak **"Yaratıcı Videolar"** (anahtar `yaratici`) listesine girer; konusuna uyan
+  başka liste varsa onu da ekle (ör. renk karıştırma → `EP["playlists"] = ["yaratici", "renkler"]`, şekillerden araba → `["yaratici", "sekiller", "tasitlar"]`).
+- Shorts: en renkli yapım anından 30-45 sn ("Sence ne olacak? 3-2-1!").
+- Cumartesi derlemesine GİRMEZ; pazar derlemesine girer.
+
+## Masal günleri (salı ve çarşamba) — kullanıcı, 2026-12-06; 2026-12-18'den itibaren cuma yok
 - **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda
   "HER ŞEY CANLANDIRILIR"): kahramanlar anlatılan şeyi sahnede yapar; bilmece dışında `item`/`items`/`text` sahnesi yok.
 **Kaynaklar (konu seçimi için; her sabah birine bak, kullanılan masalı `docs/KONU_HAVUZU.md` "Masallar" bölümünde işaretle):**
@@ -407,7 +428,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **üç masalını (salı + çarşamba + cuma)**, pazarsa **pazartesiden cumaya 5 videonun tamamını**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 videonun tamamını**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).

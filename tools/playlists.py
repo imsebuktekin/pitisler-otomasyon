@@ -61,6 +61,8 @@ def episode_keys(ep, episodes_dir=None):
     keys = list(ep.get("playlists") or [])
     if ep.get("masal") and "masallar" not in keys:
         keys.insert(0, "masallar")  # her masal "Çocuk Masalları" listesine girer (kullanıcı, 2026-12-10)
+    if ep.get("yaratici") and "yaratici" not in keys:
+        keys.insert(0, "yaratici")  # cuma yaratıcılık videoları "Yaratıcı Videolar" listesine girer (kullanıcı, 2026-12-18)
     if not keys:
         keys = guess(ep.get("title", "") + " " + " ".join(c["title"] for c in ep.get("chapters", []) if "şarkı" not in c["title"].lower()))[:3]
     return keys
@@ -166,6 +168,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "sync":
         sync_titles()
         collect_tales()
+        # "olustur": true olan listeler video beklemeden şimdi oluşturulur (ör. Yaratıcı Videolar, kullanıcı 2026-12-18)
+        for k, v in load().items():
+            if not k.startswith("_") and v.get("olustur") and not v.get("id"):
+                ensure(k)
         # Elle yüklenen videolar: config'de listenin "videos" alanına yazılır (ör. süper kahraman şarkıları, kullanıcı 2026-12-16)
         for k, v in load().items():
             if not k.startswith("_") and v.get("videos"):
