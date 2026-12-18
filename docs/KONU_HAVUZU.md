@@ -8,6 +8,40 @@ Kural (kullanıcı, 2026-12-18): yeni konular bu temalara yakın seçilir; **ayn
 (aynı yorum 14 gün içinde tekrarlanmaz). Kaynağın karakteri, adı, şarkısı, sözü, görseli KOPYALANMAZ; yalnızca tema alınır.
 Kullanılan yorumun sonuna `[kullanıldı: TARİH]` yaz. 14 günde bir yeniden tara.
 
+**ÖNCELİK SIRASI (kullanıcı, 2026-12-18): bu taramadaki konuların HEPSİ eski havuzdan önce gelir; YARATICILIK konuları en önde.**
+Yaratıcılık = çocuğun bir şey tasarladığı, yaptığı, karıştırdığı, icat ettiği, hayal ettiği konu (renk karıştırma, şekillerden
+yapma, inşa etme, ritim/dans icat etme, atıktan oyuncak). Bölümün sonunda izleyen çocuğa da bir "sen de yap" önerisi verilir
+(evdeki malzemeyle, güvenli). Sırayla kullan, kullanılanı `[kullanıldı: TARİH]` diye işaretle; listede atlanacaksa nedenini raporda yaz.
+Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): domuz, keçi, eşek, kurt, kuğu.
+
+Öğretici günler (pazartesi, perşembe) sırası:
+1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M
+2. ★ Şekillerden araba ve ev yapalım: daire tekerlek, kare kabin, üçgen çatı — şekiller 169M
+3. ★ Atıktan oyuncak: çöp kamyonu ayırıyor, kutulardan robot/araba yapıyoruz — geri dönüşüm 314M
+4. ★ Kepçe ile hayalimizdeki parkı kuralım: çocuklar çizer, makineler yapar — iş makineleri 688M
+5. ★ Gökkuşağını onaralım: yağmurdan sonra eksik renkleri buluyoruz — renkler 1189M (yorum 2)
+6. ★ Hayvanlarla dans icat edelim: her hayvan bir hareket, sonunda hep birlikte — hareket 246M/181M
+7. ★ Sebzelerden yüzlü tabak yapalım (yemek + sanat) — yemek yeme 62M
+8. Roketle gezegen turu — 564M
+9. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
+10. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
+11. Çiftlikte saklambaç: sesinden bil — 523M/197M
+12. Traktörle tohum sayma — 288M/123M
+13. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
+14. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
+
+Masal günleri (salı, çarşamba, cuma) sırası:
+1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M
+2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M
+3. ★ Zencefilli Kurabiye Adam: çocukların süslediği kurabiye fırından kaçar, kovalamaca, sonunda arkadaş olur (yenmez) — 101M
+4. ★ Sihirli Fasulye: ekilen fasulye bulutlara uzanır, yukarıda hayal ülkesi (Jack ve Fasulye Sırığı teması) — 34M
+5. ★ Ağustos Böceği ile Karınca (yaratıcı yorum): böceğin müziği kışın herkesi neşelendirir, emek ve sanat birlikte — 14M
+6. Çirkin Ördek Yavrusu: farklı olan yavru kuğu — 22M
+7. İki İnatçı Keçi: dar köprüde yaratıcı çözüm, sırayla geçmek — 371M
+8. Kurt ve 7 Küçük Oğlak: kapıyı yabancıya açmamak (kurt kibar komşu olur) — 56M
+9. Holle Anne: yardımseverlik — 19M
+(★ = yaratıcılık)
+
 **Masal temaları (salı, çarşamba, cuma):**
 | Tema (kaynak izlenme) | Bizim yorum fikirleri |
 |---|---|

@@ -77,7 +77,8 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 
 0a. **ÇOK İZLENEN TEMALAR + FARKLI YORUM (kullanıcı kuralı, 2026-12-18):** Her yeni bölümün (öğretici gün, masal günü, Shorts)
    konusu, YouTube'daki çocuk kanallarında **çok izlenme alan videoların temalarına yakın** olmalı. Önce `docs/KONU_HAVUZU.md`
-   "Çok izlenen temalar" tablosuna bak (izlenme sayısı yüksek olan önce); tablo 14 günden eskiyse yeniden tara (yt-dlp ya da API,
+   "Çok izlenen temalar" bölümündeki **ÖNCELİK SIRASI**'nı izle (kullanıcı, 2026-12-18: bu taramadaki konuların hepsi eski
+   havuzdan önce, **yaratıcılık konuları en önde**; bölüm sonunda çocuğa güvenli bir "sen de yap" önerisi); tablo 14 günden eskiyse yeniden tara (yt-dlp ya da API,
    izlenmeye göre sırala) ve tabloyu güncelle.
    **Aynı tema farklı yorumlarla tekrar sunulabilir:** ör. "kırmızı balık" teması bir gün renkler (balık renk değiştiren taşları
    topluyor), başka gün sayma (balık 5 kabarcık üflüyor), başka gün masal (balık gölde kaybolan yavru kurbağaya yol gösteriyor).
