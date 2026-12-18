@@ -73,7 +73,19 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    En çok izlenen 30 videonun **başlığındaki olayı** çıkar (kim, neye ne oldu, nasıl çözüldü) ve onu kendi karakterlerimizle,
    özgün hikâye ve sözlerle anlat (başka kanalın karakterini, adını, şarkısını ya da görselini kopyalama).
    Seçtiğin konuyu ve dayandığın videoları (izlenme sayısıyla) raporda ve `docs/KONU_HAVUZU.md`'de yaz.
-   **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı alt hikâye 14 gün içinde tekrar etmez.
+   **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı **yorum** 14 gün içinde tekrar etmez (bkz. 0a).
+
+0a. **ÇOK İZLENEN TEMALAR + FARKLI YORUM (kullanıcı kuralı, 2026-12-18):** Her yeni bölümün (öğretici gün, masal günü, Shorts)
+   konusu, YouTube'daki çocuk kanallarında **çok izlenme alan videoların temalarına yakın** olmalı. Önce `docs/KONU_HAVUZU.md`
+   "Çok izlenen temalar" tablosuna bak (izlenme sayısı yüksek olan önce); tablo 14 günden eskiyse yeniden tara (yt-dlp ya da API,
+   izlenmeye göre sırala) ve tabloyu güncelle.
+   **Aynı tema farklı yorumlarla tekrar sunulabilir:** ör. "kırmızı balık" teması bir gün renkler (balık renk değiştiren taşları
+   topluyor), başka gün sayma (balık 5 kabarcık üflüyor), başka gün masal (balık gölde kaybolan yavru kurbağaya yol gösteriyor).
+   Yeni yorum = farklı olay + farklı kazanım + farklı ortam/kahraman. **Aynı yorum** (aynı olay ve aynı ders) 14 gün içinde tekrar etmez.
+   Kaynak videonun karakteri, adı, şarkısı, sözleri, görseli ve olay sırası KOPYALANMAZ; yalnızca tema alınır, hikâye bizimdir.
+   Raporda "Tema: ... (kaynak: başlık, kanal, X M izlenme) · Bizim yorumumuz: ..." diye yaz.
+   Pazartesi/perşembe öğretici: tema tablosundaki öğretici temalardan (renkler, sayılar, şekiller, taşıtlar, hayvan sesleri,
+   el yıkama, yemek, spor/hareket, gezegenler…). Salı/çarşamba/cuma masal: çok izlenen masallardan (aşağıdaki "Masal günleri").
    Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
    **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
    `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan @kutu_mavi @kutu_sari @kutu_yesil @kum`. Gereken nesnenin çizimi yoksa
@@ -231,7 +243,10 @@ Unutan Ayı") yalnızca **temayı** al (el yıkama, paylaşma, cesaret); olay ö
 hikâyemizi yaz. Sitelerin metnini hiçbir yere yapıştırma.
 
 **Seçim:** 2-5 yaşa uygun, hayvan ya da taşıt kahramanlı, tek olaylı, korkutmayan, sonu mutlu, tek açık dersi olan masal
-(paylaşma, yardımlaşma, sabır, dürüstlük, el yıkama, korkuyu yenme). Önce havuzdaki klasik hayvan masalları.
+(paylaşma, yardımlaşma, sabır, dürüstlük, el yıkama, korkuyu yenme). Önce YouTube'da **en çok izlenen** klasik masallar
+(`docs/KONU_HAVUZU.md` "Çok izlenen temalar" tablosu, kullanıcı 2026-12-18), sonra havuzdaki diğer klasik hayvan masalları.
+Aynı masal farklı yorumla yeniden anlatılabilir (başka kahraman, başka ortam, başka ders; ör. Tavşan ile Kaplumbağa'yı
+taşıtlarla: hızlı yarış arabası ile sabırlı traktör), aynı yorum 14 gün içinde tekrarlanmaz.
 Şiddetli/korkutucu kısımları yumuşat (kurt kimseyi yemez, kaçar ya da arkadaş olur).
 
 **MASALLAR ÖNEMLİ (kullanıcı, 2026-12-06): özenli yaz, masalı ANNE anlatsın (sesi), akıcı olsun.**

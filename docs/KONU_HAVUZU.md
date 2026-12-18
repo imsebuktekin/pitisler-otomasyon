@@ -3,6 +3,44 @@ Kural (2026-12-04): konu kategori değil, olaydır. Kaynak: YouTube Data API, TR
 Hikâyeler bizim karakterlerimizle ve özgün sözlerle anlatılır; başka kanalın karakteri, adı, şarkısı ya da görseli kullanılmaz.
 Kullanılan konunun başına tarih yaz. Yeni taramadaki fikirleri ekle.
 
+## Çok izlenen temalar (tarama: 2026-12-18; yt-dlp, YouTube arama, izlenmeye göre sıralı)
+Kural (kullanıcı, 2026-12-18): yeni konular bu temalara yakın seçilir; **aynı tema farklı yorumlarla** tekrar sunulabilir
+(aynı yorum 14 gün içinde tekrarlanmaz). Kaynağın karakteri, adı, şarkısı, sözü, görseli KOPYALANMAZ; yalnızca tema alınır.
+Kullanılan yorumun sonuna `[kullanıldı: TARİH]` yaz. 14 günde bir yeniden tara.
+
+**Masal temaları (salı, çarşamba, cuma):**
+| Tema (kaynak izlenme) | Bizim yorum fikirleri |
+|---|---|
+| Zencefilli Kurabiye Adam (101M, 86M, 32M) | Fırından kaçan kurabiye taşıt yarışına karışır, sonunda herkesle paylaşılır (kimse yenmez) · Kaçan top/balon kovalamacası |
+| Kurt ve 7 Küçük Oğlak (56M, 39M) | Yabancıya kapıyı açmayan oğlaklar; kurt kibar komşu olur · "Şifreyi bilen girer" güvenlik dersi |
+| Üç Küçük Domuzcuk (42M) | Kepçe ve mikserle sağlam ev yapan domuzcuklar · Rüzgârlı günde kardan ev |
+| Çirkin Ördek Yavrusu (22M, 13M) | Farklı olan yavru kuğu; herkes kendine özel · Farklı renkli minik tren vagonu |
+| Küçük Kırmızı Tavuk (21M) | [kullanıldı: 2026-12-18] · Başka yorum: kamyonlar birlikte yol yapar, açılışta hep birlikte |
+| Ağustos Böceği ile Karınca (14M) | Kışa hazırlık; sonunda paylaşma · Sincabın fındık deposu |
+| Bremen Mızıkacıları (14M) | Dört hayvan dostu birlikte bando kurar (şarkısız: ritim ve sesler) |
+| İki İnatçı Keçi (371M, çizgi film) | Köprüde karşılaşan iki keçi sırayla geçmeyi öğrenir · İki kamyon dar köprüde |
+| Pinokyo / Jack ve Fasulye Sırığı (33M, 34M) | Doğruyu söyleyince burnu değil fidan büyür (dürüstlük) · Sihirli fasulye: bitki büyütme |
+| Holle Anne / Tembel Kız (19M, 16M) | Çalışkanlık ve yardımseverlik: yardım eden hayvana altın yaprak yağar |
+
+**Öğretici temalar (pazartesi, perşembe):**
+| Tema (kaynak izlenme) | Bizim yorum fikirleri |
+|---|---|
+| Renkler (parmak ailesi 1189M) | Boya kovaları devrilen kamyonlar: renkleri karıştır · Yağmurdan sonra gökkuşağı tamiri |
+| Kırmızı balık (838M) | Balığın renkli taş toplaması (renkler) · 5 kabarcık sayma · Akvaryum temizliği |
+| İş makineleri / itfaiye / polis (688M, 179M, 120M) | İtfaiye ağaçtaki kediyi kurtarır · Polis arabası trafik ışıklarını öğretir · Kepçe şehir parkını kurar |
+| Gezegenler (564M) | Uzay roketiyle gezegen turu: sırayla 8 gezegen, büyük-küçük karşılaştırması |
+| Çiftlik hayvanları ve sesleri (523M, 197M, 130M) | Çiftlikte saklambaç: hangi hayvan saklandı, sesinden bil · Sabah çiftlik işleri |
+| Otobüsün tekerlekleri (464M) | Okul otobüsü güzergâhı: duraklar, sıra bekleme, kemer [kullanıldı: 2026-12-17 otobüs] |
+| Çöp kamyonu / geri dönüşüm (314M) | Renkli kutulara ayırma (renk + sınıflama) · Parktaki çöpler |
+| Sayılar 1-10 / 1-20 (288M, 131M, 44M) | Traktör tarlaya tohum ekiyor (sayma) · On küçük penguen kaydıraktan iniyor (geri sayma) |
+| Spor ve hareket (246M, 181M) | Hayvanlarla sabah sporu: zıpla, eğil, dön (izleyen çocuk katılır) |
+| Kayıp nesne araması (Horozumu Kaçırdılar 298M, Kırmızı Araba Nerdesin 152M) | Kayıp oyuncak arabayı ipuçlarıyla bulma (yer bildiren sözcükler: altında, üstünde, arkasında) |
+| Şekiller (169M) | Şekillerden araba ve ev yapma · Yol tabelalarındaki şekiller |
+| Alfabe (138M) | Hayvan baş harfleri: A-arı, B-balık… (haftada bir harf grubu) |
+| Hayvanlar ne yer (118M) | Hayvanat bahçesinde yemek saati (eşleştirme sorusu) |
+| El yıkama, yemek yeme (73M, 62M) | Kirli elle mikrop dansı, sabun köpüğü · Sebzelerden yüzlü tabak |
+| Bilmece: hangi hayvanım (50M) | Gölge ve sesten hayvan bilme (pekiştirme sorularıyla uyumlu) |
+
 ## Taşıtlar (öncelik)
 - [x] 2026-12-07 Kamyon Çamura Saplandı! Kepçe, Vinç ve Çekici Kurtarıyor — kaynak: "Rescue the truck from the pit with excavator and crane truck" 294M, "Ekskavatör ... Şehirdeki Süper Oyunlar" 180M
 - [x] 2026-12-10 Çöp Kamyonu Sabah Turunda: Çöpleri Ayırıyoruz (geri dönüşüm) — "Bir çöp kamyonu atıkları geri dönüştürür" 315M; ayrıca "Çöp kamyonu Hikayeler" 8,8M, "Çöp Hazinesi Avı" 7M
