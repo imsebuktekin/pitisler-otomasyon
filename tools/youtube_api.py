@@ -151,6 +151,21 @@ def playlist_video_ids(playlist_id):
         page = "&pageToken=" + r["nextPageToken"]
 
 
+def remove_from_playlist(playlist_id, video_id):
+    """Videoyu listeden çıkarır (listedeki bütün kopyaları). Çıkarılan öğe sayısını döndürür."""
+    tok = access_token()
+    n, page = 0, ""
+    while True:
+        _, r = _req("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={playlist_id}{page}", tok)
+        for i in r.get("items", []):
+            if i["contentDetails"]["videoId"] == video_id:
+                _req("DELETE", f"{API}/playlistItems?id={i['id']}", tok)
+                n += 1
+        if not r.get("nextPageToken"):
+            return n
+        page = "&pageToken=" + r["nextPageToken"]
+
+
 def add_to_playlist(playlist_id, video_id, position=None):
     tok = access_token()
     sn = {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}

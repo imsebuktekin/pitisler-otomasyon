@@ -176,6 +176,11 @@ if __name__ == "__main__":
         for k, v in load().items():
             if not k.startswith("_") and v.get("videos"):
                 add(k, v["videos"])
+            # Yanlışlıkla eklenen videolar: "cikar" alanındakiler listeden çıkarılır (2026-12-18: Karga Shorts'u Süper Kahraman listesinden)
+            if not k.startswith("_") and v.get("id") and v.get("cikar"):
+                for vid in v["cikar"]:
+                    if Y.remove_from_playlist(v["id"], vid):
+                        print(f"  - {k} -> {vid} çıkarıldı")
     elif sys.argv[1] == "show":
         for k, v in load().items():
             if not k.startswith("_"):
