@@ -1,0 +1,27 @@
+name: Eski açıklamalarda arama cümleleri
+
+# Eski videoların açıklamasındaki zaman damgalarını Google aramasına benzer cümlelerle günceller (kullanıcı, 2026-12-19).
+on:
+  workflow_dispatch:
+    inputs:
+      dene:
+        description: "Yalnızca dene (YouTube'a yazma)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  ara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Açıklamaları güncelle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/ara_guncelle.py ${{ inputs.dene && '--dene' || '' }}
