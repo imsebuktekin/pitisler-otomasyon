@@ -311,7 +311,7 @@ def build_long(ep_dir, ep):
     masal = bool(ep.get("masal"))
     promo = [1.0]  # açılış
     for ci, ch in enumerate(ep["chapters"]):
-        chapters.append({"title": ch["title"], "start": round(t, 2)})
+        chapters.append({"title": ch["title"], "ara": ch.get("ara"), "start": round(t, 2)})  # ara: açıklamadaki Google aramasına benzeyen zaman damgası
         # Masal: kısa bölüm geçişi, sahnenin arka planında (akıcı anlatım, kullanıcı 2026-12-06)
         card = 2.0 if masal else CHAPTER_CARD
         bg0 = next((sc.get("bg") for sc in ch["scenes"] if sc.get("bg")), "park")

@@ -27,6 +27,9 @@ if EP.get("masal") and "--yeni-sarki" not in sys.argv:
 # Cuma yaratıcılık günü: 10 dakikayı geçen uzun bölüm (kullanıcı, 2026-12-18) -> seslendirme en fazla 4.300 (toplam ≤ 4.500)
 if EP.get("yaratici"):
     VOICE_CAP = 4300
+eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
+if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
+    print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

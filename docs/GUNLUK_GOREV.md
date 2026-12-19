@@ -213,6 +213,13 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    yoksa yeni liste açılır; listeler uzun tutulur: derlemeler kaynak bölümlerin bütün konu listelerine eklenir, her uzun video ve
    derleme "Tüm Pitişler Bölümleri" listesine girer. Çok sayıda küçük liste açma; yeni konuyu önce var olan geniş bir listeye bağla.
    **Shorts başlığı** konu odaklı olsun: `<Konu sorusu> <emoji> <kısa açılım> | Pitişler #shorts` (ör. "Bu Kemik Kimin? 🦴🐶 Köpek mi, Kedi mi? | Pitişler #shorts").
+   **ZAMAN DAMGALARI = GOOGLE ARAMASI (kullanıcı kuralı, 2026-12-19):** Açıklamadaki "⏱️ Bölümler" satırları, bir ebeveynin
+   Google'a yazacağı arama cümlesine benzer. Her bölüme `ara="..."` alanı ekle (ekrandaki bölüm başlığı `title` aynı kalır;
+   `publish.py` açıklamada `ara`'yı kullanır, yoksa `title`'a döner ve `make_episode.py` uyarır). Kalıp: soru biçimi, konu anahtar
+   kelimesi + çoğu zaman "çocuklar için / çocuklara", 35-70 karakter, doğal Türkçe, soru işaretiyle biter. Örnekler:
+   "Çocuklar için en faydalı besinler nelerdir?", "Çocuklara otobüs kuralları nasıl öğretilir?", "Hangi taşıt yolcu taşır?",
+   "Tavşan ile Kaplumbağa masalının dersi nedir?", "Çocuklar renkleri nasıl öğrenir?", "Evde çocuklarla hangi etkinlik yapılır?".
+   İlk bölüm (0:00) de soru olur (ör. "Çocuklarla sayı saymak nasıl eğlenceli olur?"); clickbait ya da yanlış vaat yok, bölümün gerçek içeriği.
 7. **Yasaklar:** Başka kanalların ya da markaların karakterlerini, adlarını ve metinlerini kullanma (PAW Patrol, Maşa vb.).
    Korkutucu, tehlikeli ya da yanlış bilgi verme. Sahte izlenme ve abone yöntemleri yok.
 

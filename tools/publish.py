@@ -47,7 +47,8 @@ def build_description(d, chapters, links, hashtags):
     if chapters:
         L.append("⏱️ Bölümler")
         for i, c in enumerate(chapters):
-            L.append(f"{'0:00' if i == 0 else ts(c['start'])} {c['title']}")
+            # Zaman damgaları Google aramasına benzer (kullanıcı, 2026-12-19): bölümün "ara" alanı, yoksa başlığı
+            L.append(f"{'0:00' if i == 0 else ts(c['start'])} {c.get('ara') or c['title']}")
         L.append("")
     L += [f"👨‍👩‍👧 Ebeveynlere not: {d['parent_note']}", "", SUB, ""]
     if links:
