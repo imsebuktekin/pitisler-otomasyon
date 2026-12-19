@@ -84,6 +84,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
 
+def mix_ambience(narr, amb, d, starts, out):
+    """İsteğe bağlı ses tasarımı (korku bölümleri): anlatımın altına döngülü ortam sesi ve
+    belirli anlara efekt ekler. plan["ambience"] = {"bed": "sfx/x.mp3", "bed_volume": 0.12,
+    "hits": [["sfx/y.mp3", "s1", 12.3, 0.8], ...]}  (hit: dosya, bölüm, bölüm içi sn, ses)."""
+    L = dur(narr)
+    ins = ["-i", narr, "-stream_loop", "-1", "-i", os.path.join(d, amb["bed"])]
+    fl = f"[1:a]volume={amb.get('bed_volume', 0.12)},atrim=0:{L:.3f},afade=t=in:d=2,afade=t=out:st={max(L - 3, 0):.3f}:d=3[bed];"
+    mix = ["[0:a]", "[bed]"]
+    for k, (f, sec, at, vol) in enumerate(amb.get("hits", [])):
+        ins += ["-i", os.path.join(d, f)]
+        ms = int((starts[sec] + at) * 1000)
+        fl += f"[{k + 2}:a]volume={vol},adelay={ms}|{ms}[h{k}];"
+        mix.append(f"[h{k}]")
+    fl += "".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0[out]"
+    run(["ffmpeg", "-y", *ins, "-filter_complex", fl, "-map", "[out]", "-ar", "44100", "-ac", "2", out])
+
+
 def main():
     d = sys.argv[1].rstrip("/")
     plan = json.load(open(os.path.join(d, "plan.json")))
@@ -93,11 +110,13 @@ def main():
     only_short = "--short-only" in sys.argv  # uzun videoyu yeniden derlemeden yalnızca Shorts
     # --- uzun video: bölüm sesleri araya boşluk koyarak birleştirilir
     shots, parts, chapters, t = [], [], [], 0.0
+    starts = {}
     for i, sec in enumerate([] if only_short else plan["sections"]):
         a = os.path.join(d, "audio", sec["id"] + ".mp3")
         L = dur(a)
         span = L + (GAP if i < len(plan["sections"]) - 1 else 1.2)
         chapters.append({"start": round(t, 2), "title": sec["chapter"]})
+        starts[sec["id"]] = t
         cuts = sec["images"]  # [[görsel, başlangıç_sn], ...] bölüm içinde
         for j, (name, st) in enumerate(cuts):
             en = cuts[j + 1][1] if j + 1 < len(cuts) else span
@@ -110,6 +129,10 @@ def main():
         ins = sum([["-i", a] for a, _ in parts], [])
         run(["ffmpeg", "-y", *ins, "-filter_complex", fl + "".join(f"[a{i}]" for i in range(len(parts))) + f"concat=n={len(parts)}:v=0:a=1[out]",
              "-map", "[out]", "-ar", "44100", "-ac", "2", concat])
+        if "ambience" in plan:
+            mixed = os.path.join(build, "narration_mix.wav")
+            mix_ambience(concat, plan["ambience"], d, starts, mixed)
+            concat = mixed
         assemble(shots, 1920, 1080, concat, os.path.join(build, "long.mp4"), build, "L")
         json.dump(chapters, open(os.path.join(build, "chapters.json"), "w"), ensure_ascii=False, indent=1)
     else:

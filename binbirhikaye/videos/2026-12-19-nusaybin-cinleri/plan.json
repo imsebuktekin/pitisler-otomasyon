@@ -1,0 +1,251 @@
+{
+ "sections": [
+  {
+   "id": "s1",
+   "chapter": "Tepeye çıkan adam",
+   "images": [
+    [
+     "h01_tepe",
+     0
+    ],
+    [
+     "h02_adam",
+     8.41
+    ],
+    [
+     "h03_kapi",
+     26.09
+    ],
+    [
+     "h07_turbe",
+     38.81
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "chapter": "Nusaybin'in cinleri",
+   "images": [
+    [
+     "h04_nisibis",
+     0
+    ],
+    [
+     "h05_cinler",
+     19.05
+    ],
+    [
+     "h06_isiklar",
+     60.49
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "chapter": "Cinlerin şahı Mir Osman",
+   "images": [
+    [
+     "h01_tepe",
+     0
+    ],
+    [
+     "h08_mezarlar",
+     16.65
+    ],
+    [
+     "kapak_zemin",
+     29.41
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "chapter": "Tepede bir gece",
+   "images": [
+    [
+     "h09_bezler",
+     0
+    ],
+    [
+     "h10_aile",
+     9.69
+    ],
+    [
+     "h11_yalniz",
+     16.65
+    ],
+    [
+     "h12_divan",
+     32.65
+    ],
+    [
+     "h13_ceza",
+     49.05
+    ],
+    [
+     "h14_sabah",
+     55.61
+    ],
+    [
+     "h15_kacis",
+     60.33
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "chapter": "Tepenin altındaki sır",
+   "images": [
+    [
+     "h18_katman",
+     0
+    ],
+    [
+     "h17_buluntu",
+     4.01
+    ],
+    [
+     "h16_kazi",
+     14.81
+    ],
+    [
+     "h16_kazi2",
+     26.01
+    ],
+    [
+     "h03_kapi",
+     45.21
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "chapter": "Sabah olduğunda",
+   "images": [
+    [
+     "h19_yolcular",
+     0
+    ],
+    [
+     "h14_sabah",
+     10.33
+    ],
+    [
+     "kapak_zemin",
+     22.81
+    ]
+   ]
+  }
+ ],
+ "ambience": {
+  "bed": "sfx/ambiyans.mp3",
+  "bed_volume": 0.5,
+  "hits": [
+   [
+    "sfx/kapi.mp3",
+    "s1",
+    30.64,
+    0.7
+   ]
+  ]
+ },
+ "short": {
+  "images": [
+   [
+    "h01_tepe",
+    0
+   ],
+   [
+    "h07_turbe",
+    4.0
+   ],
+   [
+    "h11_yalniz",
+    8.75
+   ],
+   [
+    "h03_kapi",
+    12.2
+   ],
+   [
+    "h12_divan",
+    13.55
+   ],
+   [
+    "h13_ceza",
+    17.0
+   ],
+   [
+    "kapak_zemin",
+    19.4
+   ]
+  ],
+  "captions": [
+   [
+    0.08,
+    2.0,
+    "Nusaybin'de bir tepe var..."
+   ],
+   [
+    2.04,
+    3.9,
+    "Halk ona CİN TEPESİ diyor.",
+    "Gold"
+   ],
+   [
+    4.16,
+    6.45,
+    "Zirvesindeki türbede, rivayete göre"
+   ],
+   [
+    6.48,
+    8.7,
+    "cinlerin şahı MİR OSMAN yatıyor.",
+    "Gold"
+   ],
+   [
+    8.88,
+    10.45,
+    "Derdi olan kişi, bir gece"
+   ],
+   [
+    10.48,
+    12.0,
+    "orada tek başına bırakılıyor."
+   ],
+   [
+    12.32,
+    13.6,
+    "Kapı kapanıyor...",
+    "Gold"
+   ],
+   [
+    13.68,
+    15.7,
+    "Anlatılanlara göre gece rüyasında"
+   ],
+   [
+    15.76,
+    17.25,
+    "Mir Osman geliyor ve"
+   ],
+   [
+    17.28,
+    19.2,
+    "onu rahatsız eden cini CEZALANDIRIYOR.",
+    "Gold"
+   ],
+   [
+    19.52,
+    21.0,
+    "Peki siz, o türbede"
+   ],
+   [
+    21.04,
+    23.36,
+    "tek başınıza bir gece kalabilir miydiniz?",
+    "Gold"
+   ]
+  ]
+ }
+}
