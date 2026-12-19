@@ -2,7 +2,7 @@
  "sections": [
   {
    "id": "s1",
-   "chapter": "İhanet öpücüğü",
+   "chapter": "Yahuda İsa'yı neden öptü, ihanet nasıl oldu?",
    "images": [
     [
      "m01_sofra",
@@ -24,7 +24,7 @@
   },
   {
    "id": "s2",
-   "chapter": "Antakya ve ilk Hristiyanlar",
+   "chapter": "İlk Hristiyanlar kimdir, Hristiyan adı nerede doğdu?",
    "images": [
     [
      "m05_antakya",
@@ -42,7 +42,7 @@
   },
   {
    "id": "s3",
-   "chapter": "Konstantin ve İznik Konsili",
+   "chapter": "İznik Konsili nedir, Konstantin neden topladı?",
    "images": [
     [
      "m08_konstantin",
@@ -60,7 +60,7 @@
   },
   {
    "id": "s4",
-   "chapter": "Şarlman ve Papa'nın tacı",
+   "chapter": "Şarlman'ı Papa neden taçlandırdı?",
    "images": [
     [
      "m11_sarlman",
@@ -82,7 +82,7 @@
   },
   {
    "id": "s5",
-   "chapter": "Büyük Ayrılık: Katolik ve Ortodoks",
+   "chapter": "Katolik ve Ortodoks neden ayrıldı, 1054'te ne oldu?",
    "images": [
     [
      "m15_ayasofya",
@@ -100,7 +100,7 @@
   },
   {
    "id": "s6",
-   "chapter": "Luther ve Protestanlık",
+   "chapter": "Martin Luther kimdir, Protestanlık nasıl doğdu?",
    "images": [
     [
      "m17_endulujans",
@@ -122,7 +122,7 @@
   },
   {
    "id": "s7",
-   "chapter": "Sekizinci Henry ve Anglikan Kilisesi",
+   "chapter": "Anglikan Kilisesi nedir, 8. Henry neden Papa'dan ayrıldı?",
    "images": [
     [
      "m21_henry",
@@ -136,7 +136,7 @@
   },
   {
    "id": "s8",
-   "chapter": "Kanlı Mary",
+   "chapter": "Kanlı Mary kimdir, neden bu adla anılır?",
    "images": [
     [
      "m23_mary",
@@ -150,7 +150,7 @@
   },
   {
    "id": "s9",
-   "chapter": "Bugün ve bir sonraki hikâye",
+   "chapter": "Bugün en büyük Hristiyan mezhebi hangisi?",
    "images": [
     [
      "m25_vatikan",
