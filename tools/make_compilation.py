@@ -63,6 +63,10 @@ def top3_by_views(week):
     return sorted(ranked[:3])
 
 
+_ap = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "config", "ara_eski.json")
+ARA_ESKI = json.load(open(_ap)) if os.path.exists(_ap) else {}
+
+
 def main():
     date = sys.argv[1]
     target = float(sys.argv[sys.argv.index("--hedef") + 1]) * 60 if "--hedef" in sys.argv else 20 * 60
@@ -130,6 +134,8 @@ def main():
     chapters = []
     for d, e, ci, ch, sec in picked:
         ch = json.loads(json.dumps(ch))
+        if not ch.get("ara"):  # eski bölümler: açıklama için arama cümlesi config/ara_eski.json'da (kullanıcı, 2026-12-19)
+            ch["ara"] = ARA_ESKI.get(d, {}).get(ch["title"])
         for sc in ch["scenes"]:
             if sc.get("audio"):
                 new = f"{d}_{sc['audio']}"
