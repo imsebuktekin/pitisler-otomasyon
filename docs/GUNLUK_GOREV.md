@@ -19,7 +19,13 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **Baba'nın adı İbrahim.** Kendini tanıtırken ASLA "Ben Baba" demez; "Ben İbrahim" ya da "Merhaba, ben İbrahim, Ada ile Uras'ın babasıyım" der. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
+- **VİDEO GİRİŞİ (kullanıcı kuralı, 2026-12-19):** Girişte kimse kendini tanıtmaz: **"Merhaba, ben İbrahim / ben Ada / ben Uras…"
+  repliği YOK.** Videoyu Anne açar ve ilk cümle konuyu söyler: **"Merhaba çocuklar! Bugün … öğreneceğiz."** ya da
+  **"Merhaba çocuklar! Bugün … yapacağız."** (masal günü: "Merhaba çocuklar! Bugün … masalını dinleyeceğiz."). Örnekler:
+  "Merhaba çocuklar! Bugün otobüsle sayı saymayı öğreneceğiz.", "Merhaba çocuklar! Bugün renkleri karıştırıp yeni renkler yapacağız."
+  Ardından doğrudan olaya geçilir (Baba, Ada, Uras ilk repliklerinde konuya katılır: "Bakın, bir korna sesi!"). Shorts girişte selam
+  vermez, doğrudan soru/olayla başlar. `make_episode.py` kurala uymayan girişte uyarır.
+- **Baba'nın adı İbrahim.** Kendini tanıtmaz (yukarıdaki giriş kuralı); gerekirse başkaları ona seslenir. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
 - **Anlatıcı ve öğretmen ANNE'dir.** Olayı ve akışı çoğunlukla Anne anlatır: sahneyi açar, konuyu öğretir, izleyen çocuğa soruları sorar,
   özetler ve vedalaşır. Repliklerin yaklaşık %40-45'i Anne'nin olsun; Baba (İbrahim) en fazla %15-20, kısa ve destekleyici
   (şaka yapar, yardım eder, oyuna katılır). Kalanı Ada ve Uras.
@@ -352,8 +358,8 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 - Anlatıcı ve aile kapakta YOK. Kitap YOK.
 
 **Yapı (7-8 dk, aynı bütçe):**
-1. Açılış (15-25 sn): masalın dünyası geniş planda, kahramanlar sahneye girer (hayvan sesleriyle), Anne'nin sesi: "Bugün masal zamanı...
-   Bir varmış, bir yokmuş..."
+1. Açılış (15-25 sn): masalın dünyası geniş planda, kahramanlar sahneye girer (hayvan sesleriyle), Anne'nin sesi: "Merhaba çocuklar! Bugün …
+   masalını dinleyeceğiz. Bir varmış, bir yokmuş..." (giriş kuralı, kullanıcı 2026-12-19)
 2. Masal 4-6 bölümde (her biri 40-90 sn), bölümler arası kısa masal başlığı kartı.
 3. Kapanış (30-50 sn): kahramanlar barışır/sevinir, Anne dersi söyler, izleyiciye söyletir, "Gökten üç elma düşmüş".
 4. Masal günü yeni şarkı üretilmez.

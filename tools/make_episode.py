@@ -27,6 +27,14 @@ if EP.get("masal") and "--yeni-sarki" not in sys.argv:
 # Cuma yaratıcılık günü: 10 dakikayı geçen uzun bölüm (kullanıcı, 2026-12-18) -> seslendirme en fazla 4.300 (toplam ≤ 4.500)
 if EP.get("yaratici"):
     VOICE_CAP = 4300
+import re as _re
+_ilk = [ln for sc in EP["chapters"][0]["scenes"] for ln in sc.get("lines", [])]
+_tum = [ln for ch in EP["chapters"] for sc in ch["scenes"] for ln in sc.get("lines", [])]
+_temiz = lambda t: _re.sub(r"\[[^\]]*\]\s*", "", t).strip()
+if any(_re.search(r"\bben (İbrahim|Ada|Uras|Anne|Baba)\b", _temiz(ln[1])) for ln in _tum):
+    print("UYARI: 'Merhaba, ben …' tanıtma repliği var; giriş kuralına aykırı (kullanıcı, 2026-12-19)")
+if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba çocuklar! Bugün")):
+    print("UYARI: İlk replik Anne'nin 'Merhaba çocuklar! Bugün … öğreneceğiz/yapacağız.' cümlesi olmalı (kullanıcı, 2026-12-19)")
 eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
 if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
     print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))
