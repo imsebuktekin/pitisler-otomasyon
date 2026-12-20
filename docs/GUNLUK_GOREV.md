@@ -19,6 +19,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
+- **SESLER (kullanıcı, 2026-12-20):** Hayvan sesleri çizgi film tarzında yeniden üretildi (assets/sfx, kısa ve yumuşak).
+  Toplu sevinçte (2+ kahraman aynı replikte happy/cheer/jump/spin) yalnızca TEK kısa yumuşak alkış çalar; aynı anda en fazla 2 efekt
+  (`tools/build.py` `thin_sfx`). Senaryoda aynı replikte her hayvana ayrı `snd=` verme.
 - **VİDEO GİRİŞİ (kullanıcı kuralı, 2026-12-19):** Girişte kimse kendini tanıtmaz: **"Merhaba, ben İbrahim / ben Ada / ben Uras…"
   repliği YOK.** Videoyu Anne açar ve ilk cümle konuyu söyler: **"Merhaba çocuklar! Bugün … öğreneceğiz."** ya da
   **"Merhaba çocuklar! Bugün … yapacağız."** (masal günü: "Merhaba çocuklar! Bugün … masalını dinleyeceğiz."). Örnekler:
