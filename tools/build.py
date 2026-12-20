@@ -63,6 +63,13 @@ def story_sfx(scene, lines):
     for ln in lines:
         a, b = ln["start"], ln["end"]
         d = max(0.6, b - a)
+        # Toplu sevinç (kullanıcı, 2026-12-20: hepsi aynı anda sevinince ses kulak tırmalıyordu): bu replikte 2+ aktör
+        # happy/cheer/jump/spin yapıyorsa yalnızca TEK yumuşak alkış çalar; bireysel hayvan/sıçrama/sihir sesleri susar.
+        _do = ln.get("do") or {}
+        _joy = [j for j, st in _do.items() if st.get("act") in ("happy", "cheer", "jump", "spin")]
+        group_joy = len(_joy) >= 2
+        if group_joy and ("cheer", ln["id"]) not in heard:
+            heard.add(("cheer", ln["id"])); out.append(("cheer", a + 0.15, 0.22, min(d, 2.2)))
         if ln.get("sfx"):
             out.append((ln["sfx"], a + 0.1, 0.5, None))
         for j, st in (ln.get("do") or {}).items():
@@ -70,7 +77,9 @@ def story_sfx(scene, lines):
             e = actors[j].get("e", "") if j < len(actors) else ""
             act = st.get("act")
             if st.get("snd"):
-                out.append((st["snd"], a + 0.1, 0.5, None)); continue
+                out.append((st["snd"], a + 0.1, 0.4, 2.5)); continue
+            if group_joy and act in ("happy", "cheer", "jump", "spin"):
+                continue
             if e.startswith("@") and e[1:] in VEH_NAMES:
                 # Araç olayları (kullanıcı, 2026-12-07: arka planda olay canlandırma). Dosyası yoksa sessiz geçer.
                 if act == "stuck":
@@ -92,17 +101,34 @@ def story_sfx(scene, lines):
                 out.append(("boing", a + 0.1, 0.4, 1.5))
             elif act == "sleep" and ("sleep", j) not in heard:
                 heard.add(("sleep", j)); out.append(("snore", a + 0.4, 0.35, min(d + 1.5, 9)))
-            elif act == "cheer":
-                out.append(("cheer", a + 0.1, 0.4, min(d, 5)))
+            elif act == "cheer" and ("cheer", ln["id"]) not in heard:
+                heard.add(("cheer", ln["id"])); out.append(("cheer", a + 0.1, 0.22, min(d, 2.2)))
             elif act in ("happy", "spin") and ("magic", ln["id"]) not in heard:
-                heard.add(("magic", ln["id"])); out.append(("magic", a + 0.1, 0.4, None))
+                heard.add(("magic", ln["id"])); out.append(("magic", a + 0.1, 0.3, 1.5))
             if e in ANIMAL_SND and (st.get("enter") or st.get("say")) and e not in heard:
-                heard.add(e); out.append((ANIMAL_SND[e], a + 0.2, 0.45, 3))
+                heard.add(e); out.append((ANIMAL_SND[e], a + 0.2, 0.35, 2.2))
         if ln.get("actor") is not None and int(ln["actor"]) < len(actors):
             e = actors[int(ln["actor"])].get("e", "")
             if e in ANIMAL_SND and e not in heard:
-                heard.add(e); out.append((ANIMAL_SND[e], a + 0.1, 0.45, 3))
-    return out
+                heard.add(e); out.append((ANIMAL_SND[e], a + 0.1, 0.35, 2.2))
+    return thin_sfx(out)
+
+
+def thin_sfx(items, most=2, gap=0.5):
+    """Aynı anda en fazla `most` efekt (kullanıcı, 2026-12-20: üst üste binen sesler kulak tırmalıyordu).
+    Hayvan sesleri arasında en az `gap` sn bırakılır; fazlası atılır."""
+    keep = []
+    for it in sorted(items, key=lambda x: x[1]):
+        k, st = it[0], it[1]
+        dur = (it[3] if len(it) > 3 and it[3] else 1.5)
+        live = [x for x in keep if x[1] <= st < x[1] + (x[3] if len(x) > 3 and x[3] else 1.5)]
+        animal = k in ANIMAL_SND.values()
+        if len(live) >= most:
+            continue
+        if animal and any(x[0] in ANIMAL_SND.values() and st - x[1] < (x[3] or 1.5) + gap for x in keep if x[1] <= st):
+            continue
+        keep.append(it)
+    return keep
 
 
 def promo_sfx(p0):
@@ -156,6 +182,11 @@ def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
             vol += f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0"
         filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg]")
         labels.append("[bg]")
+    # Efektler ayrı veri yolunda: yumuşak sıkıştırma + tiz yumuşatma (kullanıcı, 2026-12-20: toplu sevinçte tırmalayan ses)
+    sl = [l for l in labels if l.startswith("[s")]
+    if len(sl) > 1:
+        filt.append(f"{''.join(sl)}amix=inputs={len(sl)}:normalize=0,acompressor=threshold=0.12:ratio=4:attack=5:release=120,lowpass=f=9000[sfxbus]")
+        labels = [l for l in labels if not l.startswith("[s")] + ["[sfxbus]"]
     filt.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0,atrim=0:{total},alimiter=limit=0.95[out]")
     script = os.path.join(os.path.dirname(out), os.path.basename(out) + ".filter")
     open(script, "w").write(";".join(filt))
