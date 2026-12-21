@@ -26,7 +26,7 @@ Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-
 9. ★ Karton kutudan roket yapıp gezegen turu — gezegenler 564M · yaratici
 
 Pazartesi/perşembe öğretici sırası:
-1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim)
+1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim) [kullanıldı: 2026-12-21]
 2. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
 3. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
 4. Çiftlikte saklambaç: sesinden bil — 523M/197M

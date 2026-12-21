@@ -1,0 +1,1516 @@
+{
+ "date": "2026-12-21",
+ "title": "Roketle Gezegen Turu! 🚀🪐 Dünya, Ay, Mars, Jüpiter, Satürn | Pitişler ile 2-5 Yaş Eğitim",
+ "intro_title": "Roketle Gezegen Turu!",
+ "thumbnail": {
+  "style": "dev",
+  "title": "GEZEGEN TURU!",
+  "hero": "@roket",
+  "props": [
+   "@saturn",
+   "@mars"
+  ],
+  "bg": "space",
+  "badge": "{DK} DAKİKA • 4 SORU"
+ },
+ "playlists": [
+  "tasitlar",
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🚀🪐",
+  "hook": "3, 2, 1... Kalkış! Ada ve Uras'ın roketiyle Dünya'dan Ay'a, kırmızı Mars'a, kocaman Jüpiter'e ve halkalı Satürn'e uçuyoruz!",
+  "intro": "Anne roket turunu anlatıyor: her gezegenin rengini, büyüklüğünü ve en sevimli özelliğini öğreniyoruz. Sonunda eve dönüp gördüklerimizi sayıyoruz!",
+  "bullets": [
+   "🚀 Roket: 3, 2, 1, kalkış!",
+   "🌍 Dünya: mavi denizler, yeşil ormanlar, bizim evimiz",
+   "🌕 Ay: kraterler ve hoplaya zıplaya yürüyüş",
+   "🔴 Mars: kırmızı gezegen",
+   "🟠 Jüpiter: en büyük gezegen",
+   "🪐 Satürn: kocaman halkaları var",
+   "☀️ Güneş: sıcak ve parlak, ona hiç doğrudan bakmayız",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Her bölümde minik bir soru var, 3-2-1'den önce cevabı söyle!",
+  "method": "Her gezegen önce ekranda görünür, Anne tek bir özelliğini söyler (renk, büyüklük, halka) ve çocuğa tekrar ettirir. Büyük-küçük karşılaştırması iki gezegen yan yana gösterilerek yapılır. Sonda gezilen yerler sayılır ve pekiştirme sorularıyla tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evdeki toplarla gezegen oyunu oynayın: en büyük top Jüpiter, kırmızı top Mars olsun; bir oyuncak da roket olsun. Güneş'e asla doğrudan bakılmayacağını birlikte tekrar edin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "gezegenler",
+  "uzay",
+  "roket",
+  "pitişler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "gezegenler",
+  "gezegenleri öğreniyorum",
+  "çocuklar için uzay",
+  "roket çizgi film",
+  "güneş sistemi çocuklar için",
+  "ay",
+  "mars",
+  "jüpiter",
+  "satürn",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Roket Hazır!",
+   "emoji": "🚀",
+   "ara": "Çocuklara gezegenler nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": 0.5,
+        "y": 0.74,
+        "size": 230,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün roketle gezegenleri gezeceğiz ve öğreneceğiz.",
+       "say": "Merhaba çocuklar! Bugün roketle gezegenleri gezeceğiz ve öğreneceğiz.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      },
+      {
+       "id": "c0s0l1",
+       "who": "uras",
+       "text": "Roketimiz hazır! Ada, kemerini taktın mı?",
+       "say": "[excited] Roketimiz hazır! Ada, kemerini taktın mı?",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "ada",
+       "text": "Taktım! Hadi uçalım!",
+       "say": "[giggles] Taktım! Hadi uçalım!",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c0s0l3",
+       "who": "baba",
+       "text": "Geri sayıyoruz! Üç... iki... bir...",
+       "say": "Geri sayıyoruz! Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Kalkış!",
+       "say": "Kalkış!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "engine_rev",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.05,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Sen de söyle: roket!",
+       "say": "Sen de söyle: roket!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Dünya: Bizim Evimiz",
+   "emoji": "🌍",
+   "ara": "Dünya neden mavi ve yeşil görünür?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@dunya",
+        "x": 0.64,
+        "y": 0.46,
+        "size": 400,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Roket yukarı, yıldızların arasına çıktı.",
+       "say": "Roket yukarı, yıldızların arasına çıktı.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.34,
+         "toy": 0.5,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Bak, aşağıda kocaman bir top var. Bu bizim Dünyamız!",
+       "say": "Bak, aşağıda kocaman bir top var. Bu bizim Dünyamız!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "ada",
+       "text": "Neden mavi, anneciğim?",
+       "say": "[curious] Neden mavi, anneciğim?",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Mavi yerler denizler. Yeşil yerler ormanlar ve tarlalar.",
+       "say": "Mavi yerler denizler. Yeşil yerler ormanlar ve tarlalar.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Sen de söyle: Dünya bizim evimiz!",
+       "say": "Sen de söyle: Dünya bizim evimiz!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2
+      },
+      {
+       "id": "c1s0l5",
+       "who": "uras",
+       "text": "Hoşça kal Dünya! Hadi, Ay'a gidelim!",
+       "say": "[excited] Hoşça kal Dünya! Hadi, Ay'a gidelim!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.3,
+         "dur": 3.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ay'da Zıplıyoruz",
+   "emoji": "🌕",
+   "ara": "Ay'da neden zıplayarak yürünür?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@ay",
+        "x": 0.64,
+        "y": 0.46,
+        "size": 330,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Roket Ay'a geldi. Ay, Dünya'nın en yakın komşusu.",
+       "say": "Roket Ay'a geldi. Ay, Dünya'nın en yakın komşusu.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.34,
+         "toy": 0.5,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Ay gri renkte. Üstünde yuvarlak çukurlar var. Bunlara krater denir.",
+       "say": "Ay gri renkte. Üstünde yuvarlak çukurlar var. Bunlara krater denir.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "uras",
+       "text": "Krater!",
+       "say": "[curious] Krater!",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Ay'da insan çok hafif olur. Hop, hop, hop diye zıplayarak yürür.",
+       "say": "Ay'da insan çok hafif olur. Hop, hop, hop diye zıplayarak yürür.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "sfx": "boing",
+       "do": {
+        "0": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "ada",
+       "text": "Hop hop! Ben de zıplıyorum!",
+       "say": "[giggles] Hop hop! Ben de zıplıyorum!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "act": "jump"
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "anne",
+       "text": "Ay'ın rengi neydi? Gri mi, pembe mi?",
+       "say": "Ay'ın rengi neydi? Gri mi, pembe mi?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c2s0l6",
+       "who": "uras",
+       "text": "Gri!",
+       "say": "Gri!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.3,
+         "dur": 3.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı Gezegen: Mars",
+   "emoji": "🔴",
+   "ara": "Mars'a neden kırmızı gezegen denir?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@mars",
+        "x": 0.64,
+        "y": 0.46,
+        "size": 360,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Şimdi kırmızı bir gezegen görünüyor. Bu Mars!",
+       "say": "Şimdi kırmızı bir gezegen görünüyor. Bu Mars!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.34,
+         "toy": 0.5,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Mars'ın toprağı kırmızı. Bu yüzden ona kırmızı gezegen deriz.",
+       "say": "Mars'ın toprağı kırmızı. Bu yüzden ona kırmızı gezegen deriz.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "baba",
+       "text": "Mars'ta çok rüzgâr eser, her yer kırmızı toz olur!",
+       "say": "Mars'ta çok rüzgâr eser, her yer kırmızı toz olur!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.0,
+       "do": {
+        "1": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Sen de söyle: kırmızı gezegen Mars!",
+       "say": "Sen de söyle: kırmızı gezegen Mars!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2
+      },
+      {
+       "id": "c3s0l4",
+       "who": "ada",
+       "text": "Mars! Hoşça kal Mars!",
+       "say": "[excited] Mars! Hoşça kal Mars!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.3,
+         "dur": 3.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "En Büyük Gezegen: Jüpiter",
+   "emoji": "🟠",
+   "ara": "En büyük gezegen hangisi?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@jupiter",
+        "x": 0.68,
+        "y": 0.44,
+        "size": 540,
+        "hidden": false
+       },
+       {
+        "e": "@dunya",
+        "x": 0.3,
+        "y": 0.24,
+        "size": 90,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "uras",
+       "text": "Vay! Bu gezegen çok büyük!",
+       "say": "[gasps] Vay! Bu gezegen çok büyük!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.3,
+         "toy": 0.62,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Bu Jüpiter. Jüpiter en büyük gezegen.",
+       "say": "Bu Jüpiter. Jüpiter en büyük gezegen.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Üstünde turuncu ve kahverengi çizgiler var. Bir de kırmızı bir leke!",
+       "say": "Üstünde turuncu ve kahverengi çizgiler var. Bir de kırmızı bir leke!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Dünyamızı Jüpiter'in yanına koyalım. Bak, Dünya ne kadar küçük kaldı!",
+       "say": "Dünyamızı Jüpiter'in yanına koyalım. Bak, Dünya ne kadar küçük kaldı!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.8,
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "ada",
+       "text": "Jüpiter büyük, Dünya küçük!",
+       "say": "[curious] Jüpiter büyük, Dünya küçük!",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c4s0l5",
+       "who": "anne",
+       "text": "Bravo! Jüpiter büyük, Dünya küçük.",
+       "say": "Bravo! Jüpiter büyük, Dünya küçük.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.3,
+         "dur": 3.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Halkalı Gezegen: Satürn",
+   "emoji": "🪐",
+   "ara": "Satürn'ün halkaları neden vardır?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@saturn",
+        "x": 0.64,
+        "y": 0.46,
+        "size": 330,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Bak, bu gezegenin kocaman halkaları var! Bu Satürn.",
+       "say": "Bak, bu gezegenin kocaman halkaları var! Bu Satürn.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.3,
+         "toy": 0.56,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Halkalar buz ve taş parçalarından yapılmış. Gezegenin etrafında dönüyorlar.",
+       "say": "Halkalar buz ve taş parçalarından yapılmış. Gezegenin etrafında dönüyorlar.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Satürn halka takmış!",
+       "say": "[giggles] Satürn halka takmış!",
+       "model": "eleven_v4",
+       "pause": 0.8,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Sen de söyle: halkalı gezegen Satürn!",
+       "say": "Sen de söyle: halkalı gezegen Satürn!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "to": 1.3,
+         "toy": 0.3,
+         "dur": 3.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangisi Satürn?",
+   "emoji": "❓",
+   "ara": "Satürn nasıl bir gezegendir?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@mars",
+        "label": "Mars"
+       },
+       {
+        "emoji": "@saturn",
+        "label": "Satürn"
+       },
+       {
+        "emoji": "@ay",
+        "label": "Ay"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Halkaları olan gezegen hangisi? Mars mı, Satürn mü, Ay mı?",
+       "say": "Halkaları olan gezegen hangisi? Mars mı, Satürn mü, Ay mı?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.5
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s0l2",
+       "who": "ada",
+       "text": "Satürn!",
+       "say": "[excited] Satürn!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Bravo! Satürn'ün halkaları var.",
+       "say": "Bravo! Satürn'ün halkaları var.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Güneş: Sıcak ve Parlak",
+   "emoji": "☀️",
+   "ara": "Çocuklara Güneş nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.7,
+        "y": 0.46,
+        "size": 400,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Uzakta çok parlak bir şey var. Bu Güneş!",
+       "say": "Uzakta çok parlak bir şey var. Bu Güneş!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.28,
+         "toy": 0.56,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Güneş bize ışık verir, bizi ısıtır. Bitkiler de Güneş ile büyür.",
+       "say": "Güneş bize ışık verir, bizi ısıtır. Bitkiler de Güneş ile büyür.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "uras",
+       "text": "Yanına gidelim mi?",
+       "say": "[curious] Yanına gidelim mi?",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c7s0l3",
+       "who": "baba",
+       "text": "Hayır Uras, Güneş çok çok sıcak. Uzaktan bakarız.",
+       "say": "Hayır Uras, Güneş çok çok sıcak. Uzaktan bakarız.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "to": 0.2,
+         "dur": 2.0
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Dünya'dayken de Güneş'e asla doğrudan bakmayız. Gözlerimizi koruruz.",
+       "say": "Dünya'dayken de Güneş'e asla doğrudan bakmayız. Gözlerimizi koruruz.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Sen de söyle: Güneş'e bakmayız!",
+       "say": "Sen de söyle: Güneş'e bakmayız!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eve Dönüş",
+   "emoji": "🏠",
+   "ara": "Çocuklarla gezegenler nasıl sayılır?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": -0.2,
+        "y": 0.5,
+        "size": 210,
+        "hidden": true
+       },
+       {
+        "e": "@dunya",
+        "x": 0.22,
+        "y": 0.3,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@mars",
+        "x": 0.4,
+        "y": 0.3,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@jupiter",
+        "x": 0.6,
+        "y": 0.3,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@saturn",
+        "x": 0.82,
+        "y": 0.3,
+        "size": 140,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Roket eve dönüyor. Hadi gördüğümüz gezegenleri sayalım.",
+       "say": "Roket eve dönüyor. Hadi gördüğümüz gezegenleri sayalım.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "enter": 1,
+         "to": 0.5,
+         "toy": 0.7,
+         "dur": 3.5
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Dünya...",
+       "say": "Dünya...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.4,
+       "do": {
+        "1": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "ada",
+       "text": "Bir!",
+       "say": "Bir!",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Kırmızı Mars...",
+       "say": "Kırmızı Mars...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.4,
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l4",
+       "who": "uras",
+       "text": "İki!",
+       "say": "İki!",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l5",
+       "who": "anne",
+       "text": "Kocaman Jüpiter...",
+       "say": "Kocaman Jüpiter...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.4,
+       "do": {
+        "3": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l6",
+       "who": "ada",
+       "text": "Üç!",
+       "say": "Üç!",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c8s0l7",
+       "who": "anne",
+       "text": "Halkalı Satürn...",
+       "say": "Halkalı Satürn...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.4,
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l8",
+       "who": "uras",
+       "text": "Dört!",
+       "say": "[excited] Dört!",
+       "model": "eleven_v4",
+       "pause": 0.8
+      },
+      {
+       "id": "c8s0l9",
+       "who": "anne",
+       "text": "Dört gezegen gördük! Bir de Ay'ı ve Güneş'i!",
+       "say": "Dört gezegen gördük! Bir de Ay'ı ve Güneş'i!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "spin"
+        },
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "spin"
+        },
+        "4": {
+         "act": "spin"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": 0.8,
+        "y": 0.2,
+        "size": 230,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s1l0",
+       "who": "baba",
+       "text": "Ve iniş! Evimize, Dünya'ya geldik.",
+       "say": "Ve iniş! Evimize, Dünya'ya geldik.",
+       "model": "eleven_flash_v2_5",
+       "sfx": "engine_drive",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "to": 0.55,
+         "toy": 0.74,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c8s1l1",
+       "who": "ada",
+       "text": "Teşekkürler roket! Çok güzel bir yolculuktu.",
+       "say": "[sweetly] Teşekkürler roket! Çok güzel bir yolculuktu.",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Gezegenler hakkında çocuklara hangi sorular sorulur?",
+   "scenes": [
+    {
+     "bg": "space",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@mars",
+        "label": "Mars"
+       },
+       {
+        "emoji": "@dunya",
+        "label": "Dünya"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Kırmızı gezegen hangisi? Mars mı, Dünya mı?",
+       "say": "Kırmızı gezegen hangisi? Mars mı, Dünya mı?",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.0
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c9s0l3",
+       "who": "uras",
+       "text": "Mars!",
+       "say": "[excited] Mars!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Bravo! Mars kırmızı gezegen.",
+       "say": "Bravo! Mars kırmızı gezegen.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "space",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@jupiter",
+        "label": "Jüpiter"
+       },
+       {
+        "emoji": "@ay",
+        "label": "Ay"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c9s1l0",
+       "who": "anne",
+       "text": "En büyük gezegen hangisi? Jüpiter mi, Ay mı?",
+       "say": "En büyük gezegen hangisi? Jüpiter mi, Ay mı?",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.0
+      },
+      {
+       "id": "c9s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c9s1l2",
+       "who": "ada",
+       "text": "Jüpiter!",
+       "say": "Jüpiter!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c9s1l3",
+       "who": "anne",
+       "text": "Bravo! Jüpiter en büyük gezegen.",
+       "say": "Bravo! Jüpiter en büyük gezegen.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "space",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@dunya",
+        "label": "Dünya"
+       },
+       {
+        "emoji": "@saturn",
+        "label": "Satürn"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c9s2l0",
+       "who": "anne",
+       "text": "Bizim evimiz hangi gezegen? Dünya mı, Satürn mü?",
+       "say": "Bizim evimiz hangi gezegen? Dünya mı, Satürn mü?",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.0
+      },
+      {
+       "id": "c9s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c9s2l2",
+       "who": "uras",
+       "text": "Dünya!",
+       "say": "Dünya!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c9s2l3",
+       "who": "anne",
+       "text": "Bravo! Dünya bizim evimiz.",
+       "say": "Bravo! Dünya bizim evimiz.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      }
+     ]
+    },
+    {
+     "bg": "space",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🙈",
+        "label": "Bakmayız"
+       },
+       {
+        "emoji": "👀",
+        "label": "Bakarız"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c9s3l0",
+       "who": "anne",
+       "text": "Güneş'e doğrudan bakar mıyız?",
+       "say": "Güneş'e doğrudan bakar mıyız?",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.0
+      },
+      {
+       "id": "c9s3l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c9s3l2",
+       "who": "ada",
+       "text": "Bakmayız!",
+       "say": "[sweetly] Bakmayız!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c9s3l3",
+       "who": "anne",
+       "text": "Bravo! Gözlerimizi koruruz, Güneş'e bakmayız.",
+       "say": "Bravo! Gözlerimizi koruruz, Güneş'e bakmayız.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Çocuklar gezegenleri nasıl öğrenir?",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "baba",
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "story",
+      "family": true,
+      "actors": [
+       {
+        "e": "@roket",
+        "x": 0.55,
+        "y": 0.74,
+        "size": 230,
+        "hidden": false
+       },
+       {
+        "e": "@dunya",
+        "x": 0.3,
+        "y": 0.2,
+        "size": 120,
+        "hidden": false
+       },
+       {
+        "e": "@ay",
+        "x": 0.45,
+        "y": 0.16,
+        "size": 90,
+        "hidden": false
+       },
+       {
+        "e": "@mars",
+        "x": 0.6,
+        "y": 0.2,
+        "size": 110,
+        "hidden": false
+       },
+       {
+        "e": "@saturn",
+        "x": 0.8,
+        "y": 0.2,
+        "size": 110,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Bugün roketle gezegen turuna çıktık.",
+       "say": "Bugün roketle gezegen turuna çıktık.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.2,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Dünya bizim evimiz. Ay'da zıplayarak yürünür. Mars kırmızı gezegen.",
+       "say": "Dünya bizim evimiz. Ay'da zıplayarak yürünür. Mars kırmızı gezegen.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "1": {
+         "act": "spin"
+        },
+        "2": {
+         "act": "spin"
+        },
+        "3": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Jüpiter en büyük gezegen. Satürn'ün halkaları var. Güneş'e de doğrudan bakmayız.",
+       "say": "Jüpiter en büyük gezegen. Satürn'ün halkaları var. Güneş'e de doğrudan bakmayız.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.5,
+       "do": {
+        "4": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "baba",
+       "text": "Evde de bir roket yapalım mı? Bir karton kutu yeter!",
+       "say": "Evde de bir roket yapalım mı? Bir karton kutu yeter!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.0
+      },
+      {
+       "id": "c10s0l4",
+       "who": "uras",
+       "text": "Evet! Üç, iki, bir, kalkış!",
+       "say": "[excited] Evet! Üç, iki, bir, kalkış!",
+       "model": "eleven_v4",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 6,
+  "scenes": [
+   0
+  ],
+  "hook": "HALKALI GEZEGEN|HANGİSİ?",
+  "cover": {
+   "who": "ada",
+   "word": "SATÜRN!",
+   "color": "#F7941D",
+   "pattern": "star",
+   "hero": "@saturn"
+  },
+  "title": "Halkaları Olan Gezegen Hangisi? 🪐 Mars mı, Satürn mü, Ay mı? | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🪐🚀",
+   "hook": "Roketle uzaydayız! Halkaları olan gezegen hangisi?",
+   "intro": "Gezegen turunun en meraklı sorusu.",
+   "bullets": [
+    "🪐 Satürn",
+    "🔴 Mars",
+    "🌕 Ay"
+   ],
+   "question": "❓ Sen de 3-2-1'den önce cevabı söyle!",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Gezegen turunun tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "gezegenler",
+   "uzay",
+   "pitişler",
+   "çocukvideoları"
+  ]
+ }
+}

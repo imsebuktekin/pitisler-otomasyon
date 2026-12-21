@@ -150,6 +150,14 @@ function bgNight(w, h, t = 0) {
   <rect width="${w}" height="${h}" fill="url(#nt)"/>${st}<circle cx="${w * 0.8}" cy="${h * 0.2}" r="${h * 0.09}" fill="#FFF3C4"/><circle cx="${w * 0.8 + h * 0.04}" cy="${h * 0.18}" r="${h * 0.085}" fill="#2A2C6E"/>
   <path d="M 0 ${h * 0.75} Q ${w * 0.5} ${h * 0.62} ${w} ${h * 0.75} L ${w} ${h} L 0 ${h} Z" fill="#2E2A66"/>`;
 }
+// Uzay: yıldızlı gökyüzü, ay yok, uzakta minik renkli yıldızlar; altta alçak koyu tepe (köşedeki anlatıcı için zemin)
+function bgSpace(w, h, t = 0) {
+  let st = '';
+  for (let i = 0; i < 110; i++) st += `<circle cx="${rnd(i) * w}" cy="${rnd(i + 50) * h * 0.85}" r="${1.5 + rnd(i + 9) * 4}" fill="${i % 9 === 0 ? '#9FE4FF' : i % 11 === 0 ? '#FFC2D9' : '#FFF8D6'}" opacity="${0.45 + 0.55 * Math.abs(Math.sin(t * 1.5 + i))}"/>`;
+  return `<defs><radialGradient id="spc" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#2B2477"/><stop offset="1" stop-color="#120F3A"/></radialGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#spc)"/><ellipse cx="${w * 0.3}" cy="${h * 0.35}" rx="${w * 0.25}" ry="${h * 0.12}" fill="#6B4FC8" opacity=".12"/>${st}
+  <path d="M 0 ${h * 0.82} Q ${w * 0.5} ${h * 0.74} ${w} ${h * 0.82} L ${w} ${h} L 0 ${h} Z" fill="#231E5C"/>`;
+}
 function bgSea(w, h, t = 0) {
   const sy = h * 0.5, by = h * 0.72;
   return `<rect width="${w}" height="${sy}" fill="#8FD8FF"/>${cloud(w * 0.3, h * 0.13, h / 1080)}<circle cx="${w * 0.85}" cy="${h * 0.14}" r="${h * 0.07}" fill="#FFE27A"/>
@@ -164,6 +172,7 @@ function background(name, w, h, t = 0, sunburstFn) {
     case 'road': return bgRoad(w, h, t);
     case 'farm': return bgFarm(w, h);
     case 'night': return bgNight(w, h, t);
+    case 'space': return bgSpace(w, h, t);
     case 'sea': return bgSea(w, h, t);
     default: return sunburstFn(w, h, w / 2, h * 0.45);
   }

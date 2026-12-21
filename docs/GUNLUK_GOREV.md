@@ -101,7 +101,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    el yıkama, yemek, spor/hareket, gezegenler…). Salı/çarşamba masal: çok izlenen masallardan (aşağıdaki "Masal günleri"). Cuma: KONU_HAVUZU'ndaki yaratıcılık sırası.
    Renk, sayı ve şekil gibi kavramlar hikâyenin **içinde** öğretilir ("Kepçe 3 kova çamur aldı, sayalım!").
    **Emojisi olmayan nesneler:** `engine/vehicles.js` içindeki çizimler emoji yerine "@ad" yazılarak kullanılır:
-   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan @kutu_mavi @kutu_sari @kutu_yesil @kum`. Gereken nesnenin çizimi yoksa
+   `@kepce @ekskavator @vinc @damperli @cop @mikser @cekici @camur @camur_on @saplanan @kutu_mavi @kutu_sari @kutu_yesil @kum @otobus @roket @dunya @ay @mars @jupiter @saturn @gunes` (uzay sahnesi için `bg="space"`: yıldızlı, ay yok; 2026-12-21). Gereken nesnenin çizimi yoksa
    önce `engine/vehicles.js`'e ekle (aynı sevimli düz stil, kabin camında yüz), kareyi çizip gözle kontrol et.
    Bölüm yapısı: önce nesne görünür, sonra Anne adını ve **ne yaptığını tek kelimeyle** söyler ("Kepçe kazar."); her kavram
    farklı sahnelerde EN AZ 3 kez tekrar edilir (olay sahnesi, tanıtım, bilmece); çocuğa tekrar etmesi için `pause`; tempo sakin.

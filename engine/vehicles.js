@@ -20,6 +20,14 @@ const bin = (col, dk, icon) => `<g>
   ${face(0, 46, 0.9)}
   ${tire(-40, 76, 14)}${tire(40, 76, 14)}</g>`;
 
+
+// Gezegen: yüzlü yuvarlak gövde (r≈78), iki ton + süs (krater, şerit, halka)
+const planet = (c1, c2, extra = '', ring = '') => `<g>${ring ? `<ellipse cx="0" cy="6" rx="150" ry="34" fill="none" stroke="${ring}" stroke-width="18" transform="rotate(-14)"/>` : ''}
+  <circle cx="0" cy="0" r="78" fill="${c1}" stroke="${DK}" stroke-width="5"/><path d="M -60 -50 A 78 78 0 0 1 40 -66 A 90 90 0 0 0 -66 30 Z" fill="#fff" opacity=".22"/>
+  ${extra}${face(0, 14, 1.5)}
+  ${ring ? `<g transform="rotate(-14)"><clipPath id="rfront"><rect x="-170" y="6" width="340" height="60"/></clipPath><ellipse cx="0" cy="6" rx="150" ry="34" fill="none" stroke="${ring}" stroke-width="18" clip-path="url(#rfront)"/></g>` : ''}
+  <circle cx="0" cy="0" r="78" fill="none" stroke="${DK}" stroke-width="5" opacity="${ring ? 0 : 0}"/></g>`;
+
 const V = {
   // Kepçe (kazıcı yükleyici): önde büyük kova, arkada küçük kazma kolu
   kepce: () => { const a = ACT === 'dig' ? osc(2.6, 0, 38) : 0; return `<g>
@@ -109,6 +117,22 @@ const V = {
     ${cab(32, -58, 76, 92, '#F5B82E')}${light(70, -62)}
     <rect x="100" y="14" width="12" height="10" rx="3" fill="#FFF6A8" stroke="${DK}" stroke-width="3"/>
     ${tire(-78, 50, 22)}${tire(66, 50, 22)}</g>`,
+
+  // Roket: sağa uçar; burun sağda, pencerede yüz, kanatlar ve titreyen alev solda
+  roket: () => { const f = osc(18, 0.8, 1.15); return `<g>
+    <path d="M -96 -12 Q ${-96 - 60 * f} 0 -96 12 Z" fill="#FF9F1C" stroke="#E63946" stroke-width="4"/><path d="M -96 -7 Q ${-96 - 32 * f} 0 -96 7 Z" fill="#FFE27A"/>
+    <path d="M -70 -30 L -104 -62 L -104 -22 Z M -70 30 L -104 62 L -104 22 Z" fill="#E63946" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M -100 -32 L 50 -32 Q 118 -24 132 0 Q 118 24 50 32 L -100 32 Q -110 0 -100 -32 Z" fill="#F4F6FB" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M 62 -31 Q 118 -24 132 0 Q 118 24 62 31 Q 74 0 62 -31 Z" fill="#E63946" stroke="${DK}" stroke-width="4"/>
+    <rect x="-92" y="-6" width="60" height="12" rx="6" fill="#3AA0F0"/>
+    <circle cx="10" cy="0" r="25" fill="#BFE6FF" stroke="${DK}" stroke-width="5"/>${face(10, 2, 0.75)}
+    <path d="M -50 32 L -30 52 L 0 52 L -12 32 Z" fill="#E63946" stroke="${DK}" stroke-width="4" stroke-linejoin="round"/></g>`; },
+  dunya: () => planet('#3AA0F0', '', `<path d="M -50 -30 q 20 -24 40 -6 q 10 18 -12 26 q -22 6 -28 -20 Z M 20 30 q 24 -8 34 10 q -6 22 -26 18 q -16 -8 -8 -28 Z M 30 -50 q 20 0 22 14 q -16 6 -22 -14 Z" fill="#6CC04A" stroke="${DK}" stroke-width="3"/>`),
+  ay: () => planet('#D5DAE6', '', `<circle cx="-40" cy="-30" r="13" fill="#AEB5C6"/><circle cx="44" cy="-24" r="9" fill="#AEB5C6"/><circle cx="40" cy="44" r="11" fill="#AEB5C6"/><circle cx="-46" cy="38" r="7" fill="#AEB5C6"/>`),
+  mars: () => planet('#E2603A', '', `<circle cx="-42" cy="-28" r="11" fill="#B9442A"/><circle cx="46" cy="-18" r="8" fill="#B9442A"/><circle cx="36" cy="46" r="10" fill="#B9442A"/><circle cx="-48" cy="40" r="6" fill="#B9442A"/>`),
+  jupiter: () => planet('#F2C08A', '', `<clipPath id="jcl"><circle r="76"/></clipPath><g clip-path="url(#jcl)"><rect x="-80" y="-56" width="160" height="14" fill="#C98A52"/><rect x="-80" y="-26" width="160" height="10" fill="#E0A46A"/><rect x="-80" y="40" width="160" height="14" fill="#C98A52"/><rect x="-80" y="62" width="160" height="10" fill="#E0A46A"/><ellipse cx="44" cy="48" rx="16" ry="9" fill="#D2553A"/></g>`),
+  saturn: () => planet('#F5D37A', '', `<clipPath id="scl"><circle r="76"/></clipPath><g clip-path="url(#scl)"><rect x="-80" y="-48" width="160" height="10" fill="#E3B54F"/><rect x="-80" y="44" width="160" height="10" fill="#E3B54F"/></g>`, '#C99A5B'),
+  gunes: () => { const r = osc(3, 0, 20); return `<g transform="rotate(${r})">${Array.from({ length: 12 }, (_, i) => `<path d="M -12 -86 L 0 -118 L 12 -86 Z" fill="#FFB703" stroke="${DK}" stroke-width="3" transform="rotate(${i * 30})"/>`).join('')}</g>${planet('#FFD93D', '', '<circle r="60" fill="#FFE27A" opacity=".6"/>')}`; },
   // Kum yığını (kum havuzu): içinde saklı oyuncaklar için; kepçe kazınca toz/kum taneleri sıçrar (act="dig" kepçede)
   kum: () => `<g><path d="M -130 60 Q -110 -10 -40 -38 Q 0 -54 40 -38 Q 110 -10 130 60 Z" fill="#F2C76E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M -80 10 Q -40 -18 0 -24" fill="none" stroke="#FFE3A3" stroke-width="10" stroke-linecap="round"/>
@@ -137,7 +161,7 @@ function draw(e, x, y, size, t = 0) {
 }
 
 // Sağa bakan çizimler (kabin sağda). Kepçe sola bakar (kova solda). Çamur gibi yönsüzler için fark etmez.
-const RIGHT = new Set(['otobus', 'damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
+const RIGHT = new Set(['roket', 'otobus', 'damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
 const has = e => typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)];
 const facesRight = e => has(e) && RIGHT.has(e.slice(1));
 const setSpin = a => { SPIN = a; };
