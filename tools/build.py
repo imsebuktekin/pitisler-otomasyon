@@ -7,7 +7,10 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
-GAP = 0.38          # replikler arası doğal boşluk
+# Konuşma hızı (kullanıcı, 2026-12-21: "konuşmalar çok yavaş, %20 hızlandır; videolar kısalabilir"): bütün replikler 1,2 kat
+# hızlı çalınır (atempo, ses tonu korunur); replik araları da aynı oranda kısalır. Cevap beklemeleri ("pause") değişmez.
+SPEECH_TEMPO = 1.2
+GAP = round(0.38 / SPEECH_TEMPO, 3)  # replikler arası doğal boşluk
 CHAPTER_CARD = 2.8  # bölüm başlık kartı
 
 
@@ -310,7 +313,7 @@ def song_timing(ep_dir, scene, t0):
     return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
 
 
-def scene_lines(ep_dir, scene, t, tempo=1.0, gap=None, tail=0.5):
+def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.5):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
     if scene.get("audio"):  # şarkı
@@ -352,7 +355,7 @@ def build_long(ep_dir, ep):
         for sc in ch["scenes"]:
             st = t
             story = masal and (sc.get("show") or {}).get("type") == "story"
-            lines, cl, t, o = scene_lines(ep_dir, sc, t, gap=0.3 if story else None, tail=0.3 if story else 0.5)
+            lines, cl, t, o = scene_lines(ep_dir, sc, t, gap=round(0.3 / SPEECH_TEMPO, 3) if story else None, tail=0.3 if story else 0.5)
             clips += cl
             off += o
             seg = {"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines, "chapter": ci}
@@ -399,7 +402,7 @@ def build_short(ep_dir, ep):
     ch = ep["chapters"][sh["chapter"]]
     scs = [ch["scenes"][i] for i in sh.get("scenes", range(len(ch["scenes"])))]
     t, segs, clips, sfx, off, amb = 0.3, [], [], [], [], []
-    tempo = sh.get("tempo", 1.05)
+    tempo = max(SPEECH_TEMPO, sh.get("tempo", 1.05))
     for sc in scs:
         st = t
         lines, cl, t, o = scene_lines(ep_dir, sc, t, tempo)

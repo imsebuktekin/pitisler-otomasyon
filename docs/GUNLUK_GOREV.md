@@ -19,6 +19,10 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
+- **KONUŞMA HIZI (kullanıcı, 2026-12-21):** Bütün replikler 1,2 kat hızlı çalınır (`tools/build.py` `SPEECH_TEMPO`); replik
+  araları da kısalır. Bu yüzden süre hedefleri %20 kısalır: öğretici ve masal bölümleri **6-7 dakika** (alt sınır 5), Shorts aynı.
+  Cuma yaratıcılık videosu yine **10 dakikayı geçer** (konuşmasız yapım sahneleri ve "Sen de yap" beklemeleriyle uzatılır).
+  Yazarken replikleri yavaşlatmak için uzatma; cevap beklemeleri (`pause`) değişmez.
 - **SESLER (kullanıcı, 2026-12-20):** Hayvan sesleri çizgi film tarzında yeniden üretildi (assets/sfx, kısa ve yumuşak).
   Toplu sevinçte (2+ kahraman aynı replikte happy/cheer/jump/spin) yalnızca TEK kısa yumuşak alkış çalar; aynı anda en fazla 2 efekt
   (`tools/build.py` `thin_sfx`). Senaryoda aynı replikte her hayvana ayrı `snd=` verme.
