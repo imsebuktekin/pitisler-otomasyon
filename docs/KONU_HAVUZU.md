@@ -27,12 +27,25 @@ Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-
 
 Pazartesi/perşembe öğretici sırası:
 1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim) [kullanıldı: 2026-12-21]
-2. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
-3. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
-4. Çiftlikte saklambaç: sesinden bil — 523M/197M
-5. Traktörle tohum sayma — 288M/123M
-6. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
-7. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
+2. **ARABAYA BİNERKEN GÜVENLİK (kullanıcı isteği, 2026-12-21; sıradaki öğretici: 2026-12-24 perşembe)** — çok izlenen taşıt + güvenli
+   davranış temaları (taşıtlar 688M, "Lion Family: yürüyen merdivende oynamayın" tipi güvenlik videoları). Aile arabayla parka/dedeye gidiyor;
+   Uras önce yanlış yapar, Anne nazikçe doğrusunu gösterir. Her önlem canlandırılır ve "Sen de söyle!" ile tekrar edilir:
+   - Arabaya kaldırım tarafından binilir ve inilir, yol tarafındaki kapı açılmaz; otoparkta büyüğün elini tutarak yürünür.
+   - Çocuklar her zaman ARKA koltukta oturur; küçükler çocuk koltuğunda, büyüyünce yükseltici minderde.
+   - Emniyet kemeri her yolculukta, kısa yolda da takılır: "Klik!" sesi gelene kadar; kemer omuzdan ve kalçadan geçer, koltuk altından değil.
+   - Araba hareket ederken kemer çözülmez, ayağa kalkılmaz, koltuklar arasında dolaşılmaz.
+   - Baş, el ve kol camdan dışarı çıkarılmaz; cam düğmeleri ve kapı kolu oyuncak değildir (çocuk kilidi).
+   - Şoförün dikkati dağıtılmaz: bağırma, top atma yok; sert oyuncaklar çantada durur.
+   - Araba tam durunca, büyük "tamam" deyince inilir; çocuk arabada asla yalnız bırakılmaz ve yalnız kalmaz.
+   Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
+   Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
+   kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
+3. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
+4. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
+5. Çiftlikte saklambaç: sesinden bil — 523M/197M
+6. Traktörle tohum sayma — 288M/123M
+7. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
+8. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
 
 Masal günleri (salı ve çarşamba) sırası:
 1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M
