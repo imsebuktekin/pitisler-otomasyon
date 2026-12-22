@@ -4,6 +4,8 @@
 
 > **KONUŞMA HIZI (kullanıcı, 2026-12-21):** Konuşmalar 1,2 kat hızlı (`tools/build.py` `SPEECH_TEMPO`); bölümler bu yüzden 6-7 dakika olabilir (cuma yaratıcılık yine 10+ dk).
 
+> **KAPAK TABELASI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabelada başlık tam ortada ve tabelayla aynı eğimde durur (`engine/thumb.js`). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
+
 > **VİDEO GİRİŞİ (kullanıcı, 2026-12-19):** "Merhaba, ben İbrahim/Ada/Uras" gibi tanıtma replikleri YOK; Anne açar: "Merhaba çocuklar! Bugün … öğreneceğiz / yapacağız." (masal: "… masalını dinleyeceğiz").
 
 > **AÇIKLAMA ZAMAN DAMGALARI (kullanıcı, 2026-12-19):** "⏱️ Bölümler" satırları Google aramasına benzer soru cümleleridir (ör. "Çocuklar için en faydalı besinler nelerdir?"); her bölüme `ara="..."` yaz (ayrıntı docs/GUNLUK_GOREV.md).

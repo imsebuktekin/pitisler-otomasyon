@@ -119,11 +119,14 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
   // Masalın adı: sol üstte ahşap tabela üstünde renkli büyük harfler
   const tl = titleLines.slice(0, 2), szs = tl.map(ln => fit(ln, 170, 900));
   const sw = Math.max(...tl.map((ln, i) => [...ln].length * szs[i] * 0.66)) + 110, sh = szs.reduce((a, b) => a + b * 1.02, 0) + 90;
-  s += `<g transform="translate(40,34) rotate(-2)"><rect width="${sw}" height="${sh}" rx="34" fill="url(#wood)" stroke="#4A2A0E" stroke-width="10"/>
-    ${[1, 2, 3].map(k => `<line x1="24" x2="${sw - 24}" y1="${(sh * k) / 4}" y2="${(sh * k) / 4}" stroke="#5E3510" stroke-width="5" opacity=".35"/>`).join('')}
-    ${emoji(8, 6, '🍃', 90, -30)}${emoji(sw - 10, sh - 10, '🌼', 80)}</g>`;
-  let yy = 34 + 40;
-  tl.forEach((ln, i) => { yy += szs[i] * 0.98; s += TS.title(95, yy, ln, szs[i], i * 3, 'start'); });
+  s += `<g id="tabela" transform="translate(40,34) rotate(-2)"><rect id="tabelaRect" width="${sw}" height="${sh}" rx="34" fill="url(#wood)" stroke="#4A2A0E" stroke-width="10"/>
+    ${[1, 2, 3].map(k => `<line x1="24" x2="${sw - 24}" y1="${(sh * k) / 4}" y2="${(sh * k) / 4}" stroke="#5E3510" stroke-width="5" opacity=".35" class="tabelaCizgi"/>`).join('')}
+    ${emoji(8, 6, '🍃', 90, -30)}<g id="tabelaCicek">${emoji(0, 0, '🌼', 80)}</g><g id="tabelaYazi">`;
+  // Yazı tabelanın ORTASINDA ve tabela ile aynı açıda (aynı <g> içinde) durur (kullanıcı, 2026-12-22)
+  const blk = szs.reduce((a, b) => a + b * 1.02, 0);
+  let yy = (sh - blk) / 2;
+  tl.forEach((ln, i) => { const slot = szs[i] * 1.02; s += TS.title(sw / 2, yy + slot / 2 + szs[i] * 0.36, ln, szs[i], i * 3, 'middle'); yy += slot; });
+  s += `</g></g>`;
 }
 s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kapak (örnek: Lion Family "Yürüyen merdivende oynamayın", 14M)
@@ -163,6 +166,19 @@ body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
+  // Masal tabelası: gerçek yazı ölçüsüne göre boyutlanır, yazı tam ortada ve tabelayla aynı açıda durur
+  await p.evaluate(() => {
+    const rect = document.getElementById('tabelaRect'), txt = document.getElementById('tabelaYazi');
+    if (!rect || !txt) return;
+    const PX = 70, PY = 45, MAXW = 1180;
+    let b = txt.getBBox(), k = Math.min(1, (MAXW - 2 * PX) / b.width);
+    const sw = Math.max(+rect.getAttribute('width') * 0 + b.width * k + 2 * PX, 420), sh = b.height * k + 2 * PY;
+    txt.setAttribute('transform', `translate(${sw / 2},${sh / 2}) scale(${k}) translate(${-(b.x + b.width / 2)},${-(b.y + b.height / 2)})`);
+    rect.setAttribute('width', sw); rect.setAttribute('height', sh);
+    document.querySelectorAll('.tabelaCizgi').forEach((l, i) => { l.setAttribute('x2', sw - 24); l.setAttribute('y1', sh * (i + 1) / 4); l.setAttribute('y2', sh * (i + 1) / 4); });
+    document.getElementById('tabelaCicek').setAttribute('transform', `translate(${sw - 10},${sh - 10})`);
+  });
+  await p.waitForTimeout(100);
   const png = process.argv[3] + '.png';
   await p.screenshot({ path: png }); await b.close();
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', process.argv[3]]);

@@ -357,7 +357,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 **Kapak (masal) = masalın en önemli anı, etkileyici ve olayı özetleyen (kullanıcı, 2026-12-06):**
 `thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", scene=[...])`.
 - Kapaktaki kahramanlar da `@` vektör karakterleri (keskin kalır, 600'den büyük olabilir: ana kahraman ~550-650).
-- `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ahşap tabela üstünde renkli büyük harflerle yazar.
+- `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ahşap tabela üstünde renkli büyük harflerle yazar. Yazı tabelanın tam ORTASINDA ve tabelayla aynı eğimde durur; tabela yazının gerçek ölçüsüne göre büyür (kullanıcı, 2026-12-22, `engine/thumb.js` bunu kendisi yapar).
 - `scene` = masalın doruk anı tek karede: kahramanlar + 1-2 dekor, her biri `dict(e, x, y, size, act, flip)` (x,y 0-1; yakındaki
   büyük ~450-560, uzaktaki küçük ~170-300; emoji en fazla 600). `act` kahramanın o andaki hâli: run 💨, sleep 💤, happy ✨, cheer 🎉,
   sad 💧, tired 💦, think ❓, surprise ❗, love 💖. Ana kahraman sağda-ortada en büyük; sol üst tabelaya, sağ alt süre etiketine
