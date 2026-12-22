@@ -6,6 +6,8 @@
 
 > **GÖRSEL YETENEK (kullanıcı, 2026-12-22; 23 Aralık 2026'dan itibaren TÜM video, Shorts ve kapaklar):** Görsel, arka plan ve hareketler **`.claude/skills/pitisler-gorsel/SKILL.md`** yeteneğiyle yapılır; bölüm yazmadan ÖNCE oku. Hayvan, araç, eşya ve mekânlar depodaki kredisiz 3B motordan gelir (`assets/sprites3d/katalog.json`, `assets/arka/`); aile onaylı 2B çizimlerdir ve `assets/sprites/` altındaki canlandırılmış karelerle oynar. **Ücretli görsel üretimi YOK**: katalogda olmayan hayvan/araç/mekân `motor3d/`'ye model olarak eklenir. Her şey bir kez üretilir, depodan kullanılır. Ayrıntı: docs/GORSEL_KUTUPHANE.md.
 
+> **SİNEMA (kullanıcı, 2026-12-22; 23 Aralık 2026'dan itibaren):** Videolar çizgi film gibi akıcı ve sinematik olmalı. `show type="story"` sahneleri gerçek 3B film olarak çekilir; bölüm yazmadan önce **`.claude/skills/pitisler-gorsel/kurallar/sinema.md`** oku, ışığı duyguya göre seç (`bg="park@gunbatimi"`), göndermeden önce `tools/film_onizle.js` şeridine bak. Yayın makinesinde çizim 1-1,5 saat sürer: READY en geç 08:00 TR.
+
 > **KAPAK BAŞLIĞI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabela KALKTI; başlık zeminsiz, büyük, kabartma renkli harflerle sol üstte durur (`engine/thumb.js`, kendiliğinden). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
 
 > **VİDEO GİRİŞİ (kullanıcı, 2026-12-19):** "Merhaba, ben İbrahim/Ada/Uras" gibi tanıtma replikleri YOK; Anne açar: "Merhaba çocuklar! Bugün … öğreneceğiz / yapacağız." (masal: "… masalını dinleyeceğiz").

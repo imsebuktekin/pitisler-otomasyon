@@ -1,8 +1,10 @@
+// ./ciz film <gen> <yuk>  -> stdin'den kare tarifleri okur (film.hpp, engine/yonetmen.js yazar)
 // Pitişler 3B çizici: ./ciz <model> <hareket> <arka 0-255> <gen> <yuk> <ilk> <adet> <toplam> -> ham RGB (stdout)
 #include "hayvan.hpp"
 #include "sahne.hpp"
+#include "film.hpp"
 static float BG=0;static string MODEL,HAREKET;static int TOP=12;
-V Stage::background(float,float){return gray(BG);}
+V Stage::background(float x,float y){return FILM?gokIsini(*this,x,y):gray(BG);}
 void Stage::run(int fi){
  frame=fi;verts.clear();faces.clear();Act a=act(HAREKET,float(fi)/TOP);
  if(MODEL.rfind("sahne:",0)==0){bool dik=h>w;string ad=MODEL.substr(6);bool ic=ad=="home"||ad=="ev_ici"||ad=="mutfak";
@@ -13,4 +15,4 @@ void Stage::run(int fi){
  sun({-.55f,.95f,.75f},{0,1.0f,0},5.6f);keep=.96f;softness=.3f;aoStrength=.75f;grain=0;vignette=0;exposure=1.03f;bloom=0;fogAmount=0;
  if(!hayvanCiz(*this,MODEL,a,fi,TOP)&&!aracCiz(*this,MODEL,a,fi,TOP)){fprintf(stderr,"bilinmeyen model: %s\n",MODEL.c_str());exit(3);}
  raster<true>();raster<false>();resolve();print();}
-int main(int c,char**v){if(c!=9)return 2;MODEL=v[1];HAREKET=v[2];BG=atof(v[3]);TOP=atoi(v[8]);Stage d('b',atoi(v[4]),atoi(v[5]));for(int i=0;i<atoi(v[7]);i++)d.run(atoi(v[6])+i);}
+int main(int c,char**v){if(c==4&&string(v[1])=="film")return filmCek(atoi(v[2]),atoi(v[3]));if(c!=9)return 2;MODEL=v[1];HAREKET=v[2];BG=atof(v[3]);TOP=atoi(v[8]);Stage d('b',atoi(v[4]),atoi(v[5]));for(int i=0;i<atoi(v[7]);i++)d.run(atoi(v[6])+i);}

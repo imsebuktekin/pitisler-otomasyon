@@ -57,6 +57,12 @@ jobs:
         if: steps.ep.outputs.dir
         run: python3 tools/build.py "${{ steps.ep.outputs.dir }}"
 
+      # Film sahneleri (engine/yonetmen.js) önbellekten: hafta sonu videoları hafta içi çizilen sahneleri yeniden kullanır
+      - name: Film önbelleğini getir
+        if: steps.ep.outputs.dir
+        uses: actions/cache/restore@v4
+        with: { path: .film, key: "film-${{ github.run_id }}", restore-keys: "film-" }
+
       - name: Uzun videoyu oluştur
         if: steps.ep.outputs.dir
         run: node engine/render.js "${{ steps.ep.outputs.dir }}/build/timeline_long.json" "${{ steps.ep.outputs.dir }}/build/long.mp4"
@@ -67,6 +73,15 @@ jobs:
           D="${{ steps.ep.outputs.dir }}"
           [ -f "$D/build/timeline_short.json" ] && node engine/render.js "$D/build/timeline_short.json" "$D/build/short.mp4"
           node engine/thumb.js "$D/episode.json" "$D/build/thumbnail.jpg"
+
+      - name: Film önbelleğini sakla
+        if: steps.ep.outputs.dir
+        continue-on-error: true
+        run: find .film -name '*.mp4' -mtime +8 -delete; find .film -name '*.tmp.mp4' -delete; du -sh .film || true
+      - uses: actions/cache/save@v4
+        if: steps.ep.outputs.dir
+        continue-on-error: true
+        with: { path: .film, key: "film-${{ github.run_id }}" }
 
       - name: YouTube'a yükle
         if: steps.ep.outputs.dir

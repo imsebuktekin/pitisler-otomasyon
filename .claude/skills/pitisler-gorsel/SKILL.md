@@ -7,6 +7,8 @@ description: Pitişler videoları, Shorts'ları ve kapakları için görsel, ark
 Kullanıcı kararı (2026-12-22): 23 Aralık 2026'dan itibaren tüm görseller, arka planlar ve hareketler bu yetenekle yapılır; ücretli görsel üretimi yapılmaz.
 Aile (Anne, Baba İbrahim, Ada, Uras) kullanıcının onayladığı 2B çizimlerdir ve öyle kalır; hayvan, araç, eşya ve mekân 3B'dir.
 
+**ÖNCE OKU: `kurallar/sinema.md`.** Olay ve masal sahneleri artık gerçek 3B film olarak çekilir (akan kamera, ışık, lens, oyunculuk); video çizgi film gibi akmalı (kullanıcı, 2026-12-22).
+
 ## Ne nerede
 | İhtiyaç | Yer | Bölümde kullanım |
 |---|---|---|
@@ -37,6 +39,9 @@ Araç `act="drive"` ile yerinde durursa yolun çizgileri akar.
 
 **Shorts kapağı** (`EP["short"]["cover"]=dict(who="uras", word="HUUUU!", hero="@kurt")`): arka plan ilk sahneden gelir; başka mekân `bg=`, düz renkli desen için `bg="sunburst"` + `color`. Ana nesne büyük ve önde durur.
 
+## CadQuery eşyaları
+Hazır: `@masa @sandalye @sandik @kuyu @fener @tencere @kopru @degirmen`. Mobilya, makine, yapı gibi köşeli ve parçalı eşyayı `motor3d/cad/uret_cad.py` içine yeni fonksiyonla ekle (kutu, silindir, döndürme, kesme, en son pah), sonra `MODELLER`'e adını yazıp `kaydet` çalıştır. Hayvan ve yumuşak biçimler `hayvan.hpp`'de kalır.
+
 ## Yeni model ekleme (katalogda yoksa; kredisiz)
 1. Hayvan → `motor3d/hayvan.hpp`, araç/eşya → `arac.hpp`, mekân → `sahne.hpp`. En yakın mevcut modeli örnek al; +Z ön, +Y yukarı, yüz SAĞA bakar.
 2. Adını ve emojisini `motor3d/uret.py` `MODELLER`'e (mekânı `SAHNELER`'e) ekle.
@@ -49,4 +54,4 @@ Aile çizimi değişirse: kaynak `assets/sprites/kaynak/`, sonra `python3 tools/
 - Bak: baş karakter 3 saniyede anlaşılıyor mu, kesik/beyaz hale var mı, ayak yere basıyor mu, yazı yüzü kapatıyor mu, `undefined` var mı.
 - Kapağı 320×180 küçültüp tekrar bak. Kusur varsa düzelt, yeniden çiz, yeniden bak.
 
-Ayrıntı: `kurallar/tasarim.md`, `kurallar/hareket.md`, `kurallar/veri_ve_yerlesim.md` (d3). Kaynak ve lisanslar: `LISANSLAR.md`.
+Ayrıntı: `kurallar/sinema.md`, `kurallar/tasarim.md`, `kurallar/hareket.md`, `kurallar/veri_ve_yerlesim.md` (d3). Kaynak ve lisanslar: `LISANSLAR.md`.

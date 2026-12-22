@@ -1,0 +1,24 @@
+# Sinema yöntemi (film yönetmeni)
+Bütün yeteneklerin tek yöntemde birleşmiş hâli: **3B sahne + oyunculuk + akan kamera + ışık + tasarım kuralı.** `show type="story"` sahneleri kendiliğinden film olarak çekilir (`engine/yonetmen.js` yönetir, `motor3d/film.hpp` çizer). Senaryo biçimi değişmez.
+
+## Yönetmenin kendiliğinden yaptıkları
+- **Tek akan çekim.** Sahne içinde kesme yok; kamera bir kadrajdan ötekine süzülür, replikten 0,28 sn önce harekete geçer, varınca sakince yaklaşır.
+- **Çekim ölçeği replikten çıkar:** konuşan → yakın plan; yürüyen/koşan → önünde boşluk bırakan takip; birden çok kişi ya da beliren ev → grup; yalnız anlatım → yavaş dönen geniş plan.
+- **Gökten geçiş.** Sahne sonunda kamera göğe kalkar, bölüm başlığı gökte açılır, kamera yeni sahneye iner.
+- **Oyunculuk.** Adım gidilen yola eşittir (ayak kaymaz), hareketler birbirine kaynaşır, dinleyen konuşana bakar, koşup eve giren kapıda küçülür.
+- **Lens ve ışık.** Yakında arka plan yumuşar, uzakta her şey net; gölge, hafif sis, uçuşan polen/ateş böceği/kar, rüzgârda kıpırdayan ağaçlar, 3B bulutlar.
+
+## Senin kararların (sinemayı asıl bunlar yapar)
+1. **Işık hikâyeyi anlatsın:** `bg="park"` neşe, `@sabah` başlangıç, `@gunbatimi` tehlike/veda/yolculuk, `@gece` gerilim ya da uyku, `@masal` hayal. Bir masalda en az 3 farklı ışık; duygu dönünce ışık da dönsün.
+2. **Her replik bir hareket:** `do` içinde oyuncu ne yapıyorsa yaz; `say` kısa olsun (1-3 kelime).
+3. **Vurgu için kamera:** repliğe `cam="genis"` (yer tanıtımı), `"yakin"` (duygu), `"takip"`, `"alcak"` (heybet, kötü karakter), `"kus"` (yukarıdan, kaçış, kaybolma); `zoom=1.6` daha yakın. Bir sahnede en çok iki elle kamera; gerisini yönetmene bırak.
+4. **Sessizlik:** büyük olaydan önceki replik kısa ve sakin olsun; olay (evin uçması gibi) kendi repliğinde geçsin.
+5. **Derinlik:** `x` aralığını en az .14 bırak; öne `y` büyük, arkaya `y` küçük. Elle derinlik `z=` (-4 uzak, 1.8 yakın), yükseklik `yuk=`. Üst üste durma (Bremen kulesi): aynı `x`, azalan `y` (`.75 .42 .18 0`); derinliği motor eşitler.
+6. **Üfleme:** `say="Huuuu!"` ya da `"Püüüf!"` rüzgâr çizgilerini kendisi çıkarır.
+7. Araçlar `road`/`sehir`'de kendiliğinden yola oturur; yerinde `act="drive"` şehri arkadan akıtır.
+
+## Denetim (göndermeden önce ZORUNLU)
+`python3 tools/build.py <bölüm>` → `node tools/film_onizle.js <bölüm>/build/timeline_long.json /tmp/film.jpg 0-120 2 8` (120'şer saniye; Shorts için `timeline_short.json`).
+Şeritte bak: konuşan görünüyor mu, biri kadrajda yarım mı, eşya oyuncuyu kapatıyor mu, ışık duyguya uyuyor mu. Balonlar için birkaç kare: `node engine/render.js <timeline> x --frame 42 --png /tmp/k.jpg`.
+Tam video oturumda çizilmez (yayın makinesi çizer, uzun bölüm yaklaşık 1-1,5 saat). Bu yüzden READY en geç **08:00 TR**'de gönderilmiş olmalı.
+Sorun çıkarsa tek sahne için `show=dict(..., film=False)` eski katmanlı sahneyi kullanır.

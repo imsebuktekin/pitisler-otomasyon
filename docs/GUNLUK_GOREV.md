@@ -5,7 +5,7 @@
 > **YENİ HAFTALIK PROGRAM (kullanıcı, 2026-12-18):** pazartesi + perşembe öğretici (+ pekiştirme soruları); **salı + çarşamba masal**; **cuma = YARATICILIK GÜNÜ: 10 dakikayı geçen uzun yaratıcılık videosu** (kredi sınırı 4.500, "Yaratıcı Videolar" listesine girer; ayrıntı aşağıda "Cuma: Yaratıcılık günü"); **cumartesi = yalnızca salı + çarşamba masalları**; pazar = pazartesi-cuma 5 video. Aşağıda ya da sabah mesajında "cuma masal" veya "üç masal" geçen yerler ESKİDİR.
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
-Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da gönderilmiş olmalı.
+Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da gönderilmiş olmalı.
 
 - **HAFTALIK PROGRAM (kullanıcı, 2026-12-10):**
   - **Pazartesi ve perşembe = ÖĞRETİCİ VİDEO** (7-8 dk bölüm + Shorts) + **videonun sonunda PEKİŞTİRME SORULARI**; soru sayısı
@@ -340,6 +340,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
   büyük göz `eye()`, `mouth()`, act'e göre hareket eden parça; ~60-100 satır), 5 durumda (idle, run, happy, sleep, sad) test kâğıdı
   çıkarıp bak, sonra kullan. Ağaç, bayrak, ev gibi dekorlar emoji kalabilir. Sahneye ışık huzmeleri, ön plan çalıları ve kenar
   kararması motor tarafından otomatik eklenir.
+- **Masal sahneleri 3B film olarak çekilir** (kullanıcı, 2026-12-22): `.claude/skills/pitisler-gorsel/kurallar/sinema.md`. Bir masalda en az 3 farklı ışık (`park`, `park@gunbatimi`, `park@gece` gibi); göndermeden önce `tools/film_onizle.js` şeridi.
 - Her masal sahnesi `show=dict(type="story", sign="🏁 Yarış Yolu", actors=[dict(e="🐇", x=.2, y=.7, size=300), ...])`. Açılış ve
   kapanış sahneleri de `story` (aile/oturma odası sahnesi YOK).
   Sahne dekoru da aktördür (ağaç 🌳, bayrak 🏁, ev 🏠). Görünmeyecek olan `hidden=True`; sahneye giriş/çıkış `enter=1` / `exit=1`.

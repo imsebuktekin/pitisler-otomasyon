@@ -24,7 +24,7 @@ MODELLER = {
    fare='🐭🐁', sincap='🐿', fil='🐘', horoz='🐓', tavuk='🐔', civciv='🐥🐤🐣', ordek='🦆', karga='', baykus='🦉', kaplumbaga='🐢', kurbaga='🐸', esek='🫏', ari='🐝', balik='🐟🐠', karinca='🐜'),
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
-   koltuk='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀')}
+   koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀')}
 
 def derle():
     if os.environ.get('CIZ'): return Path(os.environ['CIZ'])

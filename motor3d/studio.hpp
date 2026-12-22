@@ -59,12 +59,15 @@ uint32_t hash32(uint32_t x){x^=x>>16;x*=0x7feb352dU;x^=x>>15;x*=0x846ca68bU;retu
 float rnd(uint32_t x){return float(hash32(x)>>8)*(1.f/16777216);}
 float bipolar(uint32_t x){return 2*rnd(x)-1;}
 const uint32_t HX=0x25673u,HY=0x77395u,HZ=0x4159f71u;
-float noise(V v){
- int a=floorf(v.x),b=floorf(v.y),c=floorf(v.z);
+typedef uint32_t U8 __attribute__((vector_size(32)));typedef int32_t I8 __attribute__((vector_size(32)));typedef float F8 __attribute__((vector_size(32)));
+inline float noise(V v){ // sekiz köşe tek seferde (vektör türleri; g++ ve clang++)
+ float fa=floorf(v.x),fb=floorf(v.y),fc=floorf(v.z);int a=fa,b=fb,c=fc;
  uint32_t k=a*HX+b*HY+c*HZ;
- float x=smooth(v.x-a),y=smooth(v.y-b),z=smooth(v.z-c);
- auto layer=[&](uint32_t n){return mix(mix(bipolar(n),bipolar(n+HX),x),mix(bipolar(n+HY),bipolar(n+HX+HY),x),y);};
- return mix(layer(k),layer(k+HZ),z);
+ float x=smooth(v.x-fa),y=smooth(v.y-fb),z=smooth(v.z-fc);
+ static const U8 kose={0,HX,HY,HX+HY,HZ,HZ+HX,HZ+HY,HZ+HX+HY};
+ U8 h=kose+k;h^=h>>16;h*=0x7feb352dU;h^=h>>15;h*=0x846ca68bU;h^=h>>16;
+ F8 q=__builtin_convertvector((I8)(h>>8),F8)*(1.f/16777216)*2.f-1.f;
+ return mix(mix(mix(q[0],q[1],x),mix(q[2],q[3],x),y),mix(mix(q[4],q[5],x),mix(q[6],q[7],x),y),z);
 }
 float noise2(float u,float v){
  int a=floorf(u),b=floorf(v);
@@ -83,7 +86,7 @@ struct Depth{float z=1000,coc=0;V light;};
 enum Mat { SET,PANE,SKY,BRIGHT,LAMP,DECOR, INK, MATTE, GLAZE, EYE, METAL, WOOD, CLOTH, SKIN, HAIR, PAINT, SILK, CHIN, PITCH, HATCH, PORE, GLOW, IRIS, SPECK, PLEAT, FOLD, STRIPE, GOLD, LEAF, PASTE };
 
 struct Stage{
- int w,h,rw,rh,ss,sz;
+ int w,h,rw,rh,ss,sz;bool birlestir=false;
  float frame;char id;
  Camera cam;
  V lamp,center,sky=rgb(0x84a3bc),ground=rgb(0x99614e),key={.9f,.83f,.67f},edge={.48f,.34f,.23f};

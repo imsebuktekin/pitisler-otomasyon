@@ -109,3 +109,9 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 ```
+
+## CadQuery
+Apache License 2.0, https://github.com/CadQuery/cadquery. Yalnız model üretirken araç olarak kurulur; kodu depoda yoktur. `motor3d/cad/` altındaki tasarımlar ve ağlar kendi yazımımızdır.
+
+## onetake (KULLANILMIYOR)
+https://github.com/feitangyuan/onetake, PolyForm Noncommercial 1.0.0: ticari kullanım ücretli lisans ister. Kodu, metni ve dosyaları bu depoya **alınmadı ve alınmaz**. Kamera yöntemi (`engine/yonetmen.js`, `kurallar/sinema.md`) genel sinema bilgisiyle kendi yazımımızdır.

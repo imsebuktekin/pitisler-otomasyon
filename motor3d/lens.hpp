@@ -7,11 +7,13 @@ void Stage::resolve(){
    for(int k=0;k<4;k++){
     const Sample& a=arr[k];if(a.i==-2)continue;
     int f=a.i;
-    float u=a.u,v=a.v;int n=1;
-    for(int j=k+1;j<4;j++)if(arr[j].i==f){n++;u+=arr[j].u;v+=arr[j].v;arr[j].i=-2;}
+    float u=a.u,v=a.v;int n=1,kat=0;
+    // Film modunda aynı yüzeyin komşu üçgenleri tek kez boyanır (renk, malzeme ve derinlik aynıysa) — hız
+    auto ayni=[&](const Sample&b){if(b.i==f)return true;if(!birlestir||f<0||b.i<0)return false;const Face&P=faces[f],&Q=faces[b.i];if(P.m!=Q.m||fabsf(a.w-b.w)>.012f*a.w)return false;return len2(verts[P.a].col-verts[Q.a].col)<9&&dot(verts[P.a].n,verts[Q.a].n)>.9f;};
+    for(int j=k+1;j<4;j++)if(ayni(arr[j])){if(arr[j].i!=f){n++;kat+=1;arr[j].i=-2;continue;}n++;u+=arr[j].u;v+=arr[j].v;arr[j].i=-2;}
     int px=2*x+(k&1),py=2*y+(k>>1);
     if(f<0){sum+=background(px,py)*float(n);continue;}
-    u/=n;v/=n;
+    u/=n-kat;v/=n-kat;
     auto face=faces[f];const Vertex&A=verts[face.a],&B=verts[face.b],&C=verts[face.c];
     auto interp=[&](V aa,V bb,V cc){return aa*(1-u-v)+bb*u+cc*v;};
     V p=interp(A.p,B.p,C.p),N=norm(interp(A.n,B.n,C.n)),uv=interp(A.uv,B.uv,C.uv),col=interp(A.col,B.col,C.col);
@@ -20,6 +22,7 @@ void Stage::resolve(){
    }
    float defocus=max(0.f,abs(closest-focus)-keep);
    float blur=min(w*(29.f/1024.f),defocus/closest*aperture);
+   if(birlestir&&closest>=999)blur*=.15f; // film: gökyüzü bulutları net kalır
    depths[y*w+x]={closest,blur,sum*.25f};
  }
 

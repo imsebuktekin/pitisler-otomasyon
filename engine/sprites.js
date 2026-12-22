@@ -101,4 +101,4 @@ function aile(k, ht, h, t) {
   const v = a.hareket[h], u = ((t / v.sn) % 1 + 1) % 1, i = Math.floor(u * v.n) % v.n;
   return kare(`ail_${k}_${h}`, v, i, ht / a.h, 0, 0);
 }
-module.exports = { defs, has, byEmoji, get, raw, drawFit, ucB, ucBe, aile, sade, katalog: KAT };
+module.exports = { sec, KAT3: K3, defs, has, byEmoji, get, raw, drawFit, ucB, ucBe, aile, sade, katalog: KAT };

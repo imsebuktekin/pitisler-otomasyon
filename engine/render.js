@@ -276,18 +276,19 @@ function drawScene(seg, t) {
   const sc = seg.scene;
   const cur = seg.lines.find(l => t >= l.start && t < l.end);
   const song = sc.show && sc.show.type === 'song';
+  const fk = filmOf(t);
   // Araç yerinde sürüyorsa yolun çizgileri kayar (yol akıyor hissi)
   const suruyor = storyActs(seg, t).some(a => a.v && a.act === 'drive' && !a.moving); ARKA.setKay(suruyor ? t * W * .42 : 0);
-  let s = P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
-  if (sc.snow) s += P.snowfall(W, H, t, 40, 1);
+  let s = fk ? drawFilm(fk, t) : P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
+  if (sc.snow && !fk) s += P.snowfall(W, H, t, 40, 1);
   const storyS = sc.show && sc.show.type === 'story';
   // family=True: OLAY ARKA PLANDA CANLANIR, aile ön planda izler/konuşur (kullanıcı, 2026-12-07: "arka planı daha proaktif kullan")
   const fam = storyS && !!sc.show.family, mas = storyS && !fam;
-  if (mas) s += storyRays(t);
-  if (!song) s += drawShow(seg, t);
-  if (mas && !ARKA.has(ARKA.coz(sc.bg)[0])) s += storyFront(t);  // 3B sahnenin kendi ön planı var
-  if (storyS && (fam ? sc.show.camera === true : sc.show.camera !== false)) s = storyCamera(seg, t, s);
-  if (mas) s += `<rect width="${W}" height="${H}" fill="url(#stVig)"/>`;
+  if (mas && !fk) s += storyRays(t);
+  if (!song && !fk) s += drawShow(seg, t);
+  if (mas && !fk && !ARKA.has(ARKA.coz(sc.bg)[0])) s += storyFront(t);  // 3B sahnenin kendi ön planı var
+  if (storyS && !fk && (fam ? sc.show.camera === true : sc.show.camera !== false)) s = storyCamera(seg, t, s);
+  if (mas && !fk) s += `<rect width="${W}" height="${H}" fill="url(#stVig)"/>`;
   const cheer = seg.lines.some(l => l.answer && t >= l.start && t < l.start + 2.2) || (cur && cur.cheer);
   const singNow = song && (seg.song && seg.song.vocal ? seg.song.vocal.some(v => t >= v[0] - 0.05 && t <= v[1] + 0.05) : (t - seg.start > 3 && seg.end - t > 2));
   if (mas) {
@@ -511,13 +512,58 @@ function drawPromo(t) {
   return s + '</g>';
 }
 
+// ---------------- Film katmanı (engine/yonetmen.js) ----------------
+// Sahne ve oyuncular 3B motorda çizildi; burada yalnız üstüne gelenler var: başlık, tabela, konuşma balonu, efekt, 3B modeli olmayan nesneler.
+const YON = require('./yonetmen.js');
+let FILM = null, FTMP = null;
+const filmOf = t => { if (!FILM) return null; const f = Math.round(t * FPS); return FILM.find(x => f >= x.f0 && f < x.f1) || null; };
+const filmDosya = t => (filmOf(t) ? path.join(FTMP, String(Math.round(t * FPS)).padStart(6, '0') + '.jpg') : null);
+function filmBaslik(kart, t) {  // kelimeler gökyüzünde sırayla yerine oturur, kamera inerken yukarı süzülüp gider
+  const u = t - kart.start, D = kart.end - kart.start, cik = clamp((u - D + .45) / .45), L2 = wrap(kart.title, VERT ? 12 : 18), y0 = H * (VERT ? .40 : .46) - (L2.length - 1) * 65; let n = 0;
+  let s = `<g transform="translate(0,${(-H * .22 * cik * cik).toFixed(1)})" opacity="${(1 - cik).toFixed(3)}">`;
+  if (kart.emoji) s += `<g transform="translate(${W / 2},${y0 - (VERT ? 230 : 150)}) scale(${EF.yay(u - .05)})">${emoji(0, 0, kart.emoji, VERT ? 230 : 190)}</g>`;
+  L2.forEach((ln, i) => { const k = EF.yay(u - .16 - .11 * n++); s += `<g transform="translate(${W / 2},${y0 + 60 + i * 140 + (1 - Math.min(1, k)) * 60}) scale(${k})">${bubble(0, 45, ln, VERT ? 110 : 124)}</g>`; });
+  return s + '</g>';
+}
+function drawFilm(x, t) {
+  const f = Math.round(t * FPS) - x.f0, seg = x.seg, sh = seg.scene.show, { O, S } = x.oy, K = x.kam[f], prj = p => { const q = YON.izdus(K, p, W); return [q[0], H / 2 + q[1], q[2]]; };
+  if (x.kart && t < x.kart.end) return filmBaslik(x.kart, t);
+  let s = ''; const kutular = [], bal = [];
+  O.forEach((o, i) => {
+    const q = S[i][f]; if (q.k < .05) return; const bas = prj([q.wx, q.wy + q.boy, q.wz]), orta = prj([q.wx, q.wy + q.boy * .5, q.wz]), sz = q.boy * orta[2]; if (!isFinite(sz) || orta[2] <= 0) return;
+    let e = '';
+    if (!o.b3) e += `<g transform="translate(${orta[0].toFixed(1)},${orta[1].toFixed(1)}) scale(${q.k})"><ellipse cy="${sz * .5}" rx="${sz * .34}" ry="${sz * .06}" fill="#1B1030" opacity=".18"/>${emoji(0, 0, o.a0.e, sz)}</g>`;
+    if (o.a0.hidden && q.girdi >= 0 && q.girdi < .8 && Math.abs(q.wx) < 4.6) e += `<g transform="translate(${orta[0]},${orta[1]})">${EF.patlama(q.girdi, sz * .62, 12, i + 1)}</g>`;
+    if (['happy', 'cheer', 'jump'].includes(q.act) && q.h === 'joy') e += `<g transform="translate(${orta[0]},${orta[1]})">${EF.isilti(t, sz, i)}</g>`;
+    if (q.act === 'sleep') for (let j = 0; j < 3; j++) { const u = (t * .38 + j / 3) % 1; e += `<text x="${bas[0] + sz * (.18 + .30 * u)}" y="${bas[1] - sz * .45 * u}" font-family="Pitis" font-weight="700" font-size="${sz * (.12 + .10 * u)}" fill="#fff" stroke="#5B4BC4" stroke-width="${sz * .022}" paint-order="stroke" opacity="${Math.sin(Math.PI * u).toFixed(2)}">Z</text>`; }
+    if ((q.h === 'run' || q.h === 'drive') && q.hiz > .6) for (let j = 0; j < 4; j++) { const u = (t * 2.1 + j / 4) % 1, p = prj([q.wx - q.yon * (.45 * q.boy + u * .7), q.wy + .06 + .28 * u, q.wz + .1]); e += `<circle cx="${p[0]}" cy="${p[1]}" r="${q.boy * (.05 + .13 * u) * p[2]}" fill="#FFF6E2" opacity="${(.42 * (1 - u)).toFixed(2)}" filter="url(#tozB)"/>`; }
+    if (q.act === 'tired' || q.act === 'sad') { const u = (t * .8) % 1; e += `<path transform="translate(${bas[0] + sz * .20 * Math.sign(q.yaw || 1)},${bas[1] + sz * (.18 + .22 * u)}) scale(${sz * .004})" d="M0 -14 Q11 2 8 9 A9 9 0 1 1 -8 9 Q-11 2 0 -14Z" fill="#7CCBFF" stroke="#fff" stroke-width="3" opacity="${(1 - u * u).toFixed(2)}"/>`; }
+    if (q.say && t >= q.say.a && t < q.say.b - .4 && /^(h+[uü]{2,}|f+[uü]{1,}|püf|üf)/i.test(q.say.txt)) for (let j = 0; j < 7; j++) {  // üfleme: ağızdan çıkan rüzgâr çizgileri
+      const u = ((t - q.say.a) * 1.15 + j / 7) % 1, uz = 3.4, yy = q.wy + q.boy * .60 + (j - 3) * .11 * (.4 + 1.6 * u), x0 = q.wx + q.yon * (.5 * q.boy + uz * Math.max(0, u - .22)), x1 = q.wx + q.yon * (.5 * q.boy + uz * u), a = prj([x0, yy, q.wz + .25]), b = prj([(x0 + x1) / 2, yy + .10 * Math.sin(j * 2 + t * 9), q.wz + .25]), c = prj([x1, yy, q.wz + .25]);
+      e += `<path d="M ${a[0]} ${a[1]} Q ${b[0]} ${b[1]} ${c[0]} ${c[1]}" fill="none" stroke="#fff" stroke-width="${(.055 * c[2] * (1 - .5 * u)).toFixed(1)}" stroke-linecap="round" opacity="${(.85 * Math.sin(Math.PI * u)).toFixed(2)}"/>`; }
+    s += e; if (Math.abs(q.wx) < 5.5) kutular.push([i, bas, sz]);
+  });
+  // Çekme halatı
+  O.forEach((o, i) => { let j; for (const l of seg.lines) { if (l.start > t) break; const d = l.do && (l.do[i] || l.do[String(i)]); if (d && d.tow !== undefined) j = d.tow; if (d && d.untow) j = undefined; } if (j === undefined || !S[j]) return;
+    const a = S[i][f], b = S[j][f], p = prj([a.wx - a.yon * a.boy * .85, a.wy + a.boy * .30, a.wz + .25]), r = prj([b.wx + b.yon * b.boy * .85, b.wy + b.boy * .30, b.wz + .25]), d = `M ${p[0]} ${p[1]} Q ${(p[0] + r[0]) / 2} ${(p[1] + r[1]) / 2 + 26} ${r[0]} ${r[1]}`; s += `<path d="${d}" fill="none" stroke="#7A4E26" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#E2AE6C" stroke-width="7" stroke-dasharray="12 7" stroke-linecap="round"/>`; });
+  // Konuşma balonları: başın üstünde; kadraj darsa yanda
+  O.forEach((o, i) => { const q = S[i][f], sy = q.say; if (!sy || t < sy.a || t >= sy.b || q.k < .3) return; const kb = kutular.find(k => k[0] === i); if (!kb) return; const [, bas, sz] = kb;
+    const kk = EF.yay(t - sy.a) * (1 - clamp((t - sy.b + .18) / .18)), fz = VERT ? 50 : 54, bw = Math.max(200, [...sy.txt].length * fz * .60 + 76), ust = VERT ? 560 : 78; let bx = bas[0], by = bas[1] - 88;
+    if (by < ust) { by = ust; const yon = bas[0] > W * .5 ? -1 : 1; if (bas[1] < ust + 60) bx = bas[0] + yon * (sz * .52 + bw / 2 + 10); }
+    bx = clamp(bx, bw / 2 + 24, W - bw / 2 - 24); by = EF.ayir([bx, by, bw, 116], bal); bal.push([bx, by, bw, 116]); const ux = clamp(bas[0] - bx, -bw / 2 + 60, bw / 2 - 60);
+    s += `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${kk.toFixed(3)})"><g transform="translate(0,7)" opacity=".22"><rect x="${-bw / 2}" y="-52" width="${bw}" height="104" rx="52" fill="#1B1030"/></g><path d="M ${ux - 24} 40 Q ${ux} 58 ${ux + (bas[0] > bx ? 16 : -16)} 88 Q ${ux + 24} 66 ${ux + 28} 40 Z" fill="#fff" stroke="#3B1F7A" stroke-width="7" stroke-linejoin="round"/><rect x="${-bw / 2}" y="-52" width="${bw}" height="104" rx="52" fill="#fff" stroke="#3B1F7A" stroke-width="7"/><rect x="${ux - 21}" y="34" width="46" height="15" fill="#fff"/><text y="19" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${esc(sy.txt)}</text></g>`; });
+  if (sh.sign && !VERT) { const u = t - seg.start, k = EF.yay(u - .2) * (1 - clamp((u - 3.2) / .35)); if (k > .01) s += `<g transform="translate(${W / 2},150) scale(${k})">${pill(0, 0, sh.sign, 48, '#8E5CE6')}</g>`; }
+  return s;
+}
+
 const COVER = require('./cover.js');
 function frameSVG(t) {
   HEROES.setTime(t); C.setTime(t);
   // Shorts: ilk 1 saniye "tek karakter + tek kelime" kapak karesi (EP["short"]["cover"])
   if (VERT && TL.cover && t < 1.0) return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${COVER.cover(W, H, { bg: ((TL.segments.find(q => q.scene && q.scene.bg) || {}).scene || {}).bg, ...TL.cover }, t)}</svg>`;
   const seg = TL.segments.find(sg => t >= sg.start && t < sg.end) || TL.segments[TL.segments.length - 1];
-  let s = seg.type === 'scene' ? drawScene(seg, t) : seg.type === 'chapter' ? drawChapter(seg, t) : seg.type === 'intro' ? drawIntro(seg, t) : drawOutro(seg, t);
+  const fk = filmOf(t);
+  let s = fk && fk.kart === seg ? drawFilm(fk, t) + logo(VERT ? 30 : 40, VERT ? 32 : 34, VERT ? 0.85 : 0.8) : seg.type === 'scene' ? drawScene(seg, t) : seg.type === 'chapter' ? drawChapter(seg, t) : seg.type === 'intro' ? drawIntro(seg, t) : drawOutro(seg, t);
   if (seg.type === 'scene') s += logo(VERT ? 30 : 40, VERT ? 32 : 34, VERT ? 0.85 : 0.8);
   // Shorts: kanca başlığı + altyazı
   if (VERT && TL.hook && seg.type === 'scene') {
@@ -540,8 +586,8 @@ function frameSVG(t) {
 const FONTS = require('./fonts.js');
 const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
-body{margin:0;overflow:hidden;background:#000}</style></head><body><div id="r"></div>
-${FONTS.PRELOAD}${SP.defs(JSON.stringify(TL), { W, H, arka: (w, h) => ARKA.defs(ARKA.bgler(JSON.stringify(TL)), w, h) })}<span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
+body{margin:0;overflow:hidden;background:#000}#film{position:absolute;left:0;top:0;width:${W}px;height:${H}px;display:none}#r{position:absolute;left:0;top:0}</style></head><body><img id="film"><div id="r"></div>
+${FONTS.PRELOAD}<svg width="0" height="0" style="position:absolute"><filter id="tozB" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></svg>${SP.defs(JSON.stringify(TL), { W, H, arka: (w, h) => ARKA.defs(ARKA.bgler(JSON.stringify(TL)), w, h) })}<span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
 
 async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: W, height: H } });
@@ -549,7 +595,10 @@ async function openPage(browser) {
   await p.evaluate(() => Promise.all([...document.querySelectorAll('defs image')].map(e => { const i = new Image(); i.src = e.getAttribute('href'); return i.decode().catch(() => {}); })));
   await p.waitForTimeout(200); return p;
 }
-async function shot(p, t) { await p.evaluate(svg => { document.getElementById('r').innerHTML = svg; }, frameSVG(t)); return p.screenshot({ type: 'jpeg', quality: 90 }); }
+async function shot(p, t) {
+  const d = VERT && TL.cover && t < 1 ? null : filmDosya(t), src = d && fs.existsSync(d) ? 'data:image/jpeg;base64,' + fs.readFileSync(d).toString('base64') : null; if (d && !src) throw new Error('film karesi yok: ' + d);
+  await p.evaluate(async q => { const e = document.getElementById('film'); if (!q) { e.style.display = 'none'; return; } e.src = q; await e.decode(); e.style.display = 'block'; }, src);
+  await p.evaluate(svg => { document.getElementById('r').innerHTML = svg; }, frameSVG(t)); return p.screenshot({ type: 'jpeg', quality: 90 }); }
 
 async function renderChunk(browser, f0, f1, file) {
   const p = await openPage(browser);
@@ -562,9 +611,18 @@ async function renderChunk(browser, f0, f1, file) {
   ff.stdin.end(); await new Promise(r => ff.on('close', r)); await p.close();
 }
 
+// Film sahnelerini önce çiz (motor derlenemezse eski katmanlı sahne kullanılır; video yine çıkar)
+async function filmHazirla(a, b, isci) {
+  if (args.includes('--filmsiz')) return;
+  try { FILM = YON.hazirla(TL, W, H); if (!FILM) return; FTMP = fs.mkdtempSync(path.join(os.tmpdir(), 'pitf-')); await YON.ciz(FILM, W, H, a, b, FTMP, isci); }
+  catch (e) { console.error('UYARI: film çizilemedi, katmanlı sahne kullanılıyor:', e.message); FILM = null; }
+}
+process.on('exit', () => { if (FTMP) fs.rmSync(FTMP, { recursive: true, force: true }); });
+
 (async () => {
   const browser = await chromium.launch({ args: ['--disable-checker-imaging'] });  // büyük kareler çözülmeden ekran alınmasın
   if (opt('--frame') !== null) {
+    const ft = Math.round(parseFloat(opt('--frame')) * FPS); await filmHazirla(ft, ft + 1, 1);
     const p = await openPage(browser);
     fs.writeFileSync(opt('--png'), await shot(p, parseFloat(opt('--frame'))));
     await browser.close(); return;
@@ -574,6 +632,7 @@ async function renderChunk(browser, f0, f1, file) {
   const n = AR.length === 2 ? Math.round((AR[1] - AR[0]) * FPS) : Math.ceil(TL.duration * FPS);
   const K = parseInt(opt('--workers') || Math.max(1, Math.min(6, os.cpus().length)));
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pit-'));
+  await filmHazirla(T0, T0 + n, Math.max(1, Math.min(8, os.cpus().length)));
   const parts = [];
   const per = Math.ceil(n / K);
   await Promise.all(Array.from({ length: K }, (_, k) => {

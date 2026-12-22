@@ -43,6 +43,11 @@ void agac(Stage&d,Space r,float k,V c,int seed=0,V govde=rgb(0x8a5a34)){
 void cam(Stage&d,Space r,float k,V c,bool kar=false){d.tube(WOOD_,6,14,[&](float u){return r(0,.5f*u*k,0);},rgb(0x7a4c2c),.12f*k,.10f*k);
  for(int i=0;i<4;i++){float y=.38f+.42f*i,R=.68f-.14f*i;d.grid(GRASS_,34,10,[&](float u,float v){float t=u*tau,w=R*powf(1-v,.85f)*(1+.07f*sinf(t*7+i)*(1-v));V q={w*cosf(t),y+.68f*v-(1-v)*.05f*(1+sinf(t*7+i)),w*sinf(t)};V col=kar&&(v>.35f)?wht:c*(.86f+.10f*i);return Vertex{r(q*k),col,q};},true);d.grid(GRASS_,34,2,[&](float u,float v){float t=u*tau,w=R*(1-v)*(1+.07f*sinf(t*7+i));V q={w*cosf(t),y-.05f*(1+sinf(t*7+i)*(1-v)),w*sinf(t)};return Vertex{r(q*k),c*.7f,q};},true);}}
 void bulut(Stage&d,Space r,float k){V q[7]={{0,0,0},{.55f,-.06f,0},{-.55f,-.05f,.02f},{.24f,.24f,0},{-.26f,.20f,0},{.95f,-.14f,0},{-.95f,-.14f,0}};float R[7]={.46f,.38f,.38f,.36f,.33f,.22f,.23f};for(int i=0;i<7;i++)pat(d,r.child(q[i]*k),V{1,.86f,.8f}*(R[i]*k),wht,i,.03f,30,1,CLOTH);}
+// CadQuery ile üretilmiş katı modeller (motor3d/cad/uret_cad.py → cad/model/<ad>.txt): parça başına malzeme, renk, köşe+normal, üçgen
+struct CadParca{int m;V c;vector<V> p,n;vector<int> t;};
+bool cadCiz(Stage&d,const string&ad){static map<string,vector<CadParca>> B;auto it=B.find(ad);
+ if(it==B.end()){string y=__FILE__;y=y.substr(0,y.find_last_of('/')+1)+"cad/model/"+ad+".txt";vector<CadParca> L;ifstream f(y);int m,nv,nt;V c;while(f>>m>>c.x>>c.y>>c.z>>nv>>nt){CadParca q{m,c};q.p.resize(nv);q.n.resize(nv);q.t.resize(nt*3);for(int i=0;i<nv;i++)f>>q.p[i].x>>q.p[i].y>>q.p[i].z>>q.n[i].x>>q.n[i].y>>q.n[i].z;for(int&i:q.t)f>>i;L.push_back(q);}it=B.emplace(ad,L).first;}
+ if(it->second.empty())return false;for(auto&q:it->second){int b=d.verts.size();for(size_t i=0;i<q.p.size();i++)d.verts.push_back({q.p[i],q.c,q.p[i],q.n[i]});for(size_t i=0;i<q.t.size();i+=3)d.faces.push_back({b+q.t[i],b+q.t[i+1],b+q.t[i+2],q.m});}return true;}
 bool aracCiz(Stage&d,const string&ad,const Act&a,int kare,int n){
  auto C=[](unsigned x){return rgb(x);};float ph=a.ph,sur=a.ad=="drive",hop=a.joy?.26f*a.hop-.05f*a.sq:sur?.014f*fabsf(sinf(ph*4))+.010f*sinf(ph*3):.006f*sinf(ph*6);Space r={{0,hop,0},ry(1.05f)*rx(a.joy?-.20f*a.st*a.hop+.05f*a.sq:sur?-.018f+.016f*sinf(ph*2):0)*rz(sur?.014f*sinf(ph*3+1):0)*M{X*(1+.05f*a.sq),Y*(1-.10f*a.sq+.06f*fabsf(a.st)),Z*(1+.03f*a.sq)}};float o=.5f-.5f*cosf(ph);bool dg=a.dig;
  if(ad=="araba"||ad=="polis"||ad=="taksi"){V c=ad=="araba"?KIRMIZI:ad=="taksi"?SARI:wht;float don=a.dig?0:ph*1.2f;
@@ -102,4 +107,5 @@ bool aracCiz(Stage&d,const string&ad,const Act&a,int kare,int n){
   if(g.tip==4)for(float q:{1.45f,1.72f})d.grid(PANE,90,4,[&](float u,float v){float k=q+.20f*v;V p={k*cosf(u*tau),0,k*sinf(u*tau)};return Vertex{(rx(.38f)*rz(-.22f))*p+t.p,mix(C(0xe9b86a),KREM,v),p};},true);
   if(g.tip==5)for(int i=0;i<14;i++){float q=tau*i/14+.12f*sinf(ph);Space k={t.p,rz(q)};d.loft(GLOW_,10,14,[&](float u){return Vertex{k(0,1.05f+.36f*u*(i&1?1:.75f),0),SARI,gray(max(.004f,.155f*(1-u)))};});}
   yuz(d,{t.p+Z*R*1.0f,rx(.0f)},.25f,.10f,-.20f,a,kare,n,1.25f);return true;}
+ {int v0=d.verts.size();if(cadCiz(d,ad)){M R=ry(-.42f);for(size_t i=v0;i<d.verts.size();i++){d.verts[i].p=R*d.verts[i].p;d.verts[i].n=R*d.verts[i].n;}return true;}}
  return false;}

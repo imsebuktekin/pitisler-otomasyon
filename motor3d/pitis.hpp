@@ -3,10 +3,15 @@
 // Çizim çekirdeği (atelier/studio/nib/lens.hpp): cpp-3d-styles #595, MIT, (c) 2026 petergpt and contributors.
 #include "atelier.hpp"
 #include <cstring>
+#include <fstream>
+#include <iostream>
+#include <map>
 #include <string>
 using std::string;
 // Malzemeler: CLOTH = yumuşak oyuncak yüzeyi, PANE = parlak (göz, cam, boyalı metal), WOOD_ = tahta, FUR_ = tüylü, BRICK_ = tuğla
 const int WOOD_=40,FUR_=41,BRICK_=42,GLOW_=43,STRAW_=44,GRASS_=45;
+// Film modu (film.hpp): ışık rengi, gölge gücü, sis ve ön zemin; hareketsiz sprite çizimini etkilemez
+inline bool FILM=false,YOLLU=false;inline float ONZ=5.2f,GOLGE=.4f,KENAR=1,SIS=0;inline V ANAHTAR={1,1,1},DOLGU={1,1,1},SISRENK={220,235,250};
 inline V bol(V a,V b){return {a.x/b.x,a.y/b.y,a.z/b.z};}
 const V wht=rgb(0xffffff),dark=rgb(0x2c1a1c),mouthc=rgb(0xa02b3e),tongue=rgb(0xf2768f),blush=rgb(0xff7f96);
 // Hareket eğrileri (canlandırma ilkeleri): hazırlık (çömelme) → fırlama (uzama) → havada süzülme → iniş (basılma) → sönümlenen salınım.
@@ -46,11 +51,12 @@ void boru(Stage&d,Space a,V p,V q,float r,V c,float r2=-1,int mat=CLOTH,V bow={0
 // Elipsoit yüzeyine oturan ağız: e merkez, r yarıçap; wid genişlik, y0 yükseklik, dep açıklık, egri gülümseme(+)/üzgün(-)
 void agiz(Stage&d,Space e,V r,float wid,float y0,float dep,float egri,float kal=.013f,V ic=mouthc){
  auto Zz=[&](float x,float y,float o){return r.z*sqrtf(max(.01f,1-sq(x/r.x)-sq(y/r.y)))+o;};
- if(dep>.012f){d.grid(CLOTH,28,12,[&](float u,float v){float a=2*u-1,x=wid*a,y=y0+egri*a*a-dep*(1-a*a)*v;return Vertex{e(x,y,Zz(x,y,.030f)),ic,{x,y,0}};});
-  if(dep>.07f)d.grid(CLOTH,20,8,[&](float u,float v){float a=2*u-1,x=wid*.55f*a,y=y0-dep*(.95f-.5f*(1-a*a)*(1-v));y=max(y,y0+egri*sq(x/wid)-dep*(1-sq(x/wid))*.94f);return Vertex{e(x,y,Zz(x,y,.036f)),tongue,{x,y,0}};});}
+ if(FILM)dep=max(dep,.004f);if(dep>.012f||FILM){d.grid(CLOTH,28,12,[&](float u,float v){float a=2*u-1,x=wid*a,y=y0+egri*a*a-dep*(1-a*a)*v;return Vertex{e(x,y,Zz(x,y,.030f)),ic,{x,y,0}};});
+  if(dep>.07f||FILM)d.grid(CLOTH,20,8,[&](float u,float v){float a=2*u-1,x=wid*.55f*a,y=y0-dep*(.95f-.5f*(1-a*a)*(1-v));y=max(y,y0+egri*sq(x/wid)-dep*(1-sq(x/wid))*.94f);return Vertex{e(x,y,Zz(x,y,.036f)),tongue,{x,y,0}};});}
  d.tube(CLOTH,24,8,[&](float u){float a=2*u-1,x=wid*1.05f*a,y=y0+egri*1.08f*a*a;return e(x,y,Zz(x,y,.032f));},dark,kal);}
 // Göz: kapalı ise kavis; açık ise beyaz + iris + bebek + iki parlama
 void goz(Stage&d,Space eye,float k,int j,Act a,V iris,bool kapali,float bak=0){
+ if(FILM){float ac=kapali?.03f:1-.92f*a.blink,kp=kapali?1:.02f,y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,(kapali?.055f:-.05f)*k);},dark,.021f*k*kp);eye=eye.child({0,-.03f*(1-ac)*k,kapali?-.09f*k:0},M{X,Y*ac,Z});kapali=false;a.blink=0;}
  if(a.blink>.82f)kapali=true;else if(a.blink>0)eye=eye.child({0,-.05f*a.blink*k,0},M{X,Y*(1-.80f*a.blink),Z}); // kapak iniyor
  bak+=.026f*a.look;
  if(kapali){float y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,.055f*k);},dark,.021f*k);return;}
@@ -67,8 +73,8 @@ float agizAcik(const Act&a){return a.ad=="kapak"?.17f:a.talk?.015f+.145f*fabsf(s
 V Stage::material(int m,V p,V n,V v,V c,V uv,int x,int y,float z){
  if(m==GLOW_)return c*(.86f+.14f*sat(dot(n,v)));
  if(dot(n,v)<0)n=-n;
- float e=dot(n,v),g=dot(n,lamp),sh=shade(p,n),occ=ao(x,y,n,z),l=s(-.62f,1,g),shadow=.6f+.4f*sh;
- V base=V{.62f,.56f,.60f}+V{.60f,.60f,.55f}*(l*shadow);base+=V{.06f,.065f,.09f}*(.5f+.48f*n.y);
+ float e=dot(n,v),g=dot(n,lamp),sh=shade(p,n),occ=ao(x,y,n,z),l=s(-.62f,1,g),shadow=1-GOLGE+GOLGE*sh;
+ V base=V{.62f,.56f,.60f}*DOLGU+V{.60f,.60f,.55f}*ANAHTAR*(l*shadow);base+=V{.06f,.065f,.09f}*(.5f+.48f*n.y);
  float grit=1;
  if(m==CLOTH)grit=1+.028f*noise(uv*V{60,70,52})+.03f*noise(uv*9);
  else if(m==FUR_){float a=noise(uv*V{26,90,26}+V{0,noise(uv*7)*2,0});grit=1+.085f*a+.05f*noise(uv*V{70,160,70});}
@@ -77,5 +83,5 @@ V Stage::material(int m,V p,V n,V v,V c,V uv,int x,int y,float z){
  else if(m==GRASS_)grit=1+.10f*noise(p*V{9,9,9})+.09f*noise(p*V{34,34,34})+.10f*noise(p*1.1f);
  else if(m==BRICK_){float h=uv.y*9;int r=int(floorf(h+100));float w=(fabsf(n.x)>.9f?uv.z:uv.x)*4.2f+(r&1)*.5f;float fx=fabsf(frac(w+100)-.5f),fy=fabsf(frac(h+100)-.5f);
    float harc=max(s(.44f,.48f,fx),s(.39f,.45f,fy));c=mix(c*(1+.10f*noise(V{floorf(w+100),float(r),3}*1.7f)),rgb(0xf0dcc8),harc);}
- V q=c*base*grit+V{30,30,38}*pow4(1-e)*(m==GRASS_?.3f:1);float gl=pow8(sat(dot(n,norm(v+lamp))));q+=gray(m==PANE?120*gl*gl*gl+16*gl:m==GRASS_?2*gl:18*gl)*shadow;
- return q*(.42f+.58f*occ);}
+ V q=c*base*grit+V{30,30,38}*ANAHTAR*(KENAR*pow4(1-e))*(m==GRASS_?.3f:1);float gl=pow8(sat(dot(n,norm(v+lamp))));q+=gray(m==PANE?120*gl*gl*gl+16*gl:m==GRASS_?2*gl:18*gl)*shadow;
+ q=q*(.42f+.58f*occ);if(SIS>0)q=mix(q,SISRENK,SIS*s(10.f,30.f,z));return q;}

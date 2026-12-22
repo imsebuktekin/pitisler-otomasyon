@@ -7,3 +7,6 @@ episodes/*/build/
 .ytkey
 __pycache__/
 package-lock.json
+.film/
+motor3d/ciz-film
+motor3d/ciz

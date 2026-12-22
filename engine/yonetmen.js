@@ -1,0 +1,188 @@
+// FİLM YÖNETMENİ: masal/olay sahnelerini (show.type "story") gerçek 3B film planına çevirir. Senaryo biçimi DEĞİŞMEZ.
+// Yaptıkları: oyuncuları 3B sahneye yerleştirir, adımı gidilen yola eşitler, hareketleri kaynaştırır (snap yok), dinleyenleri konuşana çevirir;
+// kamerayı replik replik yönetir (tek akan çekim: kesme yok, hareketten az önce başlar, sonra sakin yaklaşma), netliği ve ışığı seçer.
+// Bölümler gökyüzünden birbirine bağlanır: sahne sonunda kamera göğe kalkar, başlık gökte açılır, kamera yeni sahneye iner.
+// Çizim: motor3d/film.hpp. Kapatmak için sahnede show.film=False. Elle yönlendirme: replikte cam="genis|yakin|takip|alcak|kus", zoom=1.35.
+const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
+const { spawn, execFileSync, spawnSync } = require('child_process');
+const SP = require('./sprites.js'), ARKA = require('./arka.js'), EF = require('./efekt.js');
+const FPS = 25, PX = 175, BIRIM = 3.7 / 640;             // PX: sahnede 1 birim = 175 piksel (geniş plan)
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, yum = k => { k = clamp(k); return k * k * k * (k * (6 * k - 15) + 10); };
+const SAHNE = new Set(['park', 'farm', 'road', 'sehir', 'orman', 'winter', 'night', 'sea', 'space', 'home', 'mutfak', 'insaat']), IC = new Set(['home', 'mutfak']);
+const ISIK = { deniz: 'gunduz' };
+const SN = { walk: .85, run: .52, idle: 2.6, talk: 1.25, joy: 1.05, sad: 2.2, sleep: 3, drive: 1.6, dig: 2.8 };
+const ADIM = { walk: 1.05, run: 1.9, drive: 2.9 };        // bir döngüde gidilen yol (ölçek 1 için)
+const anahtar = e => (e[0] === '@' ? e.slice(1) : SP.byEmoji(e));
+const uygun = seg => { const sc = seg && seg.scene, sh = sc && sc.show; return !!(seg.type === 'scene' && sh && sh.type === 'story' && sh.film !== false && sh.camera !== false && SAHNE.has(ARKA.coz(sc.bg)[0]) && (sh.actors || []).some(a => SP.ucBe(a.e))); };
+
+// ---------- Oyuncular: kare kare durum ----------
+function oyna(seg, n, T0, W, H) {
+  const dik = H > W, L = seg.lines, sh = seg.scene.show, GEN = dik ? 6.6 : 10, YOLLU = ['road', 'sehir'].includes(ARKA.coz(seg.scene.bg)[0]), bas = seg.start;
+  const O = (sh.actors || []).map((a0, i) => {
+    const b3 = SP.ucBe(a0.e), k = b3 ? anahtar(a0.e) : null, kat = k && SP.KAT3[k], tur = kat ? kat.tur : 'duz';
+    const boyut = s => { const m = (s * (dik ? .92 : 1)) / PX; return kat ? m / (Math.max(kat.w, kat.h) * BIRIM) : m; };
+    return { a0, i, b3, k, kat, tur, boyut, boy: s => kat ? kat.h * BIRIM * boyut(s) : boyut(s) };
+  });
+  const yer = (o, x, y, size) => {                        // 2B yerleşim → dünya: ayak çizgisi derinliği belirler
+    const ayak = 470 + (y - .5) * 640 + size * .45; let z = clamp((ayak - 770) / 62, -4, 1.8), yy = 0;
+    if (o.tur === 'esya' && !['bulut', 'ay', 'gunes', 'dunya', 'mars', 'jupiter', 'saturn', 'kum', 'camur', 'camur_on'].includes(o.k)) z = Math.min(z - .9, -1.1);
+    else if (ayak < 640) { yy = (690 - ayak) / PX; z = -.4; }
+    if (o.tur === 'hayvan' && yy === 0) z += ((o.i % 3) - 1) * .30;   // yan yana koşanlar iç içe girmez
+    if (YOLLU && o.tur === 'arac') { z = -2.75 + clamp((y - .75) * 1.5, -.5, .35); yy = .085; }   // araçlar yolda gider
+    return [(x - .5) * GEN, o.a0.yuk ?? yy, o.a0.z ?? z];
+  };
+  // Üst üste duranlar (Bremen kulesi gibi): havadaki oyuncu altındakinin derinliğine alınır
+  const S = O.map(() => []);
+  O.forEach(o => {
+    const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
+    let act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
+    let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0;
+    for (let f = 0; f < n; f++) {
+      const t = T0 + f / FPS;
+      while (li + 1 < L.length && L[li + 1].start <= t) {
+        li++; const l = L[li], d = l.do && (l.do[i] || l.do[String(i)]);
+        if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
+        if (mv) { x = mv.x1; y = mv.y1; mv = null; }
+        if (d.act) act = d.act; if (d.size) size = d.size; if (d.x !== undefined) x = d.x;
+        if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
+        if (d.enter) { vis = true; t0 = l.start; cik = null; }
+        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start, b: l.start + (d.dur || Math.max(.6, l.end - l.start)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit };
+        if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start, s]; }
+        if (d.say) say = { txt: d.say, a: l.start, b: l.end + .6 };
+      }
+      const l = L[li], suan = l && t < l.end + .15, d = suan && l.do && (l.do[i] || l.do[String(i)]);
+      let ax = x, ay = y, giden = false; if (mv) { const q = EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t < mv.b; }
+      let [wx, wy, wz] = yer(o, ax, ay, size);
+      if (mv && mv.ucus) { const q = yum((t - mv.a) / (mv.b - mv.a)); wy += 3.4 * q; }
+      if (mv && mv.cik && o.tur === 'hayvan') wz = lerp(wz, -.75, yum((t - mv.a) / (mv.b - mv.a)));   // eve/kapıya doğru girer
+      const ol = o.boyut(size); let k = vis ? (t0 < 0 ? 1 : EF.yay(t - t0)) : 0; if (cik) k *= 1 - yum((t - cik[0]) / cik[1]);
+      const konusan = suan && t < l.end && (l.actor === i || (d && d.say && l.actor === undefined)), hiz = eski ? Math.hypot(wx - eski[0], wz - eski[2]) * FPS : 0; eski = [wx, wy, wz];
+      // hareket seçimi
+      let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle') act1 = 'walk'; if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
+      if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
+      let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
+      if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && t > l.start + 3.4 && !konusan) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
+      if (o.tur === 'hayvan' && yh === 'walk' && hiz / ol > 2.5) yh = 'run';
+      if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; }
+      const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
+      faz += df; f2 += 1 / ((SN[h2] || 2.6) * FPS);
+      S[i].push({ wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
+    }
+  });
+  for (let f = 0; f < n; f++) S.forEach((s, i) => { const q = s[f]; if (q.wy > .3 && O[i].tur === 'hayvan' && !q.uc) { const alt = S.map(r => r[f]).filter((r, j) => j !== i && r.k > .5 && r.wy < q.wy && O[j].tur === 'hayvan' && Math.abs(r.wx - q.wx) < .55).sort((a, b) => b.wy - a.wy)[0]; if (alt) { q.wz = alt.wz; q.wy = alt.wy + alt.boy * .62; q.ust = true; } } });
+  // Bakışlar: dinleyen konuşana/hareket edene bakar; konuşan kameraya biraz döner. Dönüş yumuşaktır.
+  O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = 0); return; }
+    let y1 = 1.02 * S[i][0].yon, y2 = y1;
+    for (let f = 0; f < n; f++) { const q = S[i][f]; let hed = 1.02 * q.yon;
+      if (o.tur === 'hayvan') { if (q.giden) hed = 1.32 * q.yon; else {
+        if (!q.yazar && Math.abs(q.wx) > 1.6 && Math.sign(q.wx) === q.yon) hed = -.95 * q.yon;   // kenarda durunca sahneye döner
+        const on = S.findIndex((r, j) => j !== i && O[j].tur !== 'esya' && r[f].k > .5 && (r[f].konusan || (r[f].giden && r[f].hiz > .3)));
+        const y0 = on >= 0 && !q.konusan ? S[on][f] : q.konusan && !q.yazar ? S.map(r => r[f]).filter((r, j) => j !== i && O[j].tur === 'hayvan' && r.k > .5).sort((a, b) => Math.abs(a.wx - q.wx) - Math.abs(b.wx - q.wx))[0] : null;
+        if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
+      y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
+  return { O, S };
+}
+
+// ---------- Kamera ----------
+function cek(seg, n, T0, W, H, { O, S }, giris) {
+  const dik = H > W, L = seg.lines, sh = seg.scene.show, ic = IC.has(ARKA.coz(seg.scene.bg)[0]), aile = !!sh.family, yk = H / W;
+  const son = L.length ? L[L.length - 1].end : seg.start, bit = T0 + n / FPS, kalk = ic || bit - son < .6 ? 99 : Math.max(son + .15, bit - .95) - T0;
+  const gor = (f, sec) => S.map((s, i) => ({ q: s[f], o: O[i], i })).filter(r => r.q.k > .35 && Math.abs(r.q.wx) < (dik ? 3.7 : 5.4) && (!sec || sec(r)));
+  const kadraj = (R, pay, ek = {}) => { if (!R.length) return null; let x0 = 99, x1 = -99, y1 = 0, y0 = 99, z = 0, boy = 0; for (const { q } of R) { const g = q.boy * .55; x0 = Math.min(x0, q.wx - g); x1 = Math.max(x1, q.wx + g); y0 = Math.min(y0, q.wy); y1 = Math.max(y1, q.wy + q.boy); z += q.wz / R.length; boy = Math.max(boy, q.boy); }
+    const yks = y1 - y0, gen = Math.max((x1 - x0) + boy * pay, R.length > 1 ? yks * 1.42 / yk * (dik ? .6 : 1) : 0, (y1 - Math.min(y0, y1)) * pay * 1.2 / yk * (dik ? .8 : .72)), gh = gen * yk; return { x: (x0 + x1) / 2, y: dik ? Math.max(y1 * .5, y1 - gh * .06) : R.length > 1 ? Math.min(y1 - gh * .27, y0 + gh * .41) : y1 - gh * (ek.bas ?? .27), z, gen, nx: R[0].q.wx, ny: R[0].q.wy + R[0].q.boy * .6, nz: R[0].q.wz + R[0].q.boy * .3 }; };
+  const can = r => r.o.tur !== 'esya' && r.o.tur !== 'duz';
+  let onceki = null, tekrar = 0; const plan = {};
+  const sec = li => { // replik için plan türü bir kez seçilir
+    if (plan[li]) return plan[li]; const l = L[li]; let tur = 'genis', kim = [];
+    if (l) { const d = l.do || {}, ids = Object.keys(d).map(Number).filter(i => O[i]), f0 = clamp(Math.round((l.start + .5 - T0) * FPS), 0, n - 1), uz = (l.end - l.start);
+      const kon = l.actor !== undefined ? [l.actor] : ids.filter(i => d[i].say), yur = ids.filter(i => d[i].to !== undefined && d[i].to > -.02 && d[i].to < 1.02), gir = ids.filter(i => d[i].enter && O[i].tur === 'esya'), can1 = ids.filter(i => O[i].tur !== 'esya' && O[i].tur !== 'duz');
+      if (yur.length === 1 && kon.length <= 1 && (!kon.length || kon[0] === yur[0])) { tur = 'takip'; kim = yur; }
+      else if (yur.length > 1) { tur = 'grup'; kim = yur; }
+      else if (kon.length === 1) { tur = 'yakin'; kim = kon; }
+      else if (gir.length) { tur = 'grup'; kim = [...gir, ...can1]; }
+      else if (can1.length === 1) { tur = 'orta'; kim = can1; }
+      else if (ids.length) { tur = 'grup'; kim = ids; }
+      kim = kim.filter(i => S[i] && (S[i][f0].k > .2 || d[i])); if (!kim.length) tur = 'genis';
+      if (l.cam === 'wide' || l.cam === 'genis' || l.cam === 'kus') tur = 'genis'; if (l.cam === 'yakin' && kim.length) tur = 'yakin'; if (l.cam === 'takip' && kim.length) tur = 'takip';
+      const ayni = onceki && onceki.tur === tur && String(onceki.kim) === String(kim); tekrar = ayni ? tekrar + 1 : 0; onceki = { tur, kim };
+    }
+    return (plan[li] = { tur, kim, tekrar, taraf: li % 2 ? 1 : -1 }); };
+  const hedef = (f) => { const t = T0 + f / FPS; let li = -1; for (let j = 0; j < L.length; j++) if (L[j].start - .28 <= t) li = j;   // repliğin 0,28 sn öncesinde başlar
+    const l = L[li], P = sec(li), ff = clamp(f + 5, 0, n - 1), p = l ? clamp((t - l.start) / Math.max(3, l.end - l.start + 1)) : 0; let K, az = 0, el = .13, diy = 5, tt = P.taraf;
+    const R = P.kim.map(i => ({ q: S[i][ff], o: O[i], i })).filter(r => r.q.k > .02 && Math.abs(r.q.wx) < 6);
+    if (R.length && R[0].o.tur === 'hayvan') S.forEach((x, j) => { const q = x[ff]; if (j !== R[0].i && q.k > .3 && O[j].tur === 'hayvan' && Math.abs(q.wx - R[0].q.wx) < .55 && (q.ust || R[0].q.ust) && !R.some(r => r.i === j)) R.push({ q, o: O[j], i: j }); });  // üst üste duranlar birlikte kadrajda
+    if (P.tur === 'yakin' && R.length) { const { q } = R[0]; K = kadraj(R, dik ? .55 : 1.5, { bas: q.say && t < q.say.b ? .33 : .22 }); az = Math.sign(q.yaw || 1) * .24 + .10 * tt * (P.tekrar % 2); el = q.boy > 1.35 ? .03 : .07; diy = 24; K.x += Math.sign(q.yaw || 1) * K.gen * .03; K.gen *= P.tekrar % 2 ? .86 : 1; }
+    else if (P.tur === 'orta' && R.length) { K = kadraj(R, dik ? .9 : 2.3); az = .22 * tt; el = .10; diy = 16; }
+    else if (P.tur === 'takip' && R.length) { const { q } = R[0]; K = kadraj(R, dik ? 1.0 : 2.7); K.x += q.yon * Math.min(.9, q.hiz * .22) ; az = q.yon * .30; el = .07; diy = 13; }
+    else if (P.tur === 'grup' && R.length) { K = kadraj(R, dik ? .45 : 1.35); az = .16 * tt; el = .11; diy = 9; }
+    if (!K) { const C = l && (l.cam === 'genis' || l.cam === 'wide') ? [] : gor(ff, can), A = C.length ? C : gor(ff);   // elle istenen geniş plan eşyaları da alır
+       K = kadraj(A, 2.0) || { x: 0, y: 1.2, z: -1, gen: 8, nx: 0, ny: 1, nz: 0 }; K.gen = Math.max(K.gen, dik ? 3.6 : 6.6); K.y = Math.max(K.y, .30 * K.gen * yk * (dik ? .5 : 1)); az = tt * lerp(-.17, .15, p); el = .17; diy = 5; }
+    if (l) { if (l.zoom) K.gen *= 1.35 / l.zoom; if (l.cam === 'alcak') el = .01; if (l.cam === 'kus') { el = .55; K.gen *= 1.15; } if (l.cam === 'genis' || l.cam === 'wide') K.gen *= 1.12; }
+    K.gen *= 1 - .07 * p; az += .05 * tt * p;                                                             // sakin yaklaşma, çok hafif dönüş
+    K.gen = clamp(K.gen, dik ? 1.5 : 2.3, dik ? 7.5 : 11.5); if (aile) { K.gen = clamp(K.gen * 1.25, dik ? 4.6 : 7.6, dik ? 7.5 : 11); K.x *= .55; K.y = Math.max(K.y, dik ? .4 : 1.35); az *= .45; el = .11; diy *= .4; }
+    if (dik) el *= .6;
+    if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
+    return [K.x, K.y, K.z, Math.log(K.gen), az, el, diy, K.nx, K.ny, K.nz]; };
+  const D = []; let v1 = null, v2 = null; const a1 = 1 - Math.exp(-1 / (FPS * .24)), a2 = 1 - Math.exp(-1 / (FPS * .24)); let sars = 0;
+  for (let f = 0; f < n; f++) {
+    const ts = f / FPS, h = hedef(f); if (!v1) { v1 = h.slice(); v2 = h.slice(); if (giris) { v1[3] = v2[3] = Math.log(dik ? 6.5 : 9.5); v1[0] = v2[0] = h[0] * .4; } }
+    const uz = Math.min(.45, Math.hypot(h[0] - v2[0], h[1] - v2[1]) / Math.exp(Math.max(h[3], v2[3])) * .7);  // uzağa giderken hafif açılır
+    const gecis = giris && ts < giris + .5 ? .35 : 1;                                                         // girişte daha ağır
+    h.forEach((x, j) => { const y = j === 3 ? x + uz : x; v1[j] += (y - v1[j]) * a1 * gecis; v2[j] += (v1[j] - v2[j]) * a2 * (j >= 7 ? 1.35 : 1); });
+    let [x, y, z, lg, az, el, diy, nx, ny, nz] = v2; const gen = Math.exp(lg), fov = lerp(.50, .80, clamp((gen - 2.5) / 8)) * (dik ? .62 : 1), uzk = gen / (2 * Math.tan(fov / 2));
+    S.forEach((s, i) => { if (O[i].tur === 'esya' && s[f].donus > 0 && s[f].donus < 1.2 && s[f].k > .1) sars = Math.max(sars, 1); }); sars *= .90;
+    x += gen * .0035 * (Math.sin(ts * .9) + .6 * Math.sin(ts * 2.3 + 1)) + gen * .010 * sars * Math.sin(ts * 47); y += gen * .003 * Math.sin(ts * 1.3 + 2) + gen * .010 * sars * Math.sin(ts * 53 + 1);
+    let ex = x + uzk * Math.sin(az) * Math.cos(el), ey = Math.max(.32, y + uzk * Math.sin(el)), ez = z + uzk * Math.cos(az) * Math.cos(el);
+    if (ic) { ex = clamp(ex, -8, 8); ey = Math.min(ey, 4.8); }
+    // Gökyüzü geçişi: girişte iner, çıkışta kalkar (kamera yerinde, başı yukarı döner)
+    const g = Math.max(giris && !ic ? 1 - yum(ts / giris * .92) : 0, ts > kalk ? yum((ts - kalk) / Math.max(.3, bit - T0 - kalk) * .55) * 1.55 : 0); let hy = y, e2 = ey;
+    if (g > 0) { hy = y + uzk * 1.15 * g; e2 = ey + 1.6 * g; diy *= 1 - Math.min(1, g); }
+    D.push({ goz: [ex, e2, ez], hed: [x, hy, z], gen, net: [nx, ny, nz], diy });
+  }
+  return D;
+}
+// Dünya noktası → ekran pikseli (bkz. studio.hpp view/project)
+function izdus(K, p, W) {
+  const sub = (a, b) => a.map((x, i) => x - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cr = (a, b) => [a[1] * b[2] - b[1] * a[2], a[2] * b[0] - b[2] * a[0], a[0] * b[1] - b[0] * a[1]], nr = a => { const l = Math.sqrt(dot(a, a)); return a.map(x => x / l); };
+  const z = sub(K.goz, K.hed), u = Math.sqrt(dot(z, z)), Z = nr(z), X = nr(cr([0, 1, 0], Z)), Y = cr(Z, X), q = sub(p, K.goz), fo = u * W / K.gen, d = -dot(q, Z);
+  return [W / 2 + fo * dot(q, X) / d, dot(q, Y) * -fo / d, fo / d];
+}
+
+function hazirla(TL, W, H) {
+  const F = []; TL.segments.forEach((seg, s) => {
+    if (!uygun(seg)) return; const on = TL.segments[s - 1], kart = on && on.type === 'chapter' && on.style === 'story' ? on : null;
+    const f0 = Math.round((kart ? kart.start : seg.start) * FPS), f1 = Math.round(seg.end * FPS), n = f1 - f0, T0 = f0 / FPS; if (n < 2) return;
+    const oy = oyna(seg, n, T0, W, H), kam = cek(seg, n, T0, W, H, oy, kart ? (seg.start - T0) + .9 : 0), sc = seg.scene, [ad, g] = ARKA.coz(sc.bg), gk = g || ARKA.GOK_OF[ad] || 'gunduz', isik = ISIK[gk] || gk;
+    const toz = sc.snow || ad === 'winter' ? -100 : IC.has(ad) ? 6 : isik === 'gece' || isik === 'masal' ? 34 : 18, r = x => +x.toFixed(4), akar = oy.S.some(x => x.some(q => Math.abs(q.kay) > .3));
+    const met = kam.map((K, f) => {
+      const A = []; oy.S.forEach((x, i) => { const q = x[f], o = oy.O[i]; if (!o.b3 || q.k < .02 || Math.abs(q.wx) > 13) return; const ts = f / FPS, baz = o.tur === 'hayvan' ? 1.02 : o.tur === 'arac' ? 1.05 : 0;
+        const tit = q.tit * Math.sin(ts * 26) * (o.tur === 'esya' ? .035 : .05), uc = q.uc ? .25 * Math.sin(ts * 3 + i) + .5 : 0;
+        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30].join(' ')); });
+      const ky = akar ? Math.max(...oy.S.map(x => x[f].kay), 0) || Math.min(...oy.S.map(x => x[f].kay)) : 0;
+      return ['F', ad, H > W ? 1 : 0, isik, r(f / FPS), akar ? r(((ky % 17) + 17) % 17 + .0001) : 0, ...K.goz.map(r), ...K.hed.map(r), r(K.gen), ...K.net.map(r), r(K.diy), 0, toz, A.length].join(' ') + '\n' + A.join('\n') + '\n'; });
+    F.push({ seg, kart, f0, f1, T0, oy, kam, met }); });
+  return F.length ? F : null;
+}
+function derle() {
+  const K = path.join(__dirname, '..', 'motor3d'), exe = path.join(K, 'ciz-film'), kay = fs.readdirSync(K).filter(f => /\.(hpp|cpp)$/.test(f)).map(f => path.join(K, f));
+  if (fs.existsSync(exe) && fs.statSync(exe).mtimeMs > Math.max(...kay.map(f => fs.statSync(f).mtimeMs))) return exe;
+  const cc = spawnSync('which', ['clang++']).status === 0; execFileSync(cc ? 'clang++' : 'g++', ['-std=c++20', '-O3', '-march=native', '-w', ...(cc ? ['-ffast-math'] : ['-fno-math-errno', '-ffp-contract=fast']), path.join(K, 'main.cpp'), '-o', exe], { stdio: 'inherit' }); return exe;
+}
+// Kareleri çizer: önbellek .film/<özet>.mp4 (hafta sonu videoları hafta içi çizilen sahneleri yeniden kullanır) → tmp/<kare>.jpg
+async function ciz(F, W, H, a, b, tmp, isci) {
+  const exe = derle(); if (b - a === 1) { const x = F.find(q => a >= q.f0 && a < q.f1); if (x) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-i', '-', '-q:v', '2', path.join(tmp, String(a).padStart(6, '0') + '.jpg')], { input: execFileSync(exe, ['film', W, H], { input: x.met[a - x.f0], maxBuffer: 1e9 }) }); return; }   // tek kare önizleme
+  const ON = path.join(__dirname, '..', '.film'); fs.mkdirSync(ON, { recursive: true });
+  const surum = crypto.createHash('sha1'); fs.readdirSync(path.dirname(exe)).filter(f => /\.(hpp|cpp)$/.test(f)).sort().forEach(f => surum.update(fs.readFileSync(path.join(path.dirname(exe), f)))); const cad = path.join(path.dirname(exe), 'cad', 'model'); if (fs.existsSync(cad)) fs.readdirSync(cad).sort().forEach(f => surum.update(fs.readFileSync(path.join(cad, f)))); const sv = surum.digest('hex');
+  const isler = []; for (const x of F) for (let i = 0; i < x.met.length; i += 75) { const j = Math.min(x.met.length, i + 75); if (x.f0 + j <= a || x.f0 + i >= b) continue; const m = x.met.slice(i, j).join(''); isler.push({ f: x.f0 + i, n: j - i, m, ad: crypto.createHash('sha1').update(sv + m).digest('hex').slice(0, 20) }); }
+  // Süre bütçesi: normal bölüm tam çözünürlük; önbellekte olmayan sahne çok uzunsa küçük çizilip büyütülür
+  const yeni = isler.filter(x => !['', '_k'].some(e => fs.existsSync(path.join(ON, `${x.ad}_${W}${e}.mp4`)))).reduce((s, x) => s + x.n, 0), k = yeni > 25 * 1100 ? .5 : yeni > 25 * 560 ? 2 / 3 : 1, w = Math.round(W * k / 2) * 2, h = Math.round(H * k / 2) * 2, ek = k < 1 ? '_k' : '';
+  process.stderr.write(`[film] ${F.length} sahne, ${isler.length} parça (${yeni} yeni kare, ${w}x${h})\n`); let bitti = 0;
+  const bekle = p => new Promise((ok, no) => p.on('close', c => c ? no(new Error('film adımı ' + c)) : ok()));
+  const yap = async x => { let d = ['', '_k'].map(e => path.join(ON, `${x.ad}_${W}${e}.mp4`)).find(fs.existsSync);
+    if (!d) { d = path.join(ON, `${x.ad}_${W}${ek}.mp4`); const c = spawn(exe, ['film', w, h], { stdio: ['pipe', 'pipe', 'inherit'] }), g = d + `.${process.pid}.tmp.mp4`, e = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${w}x${h}`, '-r', '25', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709', g], { stdio: ['pipe', 'inherit', 'inherit'] });
+      c.stdout.pipe(e.stdin); c.stdin.end(x.m); await Promise.all([bekle(c), bekle(e)]); fs.renameSync(g, d); }
+    await bekle(spawn('ffmpeg', ['-v', 'error', '-y', '-i', d, '-vf', `scale=${W}:${H}:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc`, '-q:v', '2', '-start_number', String(x.f), path.join(tmp, '%06d.jpg')], { stdio: 'inherit' }));
+    if (++bitti % 10 === 0) process.stderr.write(`[film] ${bitti}/${isler.length}\n`); };
+  let s = 0; await Promise.all(Array.from({ length: isci }, async () => { while (s < isler.length) await yap(isler[s++]); }));
+}
+module.exports = { uygun, hazirla, ciz, izdus, derle, FPS };

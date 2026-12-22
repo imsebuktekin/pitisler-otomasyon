@@ -85,4 +85,4 @@ function defs(adlar, w, h) {
   return [...new Set(adlar.map(a => coz(a)[0]))].filter(has).map(n => `<image id="arka_${n}${dik}" width="${w}" height="${h}" href="data:image/webp;base64,${fs.readFileSync(path.join(DIR, `${n}${dik}.webp`)).toString('base64')}"/>`).join('');
 }
 const bgler = metin => [...String(metin).matchAll(/"bg"\s*:\s*"([^"]+)"/g)].map(m => m[1]).concat(['park']);
-module.exports = { sahne, soyut, gokyuzu, defs, bgler, has, coz, setKay, TEMA, GOK };
+module.exports = { GOK_OF, sahne, soyut, gokyuzu, defs, bgler, has, coz, setKay, TEMA, GOK };
