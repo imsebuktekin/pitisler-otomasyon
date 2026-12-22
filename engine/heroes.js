@@ -288,12 +288,16 @@ const EMAP = { '🐇': 'tavsan', '🐰': 'tavsan', '🐢': 'kaplumbaga', '🦉':
   '🐶': 'kopek', '🐕': 'kopek', '🐄': 'inek', '🐮': 'inek', '🐑': 'kuzu', '🐏': 'kuzu', '🦁': 'aslan', '🐘': 'fil', '🐻': 'ayi', '🦊': 'tilki',
   '🐷': 'domuz', '🐖': 'domuz', '🐺': 'kurt', '🐭': 'fare', '🐁': 'fare', '🐴': 'at', '🐎': 'at', '🐥': 'civciv', '🐤': 'civciv', '🐣': 'civciv', '🦆': 'ordek', '🐓': 'horoz', '🐔': 'horoz',
   '🐸': 'kurbaga', '🐝': 'ari', '🐟': 'balik', '🐠': 'balik', '🐜': 'karinca', '🐦‍⬛': 'karga' };
-const key = e => (typeof e !== 'string' ? null : e[0] === '@' ? (H[e.slice(1)] ? e.slice(1) : null) : (EMAP[e] || null));
+const SP = require('./sprites.js');  // görsel kütüphanesi: kayıtlı hayvan çizimi varsa vektörün yerine geçer
+const key = e => (typeof e !== 'string' ? null : e[0] === '@' ? ((H[e.slice(1)] || SP.has(e.slice(1), 'hayvan')) ? e.slice(1) : null)
+  : (EMAP[e] || (SP.has(SP.byEmoji(e), 'hayvan') ? SP.byEmoji(e) : null)));
 let NOW = 0;
 function has(e) { return !!key(e); }
 // SVG: merkez (0,0), boyut = emoji boyutu
 function draw(e, size, o = {}) {
-  const f = H[key(e)]; if (!f) return '';
+  const k0 = key(e);
+  if (SP.has(k0, 'hayvan')) return SP.drawFit(k0, size, { t: o.t ?? NOW, act: o.act, talk: o.talk, golge: false });  // gölgeyi çağıran sahne çizer
+  const f = H[k0]; if (!f) return '';
   const k = size / 100;
   return `${DEF}${PDEF}<g transform="scale(${k})">${f(o.t ?? NOW, o.act || 'idle', !!o.talk)}</g>`;
 }

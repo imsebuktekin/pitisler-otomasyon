@@ -174,15 +174,20 @@ const V = {
 };
 
 // e "@ad" ise çizimi döndürür; değilse null
+const SP = require('./sprites.js');  // görsel kütüphanesi: kayıtlı araç/eşya çizimi varsa vektörün ve emojinin yerine geçer
+const spKey = e => typeof e !== 'string' ? null : e[0] === '@' ? (SP.has(e.slice(1), 'arac') || SP.has(e.slice(1), 'esya') ? e.slice(1) : null)
+  : ((k => (SP.has(k, 'arac') || SP.has(k, 'esya')) ? k : null)(SP.byEmoji(e)));
 function draw(e, x, y, size, t = 0) {
+  const sk = spKey(e);
+  if (sk) return `<g transform="translate(${x},${y})">${SP.drawFit(sk, size * 1.15, { t: AT || t, act: SP.get(sk).tur === 'arac' ? (ACT || 'drive') : 'idle' })}</g>`;
   if (typeof e !== 'string' || e[0] !== '@' || !V[e.slice(1)]) return null;
   return `<g transform="translate(${x},${y}) scale(${size / 165})">${V[e.slice(1)](t)}</g>`;
 }
 
 // Sağa bakan çizimler (kabin sağda). Kepçe sola bakar (kova solda). Çamur gibi yönsüzler için fark etmez.
 const RIGHT = new Set(['roket', 'otobus', 'damperli', 'cop', 'mikser', 'cekici', 'vinc', 'ekskavator', 'saplanan']);
-const has = e => typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)];
-const facesRight = e => has(e) && RIGHT.has(e.slice(1));
+const has = e => !!spKey(e) || (typeof e === 'string' && e[0] === '@' && !!V[e.slice(1)]);
+const facesRight = e => (spKey(e) ? SP.get(spKey(e)).yon !== 'on' : has(e) && RIGHT.has(e.slice(1)));
 const setSpin = a => { SPIN = a; };
 const setPose = (act, t) => { ACT = act || ''; AT = t || 0; };
 if (typeof module !== 'undefined') module.exports = { V, draw, has, facesRight, setSpin, setPose, names: Object.keys(V) };

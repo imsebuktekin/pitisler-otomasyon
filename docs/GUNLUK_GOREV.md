@@ -416,6 +416,9 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
 3. `episodes/$D/source.py` dosyasını yaz. Biçim için `episodes/2026-11-30/source.py` örneğini izle (o bölüm 16 dakikaydı; yeni bölümler onun yaklaşık yarısı uzunlukta olmalı).
    Sahne türleri: `item`, `items`, `count`, `choice`, `text`, `snowman`, `song`.
    Arka planlar: `sunburst`, `home`, `park`, `road`, `farm`, `night`, `sea`, `winter`. `snow: True` kar ekler.
+3b. **Görseller (kullanıcı, 2026-12-22):** sahnedeki hayvan/araç/eşyaları `assets/sprites/katalog.json` ile karşılaştır.
+   Katalogda olan asla yeniden üretilmez. Eksik varsa vidIQ ile TEK sayfada toplu üret, kes (`tools/sprite_kes.py`), koyu/turuncu
+   zeminde kontrol et, kataloğa yaz, commit et (ayrıntı ve istem kalıbı: docs/GORSEL_KUTUPHANE.md). vidIQ bakiyesi yetmezse vektör çizimle devam et.
 4. `python3 tools/make_episode.py episodes/$D`, ardından `python3 tools/voice_batch.py prompts episodes/$D`.
 5. **Seslendirme (ElevenLabs bağlayıcısı):** günün adıyla bir flow aç (`creative_create_flow`). Her
    `build/voice_<ad>.txt` için `creative_generate_speech` çağır: `model_id` = `build/voice_models.json`'daki değer (eleven_v4 ya da tasarrufta eleven_flash_v2_5), `voice_id` karaktere göre

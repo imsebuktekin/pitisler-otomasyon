@@ -182,21 +182,11 @@ function sunburst(w, h, cx, cy, c1 = '#FFB43A', c2 = '#FFC85C') {
 // Kullanıcı kararı (2026-12-22): Pitişler karakterleri assets/sprites/<ad>.png çizimleriyle (ayrıntılı, gölgeli 2B) gösterilir.
 // Dosya varsa vektör çizimin yerine geçer; ayak tabanı ortası (0,0). Hareket: nefes, konuşurken hece ritminde esneme,
 // sevinçte/dansta sallanma. Görseller sayfaya bir kez <defs> olarak gömülür (SPRITE_DEFS), karelerde <use> ile çağrılır.
-const SPR = {};
+const SP = require('./sprites.js');
 let NOW = 0;
-try {
-  const fs = require('fs'), path = require('path');
-  const dir = path.join(__dirname, '..', 'assets', 'sprites');
-  const HT = { anne: 750, baba: 780, ada: 520, uras: 585 };  // eski vektör karakterlerin boyları (yerleşim bozulmasın)
-  for (const who of Object.keys(HT)) {
-    const f = path.join(dir, who + '.png');
-    if (!fs.existsSync(f)) continue;
-    const b = fs.readFileSync(f);
-    SPR[who] = { w: b.readUInt32BE(16), h: b.readUInt32BE(20), ht: HT[who], data: b.toString('base64') };
-  }
-} catch (e) { /* tarayıcı içinde çalışıyorsa vektör çizim kalır */ }
-const SPRITE_DEFS = Object.keys(SPR).length ? `<svg width="0" height="0" style="position:absolute"><defs>${Object.entries(SPR).map(([who, s]) =>
-  `<image id="spr_${who}" width="${s.w}" height="${s.h}" href="data:image/png;base64,${s.data}"/>`).join('')}</defs></svg>` : '';
+const SPR = {};
+for (const who of ['anne', 'baba', 'ada', 'uras']) if (SP.has(who, 'aile')) { const g = SP.get(who); SPR[who] = { w: g.w, h: g.h, ht: g.boy || 600 }; }
+const SPRITE_DEFS = SP.DEFS;  // tüm kütüphane (aile, hayvan, araç) sayfaya bir kez gömülür
 const PH = { anne: 0.3, baba: 1.7, ada: 2.9, uras: 4.1 };
 function sprite(who, { mood = 'smile', armL = 15, armR = 15 } = {}) {
   const s = SPR[who], k = s.ht / s.h, t = NOW + PH[who];

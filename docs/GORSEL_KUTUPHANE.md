@@ -26,6 +26,37 @@ Uras (sarı dikenli saç, mavi yıldızlı tişört, lacivert şort). Yeni karak
   kapalı boşluk, beyaz hale, kesik kıyafet olmamalı. (`pip install "rembg[cpu]"` gerekir.)
 - Kesme aracı: `python3 tools/sprite_kes.py <beyaz_zeminli_sayfa.jpg> assets/sprites ad1,ad2,...` (soldan sağa).
 
+## KALICI KURAL: bir kez üret, depoya kaydet, hep oradan kullan (kullanıcı, 2026-12-22)
+- Karakter, hayvan, araç, eşya, arka plan görselleri **bir kez** üretilir; kesilip `assets/sprites/` altına kaydedilir,
+  `assets/sprites/katalog.json`'a yazılır ve commit edilir. Motor (`engine/sprites.js`) hepsini buradan okur.
+- Katalogda olan bir görsel **asla yeniden üretilmez**. Yeni üretim yalnızca yeni hikâye/araç/hayvan/eşya gerektiğinde yapılır
+  ve o da hemen depoya kaydedilir.
+- Günlük bölümde sahnede katalogda olmayan bir hayvan/araç/eşya varsa: vidIQ `vidiq_image_generate` ile (görsel başına 12 kredi,
+  kullanıcı izni 2026-12-22) eksikleri TEK sayfada toplu üret (beyaz zemin, 4-6 nesne yan yana, yan görünüm, sağa bakan),
+  kes, koyu ve turuncu zeminde kontrol et, kataloğa yaz, commit et. vidIQ bakiyesi yetmezse mevcut vektör çizim kullanılır
+  (ElevenLabs görseli yalnız kullanıcı onayıyla).
+- Tarz birliği: her üretimde aile sayfası (`assets/manual/ornek_karakterler_ai.jpg`, kopyası vidIQ'da) referans görsel olarak verilir
+  ve aşağıdaki istem kalıbı kullanılır. Hayvanlar için bir türün yan görünümü gelmeden önden görünümlü dosyası `kullan: false` kalır.
+- Motor hareketleri (`engine/sprites.js`): nefes, yürüme sekmesi, koşuda öne eğilme, sevinçte zıplama ve inişte basılma,
+  konuşmada hece ritmi, uyku, üzüntü, uçuş, araçta motor titreşimi. Aile: `engine/characters.js`.
+
+### İstem kalıbı (hayvan/araç sayfası)
+> Kids cartoon sticker sheet on plain pure white background, polished 2D vector illustration, modern kids app style, same art style as the
+> reference image (clean outlines, soft shading and highlights, big shiny friendly eyes, rosy cheeks, bright colors, high detail), no text,
+> no ground, no shadows on the background. N full-body items in one row, evenly spaced with wide white gaps, NOT touching or overlapping,
+> each in SIDE VIEW facing RIGHT, standing/walking pose: …
+
+## 4 Ocak 2027 vidIQ üretimi (kullanıcı onayı 2026-12-22: "4 Ocak'ta kalan görselleri vidIQ ile üret")
+vidIQ 4 Ocak 23:39'da (TR) 150 krediye yenilenir; +14 ek kredi = 164 kredi = 13 görsel. Sıra (önemliden önemsize):
+1. Aile, konuşma için ağzı KAPALI aynı poz (referans: aile sayfası) — konuşurken ağız açık/kapalı dönüşümlü.
+2. Aile, yürüme + el sallama pozları.
+3-7. Hayvanlar (yan görünüm, sağa bakan, 5'er): masal ve öğretici sırasındakiler önce —
+   (eşek, köpek, kedi, horoz, domuz) (kurt, tilki, tavşan, kaplumbağa, kuzu) (inek, at, tavuk, civciv, ördek)
+   (aslan, fil, ayı, maymun, zürafa) (karınca, arı, kurbağa, balık, baykuş).
+8-9. Araçlar (yan görünüm, sağa bakan): (araba, itfaiye, ambulans, polis arabası, okul otobüsü) (kepçe, vinç, damperli kamyon, traktör, tren).
+10-13. Arka planlar (16:9, karaktersiz): çiftlik, orman, şehir (bayraklı silüet, cami), ev içi (salon).
+Kalanlar (diğer arka planlar, eşyalar, ek pozlar) sonraki aylara ya da kullanıcı onayıyla ElevenLabs'e kalır.
+
 ## Sırada: tam kütüphane (ElevenLabs kredisi 2026-12-30'da yenilenince, maliyet kullanıcıya sunulup onay alınır)
 Her görsel bir "sayfa"dır (beyaz zemin, 4-6 nesne yan yana), sonra `sprite_kes.py` ile ayrılır. Görsel başına ~165 kredi
 (bytedance-seedream-5.5) ya da vidIQ'da 12 kredi. Tahmini toplam 4.000-5.000 ElevenLabs kredisi (bir kez).

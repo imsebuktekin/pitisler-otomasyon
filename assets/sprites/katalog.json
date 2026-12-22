@@ -1,0 +1,9 @@
+{
+  "_aciklama": "Görsel kütüphanesi kataloğu (engine/sprites.js okur). Her görsel BİR KEZ üretilir, buraya kaydedilir ve hep buradan kullanılır (kullanıcı, 2026-12-22). Ayrıntı: docs/GORSEL_KUTUPHANE.md",
+  "anne":  {"tur": "aile", "dosya": "anne.png", "boy": 750, "yon": "on", "kaynak": "assets/manual/ornek_karakterler_ai.jpg (vidIQ, GPT Image 2.6)", "tarih": "2026-12-22"},
+  "baba":  {"tur": "aile", "dosya": "baba.png", "boy": 780, "yon": "on", "kaynak": "assets/manual/ornek_karakterler_ai.jpg (vidIQ, GPT Image 2.6)", "tarih": "2026-12-22"},
+  "ada":   {"tur": "aile", "dosya": "ada.png", "boy": 520, "yon": "on", "kaynak": "assets/manual/ornek_karakterler_ai.jpg (vidIQ, GPT Image 2.6)", "tarih": "2026-12-22"},
+  "uras":  {"tur": "aile", "dosya": "uras.png", "boy": 585, "yon": "on", "kaynak": "assets/manual/ornek_karakterler_ai.jpg (vidIQ, GPT Image 2.6)", "tarih": "2026-12-22"},
+  "domuz": {"tur": "hayvan", "dosya": "domuz.png", "yon": "on", "emoji": ["🐷", "🐖"], "kullan": false, "kaynak": "assets/manual/ornek_karakterler_ai.jpg", "tarih": "2026-12-22", "not": "Önden görünüm; hayvan sayfaları yan görünümle gelince açılacak (tarz birliği için hayvanlar birlikte geçer)."},
+  "kurt":  {"tur": "hayvan", "dosya": "kurt.png", "yon": "on", "emoji": ["🐺"], "kullan": false, "kaynak": "assets/manual/ornek_karakterler_ai.jpg", "tarih": "2026-12-22", "not": "Oturur poz: koşma/yürüme sahnelerine uymaz. Yan görünümlü ayakta kurt üretilince bu dosya yalnız oturma sahnelerinde kullanılabilir."}
+}
