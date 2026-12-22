@@ -36,6 +36,8 @@ const kids = th.kids || ['uras', 'ada'];
 // İfade: yalnızca şaşkın ('wow') ya da çok mutlu ('happy'); kişi başına liste de olabilir
 const moods = (Array.isArray(th.mood) ? th.mood : [th.mood || 'wow', th.mood || 'happy']).map(m => (m === 'happy' ? 'happy' : 'wow'));
 
+const SP = require('./sprites.js'), ARKA = require('./arka.js');
+const DEFS3 = SP.defs(JSON.stringify([th, hero, props]), { kapak: true, W, H, arka: (w, h) => ARKA.defs([bg, 'park'], w, h) }); C.setBuyuk(true);
 const VEH = require('./vehicles.js');
 const HEROES0 = require('./heroes.js');
 const emoji = (x, y, e, size, rot = 0) => VEH.draw(e, x, y, size) || (HEROES0.has(e) ? `<g transform="translate(${x},${y}) rotate(${rot})">${HEROES0.draw(e, size, { t: 1.2, act: 'excited' })}</g>` : '') || `<text transform="translate(${x},${y + size * 0.36}) rotate(${rot})" text-anchor="middle" font-family="Noto Color Emoji" font-size="${size}">${esc(e)}</text>`;
@@ -94,13 +96,12 @@ if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, k
   if (th.kid !== false) { const who = kids[0]; s += kontur(`<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`); }
 }
 if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masalın EN ÖNEMLİ ANI tek karede, kahramanlar büyük ve ifadeli,
-  // masalın adı ahşap tabelada (örnek: büyük masal kanallarının kapakları). Anlatıcı gösterilmez.
+  // masalın adı zeminsiz, kabartma renkli harflerle (baslik). Anlatıcı gösterilmez.
   // th.scene = [dict(e="🐢", x=.62, y=.62, size=520, act="happy", flip=False), dict(e="🐇", x=.2, y=.5, size=260, act="sleep"), dict(e="🏁", ...)]
   //   x,y: kare içinde 0-1 (yakındaki büyük, uzaktaki küçük), act: run|sleep|happy|cheer|sad|tired|think|surprise işareti.
   // th.scene yoksa th.heroes (1-3) + th.acts kullanılır.
   s = P.background(bg, W, H, 2.5, C.sunburst);
-  s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.55" r="0.6"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".9"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
-    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9773A"/><stop offset="1" stop-color="#7A4518"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
+  s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity="${ARKA.has(ARKA.coz(bg)[0]) ? .55 : .9}"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
   for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
   const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗', love: '💖' };
   let items = th.scene;
@@ -109,27 +110,18 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
     const sp = hs.length === 1 ? [[.62, .5, 600]] : hs.length === 2 ? [[.72, .52, 560], [.45, .58, 420]] : [[.68, .5, 520], [.42, .6, 360], [.9, .62, 300]];
     items = hs.map((e, i) => ({ e, x: sp[i][0], y: sp[i][1], size: sp[i][2], act: (th.acts || [])[i] }));
   }
-  [...items].sort((p, q) => p.y - q.y).forEach(it => {
+  [...items].sort((p, q) => (p.z ?? p.y) - (q.z ?? q.y)).forEach(it => {
     const HZ = require('./heroes.js'), vec = HZ.has(it.e);
     const x = it.x * W, y = it.y * H, sz = vec ? (it.size || 400) : Math.min(600, it.size || 400), a = it.act;
-    s += `<ellipse cx="${x}" cy="${y + sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".2"/>`;
+    if (!SP.ucBe(it.e)) s += `<ellipse cx="${x}" cy="${y + sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".2"/>`;
     const body = vec ? `<g transform="rotate(${it.rot || 0})">${HZ.draw(it.e, sz, { t: 1.2, act: a === 'surprise' || a === 'think' ? 'idle' : a })}</g>`
       : emoji(0, 0, it.e, it.e[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : (it.rot || 0));
-    s += `<g transform="translate(${x},${y}) scale(${it.flip ? -1 : 1},1)">${body}</g>`;
-    if (MARK[a]) s += emoji(x + sz * 0.42 * (a === 'run' ? (it.flip ? 1.2 : -1.2) : 1), y - sz * 0.42, MARK[a], sz * 0.34);
+    s += kontur(`<g transform="translate(${x},${y}) scale(${it.flip ? -1 : 1},1)">${body}</g>`);
+    if (MARK[a] && (!SP.ucBe(it.e) || it.isaret)) s += emoji(x + sz * 0.42 * (a === 'run' ? (it.flip ? 1.2 : -1.2) : 1), y - sz * 0.42, MARK[a], sz * 0.34);
   });
   if (th.anne === true) s += kontur(`<g transform="translate(250,${H + 470}) scale(1.55)">${C.anne({ mood: 'happy', armL: 150, armR: 60 })}</g>`);
-  // Masalın adı: sol üstte ahşap tabela üstünde renkli büyük harfler
-  const tl = titleLines.slice(0, 2), szs = tl.map(ln => fit(ln, 170, 900));
-  const sw = Math.max(...tl.map((ln, i) => [...ln].length * szs[i] * 0.66)) + 110, sh = szs.reduce((a, b) => a + b * 1.02, 0) + 90;
-  s += `<g id="tabela" transform="translate(40,34) rotate(-2)"><rect id="tabelaRect" width="${sw}" height="${sh}" rx="34" fill="url(#wood)" stroke="#4A2A0E" stroke-width="10"/>
-    ${[1, 2, 3].map(k => `<line x1="24" x2="${sw - 24}" y1="${(sh * k) / 4}" y2="${(sh * k) / 4}" stroke="#5E3510" stroke-width="5" opacity=".35" class="tabelaCizgi"/>`).join('')}
-    ${emoji(8, 6, '🍃', 90, -30)}<g id="tabelaCicek">${emoji(0, 0, '🌼', 80)}</g><g id="tabelaYazi">`;
-  // Yazı tabelanın ORTASINDA ve tabela ile aynı açıda (aynı <g> içinde) durur (kullanıcı, 2026-12-22)
-  const blk = szs.reduce((a, b) => a + b * 1.02, 0);
-  let yy = (sh - blk) / 2;
-  tl.forEach((ln, i) => { const slot = szs[i] * 1.02; s += TS.title(sw / 2, yy + slot / 2 + szs[i] * 0.36, ln, szs[i], i * 3, 'middle'); yy += slot; });
-  s += `</g></g>`;
+  // Masalın adı: ZEMİNSİZ kabartma başlık (kullanıcı, 2026-12-22: kahverengi tabela kalktı). Harfler tarayıcıda gerçek ölçüyle dizilir (baslikDiz)
+  s += `<g id="baslik" transform="translate(54,40) rotate(-3)"></g>`;
 }
 s += `<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
 if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kapak (örnek: Lion Family "Yürüyen merdivende oynamayın", 14M)
@@ -157,30 +149,42 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
 (th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 // Tek küçük etiket: süre ve içerik (sağ üst)
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
-  const fs_ = Math.min(109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
-  s += `<g transform="translate(${W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="10"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
+  const fs_ = Math.min(th.style === 'masal' ? 86 : 109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
+  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="10"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
 // Küçük logo (sağ alt)
 if (th.style !== 'tek') s += `<g transform="translate(${th.style === 'dogru_yanlis' ? W / 2 - 128 : th.style === 'dev' ? 30 : W - 290},${th.style === 'dev' ? H - 110 : 28}) scale(.85)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`;
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
-body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}<defs>${KONTUR}</defs></svg>${FONTS.PRELOAD}${C.SPRITE_DEFS}</body></html>`;
+body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}<defs>${KONTUR}</defs></svg>${FONTS.PRELOAD}${DEFS3}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-  // Masal tabelası: gerçek yazı ölçüsüne göre boyutlanır, yazı tam ortada ve tabelayla aynı açıda durur
-  await p.evaluate(() => {
-    const rect = document.getElementById('tabelaRect'), txt = document.getElementById('tabelaYazi');
-    if (!rect || !txt) return;
-    const PX = 70, PY = 45, MAXW = 1180;
-    let b = txt.getBBox(), k = Math.min(1, (MAXW - 2 * PX) / b.width);
-    const sw = Math.max(+rect.getAttribute('width') * 0 + b.width * k + 2 * PX, 420), sh = b.height * k + 2 * PY;
-    txt.setAttribute('transform', `translate(${sw / 2},${sh / 2}) scale(${k}) translate(${-(b.x + b.width / 2)},${-(b.y + b.height / 2)})`);
-    rect.setAttribute('width', sw); rect.setAttribute('height', sh);
-    document.querySelectorAll('.tabelaCizgi').forEach((l, i) => { l.setAttribute('x2', sw - 24); l.setAttribute('y1', sh * (i + 1) / 4); l.setAttribute('y2', sh * (i + 1) / 4); });
-    document.getElementById('tabelaCicek').setAttribute('transform', `translate(${sw - 10},${sh - 10})`);
-  });
+  // Zeminsiz başlık: iki satır aynı genişlikte bir blok olur; her harf ayrı renk, üstten ışıklı degrade, beyaz iç + koyu dış çizgi, aşağı doğru
+  // kalınlık (kabartma) ve hafif oynak duruş. Arkasında yalnız yumuşak bir açıklık vardır.
+  await p.evaluate(({ satirlar, renkler }) => {
+    const kok = document.getElementById('baslik'); if (!kok) return;
+    const NS = 'http://www.w3.org/2000/svg', el = (ad, o, ust) => { const e = document.createElementNS(NS, ad); for (const k in o) e.setAttribute(k, o[k]); (ust || kok).appendChild(e); return e; };
+    const ac = (h, q) => '#' + [1, 3, 5].map(i => { const v = parseInt(h.slice(i, i + 2), 16); return Math.round(q > 0 ? v + (255 - v) * q : v * (1 + q)).toString(16).padStart(2, '0'); }).join('');
+    const d = el('defs', {});
+    renkler.forEach((c, i) => { const g = el('linearGradient', { id: 'bh' + i, x1: 0, y1: 0, x2: 0, y2: 1 }, d); [[.12, ac(c, .42)], [.52, c], [.95, ac(c, -.16)]].forEach(([o, r]) => el('stop', { offset: o, 'stop-color': r }, g)); });
+    const rg = el('radialGradient', { id: 'bhale' }, d); [[0, .62], [.55, .34], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#fff', 'stop-opacity': a }, rg));
+    const yazi = { 'font-family': 'Pitis', 'font-weight': 700, 'text-anchor': 'middle', 'stroke-linejoin': 'round' };
+    const GEN = 1010, olc = satirlar.map(tx => { const t = el('text', { ...yazi, 'font-size': 100 }); const w = [...tx].map(ch => { t.textContent = ch === ' ' ? 'i' : ch; return t.getComputedTextLength() + 7; }); t.remove(); return w; });
+    const boy = olc.map(w => Math.min(satirlar.length > 1 ? 236 : 300, GEN / w.reduce((a, b) => a + b, 0) * 100)), enG = Math.max(...olc.map((w, i) => w.reduce((a, b) => a + b, 0) * boy[i] / 100));
+    let y = 24; const harf = [];
+    satirlar.forEach((tx, i) => { const f = boy[i], w = olc[i].map(v => v * f / 100), top = w.reduce((a, b) => a + b, 0); y += f * (/[ÜÖİĞ]/.test(tx) ? .92 : .80); let x = 30 + (enG - top) / 2;
+      [...tx].forEach((ch, k) => { if (ch !== ' ') harf.push({ ch, x: x + w[k] / 2, y: y + (k % 2 ? 1 : -1) * f * .016, f, a: (k % 2 ? 1 : -1) * 2.2, c: (k + i * 3) % renkler.length }); x += w[k]; }); y += f * (/[ÇŞ]/.test(tx) ? .34 : .27); });
+    el('ellipse', { cx: 30 + enG / 2, cy: y / 2, rx: enG * .66, ry: y * .72, fill: 'url(#bhale)' });
+    const kat = (dy, o) => harf.forEach(h => { const t = el('text', { ...yazi, 'font-size': h.f, transform: `translate(${h.x},${h.y + dy * h.f}) rotate(${h.a})`, ...o(h) }); t.textContent = h.ch; });
+    const KOYU = '#2D1B69';
+    kat(.115, h => ({ fill: '#000', stroke: '#000', 'stroke-width': h.f * .27, opacity: .16 }));
+    for (const q of [.085, .057, .028]) kat(q, h => ({ fill: '#1E1150', stroke: '#1E1150', 'stroke-width': h.f * .27 }));
+    kat(0, h => ({ fill: KOYU, stroke: KOYU, 'stroke-width': h.f * .27 }));
+    kat(0, h => ({ fill: '#fff', stroke: '#fff', 'stroke-width': h.f * .13 }));
+    kat(0, h => ({ fill: `url(#bh${h.c})` }));
+  }, { satirlar: titleLines.slice(0, 2), renkler: TS.COLORS });
   await p.waitForTimeout(100);
   const png = process.argv[3] + '.png';
   await p.screenshot({ path: png }); await b.close();

@@ -39,7 +39,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:30**'da 
 - Karakterler: **Anne** (anlatıcı, öğretici), **Baba / İbrahim** (destekleyici; genç, sakalsız, gözlüksüz, koyu kabarık saçlı, beyaz polo tişört, kot, beyaz spor ayakkabı), **Ada** (kız), **Uras** (erkek).
 - Yazı stili (kanalın ilk videolarındaki gibi): başlıklar Montserrat Black, her harf ayrı renk + kalın beyaz iç çizgi + koyu mor dış çizgi + sağ alta gölge (`engine/textstyle.js`); küçük yazılar Poppins Bold (`assets/fonts/fonts.json`). Yazı tipini değiştirirsen unicode-range değerlerini paketin kendi CSS listesinden al; ı (U+0131) latin dosyasındadır. Türkçe harfleri (ç ğ ı İ ö ş ü) mutlaka bir test karesinde kontrol et.
 - Ses kimlikleri `tools/make_episode.py` içinde. Model: `eleven_v4`.
-- Görsel stil `engine/` içinde sabit: düz vektör karakterler, turuncu güneş ışınlı marka arka planı, renkli kalın yazılar.
+- Görsel stil: **`.claude/skills/pitisler-gorsel/SKILL.md`** (kullanıcı, 2026-12-22). Bölüm yazmadan önce oku; aşağıdaki eski çizim notlarıyla çelişirse yetenek geçerlidir.
 - **Hayvanlar her videoda ve her kapakta 3D görünümlü vektör kahramandır** (kullanıcı, 2026-12-06: "bu 3d yeteneğini gelecekteki
   tüm video ve kapaklarda kullan"). `engine/heroes.js` 24 hayvan içerir: tavsan, kaplumbaga, baykus, sincap, kedi, kopek, inek, kuzu,
   aslan, fil, ayi, tilki, fare, at, civciv, ordek, horoz, kurbaga, ari, balik, karinca, karga (2026-12-15), tavuk (2026-12-18), domuz, kurt (2026-12-22). Bu hayvanların emojisi (🐶 🐱 🐄 🦁 🐘 🐰 …)
@@ -357,10 +357,10 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 **Kapak (masal) = masalın en önemli anı, etkileyici ve olayı özetleyen (kullanıcı, 2026-12-06):**
 `thumbnail=dict(style="masal", title="TAVŞAN İLE|KAPLUMBAĞA", bg="park", badge="{DK} DAKİKA • MASAL", scene=[...])`.
 - Kapaktaki kahramanlar da `@` vektör karakterleri (keskin kalır, 600'den büyük olabilir: ana kahraman ~550-650).
-- `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ahşap tabela üstünde renkli büyük harflerle yazar. Yazı tabelanın tam ORTASINDA ve tabelayla aynı eğimde durur; tabela yazının gerçek ölçüsüne göre büyür (kullanıcı, 2026-12-22, `engine/thumb.js` bunu kendisi yapar).
+- `title` = masalın adı (1-2 satır, `|` ile böl); motor onu sol üstte ZEMİNSİZ, kabartma renkli büyük harflerle yazar (tabela kalktı, kullanıcı 2026-12-22)
 - `scene` = masalın doruk anı tek karede: kahramanlar + 1-2 dekor, her biri `dict(e, x, y, size, act, flip)` (x,y 0-1; yakındaki
   büyük ~450-560, uzaktaki küçük ~170-300; emoji en fazla 600). `act` kahramanın o andaki hâli: run 💨, sleep 💤, happy ✨, cheer 🎉,
-  sad 💧, tired 💦, think ❓, surprise ❗, love 💖. Ana kahraman sağda-ortada en büyük; sol üst tabelaya, sağ alt süre etiketine
+  sad 💧, tired 💦, think ❓, surprise ❗, love 💖. Ana kahraman sağda-ortada en büyük; sol üst başlığa, süre etiketinin köşesi (`badge_yer="sol"` ile sol alt, yoksa sağ alt) etikete
   yer bırak. Örnek: tavşan ağacın altında 💤 uyurken kaplumbağa ✨ bitiş bayrağına varıyor, baykuş 🎉 alkışlıyor.
 - Anlatıcı ve aile kapakta YOK. Kitap YOK.
 
@@ -416,9 +416,9 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
 3. `episodes/$D/source.py` dosyasını yaz. Biçim için `episodes/2026-11-30/source.py` örneğini izle (o bölüm 16 dakikaydı; yeni bölümler onun yaklaşık yarısı uzunlukta olmalı).
    Sahne türleri: `item`, `items`, `count`, `choice`, `text`, `snowman`, `song`.
    Arka planlar: `sunburst`, `home`, `park`, `road`, `farm`, `night`, `sea`, `winter`. `snow: True` kar ekler.
-3b. **Görseller (kullanıcı, 2026-12-22):** sahnedeki hayvan/araç/eşyaları `assets/sprites/katalog.json` ile karşılaştır.
-   Katalogda olan asla yeniden üretilmez. Eksik varsa vidIQ ile TEK sayfada toplu üret, kes (`tools/sprite_kes.py`), koyu/turuncu
-   zeminde kontrol et, kataloğa yaz, commit et (ayrıntı ve istem kalıbı: docs/GORSEL_KUTUPHANE.md). vidIQ bakiyesi yetmezse vektör çizimle devam et.
+3b. **Görseller (kullanıcı, 2026-12-22):** sahnedeki hayvan/araç/eşyaları `assets/sprites3d/katalog.json` ile karşılaştır.
+   Eksik varsa `motor3d/`'ye modelini ekle, `python3 motor3d/uret.py kaydet <ad>` ile üret, kontrol et, commit et (kredisiz; adımlar
+   `.claude/skills/pitisler-gorsel/SKILL.md` "Yeni model ekleme"). Ücretli görsel üretimi yapma. Her sahnenin bir karesine bak.
 4. `python3 tools/make_episode.py episodes/$D`, ardından `python3 tools/voice_batch.py prompts episodes/$D`.
 5. **Seslendirme (ElevenLabs bağlayıcısı):** günün adıyla bir flow aç (`creative_create_flow`). Her
    `build/voice_<ad>.txt` için `creative_generate_speech` çağır: `model_id` = `build/voice_models.json`'daki değer (eleven_v4 ya da tasarrufta eleven_flash_v2_5), `voice_id` karaktere göre

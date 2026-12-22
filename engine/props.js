@@ -165,6 +165,8 @@ function bgSea(w, h, t = 0) {
   <path d="M 0 ${by} Q ${w * 0.5} ${by - 40} ${w} ${by} L ${w} ${h} L 0 ${h} Z" fill="#FFE0A3"/>`;
 }
 function background(name, w, h, t = 0, sunburstFn) {
+  const b3 = require('./arka.js').sahne(name, w, h, t);  // 3B sahne + desenli gökyüzü (yoksa eski vektör çizim)
+  if (b3) return b3 + (String(name).startsWith('winter') ? snowfall(w, h, t, 50, 1) : '');
   switch (name) {
     case 'winter': return winterBg(w, h, h * 0.81) + snowfall(w, h, t, 50, 1);
     case 'park': return bgPark(w, h, t);

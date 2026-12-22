@@ -4,9 +4,9 @@
 
 > **KONUŞMA HIZI (kullanıcı, 2026-12-21):** Konuşmalar 1,2 kat hızlı (`tools/build.py` `SPEECH_TEMPO`); bölümler bu yüzden 6-7 dakika olabilir (cuma yaratıcılık yine 10+ dk).
 
-> **GÖRSEL TARZ (kullanıcı, 2026-12-22):** Grafikler yapay zekâ ile çizilmiş ayrıntılı 2B resimlerdir (Eymen kanalı seviyesi), kodla çizilmiş basit şekiller değil. Aile (Anne, Baba İbrahim, Ada, Uras) `assets/sprites/*.png` ile videoda ve kapakta görünür, hareketli (nefes, konuşma, sevinç). **Her görsel bir kez üretilir, `assets/sprites/` + `katalog.json`'a kaydedilir ve hep oradan kullanılır; yeniden üretim yok. Yeni hikâye/araç için eksik görsel vidIQ ile (12 kredi/sayfa) üretilip hemen depoya kaydedilir.** Kalan kütüphane 4 Ocak 2027'de vidIQ ile üretilecek (kullanıcı, 2026-12-22). Ayrıntı ve istem kalıbı: **docs/GORSEL_KUTUPHANE.md**.
+> **GÖRSEL YETENEK (kullanıcı, 2026-12-22; 23 Aralık 2026'dan itibaren TÜM video, Shorts ve kapaklar):** Görsel, arka plan ve hareketler **`.claude/skills/pitisler-gorsel/SKILL.md`** yeteneğiyle yapılır; bölüm yazmadan ÖNCE oku. Hayvan, araç, eşya ve mekânlar depodaki kredisiz 3B motordan gelir (`assets/sprites3d/katalog.json`, `assets/arka/`); aile onaylı 2B çizimlerdir ve `assets/sprites/` altındaki canlandırılmış karelerle oynar. **Ücretli görsel üretimi YOK**: katalogda olmayan hayvan/araç/mekân `motor3d/`'ye model olarak eklenir. Her şey bir kez üretilir, depodan kullanılır. Ayrıntı: docs/GORSEL_KUTUPHANE.md.
 
-> **KAPAK TABELASI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabelada başlık tam ortada ve tabelayla aynı eğimde durur (`engine/thumb.js`). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
+> **KAPAK BAŞLIĞI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabela KALKTI; başlık zeminsiz, büyük, kabartma renkli harflerle sol üstte durur (`engine/thumb.js`, kendiliğinden). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
 
 > **VİDEO GİRİŞİ (kullanıcı, 2026-12-19):** "Merhaba, ben İbrahim/Ada/Uras" gibi tanıtma replikleri YOK; Anne açar: "Merhaba çocuklar! Bugün … öğreneceğiz / yapacağız." (masal: "… masalını dinleyeceğiz").
 
@@ -16,6 +16,7 @@ Bu depo, Pitişler YouTube kanalı (çocuklar için Türkçe eğitici çizgi fil
 
 - Günlük bölüm görevi: **docs/GUNLUK_GOREV.md** dosyasını oku ve adım adım uygula.
 - Bölüm biçimi örneği: `episodes/2026-11-30/source.py`.
+- Görsel yetenek: `.claude/skills/pitisler-gorsel/`; 3B model motoru: `motor3d/`.
 - Video motoru: `engine/` (Node + Playwright, SVG kareler → ffmpeg). Ses ve zamanlama: `tools/build.py`.
 - Yayın: `.github/workflows/publish.yml` (`episodes/<tarih>/READY` gönderildiğinde çalışır) ve `tools/publish.py`.
 - Kimlik bilgileri depoya ASLA yazılmaz; GitHub Actions gizli değerlerindedir (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN).

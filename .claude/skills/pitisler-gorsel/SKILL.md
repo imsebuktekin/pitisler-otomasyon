@@ -1,0 +1,50 @@
+---
+name: pitisler-gorsel
+description: Pitişler videoları, Shorts'ları ve kapakları için görsel, arka plan, karakter ve hareket üretme yeteneği (kredisiz 3B motor, sahne ve gökyüzü kitaplığı, aile animasyonu, kapak kuralları). Bölümde yeni hayvan, araç, eşya ya da arka plan gerektiğinde, kapak hazırlarken, sahne yazarken ve render öncesi kontrol yaparken kullan.
+---
+# Pitişler görsel yeteneği
+
+Kullanıcı kararı (2026-12-22): 23 Aralık 2026'dan itibaren tüm görseller, arka planlar ve hareketler bu yetenekle yapılır; ücretli görsel üretimi yapılmaz.
+Aile (Anne, Baba İbrahim, Ada, Uras) kullanıcının onayladığı 2B çizimlerdir ve öyle kalır; hayvan, araç, eşya ve mekân 3B'dir.
+
+## Ne nerede
+| İhtiyaç | Yer | Bölümde kullanım |
+|---|---|---|
+| Hayvan, araç, eşya | `assets/sprites3d/` (liste: `katalog.json`) | `e="@esek"` ya da emojisi `e="🐶"` |
+| Arka plan | `assets/arka/` + `engine/arka.js` | `bg="farm"`, gökyüzü seçerek `bg="farm@gunbatimi"` |
+| Aile hareketleri | `assets/sprites/<ad>_<hareket>.webp` | kendiliğinden (idle, talk, joy) |
+| Efekt | `engine/efekt.js` | kendiliğinden (yaylı giriş, patlama, ışıltı, sabit hızlı yürüyüş, yumuşak kamera) |
+| 3B motor ve modeller | `motor3d/` | yeni model eklemek için |
+
+Arka planlar: `park farm road sehir orman winter night sea space home mutfak insaat`, soyut `sunburst@tema` (gunes seker nane gok mor seftali).
+Gökyüzleri: `gunduz sabah gunbatimi gece masal kis deniz uzay`. **Senaryonun saatine ve duygusuna göre seç** (akşam yolculuğu `@gunbatimi`, hayal `@masal`).
+Hareketler (hayvan): `idle talk walk run joy(happy/cheer) sad sleep`; konuşan hayvanda `talk` kendiliğinden gelir. Araç: `idle drive joy`, `dig` (kepçe, ekskavatör), `collect_*` (çöp kamyonu).
+Araç `act="drive"` ile yerinde durursa yolun çizgileri akar.
+
+## Sahne yazma
+1. Baş karakter büyük olsun: yatayda ana hayvan `size` 380-460, yan karakterler 240-320, araç 280-430. Küçük figür dizisi yapma.
+2. Ayaklar zemine bassın: hayvan `y` ≈ .78-.84, yolda araç `y` ≈ .84-.86.
+3. Her replikte biri bir şey yapsın; aynı anda en çok iki kişi zıplasın, diğerleri dinlesin (`idle`).
+4. Yürüyen karakter `act="walk"` + `to`; kaçan `act="run"`. Varınca `idle` ya da tek sevinç.
+5. Yeni gelen `hidden=True` + `enter=1` ile gelir (yıldız patlaması kendiliğinden).
+
+## Kapak
+`thumbnail=dict(style="masal", title="BREMEN|MIZIKACILARI", bg="farm@gunbatimi", badge="{DK} DAKİKA • MASAL", badge_yer="sol", glow_x=.72, scene=[...])`
+- Bu düzen (`style="masal"`) öğretici ve yaratıcılık günlerinde de kullanılır (örnek: `ornekler/araba_guvenligi.json`); kabartma başlık yalnız bu düzendedir.
+- `scene` öğesi: `dict(e="@esek", x=.71, y=.70, size=640, act="happy", z=4, flip=False, rot=0)`; `z` öndekini belirler. Ayak hizası `y*1080 + .45*size`.
+- Tek baskın kahraman/küme sağda, başlık solda. Masalın **en ikonik anı** seçilir (Bremen: üst üste dört hayvan). Hiçbir yüz kapanmaz, etiket yüz ya da ana nesne üstüne gelmez.
+- Başlık **zeminsizdir** (kahverengi tabela kalktı, kullanıcı 2026-12-22): iki satır tek blok, kabartma renkli harfler. Başlık alanı x < .59, y < .37; oraya yüz koyma. Karakterlerde beyaz 2-3 px kontur kendiliğindendir. Örnek: `ornekler/bremen.json`.
+
+## Yeni model ekleme (katalogda yoksa; kredisiz)
+1. Hayvan → `motor3d/hayvan.hpp`, araç/eşya → `arac.hpp`, mekân → `sahne.hpp`. En yakın mevcut modeli örnek al; +Z ön, +Y yukarı, yüz SAĞA bakar.
+2. Adını ve emojisini `motor3d/uret.py` `MODELLER`'e (mekânı `SAHNELER`'e) ekle.
+3. `python3 motor3d/uret.py onizle <model> <hareket> <cikti.png>` ile bak, düzelt, sonra `python3 motor3d/uret.py kaydet <model>` (mekân: `sahne <ad>`).
+4. Çıkan dosyaları commit et. Bir kez üretilir, hep depodan kullanılır. Gerekenler: C++20 derleyici, numpy, pillow.
+Aile çizimi değişirse: kaynak `assets/sprites/kaynak/`, sonra `python3 tools/aile_canlandir.py` (opencv-python-headless gerekir).
+
+## Göndermeden önce kontrol
+- `node engine/render.js <timeline.json> x --frame 25 --png /tmp/k.jpg`: her sahneden en az bir kare; `--aralik 20-35` ile kısa klip.
+- Bak: baş karakter 3 saniyede anlaşılıyor mu, kesik/beyaz hale var mı, ayak yere basıyor mu, yazı yüzü kapatıyor mu, `undefined` var mı.
+- Kapağı 320×180 küçültüp tekrar bak. Kusur varsa düzelt, yeniden çiz, yeniden bak.
+
+Ayrıntı: `kurallar/tasarim.md`, `kurallar/hareket.md`, `kurallar/veri_ve_yerlesim.md` (d3). Kaynak ve lisanslar: `LISANSLAR.md`.

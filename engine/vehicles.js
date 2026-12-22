@@ -179,7 +179,7 @@ const spKey = e => typeof e !== 'string' ? null : e[0] === '@' ? (SP.has(e.slice
   : ((k => (SP.has(k, 'arac') || SP.has(k, 'esya')) ? k : null)(SP.byEmoji(e)));
 function draw(e, x, y, size, t = 0) {
   const sk = spKey(e);
-  if (sk) return `<g transform="translate(${x},${y})">${SP.drawFit(sk, size * 1.15, { t: AT || t, act: SP.get(sk).tur === 'arac' ? (ACT || 'drive') : 'idle' })}</g>`;
+  if (sk) return `<g transform="translate(${x},${y})">${SP.drawFit(sk, size * 1.15, { t: AT || t, act: SP.get(sk).tur === 'arac' ? (ACT || 'idle') : 'idle' })}</g>`;
   if (typeof e !== 'string' || e[0] !== '@' || !V[e.slice(1)]) return null;
   return `<g transform="translate(${x},${y}) scale(${size / 165})">${V[e.slice(1)](t)}</g>`;
 }

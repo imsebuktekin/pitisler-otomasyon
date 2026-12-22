@@ -167,16 +167,8 @@ function baba({ mood = 'smile', armL = 15, armR = 15 } = {}) {
   </g>`;
 }
 
-function sunburst(w, h, cx, cy, c1 = '#FFB43A', c2 = '#FFC85C') {
-  let rays = '';
-  const n = 24, R = Math.hypot(w, h);
-  for (let i = 0; i < n; i += 2) {
-    const a1 = (i / n) * 2 * Math.PI, a2 = ((i + 1) / n) * 2 * Math.PI;
-    rays += `<path d="M ${cx} ${cy} L ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)} L ${cx + R * Math.cos(a2)} ${cy + R * Math.sin(a2)} Z" fill="${c2}" opacity=".55"/>`;
-  }
-  return `<defs><radialGradient id="sb" cx="${cx / w}" cy="${cy / h}" r="0.9"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".45" stop-color="${c1}"/><stop offset="1" stop-color="#F7902A"/></radialGradient></defs>
-    <rect width="${w}" height="${h}" fill="url(#sb)"/>${rays}`;
-}
+// Soyut arka plan: eski düz güneş ışınlarının yerine desenli, derinlikli zemin (engine/arka.js)
+function sunburst(w, h, cx, cy, tema) { return require('./arka.js').soyut(w, h, cx, cy, NOW, typeof tema === 'string' && tema[0] !== '#' ? tema : undefined); }
 
 // ---------------- Görsel (yapay zekâ çizimi) karakterler ----------------
 // Kullanıcı kararı (2026-12-22): Pitişler karakterleri assets/sprites/<ad>.png çizimleriyle (ayrıntılı, gölgeli 2B) gösterilir.
@@ -186,18 +178,21 @@ const SP = require('./sprites.js');
 let NOW = 0;
 const SPR = {};
 for (const who of ['anne', 'baba', 'ada', 'uras']) if (SP.has(who, 'aile')) { const g = SP.get(who); SPR[who] = { w: g.w, h: g.h, ht: g.boy || 600 }; }
-const SPRITE_DEFS = SP.DEFS;  // tüm kütüphane (aile, hayvan, araç) sayfaya bir kez gömülür
 const PH = { anne: 0.3, baba: 1.7, ada: 2.9, uras: 4.1 };
-function sprite(who, { mood = 'smile', armL = 15, armR = 15 } = {}) {
-  const s = SPR[who], k = s.ht / s.h, t = NOW + PH[who];
-  let sx = 1, sy = 1 + Math.sin(t * 2.2) * 0.012, rot = Math.sin(t * 1.3) * 0.8;  // nefes ve hafif salınım
-  if (mood === 'talk') { sy += 0.022; sx -= 0.012; rot += Math.sin(t * 4) * 1.5; }  // konuşma: hece ritminde esneme
-  if (armL >= 140 && armR >= 140) { rot += Math.sin(t * 7) * 4; sy += Math.abs(Math.sin(t * 7)) * 0.03; }  // sevinç
-  else if (Math.abs(armL - armR) > 40) rot += (armR - armL) / 40;  // dans / el sallama
-  return `<g><ellipse cx="0" cy="-4" rx="${s.w * k * 0.32}" ry="${s.ht * 0.025}" fill="#000" opacity=".16"/>` +
-    `<g transform="rotate(${rot.toFixed(2)}) scale(${sx.toFixed(4)},${sy.toFixed(4)})"><use href="#spr_${who}" transform="translate(${(-s.w * k / 2).toFixed(1)},${(-s.ht).toFixed(1)}) scale(${k.toFixed(5)})"/></g></g>`;
+let BUYUK = false;  // kapakta: şerit yerine tam çözünürlüklü çizim
+// Aile: önceden canlandırılmış kareler (tools/aile_canlandir.py) — idle (nefes, göz kırpma), talk (hece ağızları), joy (ağırlıklı zıplama)
+function sprite(who, { mood = 'smile', armL = 15, armR = 15, talk, joy, buyuk } = {}) {
+  const s = SPR[who], k = s.ht / s.h, t = NOW + PH[who], konus = talk ?? mood === 'talk';
+  const golge = q => `<ellipse cx="0" cy="-3" rx="${(s.w * k * 0.40 * (1 - .3 * q)).toFixed(1)}" ry="${(s.ht * 0.026 * (1 - .3 * q)).toFixed(1)}" fill="url(#s3g)" opacity="${(1 - .45 * q).toFixed(2)}"/>`;
+  if (!BUYUK && !buyuk) {
+    let h = konus ? 'talk' : 'idle';
+    if (!konus && (joy || (armL >= 140 && armR >= 140)) && Math.floor(t / 1.05) % 3 < 2) h = 'joy';   // iki zıplama, bir soluklanma
+    const u = ((t / 1.05) % 1 - .20) / .44, hop = h === 'joy' && u > 0 && u < 1 ? 4 * u * (1 - u) : 0, g = SP.aile(who, s.ht, h, t);
+    if (g) return golge(hop) + g;
+  }
+  return golge(0) + `<use href="#spr_${who}" transform="translate(${(-s.w * k / 2).toFixed(1)},${(-s.ht).toFixed(1)}) scale(${k.toFixed(5)})"/>`;
 }
 const wrapSpr = (who, f) => o => (SPR[who] ? sprite(who, o) : f(o));
 if (typeof module !== 'undefined') module.exports = {
   uras: wrapSpr('uras', uras), ada: wrapSpr('ada', ada), anne: wrapSpr('anne', anne), baba: wrapSpr('baba', baba),
-  sunburst, star, heart, SPRITE_DEFS, hasSprite: who => !!SPR[who], setTime: t => { NOW = t; } };
+  sunburst, star, heart, setBuyuk: v => { BUYUK = v; }, hasSprite: who => !!SPR[who], setTime: t => { NOW = t; } };

@@ -1,0 +1,12 @@
+# Hareket ilkeleri
+- **Hazırlık → eylem → oturma.** Zıplamadan önce çömelme, inişte basılma, bir kez yaylanıp durma.
+- **Ezilme ve uzama** %5-15; hacim korunur (boy uzarsa en daralır).
+- **Yay çizen yol.** Baş, pati ve kuyruk düz çizgide gitmez.
+- **Gecikme.** Kulak, kuyruk, saç, etek gövdeden 2-4 kare sonra gelir ve sonra durur.
+- **Önce göz, sonra baş, sonra gövde.** Göz kırpma yarım kapakla başlar; iki kırpma aralığı eşit değildir.
+- **Konuşma** hece ağızlarıyla; baş küçük onaylar, bir el/pati ara sıra vurgu yapar.
+- **Ağırlık.** Büyük hayvan yavaş ve alçak, küçük hayvan hızlı ve yüksek hareket eder.
+- **Yay ayarı** (`efekt.js yay`): sertlik 170-210, sönüm 16-17; tek hafif taşma. Çıkışlar girişten hızlıdır.
+- **Kademeli giriş:** öğeler 60-100 ms arayla gelir, hepsi birden patlamaz.
+- **Efekt bir olayı vurgular** (geldi, bildi, sevindi). Sürekli zıplama, sürekli yanıp sönme, yüzün üstünde parıltı yok. Ekran titretme ve hızlı flaş çocuk videosunda kullanılmaz.
+- **Döngü** başa sıçramadan bağlanır; aynı karedeki aynı hayvanlar farklı fazda oynar.
