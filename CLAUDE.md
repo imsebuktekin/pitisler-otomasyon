@@ -4,6 +4,8 @@
 
 > **KONUŞMA HIZI (kullanıcı, 2026-12-21):** Konuşmalar 1,2 kat hızlı (`tools/build.py` `SPEECH_TEMPO`); bölümler bu yüzden 6-7 dakika olabilir (cuma yaratıcılık yine 10+ dk).
 
+> **GÖRSEL TARZ (kullanıcı, 2026-12-22):** Grafikler yapay zekâ ile çizilmiş ayrıntılı 2B resimlerdir (Eymen kanalı seviyesi), kodla çizilmiş basit şekiller değil. Aile (Anne, Baba İbrahim, Ada, Uras) `assets/sprites/*.png` ile videoda ve kapakta görünür, hareketli (nefes, konuşma, sevinç). Hayvan, araç, arka plan kütüphanesi ElevenLabs kredisi 30 Aralık'ta yenilenince maliyet onayıyla üretilecek; plan ve tarz istemi **docs/GORSEL_KUTUPHANE.md**.
+
 > **KAPAK TABELASI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabelada başlık tam ortada ve tabelayla aynı eğimde durur (`engine/thumb.js`). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
 
 > **VİDEO GİRİŞİ (kullanıcı, 2026-12-19):** "Merhaba, ben İbrahim/Ada/Uras" gibi tanıtma replikleri YOK; Anne açar: "Merhaba çocuklar! Bugün … öğreneceğiz / yapacağız." (masal: "… masalını dinleyeceğiz").

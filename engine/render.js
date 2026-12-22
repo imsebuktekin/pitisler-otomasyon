@@ -64,7 +64,7 @@ function drawCast(cast, t, speaker, opts = {}) {
     const inner = p.x < W / 2;
     const ch = DRAW[p.who]({ mood, armL: inner ? aL : aR, armR: inner ? aR : aL });
     let wear = '';
-    if (opts.winter) {
+    if (opts.winter && !C.hasSprite(p.who)) {
       const neck = { baba: -547, anne: -537, ada: -342, uras: -372 }[p.who], hw = { baba: 150, anne: 130, ada: 120, uras: 140 }[p.who];
       const sc = { baba: '#2F7BD6', anne: '#F2B321', ada: '#2FB86B', uras: '#E8457B' }[p.who];
       wear = P.scarfNeck(0, neck, hw, sc);
@@ -496,7 +496,7 @@ function drawPromo(t) {
 
 const COVER = require('./cover.js');
 function frameSVG(t) {
-  HEROES.setTime(t);
+  HEROES.setTime(t); C.setTime(t);
   // Shorts: ilk 1 saniye "tek karakter + tek kelime" kapak karesi (EP["short"]["cover"])
   if (VERT && TL.cover && t < 1.0) return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${COVER.cover(W, H, TL.cover, t)}</svg>`;
   const seg = TL.segments.find(sg => t >= sg.start && t < sg.end) || TL.segments[TL.segments.length - 1];
@@ -524,7 +524,7 @@ const FONTS = require('./fonts.js');
 const HTML = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
 body{margin:0;overflow:hidden;background:#000}</style></head><body><div id="r"></div>
-${FONTS.PRELOAD}<span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
+${FONTS.PRELOAD}${C.SPRITE_DEFS}<span style="font-family:'Noto Color Emoji';position:absolute;opacity:0">🚒⛄</span></body></html>`;
 
 async function openPage(browser) {
   const p = await browser.newPage({ viewport: { width: W, height: H } });

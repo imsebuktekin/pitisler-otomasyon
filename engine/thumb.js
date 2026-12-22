@@ -68,7 +68,7 @@ if (titleLines.join(' ').includes('?')) s += `<g transform="translate(${th.hero_
 const HEAD = { uras: [-470, 92], ada: [-420, 84], anne: [-640, 86], baba: [-665, 88] };
 const NECK = { uras: [-372, 140], ada: [-342, 120], anne: [-537, 130], baba: [-547, 150] };
 const wear = who => {
-  if (outfit === 'none') return '';
+  if (outfit === 'none' || C.hasSprite(who)) return '';
   const [hy, r] = HEAD[who];
   let w = '';
   if (outfit === 'winter') w += P.scarfNeck(0, NECK[who][0], NECK[who][1], who === 'ada' ? '#2FB86B' : '#E8457B');
@@ -162,7 +162,7 @@ if (th.style !== 'tek') s += `<g transform="translate(${th.style === 'dogru_yanl
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
-body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>${FONTS.PRELOAD}</body></html>`;
+body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${s}</svg>${FONTS.PRELOAD}${C.SPRITE_DEFS}</body></html>`;
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: H } });
   await p.setContent(html); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
