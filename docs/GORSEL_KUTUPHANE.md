@@ -19,6 +19,7 @@ Uras (sarı dikenli saç, mavi yıldızlı tişört, lacivert şort). Yeni karak
 - `assets/sprites/anne.png, baba.png, ada.png, uras.png`: videoda ve kapaklarda vektör ailenin yerine geçer (`engine/characters.js`).
   Hareket: nefes, konuşurken hece ritminde esneme ve sallanma, sevinçte zıplama, dansta eğilme, ayak altında gölge.
 - `domuz.png, kurt.png`: kesildi ama KULLANILMIYOR (kurt oturur pozda; koşan/yürüyen sahnelerde garip durur).
+- **Kapaklarda karakterler 2-3 px beyaz dış kontürlüdür** (kullanıcı, 2026-12-22; `engine/thumb.js` `kontur()`, `engine/cover.js`).
 - **Kesim kalite kuralı (kullanıcı, 2026-12-22: "kolların altında arka plan beyazlığı var, böyle acemilikler yapma"):**
   kol-gövde arası gibi kapalı boşluklar da silinir (araç bunu `rembg` isnet-anime modeliyle ayırt eder; beyaz kıyafet, göz akı korunur),
   kenarlardaki beyaz hale temizlenir. Her yeni kesim kullanmadan önce KOYU ve TURUNCU zemin üstünde büyütülerek kontrol edilir:
