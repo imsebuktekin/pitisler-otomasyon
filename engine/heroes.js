@@ -121,6 +121,7 @@ const PAL = {
   pink: ['#FFD6E2', '#F7A1BA', '#D4708E'], white: ['#FFFFFF', '#EEF0F6', '#B9BED0'], red: ['#C7643F', '#8E3B1F', '#55200F'],
   blue: ['#9FE4FF', '#38B6F0', '#1272B0'], crow: ['#8A93AE', '#454B66', '#1E2233'], fish: ['#FFD27A', '#FF8A3D', '#D64F1C'],
   hen: ['#F7B489', '#D65A2A', '#8A3012'],
+  wolf: ['#C9D0DE', '#8792AA', '#4E5870'],
 };
 const PDEF = '<defs>' + Object.entries(PAL).map(([k, [a, b, c]]) => `<radialGradient id="hp_${k}" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="${a}"/><stop offset=".6" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></radialGradient>`).join('') + '</defs>';
 const F = k => `url(#hp_${k})`;
@@ -173,6 +174,7 @@ function quad(c) {
     if (ears === 'floppy') s += earB();
     if (c.trunk) { const tw = Math.sin(t * 2.5) * 8 + (act === 'happy' || act === 'cheer' ? -18 : 0); s += `<path d="M ${hx + 14} ${hy + 4} C ${hx + 30} ${hy + 8} ${hx + 32} ${hy + 22} ${hx + 26 + tw * 0.3} ${hy + 30 + tw * 0.4}" fill="none" stroke="${PAL[c.body][1]}" stroke-width="10" stroke-linecap="round"/><path d="M ${hx + 14} ${hy + 4} C ${hx + 30} ${hy + 8} ${hx + 32} ${hy + 22} ${hx + 26 + tw * 0.3} ${hy + 30 + tw * 0.4}" fill="none" stroke="#3B2A4A" stroke-width="1.2" opacity=".5"/>`; }
     if (c.snout) s += R(hx + 14, hy + 5, 11, 8.5, F(c.snout), OUT) + `<ellipse cx="${hx + 22}" cy="${hy + 1}" rx="3.6" ry="2.8" fill="${c.nose || '#3B2A4A'}"/>`;
+    if (c.pig) s += `<ellipse cx="${hx + 19}" cy="${hy + 4}" rx="9" ry="8" fill="#F7A1BA" ${OUT}/><ellipse cx="${hx + 16.5}" cy="${hy + 4}" rx="1.8" ry="2.6" fill="#A8476A"/><ellipse cx="${hx + 21.5}" cy="${hy + 4}" rx="1.8" ry="2.6" fill="#A8476A"/>`;
     s += R(hx + 10, hy + 8, 4.5, 3, '#FF9FB5', 'opacity=".7"');
     s += eye(hx + 6, hy - 6, c.eyeR || 7.8, t, m, (c.seed || 0));
     s += mouth(hx + (c.snout ? 16 : 13), hy + (c.snout ? 11 : 9), 4, t, talk, m === 'sad' ? 'sad' : (act === 'cheer' || act === 'excited') ? 'open' : null);
@@ -212,6 +214,8 @@ Object.assign(H, {
   fil: quad({ body: 'elephant', ears: 'elephant', trunk: 1, tail: 'thin', tailColor: '#626B82', scale: 1.08, headR: 22, seed: 2.6 }),
   ayi: quad({ body: 'brown', ears: 'round', earIn: '#D9A066', snout: 'gold', nose: '#3B2A4A', belly: 'gold', tail: 'short', seed: 0.2 }),
   tilki: quad({ body: 'orange', ears: 'pointy', earIn: '#3B2A4A', snout: 'cream', tail: 'fluffy', belly: 'cream', seed: 3.1 }),
+  domuz: quad({ body: 'pink', ears: 'pointy', earIn: '#D4708E', pig: 1, tail: 'curl', tailColor: '#D4708E', seed: 0.6 }),
+  kurt: quad({ body: 'wolf', ears: 'pointy', earIn: '#4E5870', snout: 'cream', nose: '#2B2B35', tail: 'fluffy', belly: 'cream', seed: 2.4 }),
   fare: quad({ body: 'gray', ears: 'big', tail: 'thin', whiskers: 1, scale: 0.85, headR: 17, seed: 1.9 }),
   at(t, act, talk) { // uzun yüz, boyun, yele, uzun bacak, toynak, sarkan kuyruk
     const g = gait(act, t), m = moodOf(act), sleep = act === 'sleep', hp = act === 'happy' || act === 'cheer' || act === 'excited';
@@ -282,7 +286,7 @@ Object.assign(H, {
 // Emoji -> vektör kahraman (bu emojiler her yerde otomatik olarak 3D görünümlü çizime döner)
 const EMAP = { '🐇': 'tavsan', '🐰': 'tavsan', '🐢': 'kaplumbaga', '🦉': 'baykus', '🐿️': 'sincap', '🐿': 'sincap', '🐱': 'kedi', '🐈': 'kedi',
   '🐶': 'kopek', '🐕': 'kopek', '🐄': 'inek', '🐮': 'inek', '🐑': 'kuzu', '🐏': 'kuzu', '🦁': 'aslan', '🐘': 'fil', '🐻': 'ayi', '🦊': 'tilki',
-  '🐭': 'fare', '🐁': 'fare', '🐴': 'at', '🐎': 'at', '🐥': 'civciv', '🐤': 'civciv', '🐣': 'civciv', '🦆': 'ordek', '🐓': 'horoz', '🐔': 'horoz',
+  '🐷': 'domuz', '🐖': 'domuz', '🐺': 'kurt', '🐭': 'fare', '🐁': 'fare', '🐴': 'at', '🐎': 'at', '🐥': 'civciv', '🐤': 'civciv', '🐣': 'civciv', '🦆': 'ordek', '🐓': 'horoz', '🐔': 'horoz',
   '🐸': 'kurbaga', '🐝': 'ari', '🐟': 'balik', '🐠': 'balik', '🐜': 'karinca', '🐦‍⬛': 'karga' };
 const key = e => (typeof e !== 'string' ? null : e[0] === '@' ? (H[e.slice(1)] ? e.slice(1) : null) : (EMAP[e] || null));
 let NOW = 0;

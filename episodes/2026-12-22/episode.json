@@ -1,0 +1,2316 @@
+{
+ "date": "2026-12-22",
+ "masal": true,
+ "title": "Üç Küçük Domuzcuk Masalı 🐷🏠 | Saman, Tahta, Tuğla Ev | Pitişler ile Masal Zamanı",
+ "intro_title": "Üç Küçük Domuzcuk",
+ "thumbnail": {
+  "style": "masal",
+  "title": "ÜÇ KÜÇÜK|DOMUZCUK",
+  "bg": "park",
+  "badge": "{DK} DAKİKA • MASAL",
+  "outfit": "none",
+  "glow_x": 0.66,
+  "scene": [
+   {
+    "e": "@ev_tugla",
+    "x": 0.8,
+    "y": 0.5,
+    "size": 330
+   },
+   {
+    "e": "@domuz",
+    "x": 0.42,
+    "y": 0.66,
+    "size": 230,
+    "act": "happy"
+   },
+   {
+    "e": "@domuz",
+    "x": 0.56,
+    "y": 0.68,
+    "size": 200,
+    "act": "cheer"
+   },
+   {
+    "e": "@domuz",
+    "x": 0.68,
+    "y": 0.7,
+    "size": 170,
+    "act": "happy"
+   },
+   {
+    "e": "@kurt",
+    "x": 0.16,
+    "y": 0.66,
+    "size": 250,
+    "act": "idle"
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🐷🏠",
+  "hook": "Üç küçük domuzcuk kendi evlerini yapıyor: saman ev, tahta ev ve tuğla ev. Huysuz kurt gelip üfleyince hangisi sağlam kalacak? Anne'nin anlattığı, kahramanlarla canlandırılan bir masal.",
+  "intro": "Anne bugün sana Üç Küçük Domuzcuk masalını anlatıyor. Minik domuzcuk hızlıca saman ev, ortanca tahta ev yapıyor; büyük domuzcuk ise kepçe ve mikserle sabırla tuğla ev kuruyor.",
+  "bullets": [
+   "🐷🐷🐷 Üç kardeş kendi evini tasarlıyor",
+   "🌾 Saman ev ve 🪵 tahta ev çabucak bitiyor",
+   "🧱 Tuğla ev: kepçe kazıyor, mikser harç getiriyor",
+   "❓ Soru: Hangi ev en sağlam?",
+   "🐺 Huysuz kurt üflüyor: Huuuu!",
+   "🍲 Kurt özür diliyor, sıcak çorba",
+   "⭐ Masalın dersi: Sağlam iş sabır ister, birlikte daha güzel!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Hangi ev en sağlam?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Üç ev yan yana gösterilerek malzemeler karşılaştırılır; kurt korkutucu değildir, sonunda özür diler ve yardım eder.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde yastıktan, kâğıttan ve tahta bloklardan üç ev yapın, birlikte üfleyip hangisinin sağlam kaldığına bakın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "üçküçükdomuzcuk",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi"
+ ],
+ "tags": [
+  "üç küçük domuzcuk masalı",
+  "üç küçük domuz",
+  "domuzcuklar ve kurt",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "saman ev tahta ev tuğla ev",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "ara": "Üç Küçük Domuzcuk masalı nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "🏠 Domuzcukların Ormanı",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün Üç Küçük Domuzcuk masalını dinleyeceğiz.",
+       "say": "Merhaba çocuklar! Bugün Üç Küçük Domuzcuk masalını dinleyeceğiz.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "cam": "wide",
+       "do": {
+        "4": {
+         "enter": 1,
+         "x": -0.05,
+         "act": "run",
+         "to": 0.3
+        },
+        "5": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "run",
+         "to": 0.42
+        },
+        "6": {
+         "enter": 1,
+         "x": -0.15,
+         "act": "walk",
+         "to": 0.54
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "jump"
+        },
+        "5": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Üç Kardeş",
+   "emoji": "🐷",
+   "ara": "Üç küçük domuzcuk kimdir?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bir zamanlar, yeşil bir ormanın kenarında üç küçük domuzcuk kardeş yaşarmış.",
+       "say": "Bir zamanlar, yeşil bir ormanın kenarında üç küçük domuzcuk kardeş yaşarmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "En küçüğü Minik, oyun oynamayı çok severmiş.",
+       "say": "En küçüğü Minik, oyun oynamayı çok severmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "jump",
+         "say": "Oyun!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Ortancası şarkı söylemeyi severmiş.",
+       "say": "Ortancası şarkı söylemeyi severmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "spin",
+         "say": "La la la!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "En büyüğü ise bir şeyler yapmayı, kurmayı severmiş.",
+       "say": "En büyüğü ise bir şeyler yapmayı, kurmayı severmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "wave"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Bir gün üç kardeş karar vermiş: Herkes kendi evini yapacak!",
+       "say": "Bir gün üç kardeş karar vermiş: Herkes kendi evini yapacak!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        },
+        "6": {
+         "act": "cheer",
+         "say": "Herkes kendi evini!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Saman Ev",
+   "emoji": "🌾",
+   "ara": "Saman ev nasıl yapılır?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Minik domuzcuk bir yığın saman bulmuş.",
+       "say": "Minik domuzcuk bir yığın saman bulmuş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "walk",
+         "to": 0.12
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Samanları üst üste koymuş, bağlamış... ve çabucak bir saman ev yapmış!",
+       "say": "Samanları üst üste koymuş, bağlamış... ve çabucak bir saman ev yapmış!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "shake"
+        },
+        "1": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Bitti! Şimdi oyun zamanı! demiş Minik.",
+       "say": "Bitti! Şimdi oyun zamanı! demiş Minik.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 4,
+       "do": {
+        "4": {
+         "act": "jump",
+         "to": 0.3,
+         "say": "Bitti!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tahta Ev",
+   "emoji": "🪵",
+   "ara": "Tahta ev saman evden daha mı sağlam?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Ortanca domuzcuk ormandan tahtalar toplamış.",
+       "say": "Ortanca domuzcuk ormandan tahtalar toplamış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "walk",
+         "to": 0.42
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Tak tak tak! Tahtaları çakmış ve bir tahta ev yapmış.",
+       "say": "Tak tak tak! Tahtaları çakmış ve bir tahta ev yapmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "5": {
+         "act": "shake"
+        },
+        "2": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Benim evim de bitti! Hadi şarkı söyleyelim! demiş ortanca.",
+       "say": "Benim evim de bitti! Hadi şarkı söyleyelim! demiş ortanca.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 5,
+       "do": {
+        "5": {
+         "act": "spin",
+         "say": "Bitti!"
+        },
+        "4": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tuğla Ev",
+   "emoji": "🧱",
+   "ara": "Tuğla ev nasıl yapılır, çocuklara nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.12,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.34,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Büyük domuzcuk ise sağlam bir ev istemiş: tuğladan bir ev!",
+       "say": "Büyük domuzcuk ise sağlam bir ev istemiş: tuğladan bir ev!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "wave",
+         "say": "Tuğla ev!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Önce kepçe gelmiş. Toprağı kazmış, temeli hazırlamış.",
+       "say": "Önce kepçe gelmiş. Toprağı kazmış, temeli hazırlamış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "sfx": "engine_drive",
+       "do": {
+        "8": {
+         "enter": 1,
+         "x": 1.1,
+         "to": 0.78,
+         "dur": 2.5
+        },
+        "6": {
+         "act": "happy",
+         "to": 0.6
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Kepçe kazmış, kazmış...",
+       "say": "Kepçe kazmış, kazmış...",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "8": {
+         "act": "dig"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Sonra mikser gelmiş, tuğlaları yapıştıran harcı getirmiş.",
+       "say": "Sonra mikser gelmiş, tuğlaları yapıştıran harcı getirmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "8": {
+         "act": "idle",
+         "to": 1.2,
+         "dur": 2.5
+        },
+        "9": {
+         "enter": 1,
+         "x": 1.15,
+         "to": 0.95,
+         "dur": 2.5
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Büyük domuzcuk tuğlaları tek tek dizmiş. Bir tuğla, bir tuğla daha...",
+       "say": "Büyük domuzcuk tuğlaları tek tek dizmiş. Bir tuğla, bir tuğla daha...",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c4s0l5",
+       "who": "anne",
+       "text": "Kardeşleri gülmüş: Çok yavaşsın! Gel oyun oynayalım!",
+       "say": "Kardeşleri gülmüş: Çok yavaşsın! Gel oyun oynayalım!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "4": {
+         "act": "jump",
+         "say": "Çok yavaşsın!"
+        },
+        "5": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c4s0l6",
+       "who": "anne",
+       "text": "Sağlam bir ev sabır ister, demiş büyük domuzcuk ve çalışmaya devam etmiş.",
+       "say": "Sağlam bir ev sabır ister, demiş büyük domuzcuk ve çalışmaya devam etmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "shake",
+         "say": "Sabır!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l7",
+       "who": "anne",
+       "text": "Akşam olunca kocaman, sağlam bir tuğla ev bitmiş!",
+       "say": "Akşam olunca kocaman, sağlam bir tuğla ev bitmiş!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "cam": "wide",
+       "do": {
+        "3": {
+         "enter": 1
+        },
+        "9": {
+         "to": 1.3,
+         "dur": 2.5
+        },
+        "6": {
+         "act": "cheer"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangi Ev En Sağlam?",
+   "emoji": "❓",
+   "ara": "Hangi ev en sağlamdır: saman, tahta mı tuğla mı?",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@ev_saman",
+        "label": "Saman"
+       },
+       {
+        "emoji": "@ev_tahta",
+        "label": "Tahta"
+       },
+       {
+        "emoji": "@ev_tugla",
+        "label": "Tuğla"
+       }
+      ],
+      "answer": 2
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Üç ev de bitti. Sence hangi ev en sağlam? Saman mı, tahta mı, tuğla mı?",
+       "say": "Üç ev de bitti. Sence hangi ev en sağlam? Saman mı, tahta mı, tuğla mı?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Tuğla ev!",
+       "say": "[excited] Tuğla ev!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Hadi görelim...",
+       "say": "Hadi görelim...",
+       "model": "eleven_flash_v2_5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Huysuz Kurt Geldi",
+   "emoji": "🐺",
+   "ara": "Üç Küçük Domuzcuk masalında kurt ne yapar?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": -0.15,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Bir gün ormandan üşümüş, huysuz bir kurt gelmiş.",
+       "say": "Bir gün ormandan üşümüş, huysuz bir kurt gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "7": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.06
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Minik hemen saman evine koşmuş.",
+       "say": "Minik hemen saman evine koşmuş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "run",
+         "to": 0.2,
+         "exit": 1
+        },
+        "5": {
+         "act": "run",
+         "to": 0.5,
+         "exit": 1
+        },
+        "6": {
+         "act": "walk",
+         "to": 0.8,
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Küçük domuzcuk, kapıyı aç! demiş kurt.",
+       "say": "Küçük domuzcuk, kapıyı aç! demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "walk",
+         "to": 0.06,
+         "say": "Kapıyı aç!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Açmam! Seni tanımıyorum! demiş Minik.",
+       "say": "Açmam! Seni tanımıyorum! demiş Minik.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "1": {
+         "act": "shake",
+         "say": "Açmam!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Öyleyse üflerim, püflerim, evini uçururum! Huuuu!",
+       "say": "Öyleyse üflerim, püflerim, evini uçururum! Huuuu!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "shake",
+         "say": "Huuuu!"
+        }
+       }
+      },
+      {
+       "id": "c6s0l5",
+       "who": "anne",
+       "text": "Saman ev havaya uçmuş, samanlar her yere dağılmış!",
+       "say": "Saman ev havaya uçmuş, samanlar her yere dağılmış!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "sfx": "boing",
+       "do": {
+        "1": {
+         "act": "spin",
+         "toy": 0.09999999999999998,
+         "exit": 1,
+         "dur": 1.5
+        },
+        "4": {
+         "enter": 1,
+         "x": 0.2,
+         "act": "run",
+         "to": 0.5,
+         "exit": 1,
+         "dur": 2.0
+        }
+       }
+      },
+      {
+       "id": "c6s0l6",
+       "who": "anne",
+       "text": "Minik koşa koşa ortanca kardeşinin tahta evine kaçmış.",
+       "say": "Minik koşa koşa ortanca kardeşinin tahta evine kaçmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "7": {
+         "act": "tired"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tahta Ev de Uçtu",
+   "emoji": "💨",
+   "ara": "Masalda tahta eve ne oldu?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.06,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Kurt tahta evin önüne gelmiş.",
+       "say": "Kurt tahta evin önüne gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "walk",
+         "to": 0.32
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Kapıyı açın! demiş kurt.",
+       "say": "Kapıyı açın! demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "idle",
+         "say": "Kapıyı açın!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Açmayız! demiş iki kardeş.",
+       "say": "Açmayız! demiş iki kardeş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "2": {
+         "act": "shake",
+         "say": "Açmayız!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Huuuu! Huuuu! Kurt daha da güçlü üflemiş.",
+       "say": "Huuuu! Huuuu! Kurt daha da güçlü üflemiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "shake",
+         "say": "Huuuu!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Tahtalar tangır tungur dağılmış!",
+       "say": "Tahtalar tangır tungur dağılmış!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "sfx": "boing",
+       "do": {
+        "2": {
+         "act": "spin",
+         "toy": 0.09999999999999998,
+         "exit": 1,
+         "dur": 1.5
+        },
+        "4": {
+         "enter": 1,
+         "x": 0.5,
+         "act": "run",
+         "to": 0.8,
+         "exit": 1,
+         "dur": 2.0
+        },
+        "5": {
+         "enter": 1,
+         "x": 0.53,
+         "act": "run",
+         "to": 0.8,
+         "exit": 1,
+         "dur": 2.2
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "İki kardeş koşa koşa büyük kardeşin tuğla evine kaçmış.",
+       "say": "İki kardeş koşa koşa büyük kardeşin tuğla evine kaçmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "7": {
+         "act": "tired"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tuğla Ev Sağlam!",
+   "emoji": "🧱",
+   "ara": "Tuğla ev neden yıkılmadı?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.32,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Kurt tuğla evin önüne gelmiş.",
+       "say": "Kurt tuğla evin önüne gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "walk",
+         "to": 0.56
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Huuuu! Huuuu! Huuuu! Kurt üflemiş de üflemiş.",
+       "say": "Huuuu! Huuuu! Huuuu! Kurt üflemiş de üflemiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "shake",
+         "say": "Huuuu!"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Ama tuğla ev kıpırdamamış bile!",
+       "say": "Ama tuğla ev kıpırdamamış bile!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Kurt yine üflemiş... ama yorulmuş, nefesi tükenmiş.",
+       "say": "Kurt yine üflemiş... ama yorulmuş, nefesi tükenmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "tired"
+        }
+       }
+      },
+      {
+       "id": "c8s0l4",
+       "who": "anne",
+       "text": "Sonunda yere oturmuş. Üşüyormuş, karnı da açmış.",
+       "say": "Sonunda yere oturmuş. Üşüyormuş, karnı da açmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "sad"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kurt Özür Diledi",
+   "emoji": "🍲",
+   "ara": "Masalda kurt neden özür diledi?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": true
+       },
+       {
+        "e": "@domuz",
+        "x": 0.54,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.56,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Büyük domuzcuk pencereden seslenmiş:",
+       "say": "Büyük domuzcuk pencereden seslenmiş:",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Kurt, evleri üflemek hiç güzel değil. Kardeşlerimin evleri yıkıldı.",
+       "say": "Kurt, evleri üflemek hiç güzel değil. Kardeşlerimin evleri yıkıldı.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "3": {
+         "act": "idle",
+         "say": "Hiç güzel değil!"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Haklısın. Üşüyordum, huysuzluk ettim. Özür dilerim, demiş kurt.",
+       "say": "Haklısın. Üşüyordum, huysuzluk ettim. Özür dilerim, demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "sad",
+         "say": "Özür dilerim!"
+        }
+       }
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Domuzcuklar pencereden ona sıcacık bir çorba uzatmışlar.",
+       "say": "Domuzcuklar pencereden ona sıcacık bir çorba uzatmışlar.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "do": {
+        "10": {
+         "enter": 1,
+         "act": "happy",
+         "to": 0.62,
+         "toy": 0.72
+        }
+       }
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Teşekkür ederim! Bir daha kimsenin evini üflemeyeceğim, demiş kurt.",
+       "say": "Teşekkür ederim! Bir daha kimsenin evini üflemeyeceğim, demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 7,
+       "do": {
+        "7": {
+         "act": "happy",
+         "say": "Teşekkürler!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte Yeni Evler",
+   "emoji": "🤝",
+   "ara": "Çocuklara yardımlaşma masalla nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.3,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": 0.17,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Ertesi sabah büyük domuzcuk kardeşlerine demiş: Hadi, size de sağlam evler yapalım!",
+       "say": "Ertesi sabah büyük domuzcuk kardeşlerine demiş: Hadi, size de sağlam evler yapalım!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "actor": 6,
+       "do": {
+        "6": {
+         "act": "wave",
+         "say": "Hadi!"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Kepçe gelmiş, kazmış. Mikser gelmiş, harcı getirmiş.",
+       "say": "Kepçe gelmiş, kazmış. Mikser gelmiş, harcı getirmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "sfx": "engine_drive",
+       "do": {
+        "8": {
+         "enter": 1,
+         "x": -0.15,
+         "to": 0.08,
+         "dur": 2.5
+        },
+        "4": {
+         "act": "jump",
+         "to": 0.32
+        },
+        "5": {
+         "act": "jump",
+         "to": 0.46
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Kurt da tuğlaları taşımış. Bu sefer kimse acele etmemiş.",
+       "say": "Kurt da tuğlaları taşımış. Bu sefer kimse acele etmemiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "8": {
+         "act": "dig"
+        },
+        "7": {
+         "act": "walk",
+         "to": 0.19
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "anne",
+       "text": "Hep birlikte tuğla tuğla dizmişler.",
+       "say": "Hep birlikte tuğla tuğla dizmişler.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "cam": "wide",
+       "do": {
+        "8": {
+         "act": "idle",
+         "to": -0.3,
+         "dur": 2.5
+        },
+        "4": {
+         "act": "shake"
+        },
+        "5": {
+         "act": "shake"
+        },
+        "6": {
+         "act": "shake"
+        },
+        "7": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c10s0l4",
+       "who": "anne",
+       "text": "Ve iki yeni, sağlam tuğla ev daha yapılmış!",
+       "say": "Ve iki yeni, sağlam tuğla ev daha yapılmış!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "cam": "wide",
+       "do": {
+        "1": {
+         "enter": 1
+        },
+        "2": {
+         "enter": 1
+        },
+        "4": {
+         "act": "cheer",
+         "to": 0.12
+        },
+        "5": {
+         "act": "cheer",
+         "to": 0.36
+        },
+        "6": {
+         "act": "cheer",
+         "to": 0.66
+        },
+        "7": {
+         "act": "happy",
+         "to": 0.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Üç Küçük Domuzcuk masalının dersi nedir?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "🌳",
+        "x": 0.04,
+        "y": 0.42,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@ev_saman",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tahta",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 340,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.8,
+        "y": 0.6,
+        "size": 350,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.22,
+        "y": 0.83,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.34,
+        "y": 0.82,
+        "size": 195,
+        "hidden": false
+       },
+       {
+        "e": "@domuz",
+        "x": 0.46,
+        "y": 0.8099999999999999,
+        "size": 220,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": 0.6,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@kepce",
+        "x": 0.62,
+        "y": 0.8099999999999999,
+        "size": 230,
+        "hidden": true
+       },
+       {
+        "e": "@mikser",
+        "x": 0.95,
+        "y": 0.8099999999999999,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "🍲",
+        "x": 0.72,
+        "y": 0.62,
+        "size": 80,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.2,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@ev_tugla",
+        "x": 0.5,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c11s0l0",
+       "who": "anne",
+       "text": "Saman ev çabucak bitti ama uçtu. Tuğla ev yavaş bitti ama sağlam kaldı.",
+       "say": "Saman ev çabucak bitti ama uçtu. Tuğla ev yavaş bitti ama sağlam kaldı.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "cam": "wide",
+       "do": {
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c11s0l1",
+       "who": "anne",
+       "text": "Masalın dersi şu: Sağlam iş sabır ister. Birlikte yapınca da daha güzel olur!",
+       "say": "Masalın dersi şu: Sağlam iş sabır ister. Birlikte yapınca da daha güzel olur!",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.3,
+       "cam": "wide",
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "6": {
+         "act": "happy"
+        },
+        "7": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c11s0l2",
+       "who": "anne",
+       "text": "Şimdi sen söyle: Sabırla, birlikte!",
+       "say": "Şimdi sen söyle: Sabırla, birlikte!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0,
+       "do": {
+        "4": {
+         "act": "cheer"
+        },
+        "5": {
+         "act": "cheer"
+        },
+        "6": {
+         "act": "cheer"
+        },
+        "7": {
+         "act": "cheer"
+        }
+       }
+      },
+      {
+       "id": "c11s0l3",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri büyük domuzcuğa, biri kurda, biri de bu masalı dinleyen sana!",
+       "say": "Gökten üç elma düşmüş: biri büyük domuzcuğa, biri kurda, biri de bu masalı dinleyen sana!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "wide",
+       "do": {
+        "6": {
+         "act": "spin"
+        },
+        "4": {
+         "act": "jump"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 6,
+  "scenes": [
+   0
+  ],
+  "hook": "ÜFLERİM PÜFLERİM|HUUUU!",
+  "cover": {
+   "who": "uras",
+   "word": "HUUUU!",
+   "color": "#7D8496",
+   "pattern": "star",
+   "hero": "@kurt"
+  },
+  "title": "Kurt Saman Evi Üfledi! 🐺🏠 Üç Küçük Domuzcuk | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🐷🐺",
+   "hook": "Huysuz kurt geldi: Üflerim, püflerim, evini uçururum! Huuuu!",
+   "intro": "Üç Küçük Domuzcuk masalının en heyecanlı anı.",
+   "bullets": [
+    "🌾 Saman ev",
+    "🐺 Huysuz kurt"
+   ],
+   "question": "❓ Sence hangi ev en sağlam?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "üçküçükdomuzcuk",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}

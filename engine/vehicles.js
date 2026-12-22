@@ -133,6 +133,25 @@ const V = {
   jupiter: () => planet('#F2C08A', '', `<clipPath id="jcl"><circle r="76"/></clipPath><g clip-path="url(#jcl)"><rect x="-80" y="-56" width="160" height="14" fill="#C98A52"/><rect x="-80" y="-26" width="160" height="10" fill="#E0A46A"/><rect x="-80" y="40" width="160" height="14" fill="#C98A52"/><rect x="-80" y="62" width="160" height="10" fill="#E0A46A"/><ellipse cx="44" cy="48" rx="16" ry="9" fill="#D2553A"/></g>`),
   saturn: () => planet('#F5D37A', '', `<clipPath id="scl"><circle r="76"/></clipPath><g clip-path="url(#scl)"><rect x="-80" y="-48" width="160" height="10" fill="#E3B54F"/><rect x="-80" y="44" width="160" height="10" fill="#E3B54F"/></g>`, '#C99A5B'),
   gunes: () => { const r = osc(3, 0, 20); return `<g transform="rotate(${r})">${Array.from({ length: 12 }, (_, i) => `<path d="M -12 -86 L 0 -118 L 12 -86 Z" fill="#FFB703" stroke="${DK}" stroke-width="3" transform="rotate(${i * 30})"/>`).join('')}</g>${planet('#FFD93D', '', '<circle r="60" fill="#FFE27A" opacity=".6"/>')}`; },
+
+  // Üç domuzcuğun evleri (masal): saman, tahta, tuğla. Kapı ortada, pencere sağda.
+  ev_saman: () => `<g><path d="M -95 70 L -95 -10 L 95 -10 L 95 70 Z" fill="#F2D06B" stroke="${DK}" stroke-width="5"/>
+    ${[-80, -55, -30, -5, 20, 45, 70].map(x => `<path d="M ${x} -6 L ${x + 6} 66" stroke="#C9A23B" stroke-width="3"/>`).join('')}
+    <path d="M -118 -6 L 0 -96 L 118 -6 Z" fill="#E8B844" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    ${[-70, -40, -10, 20, 50].map(x => `<path d="M ${x} -14 L ${x + 14} -40" stroke="#B58A26" stroke-width="3"/>`).join('')}
+    <path d="M -22 70 L -22 18 Q 0 2 22 18 L 22 70 Z" fill="#B58A26" stroke="${DK}" stroke-width="4"/></g>`,
+  ev_tahta: () => `<g><rect x="-95" y="-14" width="190" height="84" fill="#C98A52" stroke="${DK}" stroke-width="5"/>
+    ${[4, 22, 40].map(y => `<line x1="-95" y1="${y}" x2="95" y2="${y}" stroke="#9A6233" stroke-width="3"/>`).join('')}
+    <path d="M -116 -10 L 0 -92 L 116 -10 Z" fill="#8C5A2E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="-20" y="16" width="40" height="54" rx="4" fill="#6B4122" stroke="${DK}" stroke-width="4"/>
+    <rect x="44" y="4" width="34" height="28" rx="3" fill="#BFE6FF" stroke="${DK}" stroke-width="4"/></g>`,
+  ev_tugla: () => `<g><rect x="-100" y="-20" width="200" height="90" fill="#D9573B" stroke="${DK}" stroke-width="5"/>
+    <clipPath id="tcl"><rect x="-100" y="-20" width="200" height="90"/></clipPath><g clip-path="url(#tcl)">${[-2, 16, 34, 52].map((y, r) => Array.from({ length: 7 }, (_, i) => `<rect x="${-118 + i * 36 + (r % 2) * 18}" y="${y - 16}" width="34" height="16" fill="none" stroke="#A63A24" stroke-width="2"/>`).join('')).join('')}</g>
+    <path d="M -122 -16 L 0 -100 L 122 -16 Z" fill="#7A3B2E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="50" y="-92" width="26" height="40" fill="#A63A24" stroke="${DK}" stroke-width="4"/>
+    <rect x="-22" y="12" width="44" height="58" rx="6" fill="#2D6CB5" stroke="${DK}" stroke-width="4"/><circle cx="12" cy="42" r="3.5" fill="#FFD93D"/>
+    <rect x="44" y="-2" width="36" height="30" rx="3" fill="#BFE6FF" stroke="${DK}" stroke-width="4"/>
+    <rect x="-80" y="-2" width="36" height="30" rx="3" fill="#BFE6FF" stroke="${DK}" stroke-width="4"/></g>`,
   // Kum yığını (kum havuzu): içinde saklı oyuncaklar için; kepçe kazınca toz/kum taneleri sıçrar (act="dig" kepçede)
   kum: () => `<g><path d="M -130 60 Q -110 -10 -40 -38 Q 0 -54 40 -38 Q 110 -10 130 60 Z" fill="#F2C76E" stroke="${DK}" stroke-width="5" stroke-linejoin="round"/>
     <path d="M -80 10 Q -40 -18 0 -24" fill="none" stroke="#FFE3A3" stroke-width="10" stroke-linecap="round"/>

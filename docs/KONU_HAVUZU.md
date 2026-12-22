@@ -12,7 +12,7 @@ Kullanılan yorumun sonuna `[kullanıldı: TARİH]` yaz. 14 günde bir yeniden t
 Yaratıcılık = çocuğun bir şey tasarladığı, yaptığı, karıştırdığı, icat ettiği, hayal ettiği konu (renk karıştırma, şekillerden
 yapma, inşa etme, ritim/dans icat etme, atıktan oyuncak). Bölümün sonunda izleyen çocuğa da bir "sen de yap" önerisi verilir
 (evdeki malzemeyle, güvenli). Sırayla kullan, kullanılanı `[kullanıldı: TARİH]` diye işaretle; listede atlanacaksa nedenini raporda yaz.
-Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): domuz, keçi, eşek, kurt, kuğu.
+Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): keçi, eşek, kuğu (domuz ve kurt 2026-12-22'de eklendi).
 
 Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-12-18):
 1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M · listeler: yaratici, renkler
@@ -48,7 +48,7 @@ Pazartesi/perşembe öğretici sırası:
 8. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
 
 Masal günleri (salı ve çarşamba) sırası:
-1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M
+1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M [kullanıldı: 2026-12-22]
 2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M
 3. ★ Zencefilli Kurabiye Adam: çocukların süslediği kurabiye fırından kaçar, kovalamaca, sonunda arkadaş olur (yenmez) — 101M
 4. ★ Sihirli Fasulye: ekilen fasulye bulutlara uzanır, yukarıda hayal ülkesi (Jack ve Fasulye Sırığı teması) — 34M
