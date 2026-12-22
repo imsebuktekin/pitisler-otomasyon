@@ -22,8 +22,45 @@ while q:
         ny, nx = y + dy, x + dx
         if 0 <= ny < H and 0 <= nx < W and not bg[ny, nx] and whiteish[ny, nx]:
             bg[ny, nx] = True; q.append((ny, nx))
-alpha = Image.fromarray(((~bg) * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2))
-rgba = im.copy(); rgba.putalpha(alpha)
+# Kapalı beyaz boşluklar (kol ile gövde arası gibi) kenara bağlı değildir; dolgu onlara ulaşamaz.
+# Her kapalı beyaz bölge için arka plan ayırma modeline (rembg, isnet-anime) bakılır: model "arka plan" diyorsa silinir,
+# "karakter" diyorsa (beyaz tişört, ayakkabı, göz akı) korunur.
+try:
+    from rembg import remove, new_session
+    rm = np.asarray(remove(im, session=new_session("isnet-anime"), only_mask=True)).astype(float)
+except Exception as e:
+    rm = None; print("UYARI: rembg yok, kapalı boşluklar kontrol edilemedi:", e)
+if rm is not None:
+    seen = bg.copy()
+    for y0 in range(H):
+        for x0 in range(W):
+            if whiteish[y0, x0] and not seen[y0, x0]:
+                seen[y0, x0] = True; q = deque([(y0, x0)]); pts = []
+                while q:
+                    y, x = q.popleft(); pts.append((y, x))
+                    for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        ny, nx = y + dy, x + dx
+                        if 0 <= ny < H and 0 <= nx < W and whiteish[ny, nx] and not seen[ny, nx]:
+                            seen[ny, nx] = True; q.append((ny, nx))
+                if len(pts) < 60: continue
+                ys, xs = np.array(pts).T
+                sc = rm[ys, xs].mean()
+                if sc < 170:  # gerçek boşluklar 7-146, beyaz kıyafet/göz 209-254 (2026-12-22 ölçümü)
+                    bg[ys, xs] = True; print(f"kapalı boşluk silindi: {len(pts)} px, x={xs.min()}-{xs.max()} y={ys.min()}-{ys.max()}, model={rm[ys, xs].mean():.0f}")
+# Kenar: kesim hattı 2 px içeri alınır (beyaz kenar yumuşatma halkası gider), sonra yumuşatılır;
+# yarı saydam kenar piksellerinden beyaz "çıkarılır" (renk = (piksel - (1-a)*255) / a), böylece koyu zeminde beyaz hale kalmaz.
+alpha = Image.fromarray(((~bg) * 255).astype("uint8")).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.0))
+af = np.asarray(alpha).astype(float) / 255.0
+rgb = a.astype(float)
+edge = (af > 0.02) & (af < 0.999)
+un = (rgb - (1 - af[..., None]) * 255.0) / np.maximum(af[..., None], 0.35)
+rgb[edge] = np.clip(un[edge], 0, 255)
+# kenara yakın (2 px) ve beyaza çok yakın kalan pikseller de koyulaştırılmaz ama saydamlaştırılır
+near = np.asarray(alpha.filter(ImageFilter.MinFilter(5))) < 250
+pale = near & (a.min(axis=2) > 232)
+af[pale] *= 0.15
+alpha = Image.fromarray((af * 255).astype("uint8"))
+rgba = Image.fromarray(rgb.astype("uint8")); rgba.putalpha(alpha)
 # bağlantılı bölgeler (4'lü komşuluk, 4 kat küçültülmüş maskede): büyük bölgeler karakterlerdir
 fg = ~bg; sm = fg[::4, ::4]; h, w = sm.shape; lab = np.zeros((h, w), int); comps = []
 for y0 in range(h):
