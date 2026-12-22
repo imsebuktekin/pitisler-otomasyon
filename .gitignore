@@ -7,3 +7,7 @@ episodes/*/build/
 .ytkey
 __pycache__/
 binbirhikaye/videos/*/build/
+
+# Podcast: son MP3 ve ara WAV dosyaları kaynaklardan yeniden üretilebilir
+binbirhikaye/podcast/ses/
+binbirhikaye/podcast/src/fix/*.wav
