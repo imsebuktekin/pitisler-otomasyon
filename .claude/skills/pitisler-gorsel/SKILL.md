@@ -35,6 +35,8 @@ Araç `act="drive"` ile yerinde durursa yolun çizgileri akar.
 - Tek baskın kahraman/küme sağda, başlık solda. Masalın **en ikonik anı** seçilir (Bremen: üst üste dört hayvan). Hiçbir yüz kapanmaz, etiket yüz ya da ana nesne üstüne gelmez.
 - Başlık **zeminsizdir** (kahverengi tabela kalktı, kullanıcı 2026-12-22): iki satır tek blok, kabartma renkli harfler. Başlık alanı x < .59, y < .37; oraya yüz koyma. Karakterlerde beyaz 2-3 px kontur kendiliğindendir. Örnek: `ornekler/bremen.json`.
 
+**Shorts kapağı** (`EP["short"]["cover"]=dict(who="uras", word="HUUUU!", hero="@kurt")`): arka plan ilk sahneden gelir; başka mekân `bg=`, düz renkli desen için `bg="sunburst"` + `color`. Ana nesne büyük ve önde durur.
+
 ## Yeni model ekleme (katalogda yoksa; kredisiz)
 1. Hayvan → `motor3d/hayvan.hpp`, araç/eşya → `arac.hpp`, mekân → `sahne.hpp`. En yakın mevcut modeli örnek al; +Z ön, +Y yukarı, yüz SAĞA bakar.
 2. Adını ve emojisini `motor3d/uret.py` `MODELLER`'e (mekânı `SAHNELER`'e) ekle.

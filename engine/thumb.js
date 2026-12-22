@@ -143,7 +143,7 @@ if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kap
     s += `<path transform="translate(${W * 0.75 + (i ? 120 : -120)},${H - 40})" d="M -70 -20 L 0 25 L 70 -20" fill="none" stroke="#E02424" stroke-width="30" stroke-linejoin="round"/>`; }
 }
 if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.js): öncekileri bırakıp yalnız bunu çiz
-  s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, pattern: th.pattern, hero: th.hero_side, mood: moods[0] });
+  s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, bg: th.color ? undefined : bg, hero: th.hero_side, mood: moods[0] });
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
 (th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });

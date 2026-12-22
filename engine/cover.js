@@ -6,32 +6,28 @@ const C = require('./characters.js');
 const VEH = require('./vehicles.js');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const heart = (x, y, r, c) => `<path transform="translate(${x},${y}) scale(${r / 10})" d="M 0 4 C -12 -6 -6 -14 0 -7 C 6 -14 12 -6 0 4 Z" fill="${c}"/>`;
-const star = (x, y, r, c) => `<path transform="translate(${x},${y}) scale(${r / 10})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="${c}"/>`;
-const rnd = i => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
-const PAT = { '#F7941D': '#F0609E', '#EC5C9A': '#FFD1E6', '#2EC4B6': '#FFFFFF', '#3AA0F0': '#FFE27A', '#8E5CE6': '#FFD1F0' };
+const ARKA = require('./arka.js'), HZ = require('./heroes.js'), EF = require('./efekt.js');
+const TEMA_OF = { '#F7941D': 'gunes', '#EC5C9A': 'seker', '#2EC4B6': 'nane', '#3AA0F0': 'gok', '#8E5CE6': 'mor' };
+// Beyaz 3 px dış kontur (render.js ve thumb.js sayfasında da kullanılabilsin diye burada tanımlı)
+const KDEF = '<filter id="kkontur" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
 
-// W, H: tuval; c: {who, word, color, pattern, hero}; t: zaman (hafif hareket için)
+// W, H: tuval; c: {who, word, color, hero, bg}; t: zaman. bg verilirse (render.js ilk sahnenin arka planını verir) 3B mekân, yoksa soyut tema.
 function cover(W, H, c, t = 0) {
-  const col = c.color || '#F7941D', pc = PAT[col] || '#FFFFFF', vert = H > W;
-  let s = `<rect width="${W}" height="${H}" fill="${col}"/>`;
-  // yumuşak tepeler/bulutlar
-  s += `<ellipse cx="${W * 0.2}" cy="${H * 0.98}" rx="${W * 0.6}" ry="${H * 0.18}" fill="#fff" opacity=".22"/><ellipse cx="${W * 0.85}" cy="${H * 1.02}" rx="${W * 0.55}" ry="${H * 0.2}" fill="#fff" opacity=".28"/>`;
-  for (let i = 0; i < (vert ? 34 : 40); i++) {
-    const x = rnd(i) * W, y = rnd(i + 99) * H * 0.92, r = 10 + rnd(i + 7) * 22;
-    s += (c.pattern === 'star' ? star : heart)(x, y + Math.sin(t * 2 + i) * 6, r, pc);
+  const vert = H > W;
+  let s = (c.bg && ARKA.sahne(c.bg, W, H, t + 2)) || ARKA.soyut(W, H, W / 2, H * .5, t, TEMA_OF[c.color] || 'gunes');
+  s += `<defs>${KDEF}<radialGradient id="khale"><stop offset="0" stop-color="#FFF9D8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF9D8" stop-opacity="0"/></radialGradient></defs><ellipse cx="${W / 2}" cy="${H * .55}" rx="${W * .75}" ry="${H * .38}" fill="url(#khale)"/>`;
+  const who = c.who || 'ada', ucb = c.hero && HZ.has(c.hero), arac = c.hero && !ucb && VEH.has(c.hero), yan = !!c.hero;
+  const sc = vert ? (yan ? 1.95 : 2.4) : 1.2, fy = vert ? H * .86 : H * .98, kx = yan ? W * (vert ? .27 : .32) : W / 2;
+  const cocuk = `<g filter="url(#kkontur)"><g transform="translate(${kx},${fy - (yan && vert ? H * .06 : 0)}) scale(${sc})">${C[who]({ buyuk: true, mood: 'happy' })}</g></g>`;
+  s += cocuk;
+  if (yan) {  // ana nesne büyük ve önde
+    const hx = W * (vert ? .66 : .68), sz = vert ? 700 : 640, k = EF.yay(t + .25), hy = fy - sz * .45;
+    s += `<g filter="url(#kkontur)"><g transform="translate(${hx},${hy}) scale(${k})">${ucb ? HZ.draw(c.hero, sz, { t: 1.2, act: 'happy' }) : arac ? VEH.draw(c.hero, 0, 0, sz * .85) : `<text y="${sz * .3}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${sz * .75}">${esc(c.hero)}</text>`}</g></g>`;
   }
-  // karakter: boydan, ortada, iki eli açık el sallıyor
-  const who = c.who || 'ada', sc = vert ? 2.55 : 1.22, fy = vert ? H * 0.95 : H * 0.98;
-  const wave = Math.sin(t * 6) * 12;
-  s += `<g filter="url(#kontur)"><g transform="translate(${W / 2},${fy}) scale(${sc})">${C[who]({ buyuk: true, mood: c.mood === 'wow' ? 'wow' : 'happy', armL: 150 + wave, armR: 150 - wave })}</g></g>`;
-  if (c.hero) s += VEH.draw(c.hero, vert ? W * 0.78 : W * 0.8, vert ? H * 0.6 : H * 0.62, vert ? 300 : 340) ||
-    (require('./heroes.js').has(c.hero) ? `<g transform="translate(${vert ? W * 0.78 : W * 0.8},${vert ? H * 0.6 : H * 0.62})">${require('./heroes.js').draw(c.hero, vert ? 300 : 320, { t: 1.2, act: 'excited' })}</g>` : `<text x="${vert ? W * 0.78 : W * 0.8}" y="${(vert ? H * 0.6 : H * 0.62) + 100}" text-anchor="middle" font-family="Noto Color Emoji" font-size="${vert ? 260 : 280}">${esc(c.hero)}</text>`);
-  // tek kelime: beyaz, kalın, koyu dış çizgi
-  const word = (c.word || '').toLocaleUpperCase('tr'), n = [...word].length || 1;
-  const fz = Math.min(vert ? 210 : 230, (W * 0.88) / (n * 0.72));
-  s += `<text x="${W / 2}" y="${(vert ? H * 0.13 : H * 0.14) + fz * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}"
-    fill="#fff" stroke="#1E1433" stroke-width="${fz * 0.16}" stroke-linejoin="round" paint-order="stroke">${esc(word)}</text>`;
+  // tek kelime: zeminsiz, beyaz, kabartma
+  const word = (c.word || '').toLocaleUpperCase('tr'), n = [...word].length || 1, fz = Math.min(vert ? 230 : 230, (W * .86) / (n * .74)), y0 = (vert ? H * .15 : H * .14) + fz * .36;
+  const tx = (dy, f, st, w) => `<text x="${W / 2}" y="${y0 + dy * fz}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="${f}" stroke="${st}" stroke-width="${fz * w}" stroke-linejoin="round" paint-order="stroke">${esc(word)}</text>`;
+  s += `<g transform="rotate(-3 ${W / 2} ${y0})">${tx(.10, '#150B3A', '#150B3A', .24)}${tx(.05, '#150B3A', '#150B3A', .24)}${tx(0, '#2D1B69', '#2D1B69', .24)}${tx(0, '#FFD84A', '#fff', .11)}</g>`;
   // köşede küçük yuvarlak logo
   const lx = vert ? 130 : 110, ly = H - (vert ? 150 : 110), lr = vert ? 95 : 80;
   s += `<g transform="translate(${lx},${ly})"><circle r="${lr}" fill="#5B3FD6" stroke="#fff" stroke-width="9"/><circle r="${lr - 14}" fill="none" stroke="#E8457B" stroke-width="6"/>

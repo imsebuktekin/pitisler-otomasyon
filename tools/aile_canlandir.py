@@ -28,7 +28,8 @@ def temizle(im, onar):
     """1) onar satırından aşağıda (beyaz gömlek, ayakkabı) kesimin yediği delikleri kapatır; 2) üstünde kenardaki ince beyaz artığı siler;
     3) kenar piksellerinin rengini içeriden yayar (siyah/beyaz sızıntı kalmaz) ve kenarı yumuşatır."""
     im = im.copy(); H, W = im.shape[:2]; a0 = im[..., 3].copy(); dolu = (a0 > 128).astype(np.uint8); E = lambda n: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (n, n))
-    kap = cv2.morphologyEx(dolu, cv2.MORPH_CLOSE, E(13)); kap[:onar] = dolu[:onar]; dolu = kap
+    kapat = lambda n: cv2.morphologyEx(cv2.copyMakeBorder(dolu, 40, 40, 40, 40, cv2.BORDER_CONSTANT, value=0), cv2.MORPH_CLOSE, E(n))[40:-40, 40:-40]
+    kap = kapat(13).copy(); kap[:onar] = dolu[:onar]; ay = int(H * .90); kap[ay:] = np.maximum(kap, kapat(31))[ay:]; dolu = kap   # ayakkabı burnundaki çentikler
     acik = (im[..., :3].min(2) > 200) & (a0 > 40); ince = acik & (cv2.morphologyEx(acik.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8)) == 0); ince[onar:] = False
     dis = dolu == 0
     for _ in range(4): dis |= (cv2.dilate(dis.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0) & ince
