@@ -115,3 +115,6 @@ Apache License 2.0, https://github.com/CadQuery/cadquery. Yalnız model üretirk
 
 ## onetake (KULLANILMIYOR)
 https://github.com/feitangyuan/onetake, PolyForm Noncommercial 1.0.0: ticari kullanım ücretli lisans ister. Kodu, metni ve dosyaları bu depoya **alınmadı ve alınmaz**. Kamera yöntemi (`engine/yonetmen.js`, `kurallar/sinema.md`) genel sinema bilgisiyle kendi yazımımızdır.
+
+## three.js
+MIT, Copyright © 2010-2026 three.js authors, https://github.com/mrdoob/three.js (a0a285b3b91347fdfaa67202634224a6a30da5ab). Alınan fikirler: yüzeye serpme (MeshSurfaceSampler), dalgalı su (Water), merkezden yayılan ışık demeti (radialBlur), eşikli çok katmanlı parlama (UnrealBloom), ana harekete eklenen ikinci katman (additive animation). Kod `motor3d/canli.hpp` ve `engine/yonetmen.js` içinde kendi yazımımızdır; kütüphane depoda yoktur ve çalışırken gerekmez.

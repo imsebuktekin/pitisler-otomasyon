@@ -7,7 +7,7 @@ description: Pitişler videoları, Shorts'ları ve kapakları için görsel, ark
 Kullanıcı kararı (2026-12-22): 23 Aralık 2026'dan itibaren tüm görseller, arka planlar ve hareketler bu yetenekle yapılır; ücretli görsel üretimi yapılmaz.
 Aile (Anne, Baba İbrahim, Ada, Uras) kullanıcının onayladığı 2B çizimlerdir ve öyle kalır; hayvan, araç, eşya ve mekân 3B'dir.
 
-**ÖNCE OKU: `kurallar/sinema.md`.** Olay ve masal sahneleri artık gerçek 3B film olarak çekilir (akan kamera, ışık, lens, oyunculuk); video çizgi film gibi akmalı (kullanıcı, 2026-12-22).
+**ÖNCE OKU: `kurallar/sinema.md`.** Olay ve masal sahneleri artık gerçek 3B film olarak çekilir (akan kamera, ışık, lens, oyunculuk, canlı doğa); video çizgi film gibi akmalı (kullanıcı, 2026-12-22).
 
 ## Ne nerede
 | İhtiyaç | Yer | Bölümde kullanım |

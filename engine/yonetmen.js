@@ -66,10 +66,15 @@ function oyna(seg, n, T0, W, H) {
       if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; }
       const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
       faz += df; f2 += 1 / ((SN[h2] || 2.6) * FPS);
-      S[i].push({ wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
+      S[i].push({ ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
     }
   });
-  for (let f = 0; f < n; f++) S.forEach((s, i) => { const q = s[f]; if (q.wy > .3 && O[i].tur === 'hayvan' && !q.uc) { const alt = S.map(r => r[f]).filter((r, j) => j !== i && r.k > .5 && r.wy < q.wy && O[j].tur === 'hayvan' && Math.abs(r.wx - q.wx) < .55).sort((a, b) => b.wy - a.wy)[0]; if (alt) { q.wz = alt.wz; q.wy = alt.wy + alt.boy * .62; q.ust = true; } } });
+  // Kule: aynı x'te duran ve y'si daha küçük olan hayvan alttakinin sırtına çıkar (alttan üste sırayla). Çıkış ve iniş yumuşak bir zıplamadır.
+  const gec = S.map(() => ({ a: -99, dy: 0, dz: 0, ust: false, y: null, z: 0 }));
+  for (let f = 0; f < n; f++) { const R = S.map((r, i) => ({ q: r[f], i })).filter(r => O[r.i].tur === 'hayvan' && r.q.k > .02 && !r.q.uc).sort((a, b) => b.q.ay - a.q.ay);
+    R.forEach((r, j) => { const q = r.q, alt = q.giden ? null : R.slice(0, j).filter(c => !c.q.giden && c.q.k > .5 && Math.abs(c.q.ax - q.ax) < .035 && c.q.ay - q.ay > .07).pop(), g = gec[r.i]; const hy = alt ? alt.q.wy + alt.q.boy * .62 : q.ay < .5 && !q.giden && q.wy > .3 ? q.wy : Math.min(q.wy, q.giden && g.ust ? 0 : q.wy), hz = alt ? alt.q.wz + .02 : q.wz;
+      if (g.y !== null && !!alt !== g.ust) { g.a = f; g.dy = g.y - hy; g.dz = g.z - hz; } g.ust = !!alt; const u = clamp((f - g.a) / 14), w = 1 - yum(u);
+      q.wy = Math.max(0, hy + g.dy * w + (u < 1 ? .45 * Math.sin(Math.PI * u) : 0)); q.wz = hz + g.dz * w; q.ust = !!alt; g.y = q.wy; g.z = q.wz; }); }
   // Bakışlar: dinleyen konuşana/hareket edene bakar; konuşan kameraya biraz döner. Dönüş yumuşaktır.
   O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = 0); return; }
     let y1 = 1.02 * S[i][0].yon, y2 = y1;
@@ -80,6 +85,13 @@ function oyna(seg, n, T0, W, H) {
         const y0 = on >= 0 && !q.konusan ? S[on][f] : q.konusan && !q.yazar ? S.map(r => r[f]).filter((r, j) => j !== i && O[j].tur === 'hayvan' && r.k > .5).sort((a, b) => Math.abs(a.wx - q.wx) - Math.abs(b.wx - q.wx))[0] : null;
         if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
       y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
+  // İkincil hareket: ana hareketin üstüne eklenen yay katmanı. Kalkışta çöker, duruşta basılır, söze başlarken dikleşir; üst beden geriden gelir.
+  O.forEach((o, i) => { let e = 0, ev = 0, g = 0, gv = 0, hz = 0; const can = o.tur === 'hayvan' ? 1 : o.tur === 'arac' ? .35 : 0;
+    for (let f = 0; f < n; f++) { const q = S[i][f], w = S[i][Math.max(0, f - 1)]; if (!can) { q.es = q.gec = 0; continue; }
+      if (q.giden && !w.giden) ev -= 1.5; if (!q.giden && w.giden) ev -= 1.9; if (q.konusan && !w.konusan) ev += 1.0; if (q.ozne && !w.ozne && !q.konusan) ev += .6;
+      const v = Math.min(3.5, q.hiz) / Math.max(.4, q.ol), iv = clamp((v - hz) * FPS, -9, 9); hz += (v - hz) * .35;
+      for (let k = 0; k < 2; k++) { const dt = .5 / FPS; ev += (-190 * e - 9 * ev) * dt; e += ev * dt; gv += (-120 * (g - iv * .018) - 7.5 * gv) * dt; g += gv * dt; }
+      q.es = clamp(e, -.16, .14) * can; q.gec = clamp(g, -.20, .20) * can; } });
   return { O, S };
 }
 
@@ -89,7 +101,7 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
   const son = L.length ? L[L.length - 1].end : seg.start, bit = T0 + n / FPS, kalk = ic || bit - son < .6 ? 99 : Math.max(son + .15, bit - .95) - T0;
   const gor = (f, sec) => S.map((s, i) => ({ q: s[f], o: O[i], i })).filter(r => r.q.k > .35 && Math.abs(r.q.wx) < (dik ? 3.7 : 5.4) && (!sec || sec(r)));
   const kadraj = (R, pay, ek = {}) => { if (!R.length) return null; let x0 = 99, x1 = -99, y1 = 0, y0 = 99, z = 0, boy = 0; for (const { q } of R) { const g = q.boy * .55; x0 = Math.min(x0, q.wx - g); x1 = Math.max(x1, q.wx + g); y0 = Math.min(y0, q.wy); y1 = Math.max(y1, q.wy + q.boy); z += q.wz / R.length; boy = Math.max(boy, q.boy); }
-    const yks = y1 - y0, gen = Math.max((x1 - x0) + boy * pay, R.length > 1 ? yks * 1.42 / yk * (dik ? .6 : 1) : 0, (y1 - Math.min(y0, y1)) * pay * 1.2 / yk * (dik ? .8 : .72)), gh = gen * yk; return { x: (x0 + x1) / 2, y: dik ? Math.max(y1 * .5, y1 - gh * .06) : R.length > 1 ? Math.min(y1 - gh * .27, y0 + gh * .41) : y1 - gh * (ek.bas ?? .27), z, gen, nx: R[0].q.wx, ny: R[0].q.wy + R[0].q.boy * .6, nz: R[0].q.wz + R[0].q.boy * .3 }; };
+    const yks = y1 - y0, gen = Math.max((x1 - x0) + boy * pay, R.length > 1 ? yks * 1.56 / yk * (dik ? .6 : 1) : 0, (y1 - Math.min(y0, y1)) * pay * 1.2 / yk * (dik ? .8 : .72)), gh = gen * yk; return { x: (x0 + x1) / 2, y: dik ? Math.max(y1 * .5, y1 - gh * .06) : R.length > 1 ? Math.min(y1 - gh * .27, y0 + gh * .41) : y1 - gh * (ek.bas ?? .27), z, gen, nx: R[0].q.wx, ny: R[0].q.wy + R[0].q.boy * .6, nz: R[0].q.wz + R[0].q.boy * .3 }; };
   const can = r => r.o.tur !== 'esya' && r.o.tur !== 'duz';
   let onceki = null, tekrar = 0; const plan = {};
   const sec = li => { // replik için plan türü bir kez seçilir
@@ -120,6 +132,7 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     if (l) { if (l.zoom) K.gen *= 1.35 / l.zoom; if (l.cam === 'alcak') el = .01; if (l.cam === 'kus') { el = .55; K.gen *= 1.15; } if (l.cam === 'genis' || l.cam === 'wide') K.gen *= 1.12; }
     K.gen *= 1 - .07 * p; az += .05 * tt * p;                                                             // sakin yaklaşma, çok hafif dönüş
     K.gen = clamp(K.gen, dik ? 1.5 : 2.3, dik ? 7.5 : 11.5); if (aile) { K.gen = clamp(K.gen * 1.25, dik ? 4.6 : 7.6, dik ? 7.5 : 11); K.x *= .55; K.y = Math.max(K.y, dik ? .4 : 1.35); az *= .45; el = .11; diy *= .4; }
+    if (!dik && R.length !== 1 && l && ['genis', 'wide'].includes(l.cam)) K.y = Math.min(K.y, .40 * K.gen * yk);   // geniş planda ayaklar kesilmez
     if (dik) el *= .6;
     if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
     return [K.x, K.y, K.z, Math.log(K.gen), az, el, diy, K.nx, K.ny, K.nz]; };
@@ -157,7 +170,7 @@ function hazirla(TL, W, H) {
     const met = kam.map((K, f) => {
       const A = []; oy.S.forEach((x, i) => { const q = x[f], o = oy.O[i]; if (!o.b3 || q.k < .02 || Math.abs(q.wx) > 13) return; const ts = f / FPS, baz = o.tur === 'hayvan' ? 1.02 : o.tur === 'arac' ? 1.05 : 0;
         const tit = q.tit * Math.sin(ts * 26) * (o.tur === 'esya' ? .035 : .05), uc = q.uc ? .25 * Math.sin(ts * 3 + i) + .5 : 0;
-        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30].join(' ')); });
+        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
       const ky = akar ? Math.max(...oy.S.map(x => x[f].kay), 0) || Math.min(...oy.S.map(x => x[f].kay)) : 0;
       return ['F', ad, H > W ? 1 : 0, isik, r(f / FPS), akar ? r(((ky % 17) + 17) % 17 + .0001) : 0, ...K.goz.map(r), ...K.hed.map(r), r(K.gen), ...K.net.map(r), r(K.diy), 0, toz, A.length].join(' ') + '\n' + A.join('\n') + '\n'; });
     F.push({ seg, kart, f0, f1, T0, oy, kam, met }); });

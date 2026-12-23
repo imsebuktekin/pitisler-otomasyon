@@ -8,12 +8,16 @@ Bütün yeteneklerin tek yöntemde birleşmiş hâli: **3B sahne + oyunculuk + a
 - **Oyunculuk.** Adım gidilen yola eşittir (ayak kaymaz), hareketler birbirine kaynaşır, dinleyen konuşana bakar, koşup eve giren kapıda küçülür.
 - **Lens ve ışık.** Yakında arka plan yumuşar, uzakta her şey net; gölge, hafif sis, uçuşan polen/ateş böceği/kar, rüzgârda kıpırdayan ağaçlar, 3B bulutlar.
 
+- **Canlı doğa** (`motor3d/canli.hpp`): çimen rüzgârda dalgalanır ve ayak altında yana yatar; kelebekler, gökte kuş sürüsü, ormanda ve gün batımında düşen yapraklar, denizde dalgalanan ve parlayan su. Hepsi kendiliğinden, sahneye ve saate göre gelir.
+- **İkincil hareket:** kalkarken çöker, dururken basılır, söze başlarken dikleşir; üst beden hıza geç uyar ve yaylanarak durur.
+- **Işık demetleri ve parlama:** güneş ya da ay kadraja yakınsa ağaçların arasından ışık süzülür; parlak yerler yumuşakça ışır.
+
 ## Senin kararların (sinemayı asıl bunlar yapar)
 1. **Işık hikâyeyi anlatsın:** `bg="park"` neşe, `@sabah` başlangıç, `@gunbatimi` tehlike/veda/yolculuk, `@gece` gerilim ya da uyku, `@masal` hayal. Bir masalda en az 3 farklı ışık; duygu dönünce ışık da dönsün.
 2. **Her replik bir hareket:** `do` içinde oyuncu ne yapıyorsa yaz; `say` kısa olsun (1-3 kelime).
 3. **Vurgu için kamera:** repliğe `cam="genis"` (yer tanıtımı), `"yakin"` (duygu), `"takip"`, `"alcak"` (heybet, kötü karakter), `"kus"` (yukarıdan, kaçış, kaybolma); `zoom=1.6` daha yakın. Bir sahnede en çok iki elle kamera; gerisini yönetmene bırak.
 4. **Sessizlik:** büyük olaydan önceki replik kısa ve sakin olsun; olay (evin uçması gibi) kendi repliğinde geçsin.
-5. **Derinlik:** `x` aralığını en az .14 bırak; öne `y` büyük, arkaya `y` küçük. Elle derinlik `z=` (-4 uzak, 1.8 yakın), yükseklik `yuk=`. Üst üste durma (Bremen kulesi): aynı `x`, azalan `y` (`.75 .42 .18 0`); derinliği motor eşitler.
+5. **Derinlik:** `x` aralığını en az .14 bırak; öne `y` büyük, arkaya `y` küçük. Elle derinlik `z=` (-4 uzak, 1.8 yakın), yükseklik `yuk=`. Üst üste durma (Bremen kulesi): aynı `x`, her biri en az .08 azalan `y` (`.8 .6 .42 .26`); motor alttan üste sırtlarına dizer, sonradan `enter` ile gelen de tepeye çıkar.
 6. **Üfleme:** `say="Huuuu!"` ya da `"Püüüf!"` rüzgâr çizgilerini kendisi çıkarır.
 7. Araçlar `road`/`sehir`'de kendiliğinden yola oturur; yerinde `act="drive"` şehri arkadan akıtır.
 

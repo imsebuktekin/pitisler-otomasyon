@@ -18,6 +18,11 @@ on:
         type: boolean
         default: false
 
+      yalniz_ciz:
+        description: "Yalnız çiz ve film önbelleğine koy (YouTube'a hiçbir şey yüklenmez)"
+        type: boolean
+        default: false
+
 concurrency:
   group: publish
   cancel-in-progress: false
@@ -84,7 +89,7 @@ jobs:
         with: { path: .film, key: "film-${{ github.run_id }}" }
 
       - name: YouTube'a yükle
-        if: steps.ep.outputs.dir
+        if: steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -106,7 +111,7 @@ jobs:
           retention-days: 7
 
       - name: Yayın kaydını depoya yaz
-        if: always() && steps.ep.outputs.dir
+        if: always() && steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
         run: |
           D="${{ steps.ep.outputs.dir }}"
           [ -f "$D/published.json" ] || exit 0
