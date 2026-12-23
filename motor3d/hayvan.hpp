@@ -12,6 +12,21 @@ struct Hay{
  string kuyruk="kivrik";        // kivrik uzun tuy puskul top
  string ek="";                  // yele aslan boynuz yun leke cizgi maske hortum
  V ekRenk=rgb(0x6b4326);V iris=rgb(0x7a4320);int tuy=CLOTH;float gozK=1;};
+// Oturma ve emniyet kemeri (araba sahnesi): model adına "_o<0-100>" eklenir, sayı kemerin ne kadar çekildiğidir (0 = takılı değil, 100 = klik).
+inline bool OTUR=false;inline float KEMER=0;
+void oturus(Stage&d,Space r,const Hay&H,const Act&a,float by,float sy){
+ float gx=H.govde.x,gy=H.govde.z*sy,gz=H.govde.y;V kc=H.karin;
+ pat(d,r.child({0,by-.10f,gz*.62f}),{gx*.72f,gy*.72f,gz*.46f},kc,3,.01f,40,.95f,H.tuy);
+ for(int i:{-1,1}){float sal=.035f*sinf(a.ph+i);V hip={gx*.62f*i,.24f,.12f},ft={gx*.86f*i,.22f+sal,.66f};
+  d.tube(H.tuy,14,20,[&](float u){return r(mix(hip,ft,u)+Y*(.05f*sinf(pi*u)));},H.renk,H.bacakR*1.55f,H.bacakR*1.12f);
+  pat(d,r.child(ft+V{0,.07f,.04f},rx(-.25f)),{H.bacakR*1.25f,H.bacakR*1.55f,H.bacakR*.95f},H.ayak,3+i,.008f,24,.9f);
+  float el=a.joy?.62f*a.hop+.10f:a.talk&&i>0?.45f*a.jest:0;V om={gx*.80f*i,by+gy*.38f,.10f},pa={gx*(1.22f+.25f*el)*i,by-.16f+el*1.02f,gz*.72f+.06f-.12f*el};
+  d.tube(H.tuy,14,20,[&](float u){return r(mix(om,pa,u)+X*(i*.10f*sinf(pi*u)));},H.renk,H.bacakR*1.25f,H.bacakR);pat(d,r.child(pa),gray(H.bacakR*1.18f),H.ayak,5+i,.008f,24,.92f);}
+ // kemer: omuzdan kalçaya çapraz kayış + kucak kayışı, gövde yüzeyine oturur; k ile çekilir, sonunda kırmızı düğmeli toka
+ V kay=rgb(0x2f6fe8);auto yuzey=[&](float x,float y){float q=sat(1-sq(x/(gx*1.06f))-sq((y-by)/(gy*1.05f)));float g=gz*1.06f*sqrtf(q),k=gz*.62f+gz*.46f*sqrtf(sat(1-sq(x/(gx*.72f))-sq((y-by+.10f)/(gy*.72f))));return max(g,k>gz*.63f?k:0.f)+.030f;};
+ float k=KEMER,k1=sat(k/.75f);V A={gx*.66f,by+gy*.62f,0},B={-gx*.50f,by-gy*.40f,0};auto serit=[&](V p,V q,float L,float w){V t=norm(q-p),n=norm(cross(t,Z));d.grid(CLOTH,40,6,[&](float u,float v){V c=mix(p,q,u*L)+n*((v-.5f)*w);return Vertex{r(c.x,c.y,yuzey(c.x,c.y)+.014f*(1-sq(2*v-1))),kay,{u*3,v,0}};},true);};
+ serit(A,B,max(.02f,k1),k>.01f?.155f:.001f);float k2=sat((k-.55f)/.45f);serit(B,{gx*.78f,by-gy*.52f,0},max(.02f,k2),k>.55f?.135f:.001f);
+ V u=mix(A,B,k1);Space tk=r.child({u.x,u.y,yuzey(u.x,u.y)+.03f});float o=k>.01f?1:.002f;kutu(d,tk,V{.105f,.085f,.035f}*o,rgb(0xdfe4ee),.35f,PANE,20);kutu(d,tk.child({0,-.005f,.035f}),V{.060f,.045f,.018f}*o,k>=.995f?rgb(0x35c46c):rgb(0xee3b45),.4f,PANE,16);}
 void bacaklar(Stage&d,Space r,const Hay&H,const Act&a,float sy,float by){
  for(int i:{-1,1})for(int k:{-1,1}){
   float ph=a.ph+(a.run?(k>0?0:pi*.8f)+(i>0?.35f:0):(i*k>0?0:pi)),sw=a.walk?.52f*sinf(ph):a.run?.95f*sinf(ph):a.joy?.45f*a.hop*k:0,lift=(a.walk?.13f:a.run?.22f:0)*max(0.f,cosf(ph));
@@ -24,17 +39,19 @@ void bacaklar(Stage&d,Space r,const Hay&H,const Act&a,float sy,float by){
   pat(d,r.child(ft-Y*.02f+Z*.02f,rx(a.walk||a.run?.55f*max(0.f,cosf(ph))*(sw<0?1:-.6f):a.joy?(k>0?-.8f:.6f)*a.hop:a.talk&&k>0&&i>0?-.9f*a.jest:0)),{H.bacakR*1.10f,.09f,H.bacakR*1.28f},H.ayak,3+i+k,.008f,22,.85f);}}
 void hayvan(Stage&d,const Hay&H,const Act&a,int kare,int n){
  bool kap=gozKapali(a,kare,n);float ph=a.ph,sy=1-.17f*a.sq+.11f*fabsf(a.st),sx=1/sqrtf(sy);
- float by=(H.bacak+.18f)*(1-.24f*a.sq+.05f*fabsf(a.st)); if(a.sleep)by=H.govde.y*.92f;
- Space r={{0,a.bob*(a.sleep?0:1)+.42f*a.hop,0},ry(1.02f)*rx(a.joy?-.30f*a.st*a.hop-.12f*a.hop+.07f*a.sq:a.run?.13f*cosf(ph+.5f)*-1.f+.05f:0)};
+ float by=(H.bacak+.18f)*(1-.24f*a.sq+.05f*fabsf(a.st)); if(a.sleep)by=H.govde.y*.92f;if(OTUR)by=.13f+H.govde.z*.92f;
+ Space r={{0,a.bob*(a.sleep?0:1)+(OTUR?.06f:.42f)*a.hop,0},ry(1.02f)*rx(a.joy?-.30f*a.st*a.hop-.12f*a.hop+.07f*a.sq:a.run?.13f*cosf(ph+.5f)*-1.f+.05f:0)};
  float nef=1+(a.sleep?.035f:.012f)*sinf(ph);
  Space G=r.child({a.walk?.025f*sinf(ph):0,by,-.18f},rz(a.walk?.06f*sinf(ph):a.talk?.025f*sinf(ph):0)*ry(a.walk?.05f*cosf(ph):0));
+ if(OTUR)G=r.child({0,by,-.02f},rx(-1.52f)*rz(a.talk?.02f*sinf(ph):0));
  pat(d,G,{H.govde.x*nef*sx,H.govde.y*sy*nef,H.govde.z*(a.run?1+.10f*a.st:sx)},H.renk,1,.012f,56,.92f,H.tuy);
  if(H.ek.find("yun")!=string::npos)for(int i=0;i<64;i++){float t=acosf(1-2*(i+.5f)/64),f=i*2.39996f;V q={sinf(t)*cosf(f),cosf(t),sinf(t)*sinf(f)};pat(d,G.child(q*H.govde*.93f),gray(.155f),H.renk,i,.05f,14,1,H.tuy);}
  if(H.ek.find("leke")!=string::npos)for(auto q:{V{.95f,.18f,.30f},V{-.8f,.4f,-.1f},V{.62f,.62f,-.62f},V{.1f,.95f,.15f},V{.86f,-.35f,-.55f}}){V m=norm(q);M B=up(m);d.grid(H.tuy,30,10,[&](float U,float W){float t=U*tau,R=.34f*W*(1+.22f*sinf(3*t+q.z*9)+.12f*sinf(5*t));V k=norm(m+B*V{R*cosf(t),0,R*sinf(t)});V e={spow(k.x,.92f),spow(k.y,.92f),spow(k.z,.92f)};return Vertex{G(e*H.govde*1.022f),H.ekRenk,e};},true);}
  if(H.ek.find("cizgi")!=string::npos)for(int i=0;i<4;i++){float z=(-.45f+.28f*i)*H.govde.z/.66f*1.1f;float R=sqrtf(max(.05f,1-sq(z/H.govde.z)));
    d.tube(H.tuy,22,8,[&](float u){float t=(u-.5f)*1.9f;return G(H.govde.x*R*1.0f*sinf(t),H.govde.y*R*1.0f*cosf(t),z+.03f*cosf(t*3));},H.ekRenk,.032f,.02f);}
- if(!a.sleep||1)bacaklar(d,r,H,a,sy,by-.08f);
- // kuyruk
+ if(OTUR)oturus(d,r,H,a,by,sy);else bacaklar(d,r,H,a,sy,by-.08f);
+ // kuyruk (otururken koltuğun arkasında kalır, çizilmez)
+ if(!OTUR){
  V kb={0,by+H.govde.y*.35f,-.18f-H.govde.z*.90f};float kg=(H.kuyruk=="tuy"?.7f:1),km=a.joy?3:a.talk?2:a.run?1:a.idle?2:1,ka=(a.joy?.52f:a.sad||a.sleep?.03f:a.run?.20f:a.walk?.30f:.30f)*kg;auto SAL=[&](float u){return ka*sinf(ph*km-u*1.5f);};float sal=SAL(1),kdik=a.joy?.35f*hiz(a.k-.07f):a.run?-.10f:0;kb.y+=0;
  if(H.kuyruk=="kivrik")d.tube(CLOTH,40,10,[&](float u){float q=u*tau*1.6f+(a.joy?ph*2:sal);return r(.10f*cosf(q)*u,kb.y+.10f*sinf(q)*u,kb.z-.24f*u);},H.ic,.042f,.028f);
  else if(H.kuyruk=="uzun"){float dik=a.sad||a.sleep?-.25f:.62f;d.tube(H.tuy,26,14,[&](float u){return r(SAL(u)*u*u*.8f,kb.y+(dik-kdik)*u*u*.9f+(dik>0?.12f*u:0),kb.z-.55f*sinf(u*1.9f));},H.renk,.085f,.06f);
@@ -42,9 +59,10 @@ void hayvan(Stage&d,const Hay&H,const Act&a,int kare,int n){
  else if(H.kuyruk=="tuy"){float dik=a.sad||a.sleep?-.25f:.55f;d.loft(H.tuy,30,22,[&](float u){float q=.06f+.20f*powf(sinf(pi*min(1.f,u*.93f+.04f)),.8f);return Vertex{r(SAL(u)*u*.9f,kb.y+(dik-kdik)*u*u*1.25f,kb.z-.62f*u),u>.68f?H.karin:H.renk,{q,q,0}};});}
  else if(H.kuyruk=="puskul"){d.tube(H.tuy,20,10,[&](float u){return r(SAL(u)*u*.7f,kb.y-.62f*u*u-kdik*.6f*u*u+.06f*u,kb.z-.20f*sinf(u*2.2f));},H.renk,.045f,.032f);pat(d,r.child({sal*.7f,kb.y-.60f-kdik*.6f,kb.z-.16f}),{.085f,.15f,.085f},H.ekRenk,2,.03f,20,1,H.tuy);}
  else if(H.kuyruk=="top")pat(d,r.child({0,kb.y+.05f,kb.z-.06f}),gray(.15f),H.karin,2,.05f,24,1,H.tuy);
+ }
  // kafa
  float nod=a.walk?.06f*sinf(ph*2-.8f):a.run?.12f*sinf(ph-.4f):a.joy?-.20f*a.hop-.18f*hiz(a.k-.03f)+.16f*a.sq:a.sad?.26f+.05f*sinf(ph):a.sleep?.30f:a.talk?-.03f+.075f*sinf(ph*2-.6f):.04f*sinf(ph-.7f);
- V hc={0,by+.49f*sy+H.boyun,.42f+H.boyun*.55f+(H.govde.z-.66f)*.6f};if(a.sad)hc.y-=.12f+H.boyun*.3f;if(a.sleep)hc={0,H.kafa.y*.86f+.02f*sinf(ph),hc.z+.22f};
+ V hc={0,by+.49f*sy+H.boyun,.42f+H.boyun*.55f+(H.govde.z-.66f)*.6f};if(a.sad)hc.y-=.12f+H.boyun*.3f;if(a.sleep)hc={0,H.kafa.y*.86f+.02f*sinf(ph),hc.z+.22f};if(OTUR)hc={0,by+H.govde.z*sy*.82f+H.kafa.y*.62f,.10f};
  Space h=r.child(hc,ry(-.42f-(a.idle?.16f*a.look:a.talk?.09f*sinf(ph):a.sad?-.10f*sinf(ph):0))*rx(nod)*rz(a.talk?.085f*sinf(ph-.5f):a.idle?.075f*a.look:a.walk?-.045f*sinf(ph-.4f):a.sleep?.10f:0));
  if(H.boyun>.05f&&!a.sleep)boru(d,r,{0,by+.10f,.24f+(H.govde.z-.66f)*.6f},hc-Y*.10f-Z*.05f,.30f,H.renk,.25f,H.tuy);
  if(H.ek.find("aslan")!=string::npos)for(int i=0;i<26;i++){float t=tau*i/13,R=i<13?.62f:.50f;pat(d,h.child({R*sinf(t),R*cosf(t)*.98f+.02f,i<13?-.12f:.10f},rz(-t)),{.20f,.25f,.19f},i%2?H.ekRenk:H.ekRenk*1.10f,i,.06f,18,1,FUR_);}

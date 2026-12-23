@@ -1,0 +1,360 @@
+{
+ "date": "2026-12-24",
+ "title": "Arabaya Binerken Ne Yapmalıyız? 🚗 Klik! Emniyet Kemeri | Pitişler",
+ "intro_title": "Arabada Güvenli Yolculuk",
+ "thumbnail": {
+  "style": "masal",
+  "title": "KLİK!|KEMER TAKILDI",
+  "bg": "sehir",
+  "badge": "{DK} DAKİKA • 4 SORU",
+  "badge_yer": "sol",
+  "glow_x": 0.72,
+  "scene": [
+   {
+    "e": "@araba",
+    "x": 0.72,
+    "y": 0.72,
+    "size": 760,
+    "z": 1
+   },
+   {
+    "e": "@tavsan",
+    "x": 0.86,
+    "y": 0.72,
+    "size": 420,
+    "z": 3,
+    "act": "happy"
+   }
+  ]
+ },
+ "playlists": [
+  "aliskanliklar",
+  "tasitlar"
+ ],
+ "description": {
+  "greeting_emoji": "🚗",
+  "hook": "Tavşan ile Kedi arabayla parka gidiyor. Ama Tavşan kemerini takmayı unutmuş!",
+  "intro": "Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
+  "bullets": [
+   "🚗 Arabaya kaldırım tarafından bineriz",
+   "💺 Çocuklar arkada, kendi koltuğunda oturur",
+   "🔒 Klik! Emniyet kemeri"
+  ],
+  "question": "❓ Kemer takınca hangi ses gelir?",
+  "method": "",
+  "parent_note": "Video 2-5 yaş için hazırlandı."
+ },
+ "hashtags": [
+  "pitişler",
+  "emniyetkemeri",
+  "okulöncesi"
+ ],
+ "tags": [
+  "emniyet kemeri",
+  "arabada güvenlik",
+  "çocuk koltuğu"
+ ],
+ "chapters": [
+  {
+   "title": "Parka Gidiyoruz",
+   "emoji": "🚗",
+   "ara": "Çocuklar arabaya hangi taraftan binmeli?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@tavsan",
+        "x": 0.6,
+        "y": 0.8,
+        "size": 430,
+        "flip": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.78,
+        "y": 0.8,
+        "size": 380,
+        "flip": true
+       },
+       {
+        "e": "@araba",
+        "x": -0.3,
+        "y": 0.75,
+        "size": 640
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün arabada güvenle yolculuk yapmayı öğreneceğiz!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün arabada GÜVENLE yolculuk yapmayı öğreneceğiz!",
+       "model": "eleven_v4",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Tavşan ile Kedi parka gidiyor! İşte, Baba Ayı'nın kırmızı arabası geldi.",
+       "say": "[happy] Tavşan ile Kedi parka gidiyor! İşte, Baba Ayı'nın kırmızı arabası geldi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "drive",
+         "to": 0.2,
+         "dur": 3.0
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 2.6
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 2.6
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Arabaya hangi taraftan bineriz? Her zaman kaldırım tarafından!",
+       "say": "[curious] Arabaya hangi taraftan bineriz? [slowly] Her zaman KALDIRIM tarafından!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.48,
+         "dur": 2.6
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.65,
+         "dur": 2.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Klik! Kemer Takıldı",
+   "emoji": "💺",
+   "ara": "Emniyet kemeri nasıl takılır?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@tavsan",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 359,
+        "otur": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 303,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@ayi",
+        "x": 0.607,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.035,
+        "size": 302,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Tavşan ile Kedi arka tarafa, kendi koltuklarına oturdu.",
+       "say": "[warmly] Tavşan ile Kedi ARKA tarafa, kendi koltuklarına oturdu.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.7,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Dur bakalım! Tavşan'ın kemeri açık kalmış!",
+       "say": "[gasps] Dur bakalım! Tavşan'ın kemeri AÇIK kalmış!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "sad"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Kemerini çek... yuvasına tak... klik!",
+       "say": "[whispers] Kemerini çek... [curious] yuvasına tak... [excited] KLİK!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "sfx": "klik",
+       "sfx_at": 2.45,
+       "do": {
+        "0": {
+         "act": "idle",
+         "kemer": 1,
+         "bekle": 0.5,
+         "kemer_sn": 2.0
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Klik! Kemerimi taktım! dedi Tavşan.",
+       "say": "[playful] Klik! Kemerimi taktım! [warmly] dedi Tavşan.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Klik!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Kemerler takılmadan araba gitmez! dedi Baba Ayı.",
+       "say": "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba Ayı.",
+       "model": "eleven_v4",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Kemerler tamam mı?"
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "anne",
+       "text": "Bir... iki... üç! Haydi, yola çıkıyoruz!",
+       "say": "[whispers] Bir... [excited] iki... [shouting] ÜÇ! [happy] Haydi, yola çıkıyoruz!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.75,
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 1.2
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 1.2
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.2
+        }
+       }
+      },
+      {
+       "id": "c1s0l6",
+       "who": "anne",
+       "text": "Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!",
+       "say": "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy",
+         "say": "Yaşasın!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "KLİK!|KEMER TAKILDI",
+  "cover": {
+   "who": "uras",
+   "word": "KLİK!",
+   "color": "#F7941D",
+   "hero": "@araba"
+  },
+  "title": "Klik! Kemer Takıldı 🚗 #shorts",
+  "description": {
+   "greeting_emoji": "🚗",
+   "hook": "Tavşan kemerini unuttu!",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler"
+  ]
+ }
+}

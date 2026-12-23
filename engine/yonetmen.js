@@ -36,13 +36,14 @@ function oyna(seg, n, T0, W, H) {
   O.forEach(o => {
     const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
     let act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
-    let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false;
+    let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false, kem = a0.kemer ? 1 : 0, kt = null;
     for (let f = 0; f < n; f++) {
       const t = T0 + f / FPS;
       while (li + 1 < L.length && L[li + 1].start <= t) {
         li++; const l = L[li], d = l.do && (l.do[i] || l.do[String(i)]);
         if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
         if (mv) { x = mv.x1; y = mv.y1; mv = null; }
+        if (d.kemer !== undefined) kt = [l.start + (d.bekle || 0), kem, +d.kemer, d.kemer_sn || .9];   // emniyet kemeri: 1 takar, 0 çözer (oyuncuda otur=True gerekir)
         if (d.act) { act = d.act; jt = l.start + (d.bekle || 0); js = d.sure || 3.4; yeni = true; } if (d.size)   // bekle: hareket replikten kaç sn sonra başlar; sure: sevinç kaç sn sürer
  size = d.size; if (d.x !== undefined) x = d.x;
         if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
@@ -63,12 +64,15 @@ function oyna(seg, n, T0, W, H) {
       if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
       let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
       if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && (t < jt || (t > Math.max(l.start, jt) + js && !konusan))) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
+      if (a0.surus && act === 'drive') yh = 'drive';   // kesit araba (@araba_ici): tekerler döner, dünya arkadan akar
+      if (kt) kem = lerp(kt[1], kt[2], yum((t - kt[0]) / kt[3]));
       if (o.tur === 'hayvan' && yh === 'walk' && hiz / ol > 2.5) yh = 'run';
       if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; yeni = yeni && h !== 'joy'; }
       else if (yeni && h === 'joy' && t >= jt) { h2 = 'joy'; f2 = faz; tc = t; faz = 0; yeni = false; }   // zaten seviniyordu: aynı replikte sevinenlerle birlikte baştan başlar
       const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
       faz += df; f2 += 1 / ((SN[h2] || 2.6) * FPS);
-      S[i].push({ ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
+      if (o.tur === 'arac' || a0.surus) h2 = h;   // teker dönerken iki poz karıştırılmaz (teker büzülür)
+      S[i].push({ kem, ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
     }
   });
   // Kule: aynı x'te duran ve y'si daha küçük olan hayvan alttakinin sırtına çıkar (alttan üste sırayla). Çıkış ve iniş yumuşak bir zıplamadır.
@@ -94,12 +98,14 @@ function oyna(seg, n, T0, W, H) {
   O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = 0); return; }
     let y1 = 1.02 * S[i][0].yon, y2 = y1;
     for (let f = 0; f < n; f++) { const q = S[i][f]; let hed = 1.02 * q.yon;
-      if (o.tur === 'hayvan') { if (q.giden) hed = 1.32 * q.yon; else {
+      if (o.a0.otur) hed = q.yon * (q.konusan ? .42 : .58); else if (o.tur === 'hayvan') { if (q.giden) hed = 1.32 * q.yon; else {
         if (!q.yazar && Math.abs(q.wx) > 1.6 && Math.sign(q.wx) === q.yon) hed = -.95 * q.yon;   // kenarda durunca sahneye döner
         const on = S.findIndex((r, j) => j !== i && O[j].tur !== 'esya' && r[f].k > .5 && (r[f].konusan || (r[f].giden && r[f].hiz > .3)));
         const y0 = on >= 0 && !q.konusan ? S[on][f] : q.konusan && !q.yazar ? S.map(r => r[f]).filter((r, j) => j !== i && O[j].tur === 'hayvan' && r.k > .5).sort((a, b) => Math.abs(a.wx - q.wx) - Math.abs(b.wx - q.wx))[0] : null;
         if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
       y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
+  // Arabanın içindekiler araba giderken birlikte hafifçe sallanır
+  O.forEach((o, i) => { if (o.a0.surus || o.a0.otur) S[i].forEach((q, f) => { if (S.some((r, j) => O[j].a0.surus && r[f].h === 'drive')) q.sic = (q.sic || 0) + .018 * Math.abs(Math.sin(f * .33)) + .012 * Math.sin(f * .19); }); });
   // İkincil hareket: ana hareketin üstüne eklenen yay katmanı. Kalkışta çöker, duruşta basılır, söze başlarken dikleşir; üst beden geriden gelir.
   O.forEach((o, i) => { let e = 0, ev = 0, g = 0, gv = 0, hz = 0; const can = o.tur === 'hayvan' ? 1 : o.tur === 'arac' ? .35 : 0;
     for (let f = 0; f < n; f++) { const q = S[i][f], w = S[i][Math.max(0, f - 1)]; if (!can) { q.es = q.gec = 0; continue; }
@@ -185,7 +191,7 @@ function hazirla(TL, W, H) {
     const met = kam.map((K, f) => {
       const A = []; oy.S.forEach((x, i) => { const q = x[f], o = oy.O[i]; if (!o.b3 || q.k < .02 || Math.abs(q.wx) > 13) return; const ts = f / FPS, baz = o.tur === 'hayvan' ? 1.02 : o.tur === 'arac' ? 1.05 : 0;
         const tit = q.tit * Math.sin(ts * 26) * (o.tur === 'esya' ? .035 : .05), uc = q.uc ? .25 * Math.sin(ts * 3 + i) + .5 : 0;
-        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc + (q.sic || 0)), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
+        A.push([o.a0.otur ? `${o.k}_o${Math.round(q.kem * 100)}` : o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc + (q.sic || 0)), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
       const ky = akar ? Math.max(...oy.S.map(x => x[f].kay), 0) || Math.min(...oy.S.map(x => x[f].kay)) : 0;
       return ['F', ad, H > W ? 1 : 0, isik, r(f / FPS), akar ? r(((ky % 17) + 17) % 17 + .0001) : 0, ...K.goz.map(r), ...K.hed.map(r), r(K.gen), ...K.net.map(r), r(K.diy), 0, toz, A.length].join(' ') + '\n' + A.join('\n') + '\n'; });
     F.push({ seg, kart, f0, f1, T0, oy, kam, met }); });

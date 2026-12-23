@@ -89,7 +89,7 @@ def story_sfx(scene, lines):
         if group_joy and ("cheer", ln["id"]) not in heard:
             heard.add(("cheer", ln["id"])); out.append(("cheer", a + 0.15, 0.22, min(d, 2.2)))
         if ln.get("sfx"):
-            out.append((ln["sfx"], a + 0.1, 0.5, None))
+            out.append((ln["sfx"], a + ln.get("sfx_at", 0.1), 0.5, None))   # sfx_at: replikten kaç sn sonra
         for j, st in (ln.get("do") or {}).items():
             j = int(j)
             e = actors[j].get("e", "") if j < len(actors) else ""

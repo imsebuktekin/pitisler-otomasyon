@@ -43,6 +43,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
 - **BİRLİKTE SEVİNME (kullanıcı, 2026-12-23):** "Hep birlikte" denince sahnedeki HERKES aynı anda sıçrar: `do`ya hepsini yaz
   (`{i: dict(act="happy") for i in range(4)}`). Üst üste duran kule kendiliğinden tek beden gibi zıplar. `bekle=1.6` hareketi sözdeki ana
   denk getirir ("üç!"), `sure=12` sevinci uzatır.
+- **Araba içi ve emniyet kemeri:** `@araba_ici` (yandan kesit araba, sağa gider; `surus=True`, yolda giderken `act="drive"`) ve oturan hayvan:
+  oyuncuya `otur=True` (başta takılıysa `kemer=1`), sözde `do={0: dict(kemer=1, bekle=.5, kemer_sn=2.0)}` kemeri çeker, toka yeşile döner. Ses: `"sfx": "klik", "sfx_at": 2.45`
+  (`sfx_at`: replik başından kaç saniye sonra). Koltuk yerleri hazır: `episodes/2026-12-24/source.py` içindeki `ici()`; sayıları değiştirme. Dört ayaklı her hayvan oturabilir.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.
