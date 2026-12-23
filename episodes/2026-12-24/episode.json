@@ -37,7 +37,7 @@
   "intro": "Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
   "bullets": [
    "🚗 Arabaya kaldırım tarafından bineriz",
-   "💺 Çocuklar arkada, kendi koltuğunda oturur",
+   "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner",
    "🔒 Klik! Emniyet kemeri"
   ],
   "question": "❓ Kemer takınca hangi ses gelir?",
@@ -154,6 +154,224 @@
    ]
   },
   {
+   "title": "Çocuklar Arkaya Biner",
+   "emoji": "🚙",
+   "ara": "Çocuklar arabada neden arka koltukta oturmalı?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@tavsan",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 359,
+        "otur": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 303,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@ayi",
+        "x": 0.85,
+        "y": 0.8,
+        "z": 0.2,
+        "yuk": 0,
+        "size": 400,
+        "otur": false,
+        "kemer": 0,
+        "flip": true
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Tavşan hop diye ön koltuğa geçti! Ben önde oturacağım! dedi Tavşan.",
+       "say": "[playful] Tavşan hop diye ön koltuğa geçti! [excited] Ben ÖNDE oturacağım! [warmly] dedi Tavşan.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.5,
+       "do": {
+        "0": {
+         "act": "happy",
+         "to": 0.607,
+         "dur": 1.3,
+         "hop": 1,
+         "say": "Ben önde!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Dur Tavşan! dedi Baba Ayı. Çocuklar arabada arkaya biner.",
+       "say": "[gasps] Dur Tavşan! [warmly] dedi Baba Ayı. [slowly] Çocuklar arabada ARKAYA biner.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Çocuklar arkaya!"
+        },
+        "0": {
+         "act": "idle",
+         "flip": false
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Peki neden? Çünkü çocuklar için en güvenli yer, arka koltuktur.",
+       "say": "[curious] Peki neden? [warmly] Çünkü çocuklar için en GÜVENLİ yer, arka koltuktur.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "bekle": 1.4
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Hop! Tavşan arkaya, kendi çocuk koltuğuna geçti.",
+       "say": "[excited] Hop! Tavşan arkaya, kendi çocuk koltuğuna geçti.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.5,
+       "do": {
+        "0": {
+         "act": "happy",
+         "to": 0.325,
+         "dur": 1.4,
+         "hop": 1,
+         "face": "right"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@tavsan",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 359,
+        "otur": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.085,
+        "size": 303,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@ayi",
+        "x": 0.607,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.035,
+        "size": 302,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s1l0",
+       "who": "anne",
+       "text": "Önde kim oturur? Baba Ayı! Arkada kim oturur? Çocuklar!",
+       "say": "[curious] Önde kim oturur? Baba Ayı! [playful] Arkada kim oturur? ÇOCUKLAR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.7,
+       "do": {
+        "2": {
+         "act": "happy",
+         "bekle": 1.2,
+         "sure": 2.0
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 3.5
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 3.5
+        }
+       }
+      },
+      {
+       "id": "c1s1l1",
+       "who": "anne",
+       "text": "Sen de söyle! Çocuklar arkada oturur!",
+       "say": "[happy] Sen de söyle! Çocuklar arkada oturur!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "pause": 1.3,
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy",
+         "say": "Çocuklar arkada!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
    "title": "Klik! Kemer Takıldı",
    "emoji": "💺",
    "ara": "Emniyet kemeri nasıl takılır?",
@@ -205,7 +423,7 @@
      },
      "lines": [
       {
-       "id": "c1s0l0",
+       "id": "c2s0l0",
        "who": "anne",
        "text": "Tavşan ile Kedi arka tarafa, kendi koltuklarına oturdu.",
        "say": "[warmly] Tavşan ile Kedi ARKA tarafa, kendi koltuklarına oturdu.",
@@ -222,7 +440,7 @@
        }
       },
       {
-       "id": "c1s0l1",
+       "id": "c2s0l1",
        "who": "anne",
        "text": "Dur bakalım! Tavşan'ın kemeri açık kalmış!",
        "say": "[gasps] Dur bakalım! Tavşan'ın kemeri AÇIK kalmış!",
@@ -238,7 +456,7 @@
        }
       },
       {
-       "id": "c1s0l2",
+       "id": "c2s0l2",
        "who": "anne",
        "text": "Kemerini çek... yuvasına tak... klik!",
        "say": "[whispers] Kemerini çek... [curious] yuvasına tak... [excited] KLİK!",
@@ -256,7 +474,7 @@
        }
       },
       {
-       "id": "c1s0l3",
+       "id": "c2s0l3",
        "who": "anne",
        "text": "Klik! Kemerimi taktım! dedi Tavşan.",
        "say": "[playful] Klik! Kemerimi taktım! [warmly] dedi Tavşan.",
@@ -270,7 +488,7 @@
        }
       },
       {
-       "id": "c1s0l4",
+       "id": "c2s0l4",
        "who": "anne",
        "text": "Kemerler takılmadan araba gitmez! dedi Baba Ayı.",
        "say": "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba Ayı.",
@@ -283,7 +501,7 @@
        }
       },
       {
-       "id": "c1s0l5",
+       "id": "c2s0l5",
        "who": "anne",
        "text": "Bir... iki... üç! Haydi, yola çıkıyoruz!",
        "say": "[whispers] Bir... [excited] iki... [shouting] ÜÇ! [happy] Haydi, yola çıkıyoruz!",
@@ -306,7 +524,7 @@
        }
       },
       {
-       "id": "c1s0l6",
+       "id": "c2s0l6",
        "who": "anne",
        "text": "Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!",
        "say": "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!",
@@ -332,7 +550,7 @@
   }
  ],
  "short": {
-  "chapter": 1,
+  "chapter": 2,
   "scenes": [
    0
   ],

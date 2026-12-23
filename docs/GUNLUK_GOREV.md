@@ -47,6 +47,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
 - **Araba içi ve emniyet kemeri:** `@araba_ici` (yandan kesit araba, sağa gider; `surus=True`, yolda giderken `act="drive"`) ve oturan hayvan:
   oyuncuya `otur=True` (başta takılıysa `kemer=1`), sözde `do={0: dict(kemer=1, bekle=.5, kemer_sn=2.0)}` kemeri çeker, toka yeşile döner. Ses: `"sfx": "klik", "sfx_at": 2.72`
   (`sfx_at`: replik başından kaç saniye sonra). Koltuk yerleri hazır: `episodes/2026-12-24/source.py` içindeki `ici()`; sayıları değiştirme. Dört ayaklı her hayvan oturabilir.
+  Koltuktan koltuğa zıplama: `do={0: dict(act="happy", to=.325, dur=1.4, hop=1)}`.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.

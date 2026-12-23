@@ -1,5 +1,5 @@
 # 24 Aralık 2026 (perşembe) — ÖĞRETİCİ: arabada güvenli yolculuk (Bremen tarzı 3B film; kullanıcı, 2026-12-23)
-# İLK İKİ BÖLÜM HAZIR (kullanıcıya örnek gösterildi, sesleri audio/ içinde): c0 ve c1 repliklerini DEĞİŞTİRME; devamını CH'ye ekle.
+# İLK ÜÇ BÖLÜM HAZIR (kullanıcıya örnek gösterildi, sesleri audio/ içinde): c0, c1 ve c2 repliklerini DEĞİŞTİRME; devamını CH'ye ekle.
 # Araba içi: @araba_ici (yandan kesit; surus=True, act="drive" = yolda) + oyuncularda otur=True; do içinde kemer=1 takar ("klik" sesi: "sfx": "klik").
 # Sıra: 0 TAVŞAN, 1 KEDİ, 2 BABA AYI, 3 araba (dıştan ya da kesit)
 EP = dict(
@@ -10,7 +10,7 @@ EP = dict(
                  scene=[dict(e="@araba", x=.72, y=.72, size=760, z=1), dict(e="@tavsan", x=.86, y=.72, size=420, z=3, act="happy")]),
   playlists=["aliskanliklar", "tasitlar"],
   description=dict(greeting_emoji="🚗", hook="Tavşan ile Kedi arabayla parka gidiyor. Ama Tavşan kemerini takmayı unutmuş!", intro="Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
-    bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkada, kendi koltuğunda oturur", "🔒 Klik! Emniyet kemeri"], question="❓ Kemer takınca hangi ses gelir?", method="", parent_note="Video 2-5 yaş için hazırlandı."),
+    bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner", "🔒 Klik! Emniyet kemeri"], question="❓ Kemer takınca hangi ses gelir?", method="", parent_note="Video 2-5 yaş için hazırlandı."),
   hashtags=["pitişler", "emniyetkemeri", "okulöncesi"], tags=["emniyet kemeri", "arabada güvenlik", "çocuk koltuğu"],
 )
 CH = []
@@ -27,6 +27,18 @@ def ici(**ek):
          dict(e="@ayi", x=.607, y=.3, z=-2.6, yuk=1.035, size=302, otur=True, kemer=1), dict(e="@araba_ici", x=.5, y=.8, z=-2.6, yuk=.085, size=1347, surus=True)]
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
+CH.append(dict(title="Çocuklar Arkaya Biner", emoji="🚙", ara="Çocuklar arabada neden arka koltukta oturmalı?", scenes=[   # kullanıcı isteği, 2026-12-23
+  dict(bg="sehir", show=dict(type="story", actors=ici(_2=dict(x=.85, y=.80, z=.2, yuk=0, size=400, otur=False, kemer=0, flip=True))), lines=[   # Baba Ayı dışarıda, ön koltuk boş
+    ("anne", "[playful] Tavşan hop diye ön koltuğa geçti! [excited] Ben *önde* oturacağım! [warmly] dedi Tavşan.", {"cam": "genis", "zoom": 1.5, "do": {0: dict(act="happy", to=.607, dur=1.3, hop=1, say="Ben önde!")}}),
+    ("anne", "[gasps] Dur Tavşan! [warmly] dedi Baba Ayı. [slowly] Çocuklar arabada *arkaya* biner.", {"cam": "yakin", "do": {2: dict(act="talk", say="Çocuklar arkaya!"), 0: dict(act="idle", flip=False)}}),
+    ("anne", "[curious] Peki neden? [warmly] Çünkü çocuklar için en *güvenli* yer, arka koltuktur.", {"cam": "yakin", "do": {1: dict(act="happy", bekle=1.4)}}),
+    ("anne", "[excited] Hop! Tavşan arkaya, kendi çocuk koltuğuna geçti.", {"cam": "genis", "zoom": 1.5, "do": {0: dict(act="happy", to=.325, dur=1.4, hop=1, face="right")}}),
+  ]),
+  dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
+    ("anne", "[curious] Önde kim oturur? Baba Ayı! [playful] Arkada kim oturur? *Çocuklar!*", {"cam": "genis", "zoom": 1.7, "do": {2: dict(act="happy", bekle=1.2, sure=2.0), 0: dict(act="happy", bekle=3.5), 1: dict(act="happy", bekle=3.5)}}),
+    ("anne", "[happy] Sen de söyle! Çocuklar arkada oturur!", {"cam": "genis", "zoom": 1.6, "pause": 1.3, "do": {2: dict(act="idle"), 0: dict(act="happy"), 1: dict(act="happy", say="Çocuklar arkada!")}}),
+  ]),
+]))
 CH.append(dict(title="Klik! Kemer Takıldı", emoji="💺", ara="Emniyet kemeri nasıl takılır?", scenes=[
   dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
     ("anne", "[warmly] Tavşan ile Kedi *arka* tarafa, kendi koltuklarına oturdu.", {"cam": "genis", "zoom": 1.7, "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
@@ -39,5 +51,5 @@ CH.append(dict(title="Klik! Kemer Takıldı", emoji="💺", ara="Emniyet kemeri 
   ]),
 ]))
 EP["chapters"] = CH
-EP["short"] = dict(chapter=1, scenes=[0], hook="KLİK!|KEMER TAKILDI", cover=dict(who="uras", word="KLİK!", color="#F7941D", hero="@araba"), title="Klik! Kemer Takıldı 🚗 #shorts",
+EP["short"] = dict(chapter=2, scenes=[0], hook="KLİK!|KEMER TAKILDI", cover=dict(who="uras", word="KLİK!", color="#F7941D", hero="@araba"), title="Klik! Kemer Takıldı 🚗 #shorts",
   description=dict(greeting_emoji="🚗", hook="Tavşan kemerini unuttu!", intro="", bullets=[], question="", parent_note="Video 2-5 yaş için hazırlandı."), hashtags=["shorts", "pitişler"])

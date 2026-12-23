@@ -27,7 +27,7 @@ Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-
 
 Pazartesi/perşembe öğretici sırası:
 1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim) [kullanıldı: 2026-12-21]
-2. **ARABAYA BİNERKEN GÜVENLİK (kullanıcı isteği, 2026-12-21; sıradaki öğretici: 2026-12-24 perşembe)** [İLK İKİ BÖLÜM HAZIR: `episodes/2026-12-24/source.py`, sesleri de üretildi; aynen koru, devamını yaz] — çok izlenen taşıt + güvenli
+2. **ARABAYA BİNERKEN GÜVENLİK (kullanıcı isteği, 2026-12-21; sıradaki öğretici: 2026-12-24 perşembe)** [İLK ÜÇ BÖLÜM HAZIR (kaldırım, arkaya binme, kemer): `episodes/2026-12-24/source.py`, sesleri de üretildi; aynen koru, devamını yaz] — çok izlenen taşıt + güvenli
    davranış temaları (taşıtlar 688M, "Lion Family: yürüyen merdivende oynamayın" tipi güvenlik videoları). Aile arabayla parka/dedeye gidiyor;
    Uras önce yanlış yapar, Anne nazikçe doğrusunu gösterir. Her önlem canlandırılır ve "Sen de söyle!" ile tekrar edilir:
    - Arabaya kaldırım tarafından binilir ve inilir, yol tarafındaki kapı açılmaz; otoparkta büyüğün elini tutarak yürünür.

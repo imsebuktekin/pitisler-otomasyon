@@ -48,7 +48,7 @@ function oyna(seg, n, T0, W, H) {
  size = d.size; if (d.x !== undefined) x = d.x;
         if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
         if (d.enter) { vis = true; t0 = l.start; cik = null; }
-        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start, b: l.start + (d.dur || Math.max(.6, l.end - l.start)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit };
+        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start, b: l.start + (d.dur || Math.max(.6, l.end - l.start)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit, hop: d.hop };
         if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start, s]; }
         if (d.say) say = { txt: d.say, a: l.start, b: l.end + .6 };
       }
@@ -56,6 +56,7 @@ function oyna(seg, n, T0, W, H) {
       let ax = x, ay = y, giden = false; if (mv) { const q = EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t < mv.b; }
       let [wx, wy, wz] = yer(o, ax, ay, size);
       if (mv && mv.ucus) { const q = yum((t - mv.a) / (mv.b - mv.a)); wy += 3.4 * q; }
+      if (mv && mv.hop && t < mv.b) { const q = Math.sin(Math.PI * clamp((t - mv.a) / (mv.b - mv.a))); wy += .75 * mv.hop * q; wz += 1.25 * mv.hop * q; }   // hop=1: koltuktan koltuğa, öne doğru kavisli zıplar
       if (mv && mv.cik && o.tur === 'hayvan') wz = lerp(wz, -.75, yum((t - mv.a) / (mv.b - mv.a)));   // eve/kapıya doğru girer
       const ol = o.boyut(size); let k = vis ? (t0 < 0 ? 1 : EF.yay(t - t0)) : 0; if (cik) k *= 1 - yum((t - cik[0]) / cik[1]);
       const konusan = suan && t < l.end && (l.actor === i || (d && d.say && l.actor === undefined)), hiz = eski ? Math.hypot(wx - eski[0], wz - eski[2]) * FPS : 0; eski = [wx, wy, wz];
