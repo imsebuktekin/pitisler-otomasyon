@@ -10,14 +10,14 @@ VOICES = {  # ElevenLabs ses kimlikleri (kullanıcının hesabındaki klonlanmı
     "ada": "4eZZ5m2F3HA9ZeaqY4Md",    # Ada
     "uras": "infmjrqsJ6jAKPB7HATT",   # Uras
 }
-MODEL = "eleven_v4"          # 1 kredi / karakter, duygu etiketleri ([excited] vb.) çalışır
+MODEL = "eleven_v4"          # 0,5 kredi / karakter (2026-12-23'te ölçüldü: 730 karakter = 365 kredi), duygu etiketleri ([excited] vb.) çalışır
 CHEAP = "eleven_flash_v2_5"  # 0,5 kredi / karakter, etiket desteklemez (etiketler silinir)
-# Tasarruf modu: --mod tasarruf  -> Baba ve Anne hızlı modele geçer (çocuklar ifadeli modelde kalır)
+# Herkes HER ZAMAN ifadeli modelde (kullanıcı, 2026-12-23: "ses tekdüze"). Hızlı model aynı fiyata, duygu ve vurgu yapamaz; kullanılmaz.
 MODE = sys.argv[sys.argv.index("--mod") + 1] if "--mod" in sys.argv else "normal"
 # Bölüm başına TOPLAM sınır 3.000 kredi. Yeni şarkı günü (--yeni-sarki) şarkı+yazıya dökme ~1.100 kredi tutar.
 VOICE_CAP = 1900 if "--yeni-sarki" in sys.argv else 2600
 def model_for(who):
-    return CHEAP if MODE == "tasarruf" and who in ("baba", "anne") else MODEL
+    return MODEL
 
 ep_dir = sys.argv[1].rstrip("/")
 EP = runpy.run_path(os.path.join(ep_dir, "source.py"))["EP"]
@@ -30,7 +30,7 @@ if EP.get("yaratici"):
 import re as _re
 _ilk = [ln for sc in EP["chapters"][0]["scenes"] for ln in sc.get("lines", [])]
 _tum = [ln for ch in EP["chapters"] for sc in ch["scenes"] for ln in sc.get("lines", [])]
-_temiz = lambda t: _re.sub(r"\[[^\]]*\]\s*", "", t).strip()
+_temiz = lambda t: _re.sub(r"\[[^\]]*\]\s*", "", t).replace("*", "").strip()
 if any(_re.search(r"\bben (İbrahim|Ada|Uras|Anne|Baba)\b", _temiz(ln[1])) for ln in _tum):
     print("UYARI: 'Merhaba, ben …' tanıtma repliği var; giriş kuralına aykırı (kullanıcı, 2026-12-19)")
 if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba çocuklar! Bugün")):
@@ -43,6 +43,14 @@ for ln in _tum:
     x = _temiz(ln[1])
     if ln[0] == "anne" and _re.search(r"(mış|miş|muş|müş|dı|di|du|dü|tı|ti|tu|tü): ?.+[!?.]$", x) and not _re.search(r"demiş|dedi|dersi|söylemiş", x):
         print("UYARI: aktarılan sözde 'demiş/dedi' yok olabilir:", x)
+# Vurgu denetimi: anlatım tekdüze kalmasın (kullanıcı, 2026-12-23)
+_anne = [ln[1] for ln in _tum if ln[0] == "anne"]
+if _anne:
+    _e, _v = sum("[" in x for x in _anne) / len(_anne), sum("*" in x for x in _anne) / len(_anne)
+    if _e < .6 or _v < .3:
+        print(f"UYARI: anlatım tekdüze kalabilir: Anne repliklerinin %{_e*100:.0f}'i duygu etiketli (en az %60), %{_v*100:.0f}'i *vurgulu* (en az %30)")
+    if _v > .75:
+        print("UYARI: vurgu çok fazla; her cümle bağırınca hiçbiri öne çıkmaz")
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):
@@ -51,12 +59,15 @@ for ci, ch in enumerate(EP["chapters"]):
             who, say = ln[0], ln[1]
             flags = ln[2] if len(ln) > 2 else {}
             lid = f"c{ci}s{si}l{li}"
-            text = re.sub(r"\[[^\]]*\]\s*", "", say).strip()
-            if model_for(who) == CHEAP:
-                say = text  # hızlı model etiketleri sesli okur; çıkar
-            out.append({"id": lid, "who": who, "text": text, "say": say, "model": model_for(who), **flags})
+            # *kelime* = vurgu: seslendirmeye BÜYÜK harfle gider, ekranda normal görünür (kullanıcı, 2026-12-23)
+            text = re.sub(r"\[[^\]]*\]\s*", "", say).replace("*", "").strip()
+            say = re.sub(r"\*([^*]+)\*", lambda m: m.group(1).replace("i", "İ").replace("ı", "I").upper(), say)
+            model = MODEL if sc.get("ifade") else model_for(who)
+            if model == CHEAP:
+                say = re.sub(r"\[[^\]]*\]\s*", "", say).strip()  # hızlı model etiketleri sesli okur; çıkar
+            out.append({"id": lid, "who": who, "text": text, "say": say, "model": model, **flags})
             if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")):
-                jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": model_for(who), "prompt": say})
+                jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": model, "prompt": say})
         sc["lines"] = out
 json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
 json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)
@@ -64,7 +75,7 @@ n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
 words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
 # Gerçek üretim gruplar halinde yapılır (tools/voice_batch.py): her replik arasına ayırıcı girer ve o da ücretlidir
 SEP_LEN = {CHEAP: len("\n\n<break time=\"1.5s\" />\n\n")}
-cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * (0.5 if j["model_id"] == CHEAP else 1.0) for j in jobs)
+cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * 0.5 for j in jobs)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
 print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000; cuma yaratıcılık 4.500)")
 if cost > VOICE_CAP:

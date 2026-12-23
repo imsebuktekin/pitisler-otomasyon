@@ -9,9 +9,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
 # RİTİM (kullanıcı, 2026-12-23: "anlatıcı hızı eskisi gibi kalsın, anlatımlar arasında sessiz boşluk olmasın; ya anlatım ya müzik ya
 # hareket olacak; video kısalırsa önemli değil"): ses 1,2 kat; cümleler neredeyse peş peşe; boşlukta müzik yükselir.
-SPEECH_TEMPO = 1.2
-ARA = 0.22            # iki replik arası nefes payı
-ARA_EN_COK = 0.35     # "pause" yazılmış olsa da sıradan replikte en uzun ara
+SPEECH_TEMPO = 1.14   # kullanıcı, 2026-12-23: 1,2 fazla hızlı geldi, %5 azaltıldı
+HARF_SINIR = 16.0      # saniyede en çok harf: kaydı zaten hızlı olan replik ayrıca hızlandırılmaz ("jet gibi" cümle olmaz)
+ARA = 0.24            # iki replik arası nefes payı
+ARA_EN_COK = 0.40     # "pause" yazılmış olsa da sıradan replikte en uzun ara
 SORU_BEKLE = 1.2      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
 YAPIM_SAHNESI = 4.0   # bundan uzun "pause" bilerek konuşmasız hareket sahnesidir (cuma yapımı): kısalmaz
 GAP = ARA
@@ -35,8 +36,8 @@ def trim(src, dst):
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
                                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
                                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
-                               # replik içindeki uzun susmalar 0,2 sn'ye iner
-                               "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-40dB:stop_silence=0.2",
+                               # replik içindeki susma en çok 0,45 sn: anlatıcının nefesi ve "Bir... iki... üç!" gerilimi kalır
+                               "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-40dB:stop_silence=0.45",
                                "-ar", "44100", "-ac", "1", dst])
     return dst
 
@@ -352,9 +353,11 @@ def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.15):
     for ln in scene["lines"]:
         src = os.path.join(ep_dir, "audio", ln["id"] + ".mp3")
         f = trim(src, os.path.join(ep_dir, "build", "trim", ln["id"] + ".wav"))
-        d = dur(f) / tempo
+        ham = dur(f)
+        hiz = round(max(1.0, min(tempo, HARF_SINIR * ham / max(1, len(ln.get("text", ""))))), 3)
+        d = ham / hiz
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
-        clips.append((f, t, tempo))
+        clips.append((f, t, hiz))
         t += d + (GAP if gap is None else gap) + bekleme(ln)
     return lines, clips, t + tail, []
 

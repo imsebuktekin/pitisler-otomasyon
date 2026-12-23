@@ -64,39 +64,39 @@ V = dict(hidden=False)
 CH = []
 
 CH.append(dict(title="Masal Zamanı", emoji="✨", ara="Bremen Mızıkacıları masalı nasıl anlatılır?", scenes=[
-  dict(bg="farm@sabah", show=dict(type="story", sign="🎺 Bremen Mızıkacıları", actors=cast()), lines=[
-    ("anne", "[warm] Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz.", {"cam": "genis", "pause": 2.0, "do": {0: dict(enter=1, x=-.1, act="walk", to=.34)}}),
-    ("anne", "[softly] Hazır mısın? Bir varmış, bir yokmuş...", {"sfx": "magic", "pause": 2.2, "do": {0: dict(act="happy")}}),
+  dict(ifade=True, bg="farm@sabah", show=dict(type="story", sign="🎺 Bremen Mızıkacıları", actors=cast()), lines=[
+    ("anne", "[warmly] Merhaba çocuklar! [excited] Bugün *Bremen Mızıkacıları* masalını dinleyeceğiz!", {"cam": "genis", "pause": 2.0, "do": {0: dict(enter=1, x=-.1, act="walk", to=.34)}}),
+    ("anne", "[whispers] Hazır mısın? [softly] Bir varmış... bir yokmuş...", {"sfx": "magic", "pause": 2.2, "do": {0: dict(act="happy")}}),
   ]),
 ]))
 
 CH.append(dict(title="Yaşlı Eşek", emoji="🫏", ara="Bremen Mızıkacıları masalında eşek neden yola çıkar?", scenes=[
-  dict(bg="farm@sabah", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=.34))), lines=[
-    ("anne", "[warm] Bir zamanlar bir çiftlikte yaşlı ama neşeli bir eşek yaşarmış.", {"pause": 2.2, "do": {0: dict(act="idle")}}),
-    ("anne", "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş.", {"pause": 2.4, "do": {0: dict(act="sad")}}),
-    ("anne", "[excited] Bir sabah demiş ki: Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım!", {"pause": 2.3, "do": {0: dict(act="happy", say="Bremen'e!")}}),
-    ("anne", "Eski bir kovayı trompet yapmış ve yola koyulmuş. Aiii-aaa! Aiii-aaa!", {"pause": 3.2, "do": {9: dict(enter=1, x=.44), 0: dict(act="walk", to=.9)}}),
+  dict(ifade=True, bg="farm@sabah", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=.34))), lines=[
+    ("anne", "[warmly] Bir zamanlar bir çiftlikte yaşlı ama *neşeli* bir eşek yaşarmış.", {"pause": 2.2, "do": {0: dict(act="idle")}}),
+    ("anne", "[sad] Eşek artık ağır çuvalları taşıyamıyormuş. [happy] Ama şarkı söylemeyi *çok* seviyormuş!", {"pause": 2.4, "do": {0: dict(act="sad")}}),
+    ("anne", "[excited] Ben *müzisyen* olacağım! Bremen şehrine gidip bando kuracağım! [warmly] demiş bir sabah.", {"pause": 2.3, "do": {0: dict(act="happy", say="Bremen'e!")}}),
+    ("anne", "Eski bir kovayı trompet yapmış ve yola koyulmuş. [playful] Aiii-aaa! Aiii-aaa!", {"pause": 3.2, "do": {9: dict(enter=1, x=.44), 0: dict(act="walk", to=.9)}}),
   ]),
 ]))
 
 CH.append(dict(title="Köpek ve Kedi Katıldı", emoji="🐶", ara="Masalda köpek ve kedi hangi çalgıyı çalar?", scenes=[
-  dict(bg="park", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=-.1), a1=dict(hidden=False, x=.6, act="sad"))), lines=[
-    ("anne", "[warm] Yolda yorgun bir köpekle karşılaşmış.", {"pause": 2.4, "do": {0: dict(act="walk", to=.3)}}),
-    ("anne", "[sadly] Köpek artık hızlı koşamıyormuş, çok üzgünmüş.", {"pause": 2.2, "do": {1: dict(act="sad")}}),
-    ("anne", "[warm] Gel bizimle! Sen de davul çal! demiş eşek.", {"pause": 2.2, "do": {0: dict(act="talk", say="Gel bizimle!")}}),
-    ("anne", "Köpek kuyruğuyla davula vurmuş: Bum, bum, hav!", {"pause": 3.2, "do": {8: dict(enter=1, x=.48), 1: dict(act="happy", say="Bum bum hav!")}}),
-    ("anne", "[softly] Biraz ileride bir kedi, bir duvarın üstünde mırlıyormuş.", {"pause": 2.4, "do": {2: dict(enter=1, x=.84, act="sad"), 0: dict(act="walk", to=.22), 1: dict(act="walk", to=.42)}}),
-    ("anne", "[warm] Kedi bir tencere ile kaşık bulmuş: Tın tın, miyav!", {"pause": 3.2, "do": {10: dict(enter=1, x=.7), 2: dict(act="walk", to=.62, say="Tın tın miyav!")}}),
+  dict(ifade=True, bg="park", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=-.1), a1=dict(hidden=False, x=.6, act="sad"))), lines=[
+    ("anne", "[curious] Yolda yorgun bir köpekle karşılaşmış.", {"pause": 2.4, "do": {0: dict(act="walk", to=.3)}}),
+    ("anne", "[sad] Köpek artık hızlı koşamıyormuş, *çok* üzgünmüş.", {"pause": 2.2, "do": {1: dict(act="sad")}}),
+    ("anne", "[excited] Gel benimle! Sen de *davul* çal! [warmly] demiş eşek.", {"pause": 2.2, "do": {0: dict(act="talk", say="Gel benimle!")}}),
+    ("anne", "Köpek kuyruğuyla davula vurmuş: [playful] Bum, bum, *hav!*", {"pause": 3.2, "do": {8: dict(enter=1, x=.48), 1: dict(act="happy", say="Bum bum hav!")}}),
+    ("anne", "[softly] Biraz ileride bir kedi mırlıyormuş.", {"pause": 2.4, "do": {2: dict(enter=1, x=.84, act="sad"), 0: dict(act="walk", to=.22), 1: dict(act="walk", to=.42)}}),
+    ("anne", "[happy] Kedi bir tencere ile kaşık bulmuş: Tın tın, *miyav!*", {"pause": 3.2, "do": {10: dict(enter=1, x=.7), 2: dict(act="walk", to=.62, say="Tın tın miyav!")}}),
   ]),
 ]))
 
 CH.append(dict(title="Horoz da Geldi", emoji="🐓", ara="Bremen Mızıkacıları masalındaki dört hayvan kimdir?", scenes=[
-  dict(bg="park", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=.14), a1=dict(hidden=False, x=.3), a2=dict(hidden=False, x=.46))), lines=[
-    ("anne", "[excited] Bir çiftliğin çitinde bir horoz, bütün gücüyle ötüyormuş.", {"pause": 2.4, "do": {3: dict(enter=1, x=.76, act="happy")}}),
+  dict(ifade=True, bg="park", show=dict(type="story", actors=cast(a0=dict(hidden=False, x=.14), a1=dict(hidden=False, x=.3), a2=dict(hidden=False, x=.46))), lines=[
+    ("anne", "[curious] Derken bir horoz, *bütün* gücüyle ötmüş.", {"pause": 2.4, "do": {3: dict(enter=1, x=.76, act="happy")}}),
     ("anne", "[excited] Ü-ürü-üü! Ü-ürü-üü!", {"sfx": "rooster", "pause": 2.4, "do": {3: dict(act="talk", say="Ü-ürü-üü!")}}),
-    ("anne", "[warm] Ne güzel sesin var! Bizim bandomuza gel! demiş dostlar.", {"pause": 2.2, "do": {0: dict(act="happy", say="Bandoya gel!")}}),
-    ("anne", "Böylece dört dost olmuşlar: eşek, köpek, kedi ve horoz.", {"cam": "genis", "pause": 2.6, "do": {3: dict(act="walk", to=.62), 0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle")}}),
-    ("anne", "[excited] Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! Hep birlikte yola devam etmişler.", {"cam": "genis", "pause": 3.4, "do": {0: dict(act="walk", to=1.1), 1: dict(act="walk", to=1.2), 2: dict(act="walk", to=1.3), 3: dict(act="walk", to=1.4)}}),
+    ("anne", "[happy] Ne *güzel* sesin var! Bizim bandomuza gel! [warmly] demiş dostlar.", {"pause": 2.2, "do": {0: dict(act="happy", say="Bandoya gel!")}}),
+    ("anne", "Böylece *dört* dost olmuşlar: eşek, köpek, kedi ve horoz.", {"cam": "genis", "pause": 2.6, "do": {3: dict(act="walk", to=.62), 0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle")}}),
+    ("anne", "[playful] Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! [happy] *Hep* birlikte yola devam etmişler.", {"cam": "genis", "pause": 3.4, "do": {0: dict(act="walk", to=1.1), 1: dict(act="walk", to=1.2), 2: dict(act="walk", to=1.3), 3: dict(act="walk", to=1.4)}}),
   ]),
 ]))
 
@@ -130,26 +130,26 @@ CH.append(dict(title="Işıklı Kulübe", emoji="🏡", ara="Bremen Mızıkacıl
 
 TOWER = dict(a0=dict(hidden=False, x=.26, y=.82), a1=dict(hidden=False, x=.26, y=.6), a2=dict(hidden=False, x=.26, y=.42), a3=dict(hidden=False, x=.26, y=.26))
 CH.append(dict(title="Kule Konseri", emoji="🗼", ara="Bremen Mızıkacıları neden üst üste çıktı?", scenes=[
-  dict(bg="orman@gece", show=dict(type="story", actors=cast(a6=V, a11=dict(hidden=False, x=.6), a7=dict(hidden=False, x=.72),
+  dict(ifade=True, bg="orman@gece", show=dict(type="story", actors=cast(a6=V, a11=dict(hidden=False, x=.6), a7=dict(hidden=False, x=.72),
        a4=dict(hidden=False, x=.6), a5=dict(hidden=False, x=.84), a0=dict(hidden=False, x=.26),
        a1=dict(x=.26, y=.6), a2=dict(x=.26, y=.42), a3=dict(x=.26, y=.26))), lines=[
-    ("anne", "[curious] Üst üste çıkalım! demiş eşek.", {"pause": 2.2, "do": {0: dict(act="talk", say="Üst üste!")}}),
-    ("anne", "Köpek eşeğin sırtına çıkmış.", {"pause": 2.6, "do": {1: dict(enter=1)}}),
-    ("anne", "Kedi köpeğin sırtına...", {"pause": 2.4, "do": {2: dict(enter=1)}}),
-    ("anne", "[excited] Horoz da en tepeye!", {"pause": 2.6, "do": {3: dict(enter=1)}}),
-    ("anne", "[excited] Bir, iki, üç... Ve hep birlikte çalmaya başlamışlar!", {"cam": "genis", "pause": 2.0, "do": {0: dict(act="happy"), 3: dict(act="happy")}}),
-    ("anne", "[excited] Aiii-aaa! Bum bum hav! Tın tın miyav! Ü-ürü-üü!", {"sfx": "rooster", "cam": "genis", "pause": 3.4, "do": {0: dict(act="talk", say="Aiii-aaa!"), 3: dict(act="talk", say="Ü-ürü-üü!")}}),
+    ("anne", "[mischievously] Üst üste çıkalım! [warmly] demiş eşek.", {"pause": 2.2, "do": {0: dict(act="talk", say="Üst üste!")}}),
+    ("anne", "[happy] Köpek, *hop* diye eşeğin sırtına çıkmış.", {"pause": 2.6, "do": {1: dict(enter=1)}}),
+    ("anne", "Kedi, köpeğin sırtına...", {"pause": 2.4, "do": {2: dict(enter=1)}}),
+    ("anne", "[excited] Horoz da *en* tepeye!", {"pause": 2.6, "do": {3: dict(enter=1)}}),
+    ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Ve *hep* birlikte çalmaya başlamışlar!", {"cam": "genis", "pause": 2.0, "do": {0: dict(act="happy"), 3: dict(act="happy")}}),
+    ("anne", "[playful] Aiii-aaa! Bum bum, *hav!* Tın tın, *miyav!* [shouting] Ü-ürü-üü!", {"sfx": "rooster", "cam": "genis", "pause": 3.4, "do": {0: dict(act="talk", say="Aiii-aaa!"), 3: dict(act="talk", say="Ü-ürü-üü!")}}),
   ]),
 ]))
 
 CH.append(dict(title="Hep Birlikte Konser", emoji="🎶", ara="Bremen Mızıkacıları masalı nasıl biter?", scenes=[
-  dict(bg="orman@masal", show=dict(type="story", actors=cast(a6=V, a11=dict(hidden=False, x=.6), a7=dict(hidden=False, x=.76),
+  dict(ifade=True, bg="orman@masal", show=dict(type="story", actors=cast(a6=V, a11=dict(hidden=False, x=.6), a7=dict(hidden=False, x=.76),
        a4=dict(hidden=False, x=.66), a5=dict(hidden=False, x=.88), **TOWER)), lines=[
-    ("anne", "[excited] Kurt ile tilki yerlerinden hop diye sıçramışlar!", {"pause": 2.4, "do": {4: dict(act="happy"), 5: dict(act="happy")}}),
-    ("anne", "[warm] Ama korkmamışlar. Gülümsemişler ve alkışlamışlar!", {"sfx": "cheer", "pause": 2.4, "do": {4: dict(act="happy", say="Bravo!"), 5: dict(act="happy")}}),
-    ("anne", "[deep voice] Ne güzel müzik! Gelin, bizimle sofraya oturun! demiş kurt.", {"pause": 2.3, "do": {4: dict(act="talk", say="Sofraya buyurun!")}}),
-    ("anne", "Dört dost kuleden inmiş. Tilki sıcacık bir çorba getirmiş.", {"pause": 2.6, "do": {3: dict(to=.1, toy=.82), 2: dict(to=.4, toy=.82), 1: dict(to=.52, toy=.82), 10: dict(enter=1, x=.76)}}),
-    ("anne", "[excited] Sonra kurt da davula, tilki de tencereye vurmuş. Altı kişilik bir bando olmuşlar!", {"cam": "genis", "pause": 3.4, "do": {4: dict(act="happy"), 5: dict(act="happy"), 1: dict(act="happy"), 0: dict(act="happy")}}),
+    ("anne", "[gasps] Kurt ile tilki yerlerinden *hop* diye sıçramışlar!", {"pause": 2.4, "do": {4: dict(act="happy"), 5: dict(act="happy")}}),
+    ("anne", "[softly] Ama korkmamışlar... [happy] Gülümsemişler ve alkışlamışlar!", {"sfx": "cheer", "pause": 2.4, "do": {4: dict(act="happy", say="Bravo!"), 5: dict(act="happy")}}),
+    ("anne", "[deep voice] Ne *güzel* müzik! Gelin, bizimle sofraya oturun! [warmly] demiş kurt.", {"pause": 2.3, "do": {4: dict(act="talk", say="Sofraya buyurun!")}}),
+    ("anne", "Dört dost kuleden inmiş. Tilki *sıcacık* bir çorba getirmiş.", {"pause": 2.6, "do": {3: dict(to=.1, toy=.82), 2: dict(to=.4, toy=.82), 1: dict(to=.52, toy=.82), 10: dict(enter=1, x=.76)}}),
+    ("anne", "[excited] Sonra kurt da davula, tilki de tencereye vurmuş. *Altı* kişilik bir bando olmuşlar!", {"cam": "genis", "pause": 3.4, "do": {4: dict(act="happy"), 5: dict(act="happy"), 1: dict(act="happy"), 0: dict(act="happy")}}),
   ]),
 ]))
 

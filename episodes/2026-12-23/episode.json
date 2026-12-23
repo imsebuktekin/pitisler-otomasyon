@@ -111,6 +111,7 @@
    "ara": "Bremen Mızıkacıları masalı nasıl anlatılır?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "farm@sabah",
      "show": {
       "type": "story",
@@ -206,9 +207,9 @@
       {
        "id": "c0s0l0",
        "who": "anne",
-       "text": "Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz.",
-       "say": "Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz.",
-       "model": "eleven_flash_v2_5",
+       "text": "Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün BREMEN MIZIKACILARI masalını dinleyeceğiz!",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.0,
        "do": {
@@ -223,9 +224,9 @@
       {
        "id": "c0s0l1",
        "who": "anne",
-       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
-       "say": "Hazır mısın? Bir varmış, bir yokmuş...",
-       "model": "eleven_flash_v2_5",
+       "text": "Hazır mısın? Bir varmış... bir yokmuş...",
+       "say": "[whispers] Hazır mısın? [softly] Bir varmış... bir yokmuş...",
+       "model": "eleven_v4",
        "sfx": "magic",
        "pause": 2.2,
        "do": {
@@ -244,6 +245,7 @@
    "ara": "Bremen Mızıkacıları masalında eşek neden yola çıkar?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "farm@sabah",
      "show": {
       "type": "story",
@@ -339,8 +341,8 @@
        "id": "c1s0l0",
        "who": "anne",
        "text": "Bir zamanlar bir çiftlikte yaşlı ama neşeli bir eşek yaşarmış.",
-       "say": "Bir zamanlar bir çiftlikte yaşlı ama neşeli bir eşek yaşarmış.",
-       "model": "eleven_flash_v2_5",
+       "say": "[warmly] Bir zamanlar bir çiftlikte yaşlı ama NEŞELİ bir eşek yaşarmış.",
+       "model": "eleven_v4",
        "pause": 2.2,
        "do": {
         "0": {
@@ -351,9 +353,9 @@
       {
        "id": "c1s0l1",
        "who": "anne",
-       "text": "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş.",
-       "say": "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş.",
-       "model": "eleven_flash_v2_5",
+       "text": "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş!",
+       "say": "[sad] Eşek artık ağır çuvalları taşıyamıyormuş. [happy] Ama şarkı söylemeyi ÇOK seviyormuş!",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "0": {
@@ -364,9 +366,9 @@
       {
        "id": "c1s0l2",
        "who": "anne",
-       "text": "Bir sabah demiş ki: Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım!",
-       "say": "Bir sabah demiş ki: Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım!",
-       "model": "eleven_flash_v2_5",
+       "text": "Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım! demiş bir sabah.",
+       "say": "[excited] Ben MÜZİSYEN olacağım! Bremen şehrine gidip bando kuracağım! [warmly] demiş bir sabah.",
+       "model": "eleven_v4",
        "pause": 2.3,
        "do": {
         "0": {
@@ -379,8 +381,8 @@
        "id": "c1s0l3",
        "who": "anne",
        "text": "Eski bir kovayı trompet yapmış ve yola koyulmuş. Aiii-aaa! Aiii-aaa!",
-       "say": "Eski bir kovayı trompet yapmış ve yola koyulmuş. Aiii-aaa! Aiii-aaa!",
-       "model": "eleven_flash_v2_5",
+       "say": "Eski bir kovayı trompet yapmış ve yola koyulmuş. [playful] Aiii-aaa! Aiii-aaa!",
+       "model": "eleven_v4",
        "pause": 3.2,
        "do": {
         "9": {
@@ -403,6 +405,7 @@
    "ara": "Masalda köpek ve kedi hangi çalgıyı çalar?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "park",
      "show": {
       "type": "story",
@@ -499,8 +502,8 @@
        "id": "c2s0l0",
        "who": "anne",
        "text": "Yolda yorgun bir köpekle karşılaşmış.",
-       "say": "Yolda yorgun bir köpekle karşılaşmış.",
-       "model": "eleven_flash_v2_5",
+       "say": "[curious] Yolda yorgun bir köpekle karşılaşmış.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "0": {
@@ -513,8 +516,8 @@
        "id": "c2s0l1",
        "who": "anne",
        "text": "Köpek artık hızlı koşamıyormuş, çok üzgünmüş.",
-       "say": "Köpek artık hızlı koşamıyormuş, çok üzgünmüş.",
-       "model": "eleven_flash_v2_5",
+       "say": "[sad] Köpek artık hızlı koşamıyormuş, ÇOK üzgünmüş.",
+       "model": "eleven_v4",
        "pause": 2.2,
        "do": {
         "1": {
@@ -525,14 +528,14 @@
       {
        "id": "c2s0l2",
        "who": "anne",
-       "text": "Gel bizimle! Sen de davul çal! demiş eşek.",
-       "say": "Gel bizimle! Sen de davul çal! demiş eşek.",
-       "model": "eleven_flash_v2_5",
+       "text": "Gel benimle! Sen de davul çal! demiş eşek.",
+       "say": "[excited] Gel benimle! Sen de DAVUL çal! [warmly] demiş eşek.",
+       "model": "eleven_v4",
        "pause": 2.2,
        "do": {
         "0": {
          "act": "talk",
-         "say": "Gel bizimle!"
+         "say": "Gel benimle!"
         }
        }
       },
@@ -540,8 +543,8 @@
        "id": "c2s0l3",
        "who": "anne",
        "text": "Köpek kuyruğuyla davula vurmuş: Bum, bum, hav!",
-       "say": "Köpek kuyruğuyla davula vurmuş: Bum, bum, hav!",
-       "model": "eleven_flash_v2_5",
+       "say": "Köpek kuyruğuyla davula vurmuş: [playful] Bum, bum, HAV!",
+       "model": "eleven_v4",
        "pause": 3.2,
        "do": {
         "8": {
@@ -557,9 +560,9 @@
       {
        "id": "c2s0l4",
        "who": "anne",
-       "text": "Biraz ileride bir kedi, bir duvarın üstünde mırlıyormuş.",
-       "say": "Biraz ileride bir kedi, bir duvarın üstünde mırlıyormuş.",
-       "model": "eleven_flash_v2_5",
+       "text": "Biraz ileride bir kedi mırlıyormuş.",
+       "say": "[softly] Biraz ileride bir kedi mırlıyormuş.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "2": {
@@ -581,8 +584,8 @@
        "id": "c2s0l5",
        "who": "anne",
        "text": "Kedi bir tencere ile kaşık bulmuş: Tın tın, miyav!",
-       "say": "Kedi bir tencere ile kaşık bulmuş: Tın tın, miyav!",
-       "model": "eleven_flash_v2_5",
+       "say": "[happy] Kedi bir tencere ile kaşık bulmuş: Tın tın, MİYAV!",
+       "model": "eleven_v4",
        "pause": 3.2,
        "do": {
         "10": {
@@ -606,6 +609,7 @@
    "ara": "Bremen Mızıkacıları masalındaki dört hayvan kimdir?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "park",
      "show": {
       "type": "story",
@@ -700,9 +704,9 @@
       {
        "id": "c3s0l0",
        "who": "anne",
-       "text": "Bir çiftliğin çitinde bir horoz, bütün gücüyle ötüyormuş.",
-       "say": "Bir çiftliğin çitinde bir horoz, bütün gücüyle ötüyormuş.",
-       "model": "eleven_flash_v2_5",
+       "text": "Derken bir horoz, bütün gücüyle ötmüş.",
+       "say": "[curious] Derken bir horoz, BÜTÜN gücüyle ötmüş.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "3": {
@@ -716,8 +720,8 @@
        "id": "c3s0l1",
        "who": "anne",
        "text": "Ü-ürü-üü! Ü-ürü-üü!",
-       "say": "Ü-ürü-üü! Ü-ürü-üü!",
-       "model": "eleven_flash_v2_5",
+       "say": "[excited] Ü-ürü-üü! Ü-ürü-üü!",
+       "model": "eleven_v4",
        "sfx": "rooster",
        "pause": 2.4,
        "do": {
@@ -731,8 +735,8 @@
        "id": "c3s0l2",
        "who": "anne",
        "text": "Ne güzel sesin var! Bizim bandomuza gel! demiş dostlar.",
-       "say": "Ne güzel sesin var! Bizim bandomuza gel! demiş dostlar.",
-       "model": "eleven_flash_v2_5",
+       "say": "[happy] Ne GÜZEL sesin var! Bizim bandomuza gel! [warmly] demiş dostlar.",
+       "model": "eleven_v4",
        "pause": 2.2,
        "do": {
         "0": {
@@ -745,8 +749,8 @@
        "id": "c3s0l3",
        "who": "anne",
        "text": "Böylece dört dost olmuşlar: eşek, köpek, kedi ve horoz.",
-       "say": "Böylece dört dost olmuşlar: eşek, köpek, kedi ve horoz.",
-       "model": "eleven_flash_v2_5",
+       "say": "Böylece DÖRT dost olmuşlar: eşek, köpek, kedi ve horoz.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.6,
        "do": {
@@ -769,8 +773,8 @@
        "id": "c3s0l4",
        "who": "anne",
        "text": "Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! Hep birlikte yola devam etmişler.",
-       "say": "Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! Hep birlikte yola devam etmişler.",
-       "model": "eleven_flash_v2_5",
+       "say": "[playful] Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! [happy] HEP birlikte yola devam etmişler.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 3.4,
        "do": {
@@ -831,16 +835,16 @@
        "id": "c4s0l0",
        "who": "anne",
        "text": "Bandoda kim ü-ürü-üü diye ötüyor? Horoz mu, kedi mi, köpek mi?",
-       "say": "Bandoda kim ü-ürü-üü diye ötüyor? Horoz mu, kedi mi, köpek mi?",
-       "model": "eleven_flash_v2_5",
+       "say": "[curious] Bandoda kim ü-ürü-üü diye ötüyor? Horoz mu, kedi mi, köpek mi?",
+       "model": "eleven_v4",
        "pause": 2.0
       },
       {
        "id": "c4s0l1",
        "who": "anne",
        "text": "Üç... iki... bir...",
-       "say": "Üç... iki... bir...",
-       "model": "eleven_flash_v2_5",
+       "say": "[whispering] Üç... iki... bir...",
+       "model": "eleven_v4",
        "pause": 0.6
       },
       {
@@ -855,8 +859,8 @@
        "id": "c4s0l3",
        "who": "anne",
        "text": "Bravo! Horoz ü-ürü-üü diye öter.",
-       "say": "Bravo! Horoz ü-ürü-üü diye öter.",
-       "model": "eleven_flash_v2_5",
+       "say": "[proud] Bravo! Horoz ü-ürü-üü diye öter.",
+       "model": "eleven_v4",
        "pause": 1.0
       }
      ]
@@ -964,8 +968,8 @@
        "id": "c5s0l0",
        "who": "anne",
        "text": "Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.",
-       "say": "Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.",
-       "model": "eleven_flash_v2_5",
+       "say": "[softly] Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.4,
        "do": {
@@ -999,8 +1003,8 @@
        "id": "c5s0l1",
        "who": "anne",
        "text": "Bremen çok uzaktaymış. Karınları da acıkmış.",
-       "say": "Bremen çok uzaktaymış. Karınları da acıkmış.",
-       "model": "eleven_flash_v2_5",
+       "say": "[sadly] Bremen çok uzaktaymış. Karınları da acıkmış.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "0": {
@@ -1021,8 +1025,8 @@
        "id": "c5s0l2",
        "who": "anne",
        "text": "Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.",
-       "say": "Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.",
-       "model": "eleven_flash_v2_5",
+       "say": "[curious] Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "3": {
@@ -1139,8 +1143,8 @@
        "id": "c6s0l0",
        "who": "anne",
        "text": "Kulübenin önünde bir kurt ile bir tilki oturuyormuş.",
-       "say": "Kulübenin önünde bir kurt ile bir tilki oturuyormuş.",
-       "model": "eleven_flash_v2_5",
+       "say": "[softly] Kulübenin önünde bir kurt ile bir tilki oturuyormuş.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.4,
        "do": {
@@ -1156,8 +1160,8 @@
        "id": "c6s0l1",
        "who": "anne",
        "text": "Ne sessiz bir gece... Hiç müzik yok, demiş tilki.",
-       "say": "Ne sessiz bir gece... Hiç müzik yok, demiş tilki.",
-       "model": "eleven_flash_v2_5",
+       "say": "[sadly] Ne sessiz bir gece... Hiç müzik yok, demiş tilki.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "5": {
@@ -1170,8 +1174,8 @@
        "id": "c6s0l2",
        "who": "anne",
        "text": "Keşke biri bize müzik çalsa, demiş kurt.",
-       "say": "Keşke biri bize müzik çalsa, demiş kurt.",
-       "model": "eleven_flash_v2_5",
+       "say": "[deep voice] Keşke biri bize müzik çalsa, demiş kurt.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "4": {
@@ -1184,8 +1188,8 @@
        "id": "c6s0l3",
        "who": "anne",
        "text": "Dört dost çalıların arkasından bakmış ama göremiyorlarmış.",
-       "say": "Dört dost çalıların arkasından bakmış ama göremiyorlarmış.",
-       "model": "eleven_flash_v2_5",
+       "say": "[whispering] Dört dost çalıların arkasından bakmış ama göremiyorlarmış.",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "0": {
@@ -1210,6 +1214,7 @@
    "ara": "Bremen Mızıkacıları neden üst üste çıktı?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "orman@gece",
      "show": {
       "type": "story",
@@ -1305,8 +1310,8 @@
        "id": "c7s0l0",
        "who": "anne",
        "text": "Üst üste çıkalım! demiş eşek.",
-       "say": "Üst üste çıkalım! demiş eşek.",
-       "model": "eleven_flash_v2_5",
+       "say": "[mischievously] Üst üste çıkalım! [warmly] demiş eşek.",
+       "model": "eleven_v4",
        "pause": 2.2,
        "do": {
         "0": {
@@ -1318,9 +1323,9 @@
       {
        "id": "c7s0l1",
        "who": "anne",
-       "text": "Köpek eşeğin sırtına çıkmış.",
-       "say": "Köpek eşeğin sırtına çıkmış.",
-       "model": "eleven_flash_v2_5",
+       "text": "Köpek, hop diye eşeğin sırtına çıkmış.",
+       "say": "[happy] Köpek, HOP diye eşeğin sırtına çıkmış.",
+       "model": "eleven_v4",
        "pause": 2.6,
        "do": {
         "1": {
@@ -1331,9 +1336,9 @@
       {
        "id": "c7s0l2",
        "who": "anne",
-       "text": "Kedi köpeğin sırtına...",
-       "say": "Kedi köpeğin sırtına...",
-       "model": "eleven_flash_v2_5",
+       "text": "Kedi, köpeğin sırtına...",
+       "say": "Kedi, köpeğin sırtına...",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "2": {
@@ -1345,8 +1350,8 @@
        "id": "c7s0l3",
        "who": "anne",
        "text": "Horoz da en tepeye!",
-       "say": "Horoz da en tepeye!",
-       "model": "eleven_flash_v2_5",
+       "say": "[excited] Horoz da EN tepeye!",
+       "model": "eleven_v4",
        "pause": 2.6,
        "do": {
         "3": {
@@ -1357,9 +1362,9 @@
       {
        "id": "c7s0l4",
        "who": "anne",
-       "text": "Bir, iki, üç... Ve hep birlikte çalmaya başlamışlar!",
-       "say": "Bir, iki, üç... Ve hep birlikte çalmaya başlamışlar!",
-       "model": "eleven_flash_v2_5",
+       "text": "Bir... iki... üç! Ve hep birlikte çalmaya başlamışlar!",
+       "say": "[whispers] Bir... [excited] iki... [shouting] ÜÇ! [happy] Ve HEP birlikte çalmaya başlamışlar!",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.0,
        "do": {
@@ -1374,9 +1379,9 @@
       {
        "id": "c7s0l5",
        "who": "anne",
-       "text": "Aiii-aaa! Bum bum hav! Tın tın miyav! Ü-ürü-üü!",
-       "say": "Aiii-aaa! Bum bum hav! Tın tın miyav! Ü-ürü-üü!",
-       "model": "eleven_flash_v2_5",
+       "text": "Aiii-aaa! Bum bum, hav! Tın tın, miyav! Ü-ürü-üü!",
+       "say": "[playful] Aiii-aaa! Bum bum, HAV! Tın tın, MİYAV! [shouting] Ü-ürü-üü!",
+       "model": "eleven_v4",
        "sfx": "rooster",
        "cam": "genis",
        "pause": 3.4,
@@ -1401,6 +1406,7 @@
    "ara": "Bremen Mızıkacıları masalı nasıl biter?",
    "scenes": [
     {
+     "ifade": true,
      "bg": "orman@masal",
      "show": {
       "type": "story",
@@ -1496,8 +1502,8 @@
        "id": "c8s0l0",
        "who": "anne",
        "text": "Kurt ile tilki yerlerinden hop diye sıçramışlar!",
-       "say": "Kurt ile tilki yerlerinden hop diye sıçramışlar!",
-       "model": "eleven_flash_v2_5",
+       "say": "[gasps] Kurt ile tilki yerlerinden HOP diye sıçramışlar!",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "4": {
@@ -1511,9 +1517,9 @@
       {
        "id": "c8s0l1",
        "who": "anne",
-       "text": "Ama korkmamışlar. Gülümsemişler ve alkışlamışlar!",
-       "say": "Ama korkmamışlar. Gülümsemişler ve alkışlamışlar!",
-       "model": "eleven_flash_v2_5",
+       "text": "Ama korkmamışlar... Gülümsemişler ve alkışlamışlar!",
+       "say": "[softly] Ama korkmamışlar... [happy] Gülümsemişler ve alkışlamışlar!",
+       "model": "eleven_v4",
        "sfx": "cheer",
        "pause": 2.4,
        "do": {
@@ -1530,8 +1536,8 @@
        "id": "c8s0l2",
        "who": "anne",
        "text": "Ne güzel müzik! Gelin, bizimle sofraya oturun! demiş kurt.",
-       "say": "Ne güzel müzik! Gelin, bizimle sofraya oturun! demiş kurt.",
-       "model": "eleven_flash_v2_5",
+       "say": "[deep voice] Ne GÜZEL müzik! Gelin, bizimle sofraya oturun! [warmly] demiş kurt.",
+       "model": "eleven_v4",
        "pause": 2.3,
        "do": {
         "4": {
@@ -1544,8 +1550,8 @@
        "id": "c8s0l3",
        "who": "anne",
        "text": "Dört dost kuleden inmiş. Tilki sıcacık bir çorba getirmiş.",
-       "say": "Dört dost kuleden inmiş. Tilki sıcacık bir çorba getirmiş.",
-       "model": "eleven_flash_v2_5",
+       "say": "Dört dost kuleden inmiş. Tilki SICACIK bir çorba getirmiş.",
+       "model": "eleven_v4",
        "pause": 2.6,
        "do": {
         "3": {
@@ -1570,8 +1576,8 @@
        "id": "c8s0l4",
        "who": "anne",
        "text": "Sonra kurt da davula, tilki de tencereye vurmuş. Altı kişilik bir bando olmuşlar!",
-       "say": "Sonra kurt da davula, tilki de tencereye vurmuş. Altı kişilik bir bando olmuşlar!",
-       "model": "eleven_flash_v2_5",
+       "say": "[excited] Sonra kurt da davula, tilki de tencereye vurmuş. ALTI kişilik bir bando olmuşlar!",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 3.4,
        "do": {
@@ -1694,8 +1700,8 @@
        "id": "c9s0l0",
        "who": "anne",
        "text": "Dört dost Bremen'e hiç gitmemiş. Neden mi?",
-       "say": "Dört dost Bremen'e hiç gitmemiş. Neden mi?",
-       "model": "eleven_flash_v2_5",
+       "say": "[warm] Dört dost Bremen'e hiç gitmemiş. Neden mi?",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.2,
        "do": {
@@ -1709,7 +1715,7 @@
        "who": "anne",
        "text": "Çünkü aradıkları şeyi bulmuşlar: Onları seven yeni arkadaşlar!",
        "say": "Çünkü aradıkları şeyi bulmuşlar: Onları seven yeni arkadaşlar!",
-       "model": "eleven_flash_v2_5",
+       "model": "eleven_v4",
        "pause": 2.4,
        "do": {
         "4": {
@@ -1724,8 +1730,8 @@
        "id": "c9s0l2",
        "who": "anne",
        "text": "Her akşam kulübenin önünde konser vermişler. Bütün orman dinlemeye gelmiş.",
-       "say": "Her akşam kulübenin önünde konser vermişler. Bütün orman dinlemeye gelmiş.",
-       "model": "eleven_flash_v2_5",
+       "say": "[warm] Her akşam kulübenin önünde konser vermişler. Bütün orman dinlemeye gelmiş.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.6,
        "do": {
@@ -1844,8 +1850,8 @@
        "id": "c10s0l0",
        "who": "anne",
        "text": "Eşek yaşlıydı, köpek yorgundu. Ama hepsinin güzel bir yeteneği vardı.",
-       "say": "Eşek yaşlıydı, köpek yorgundu. Ama hepsinin güzel bir yeteneği vardı.",
-       "model": "eleven_flash_v2_5",
+       "say": "[warm] Eşek yaşlıydı, köpek yorgundu. Ama hepsinin güzel bir yeteneği vardı.",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.2,
        "do": {
@@ -1858,8 +1864,8 @@
        "id": "c10s0l1",
        "who": "anne",
        "text": "Masalın dersi şu: Herkesin bir yeteneği vardır. Birlikte çalınca en güzel müzik çıkar!",
-       "say": "Masalın dersi şu: Herkesin bir yeteneği vardır. Birlikte çalınca en güzel müzik çıkar!",
-       "model": "eleven_flash_v2_5",
+       "say": "[warm] Masalın dersi şu: Herkesin bir yeteneği vardır. Birlikte çalınca en güzel müzik çıkar!",
+       "model": "eleven_v4",
        "cam": "genis",
        "pause": 2.2,
        "do": {
@@ -1875,8 +1881,8 @@
        "id": "c10s0l2",
        "who": "anne",
        "text": "Şimdi sen de çal: Bum bum, tın tın, ü-ürü-üü!",
-       "say": "Şimdi sen de çal: Bum bum, tın tın, ü-ürü-üü!",
-       "model": "eleven_flash_v2_5",
+       "say": "[to the viewer] Şimdi sen de çal: Bum bum, tın tın, ü-ürü-üü!",
+       "model": "eleven_v4",
        "pause": 3.2,
        "do": {
         "3": {
@@ -1892,8 +1898,8 @@
        "id": "c10s0l3",
        "who": "anne",
        "text": "Gökten üç elma düşmüş: biri eşeğe, biri horoza, biri de bu masalı dinleyen sana!",
-       "say": "Gökten üç elma düşmüş: biri eşeğe, biri horoza, biri de bu masalı dinleyen sana!",
-       "model": "eleven_flash_v2_5",
+       "say": "[warm] Gökten üç elma düşmüş: biri eşeğe, biri horoza, biri de bu masalı dinleyen sana!",
+       "model": "eleven_v4",
        "sfx": "magic",
        "cam": "genis",
        "pause": 2.2,

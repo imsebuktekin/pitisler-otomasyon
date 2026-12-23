@@ -19,13 +19,26 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,2 kat (`SPEECH_TEMPO`; artırma: kullanıcı 1,4'ü beğenmedi).
-  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,22-0,35 sn, "?" ile biten
+- **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,14 kat (`SPEECH_TEMPO`; artırma: kullanıcı 1,2 ve 1,4'ü fazla hızlı buldu).
+  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,24-0,40 sn, "?" ile biten
   ya da "sen de …" repliğinden sonra en çok 1,2 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
   4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
   Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video 3-6 dk olabilir, kalite önce gelir.
   Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
+- **ANLATICI VURGUSU (kullanıcı, 2026-12-23):** Anlatıcı düz okumaz, oynar. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
+  - **Duygu etiketi** duygunun değiştiği yere yazılır, cümle içinde değişebilir: `[warmly]` sıcak anlatım, `[excited]` coşku, `[curious]`
+    merak, `[whispers]` sır/gerilim, `[sad]` üzüntü, `[gasps]` şaşkınlık, `[playful]` oyun ve hayvan sesi, `[mischievously]` muzip fikir,
+    `[shouting]` tek doruk kelime, `[deep voice]` kurt/ayı/aslan. Replikler hep aynı etiketle başlamasın.
+  - **Vurgu:** `*kelime*` yaz (seslendirmeye BÜYÜK gider, ekranda normal görünür). Cümlede EN FAZLA bir kelime: yeni bilgi, sayı, sürpriz
+    ya da güvenlik kuralı ("Kemerimizi *her* yolculukta takarız."). Repliklerin %30-60'ında olsun.
+  - **Sayma basamak basamak yükselir:** `[whispers] Bir... [excited] iki... [shouting] *üç!*` Asla "Bir, iki, üç" diye düz okunmaz.
+  - **Zıtlık:** büyük olaydan önce sesi alçalt (`[whispers]`, "..."), olayda yükselt. Hep coşkulu ses de tekdüzedir.
+  - **Aktarılan söz:** kahraman kendi duygusuyla, sonra anlatıcıya dönüş: `[mischievously] Üst üste çıkalım! [warmly] demiş eşek.`
+  - **Önemli/dikkat edilecek yer** (güvenlik, ders cümlesi): `[slowly]` + tek vurgu.
+  - Sahnenin replikleri tek seferde birlikte üretilir (arada `[pause]`); model bağlamı duyar. Kesim: `tools/kes.py`, süreler
+    `creative_get_flow_run_status` yanıtındaki `words` listesinden okunur (ücretli yazıya dökme gerekmez).
+  - `make_episode.py` tekdüze kalan metinde uyarır; uyarı varken seslendirme yapma. Örnek: `episodes/2026-12-23/source.py`.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.
@@ -68,7 +81,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 2. Moda karar ver ve raporda yaz:
    - **normal** (`gunluk ≥ 3.000`): `python3 tools/make_episode.py episodes/$D` (tüm sesler eleven_v4).
    - **tasarruf** (`1.500 ≤ gunluk < 3.000`): `python3 tools/make_episode.py episodes/$D --mod tasarruf`
-     (Baba ve Anne `eleven_flash_v2_5`, yarı fiyat; çocuklar eleven_v4). Bu modda yeni şarkı ÜRETME.
+     (2026-12-23'ten beri ses modeli aynıdır: herkes eleven_v4, 0,5 kredi/karakter; bu modda yalnız metni kısalt). Yeni şarkı ÜRETME.
    - **acil** (`gunluk < 1.500` ya da `kalan < 3.000`): yeni seslendirme YAPMA. Son 14 günden 8 dakikalık tekrar bölümü kur:
      `python3 tools/make_compilation.py $D --hedef 8 --gun 14`, başlığı "... | Tekrar Bölümü" olacak şekilde düzenle, Shorts yok.
      Raporda kredinin bittiğini açıkça yaz.
