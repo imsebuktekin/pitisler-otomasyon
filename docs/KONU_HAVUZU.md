@@ -43,29 +43,30 @@ Eski öğretici sıra (yayın takvimi bitince):
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
 **YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi: karton, sebze, balon, yürüyen merdiven/güvenlik.
-   Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Aşağıdaki adlar KONUDUR; başlığı `tools/arama.py` ile ayrıca seç.
-   | Tarih | Konu |
-   |---|---|
-   | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) |
-   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) |
-   | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) |
-   | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) |
-   | 2 Ocak cmt | Yürüyen merdivende güvenlik: el tutma, sarı çizgi, ayakkabı bağı (`@yuruyen_merdiven`) |
-   | 4 Ocak pzt | Kartondan araba yapıp yarışıyoruz (`@karton_araba`) |
-   | 5 Ocak sal | Sebzeler saklandı: hangi sebze nerede? (yer sözcükleri) |
-   | 7 Ocak per 13:00 | Hangi balon patladı? (büyük-küçük) |
-   | 9 Ocak cmt | Mağazada kaybolunca ne yapılır? (yerinde dur, görevliye söyle) |
-   | 11 Ocak pzt | Kartondan kale |
-   | 12 Ocak sal | Sebze çorbası (`@tencere`) |
-   | 14 Ocak per 13:00 | Balonla şişirme ve uçurma: hangisi uçar, hangisi düşer? |
-   | 16 Ocak cmt | Asansörde ne yapılır? (asansör modeli eklenecek) |
-   | 18 Ocak pzt | Kartondan roket |
-   | 19 Ocak sal | Sebzeler ve renkleri |
-   | 21 Ocak per 13:00 | Balonları sayıyoruz: 1'den 10'a |
-   | 23 Ocak cmt | Parkta güvenlik: kaydırakta sıra bekleme |
+   Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Çizgi Film | Pitişler" gelir.
+   | Tarih | Konu | Başlık |
+   |---|---|---|
+   | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) | **Kartondan Ev Yapımı** 🏠 Yağmur Yağınca Ne Oldu? |
+   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) | **Sebzeleri Öğreniyorum** 🥦 Uras Brokoli Yemek İstemiyor! |
+   | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) | **Renkli Balonlar** 🎈 Balonlar Uçtu! Kim Yakalayacak? |
+   | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Yıldız Nereye Gitti? |
+   | 2 Ocak cmt | Yürüyen merdivende güvenlik: el tutma, sarı çizgi, ayakkabı bağı (`@yuruyen_merdiven`) | **Yürüyen Merdiven** Çocuklar İçin 🛗 Nasıl Binilir? |
+   | 4 Ocak pzt | Kartondan araba yapıp yarışıyoruz (`@karton_araba`) | **Kartondan Araba Yapımı** 🏎️ Büyük Yarış Başlıyor! |
+   | 5 Ocak sal | Sebzeler saklandı: hangi sebze nerede? (yer sözcükleri) | **Sebzeler** Saklandı! 🥕 Havuç Nerede? |
+   | 7 Ocak per 13:00 | Hangi balon patladı? (büyük-küçük) | **Balon Patlatma** 🎈 Büyük mü, Küçük mü? |
+   | 9 Ocak cmt | Mağazada kaybolunca ne yapılır? (yerinde dur, görevliye söyle) | **Kaybolan Çocuk** Ne Yapmalı? 🛍️ Ada Mağazada Kaldı |
+   | 11 Ocak pzt | Kartondan kale | **Kartondan Kale** Yapımı 🏰 Kapıyı Kim Açacak? |
+   | 12 Ocak sal | Sebze çorbası (`@tencere`) | **Sebze Çorbası** Nasıl Yapılır? 🍲 Tencerede Kim Var? |
+   | 14 Ocak per 13:00 | Balonla şişirme ve uçurma: hangisi uçar, hangisi düşer? | **Uçan Balonlar** Çocuklar İçin 🎈 Hangisi Uçar? |
+   | 16 Ocak cmt | Asansörde ne yapılır? (asansör modeli eklenecek) | **Asansör** Çocuklar İçin 🛗 Düğmeye Kim Basacak? |
+   | 18 Ocak pzt | Kartondan roket | **Kartondan Roket Yapımı** 🚀 Üç, İki, Bir! |
+   | 19 Ocak sal | Sebzeler ve renkleri | **Sebzeler Okul Öncesi** 🍅 Kırmızı, Yeşil, Turuncu |
+   | 21 Ocak per 13:00 | Balonları sayıyoruz: 1'den 10'a | **Renkli Balonları** Sayıyoruz 🎈 1'den 10'a |
+   | 23 Ocak cmt | Parkta güvenlik: kaydırakta sıra bekleme | **Parkta** Oyun Kuralları 🛝 Sıra Kimde? |
    Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
 
    **ÇARŞAMBA (sırası değişmez):**
+   Başlık: tek gezegenin aranan adıyla başlar, ör. "**Merkür Gezegeni** ve Venüs 🪐 Konuşan Gezegenler 1 | Pitişler"; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
    | Tarih | Bölüm |
    |---|---|
    | 30 Aralık | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
