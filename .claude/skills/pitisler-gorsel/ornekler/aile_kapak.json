@@ -1,0 +1,48 @@
+{
+ "style": "masal",
+ "title": "KLİK!|KEMER TAKILDI",
+ "bg": "sehir",
+ "badge": "8 DAKİKA • 4 SORU",
+ "badge_yer": "sol",
+ "glow_x": 0.72,
+ "scene": [
+  {
+   "e": "@araba",
+   "x": 0.2,
+   "y": 0.575,
+   "size": 450,
+   "z": 1
+  },
+  {
+   "e": "@uras3",
+   "x": 0.468,
+   "ayak": 0.822,
+   "size": 352,
+   "z": 3,
+   "act": "happy"
+  },
+  {
+   "e": "@ada3",
+   "x": 0.612,
+   "ayak": 0.822,
+   "size": 352,
+   "z": 3,
+   "act": "happy"
+  },
+  {
+   "e": "@anne3",
+   "x": 0.762,
+   "ayak": 0.822,
+   "size": 352,
+   "z": 2
+  },
+  {
+   "e": "@baba3",
+   "x": 0.94,
+   "ayak": 0.822,
+   "size": 352,
+   "z": 2,
+   "flip": true
+  }
+ ]
+}

@@ -39,6 +39,9 @@ Araç `act="drive"` ile yerinde durursa yolun çizgileri akar.
 - Tek baskın kahraman/küme sağda, başlık solda. Masalın **en ikonik anı** seçilir (Bremen: üst üste dört hayvan). Hiçbir yüz kapanmaz, etiket yüz ya da ana nesne üstüne gelmez.
 - Başlık **zeminsizdir** (kahverengi tabela kalktı, kullanıcı 2026-12-22): iki satır tek blok, kabartma renkli harfler. Başlık alanı x < .59, y < .37; oraya yüz koyma. Karakterlerde beyaz 2-3 px kontur kendiliğindendir. Örnek: `ornekler/bremen.json`.
 
+- **Karakterler birbirine DEĞMEZ ve başlığın/etiketin arkasında KALMAZ (kullanıcı, 2026-12-23):** aralarında boşlukla yan yana dizilir. `thumb.js` çakışmada, taşmada ve başlık altında kalmada "UYARI kapak" yazar: uyarı bitene kadar x değerlerini aç ya da ölçüyü küçült. Yalnız masalın gereği üst üste duranlarda (Bremen kulesi) `ust=True` yaz.
+- Ailede herkese aynı `ayak=.822` (ayak çizgisi) ver; boylar kendiliğinden gerçek orandadır. Dört kişilik hazır düzen: `ornekler/aile_kapak.json`.
+
 **Shorts kapağı** (`EP["short"]["cover"]=dict(who="uras", word="HUUUU!", hero="@kurt")`): arka plan ilk sahneden gelir; başka mekân `bg=`, düz renkli desen için `bg="sunburst"` + `color`. Ana nesne büyük ve önde durur.
 
 ## CadQuery eşyaları

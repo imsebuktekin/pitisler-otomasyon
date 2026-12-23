@@ -110,9 +110,17 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
     const sp = hs.length === 1 ? [[.62, .5, 600]] : hs.length === 2 ? [[.72, .52, 560], [.45, .58, 420]] : [[.68, .5, 520], [.42, .6, 360], [.9, .62, 300]];
     items = hs.map((e, i) => ({ e, x: sp[i][0], y: sp[i][1], size: sp[i][2], act: (th.acts || [])[i] }));
   }
+  // Ölçü ve çakışma: ayak=.93 verilirse ayak çizgisi oradadır (boylar farklıyken aynı zemine basarlar).
+  const olcu = it => (HEROES0.has(it.e) || SP.BOY[it.e.slice(1)] ? (it.size || 400) : Math.min(600, it.size || 400)) * (it.e[0] === '@' && !HEROES0.has(it.e) ? 1.3 : 1);
+  const kut = items.filter(it => SP.ucBe(it.e) && !it.ust && SP.get(it.e[0] === '@' ? it.e.slice(1) : SP.byEmoji(it.e)).tur === 'hayvan').map(it => { const m = SP.get(it.e[0] === '@' ? it.e.slice(1) : SP.byEmoji(it.e)), sz = olcu(it), sc = sz / Math.max(m.w, m.h), b = m.kapak[it.act === 'run' || it.act === 'walk' ? 'run' : it.act === 'sad' ? 'sad' : it.act === 'sleep' ? 'sleep' : 'kapak'] || Object.values(m.kapak)[0], q = sc / b.k, x = it.x * W;
+    const taban = it.ayak !== undefined ? it.ayak * H : it.y * H + sz * .45, sol = it.flip ? x - (b.w - b.ox) * q : x - b.ox * q; return { it, x0: sol, x1: sol + b.w * q, y0: taban - b.oy * q, y1: taban + (b.h - b.oy) * q }; });
+  kut.forEach((a, i) => { if (a.x0 < 0 || a.x1 > W || a.y0 < 0 || a.y1 > H) console.log(`UYARI kapak: ${a.it.e} kadrajdan taşıyor`);
+    if (th.style === 'masal') { const cak = (x0, x1, y0, y1) => Math.min(a.x1, x1) - Math.max(a.x0, x0) > 6 && Math.min(a.y1, y1) - Math.max(a.y0, y0) > 6; if (cak(60, W * .582, 0, H * .405)) console.log(`UYARI kapak: ${a.it.e} başlığın arkasında kalıyor`); if (badge && (th.badge_yer === 'sol' ? cak(30, W * .565, H * .835, H) : cak(W * .44, W - 30, H * .835, H))) console.log(`UYARI kapak: ${a.it.e} etiketin arkasında kalıyor`); }
+    kut.slice(i + 1).forEach(b => { const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ox > 6 && oy > 6) console.log(`UYARI kapak: ${a.it.e} ile ${b.it.e} ${Math.round(ox)} px çakışıyor (aç ya da küçült; bilerek üst üsteyse ust=True)`); }); });
+  if (process.env.KUTU) kut.forEach(k => console.log(k.it.e, Math.round(k.x0), Math.round(k.x1), Math.round(k.y0), Math.round(k.y1)));
   [...items].sort((p, q) => (p.z ?? p.y) - (q.z ?? q.y)).forEach(it => {
     const HZ = require('./heroes.js'), vec = HZ.has(it.e);
-    const x = it.x * W, y = it.y * H, sz = vec ? (it.size || 400) : Math.min(600, it.size || 400), a = it.act;
+    const x = it.x * W, sz = vec || SP.BOY[it.e.slice(1)] ? (it.size || 400) : Math.min(600, it.size || 400), y = it.ayak !== undefined ? it.ayak * H - olcu(it) * .45 : it.y * H, a = it.act;
     if (!SP.ucBe(it.e)) s += `<ellipse cx="${x}" cy="${y + sz * 0.48}" rx="${sz * 0.36}" ry="${sz * 0.06}" fill="#000" opacity=".2"/>`;
     const body = vec ? `<g transform="rotate(${it.rot || 0})">${HZ.draw(it.e, sz, { t: 1.2, act: a === 'surprise' || a === 'think' ? 'idle' : a })}</g>`
       : emoji(0, 0, it.e, it.e[0] === '@' ? sz * 1.3 : sz, a === 'sleep' ? -14 : (it.rot || 0));
