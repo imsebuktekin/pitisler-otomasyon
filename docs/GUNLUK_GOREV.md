@@ -355,7 +355,7 @@ taşıtlarla: hızlı yarış arabası ile sabırlı traktör), aynı yorum 14 g
 - Başlangıç düzeni: pazartesi aile, salı hayvan masalı, çarşamba insan kahramanlı ya da karma masal (Ada ve Uras masalın içine girebilir), perşembe aile, cuma karma (aile yapar, hayvanlar katılır).
   Ağırlık değişirse önce cuma ve çarşamba o tarafa kayar; az beğenilen taraf haftada en az %30 kalır.
 - **Gerçek boylar (kullanıcı, 2026-12-23): Baba 180, Anne 165, Uras 120, Ada 100 cm.** Motor bu oranı film, araba, kapak ve soru ekranlarında kendisi korur
-  (`engine/sprites.js` `boyla`): sahnedeki en büyük `size` ölçeği belirler, ötekiler ona göre ayarlanır. Açık alanda Baba'ya 560, kesit arabada 465 (`yuk=1.035`; çocuklar `yuk=1.09`) yaz.
+  (`engine/sprites.js` `boyla`): sahnedeki en büyük `size` ölçeği belirler, ötekiler ona göre ayarlanır. Açık alanda Baba'ya 560, kesit arabada 460 (`yuk=1.035`; çocuklar `yuk=1.09`) yaz.
 - Anne sahnedeyken anlatım repliğine `"actor": <Anne'nin numarası>` yaz: ağzı onun sesiyle oynar. Yazılı kahraman sözünde `say` o kahramandadır.
 
 **KİTAP YOK, CANLANDIRMA VAR (kullanıcı, 2026-12-06):** Masal anlatılırken kitap sayfası çevrilmez, kitap gösterilmez. Masal,

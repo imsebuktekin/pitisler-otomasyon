@@ -103,9 +103,9 @@ bool aracCiz(Stage&d,const string&ad,const Act&a,int kare,int n){
   V c=KIRMIZI,kr=KREM;Space t={{0,0,0},M{}},yan={{0,0,0},ry(pi/2)};
   kutu(d,t.child({0,.40f,0}),{1.72f,.09f,.62f},C(0x5a6078),.25f);kutu(d,t.child({-.10f,.76f,-.64f}),{1.62f,.30f,.05f},c,.22f,PANE,60);kutu(d,t.child({-.10f,.80f,-.585f}),{1.45f,.20f,.02f},kr,.3f,CLOTH,50);
   kutu(d,t.child({1.78f,.66f,0}),{.52f,.31f,.66f},c,.34f,PANE,60);kutu(d,t.child({-1.86f,.68f,0}),{.40f,.33f,.66f},c,.34f,PANE,60);kutu(d,t.child({0,.40f,.64f}),{1.62f,.12f,.05f},c,.25f,PANE,60);kutu(d,t.child({0,.52f,.655f}),{1.40f,.022f,.05f},wht,.3f,PANE,40);
-  kutu(d,t.child({-.36f,2.06f,-.02f}),{1.30f,.075f,.64f},c,.30f,PANE,60);
-  for(int j:{-1,1}){float z=.56f*j;d.tube(PANE,16,14,[&](float u){return V{1.38f-.50f*u,.92f+1.12f*u,z};},c,.060f,.055f);d.tube(PANE,16,14,[&](float u){return V{-1.70f+.12f*u,.92f+1.12f*u,z};},c,.075f,.065f);}
-  d.tube(PANE,12,14,[&](float u){return V{.05f,.98f+1.05f*u,-.60f};},c,.055f,.055f);
+  kutu(d,t.child({-.36f,2.27f,-.02f}),{1.30f,.075f,.64f},c,.30f,PANE,60);
+  for(int j:{-1,1}){float z=.56f*j;d.tube(PANE,16,14,[&](float u){return V{1.38f-.50f*u,.92f+1.33f*u,z};},c,.060f,.055f);d.tube(PANE,16,14,[&](float u){return V{-1.70f+.12f*u,.92f+1.33f*u,z};},c,.075f,.065f);}
+  d.tube(PANE,12,14,[&](float u){return V{.05f,.98f+1.26f*u,-.60f};},c,.055f,.055f);
   // sürücü koltuğu, iki çocuk koltuğu (yüksek arkalık, yan destek, askı yuvası)
   auto kol=[&](float x,V a1,V a2,bool cocuk){kutu(d,t.child({x+.04f,.53f,0}),{.33f,.085f,.37f},a1,.45f,CLOTH);Space b=t.child({x-.27f,1.02f,0},rz(.12f));kutu(d,b,{.085f,.50f,.36f},a1,.42f,CLOTH);kutu(d,b.child({.07f,.02f,0}),{.045f,.40f,.27f},a2,.45f,CLOTH);
    if(cocuk){kutu(d,b.child({.02f,.50f,0}),{.10f,.17f,.30f},a1,.5f,CLOTH);kutu(d,b.child({.13f,.44f,-.31f}),{.15f,.17f,.055f},a1,.5f,CLOTH);kutu(d,t.child({x+.05f,.70f,-.35f}),{.25f,.06f,.05f},a1,.5f,CLOTH);kutu(d,t.child({x+.02f,.625f,0}),{.28f,.03f,.28f},a2,.5f,CLOTH);}
