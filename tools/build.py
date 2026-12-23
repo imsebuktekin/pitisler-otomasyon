@@ -176,11 +176,9 @@ def fon_plani(ep, chapters, total):
 
 
 def fon(ep):
-    """Fon müziği (kullanıcı, 2026-12-23: eskisi çok çocuksuydu): salı/çarşamba masal, cuma yaratici, öbür günler ogretici. EP["muzik"] ile seçilebilir."""
-    g = datetime.date.fromisoformat(ep["date"][:10]).weekday() if ep.get("date") else 0
-    ad = ep.get("muzik") or {1: "masal", 2: "masal", 4: "yaratici"}.get(g, "ogretici")
-    f = os.path.join(ROOT, "assets/music", f"bg_{ad}.ogg")
-    if not os.path.exists(f): raise SystemExit(f"Fon müziği yok: {f} (ogretici, masal, yaratici)")
+    """Fon müziği: hepsinde bg.mp3 (kullanıcı, 2026-12-23: "müzikleri eskisi gibi bırak"). EP["muzik"]="ogretici|masal|yaratici" yalnızca kullanıcı isterse."""
+    f = os.path.join(ROOT, "assets/music", f"bg_{ep['muzik']}.ogg" if ep.get("muzik") else "bg.mp3")
+    if not os.path.exists(f): raise SystemExit(f"Fon müziği yok: {f}")
     return f
 
 
@@ -220,7 +218,7 @@ def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
             gecis = ("afade=t=in:d=1.5," if j else "") + (f"afade=t=out:st={max(0, u - 1.5):.2f}:d=1.5," if j < len(plan) - 1 else "")
             filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{u:.2f},{gecis}adelay={int(a * 1000)}:all=1[f{j}]")
         filt.append("".join(f"[f{j}]" for j in range(len(plan))) + f"amix=inputs={len(plan)}:normalize=0[fon]")
-        vol = "volume=0.36"
+        vol = "volume=0.28"
         for a, b in music_off:
             vol += f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0"
         filt.append(f"[fon]atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg0]")
