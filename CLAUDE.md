@@ -4,7 +4,7 @@
 
 > **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,14 kat (kullanıcı 1,2'yi "jet gibi" buldu; değiştirme). Cümleler neredeyse peş peşe gelir; her an ya anlatım ya müzik ya görsel hareket vardır. `tools/build.py` bunu kendisi yapar: replik arası en çok 0,40 sn, soru sonrası 1,2 sn, bölüm geçişi 1,2 sn, boşlukta müzik yükselir. Video kısalabilir (3-6 dk sorun değil); süreyi `pause` ile DOLDURMA, uzun olsun istiyorsan daha çok olay ve cümle yaz. Cuma yapım sahnesi gibi bilerek konuşmasız hareket: `pause` 4 sn ve üstü, o sürede sahnede sürekli hareket olmalı.
 
-> **ANLATICI VURGUSU (kullanıcı, 2026-12-23: "ses çok tekdüze, profesyonel anlatıcı gibi olsun"):** Anne her zaman `eleven_v4` ile, duygu etiketi ve `*vurgu*` ile okur (hızlı/ucuz model KULLANILMAZ; aynı fiyat). Kurallar: docs/GUNLUK_GOREV.md "Anlatıcı vurgusu".
+> **ANLATICI VURGUSU (kullanıcı, 2026-12-23: "ses çok tekdüze, profesyonel anlatıcı gibi olsun"):** Bremen'deki (2026-12-23) anlatım onaylandı ve KALICIDIR: "hız, tempo ve vurgular hep böyle olsun, tüm karakter sesleri için". Anne, Baba, Ada, Uras ve hayvanların HEPSİ `eleven_v4` ile, duygu etiketi ve `*vurgu*` ile konuşur; tempo ayarları değişmez (hızlı/ucuz model KULLANILMAZ; aynı fiyat). Kurallar: docs/GUNLUK_GOREV.md "Anlatıcı vurgusu".
 
 > **"DEDİ / DEMİŞ" KURALI (kullanıcı, 2026-12-23):** Anlatıcı bir kahramanın sözünü aktarınca cümleyi "demiş" ya da "dedi" ile bağlar: "Üst üste dizilelim! demiş eşek." Masalda "demiş", öğretici videoda "dedi". Sözü iki noktayla bırakma ("Eşek bir fikir bulmuş: Üst üste çıkalım!" YANLIŞ).
 

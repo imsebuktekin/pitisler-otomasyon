@@ -26,7 +26,8 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
   Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video 3-6 dk olabilir, kalite önce gelir.
   Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
-- **ANLATICI VURGUSU (kullanıcı, 2026-12-23):** Anlatıcı düz okumaz, oynar. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
+- **ANLATICI VURGUSU (kullanıcı, 2026-12-23; onaylandı, TÜM KARAKTER SESLERİ için kalıcı):** Kimse düz okumaz, oynar: Anne, Baba, Ada, Uras, hayvanlar.
+  Hız (1,14 kat, en çok 16 harf/sn), cümle araları ve vurgu düzeni her seste aynıdır. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
   - **Duygu etiketi** duygunun değiştiği yere yazılır, cümle içinde değişebilir: `[warmly]` sıcak anlatım, `[excited]` coşku, `[curious]`
     merak, `[whispers]` sır/gerilim, `[sad]` üzüntü, `[gasps]` şaşkınlık, `[playful]` oyun ve hayvan sesi, `[mischievously]` muzip fikir,
     `[shouting]` tek doruk kelime, `[deep voice]` kurt/ayı/aslan. Replikler hep aynı etiketle başlamasın.
@@ -39,6 +40,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   - Sahnenin replikleri tek seferde birlikte üretilir (arada `[pause]`); model bağlamı duyar. Kesim: `tools/kes.py`, süreler
     `creative_get_flow_run_status` yanıtındaki `words` listesinden okunur (ücretli yazıya dökme gerekmez).
   - `make_episode.py` tekdüze kalan metinde uyarır; uyarı varken seslendirme yapma. Örnek: `episodes/2026-12-23/source.py`.
+- **BİRLİKTE SEVİNME (kullanıcı, 2026-12-23):** "Hep birlikte" denince sahnedeki HERKES aynı anda sıçrar: `do`ya hepsini yaz
+  (`{i: dict(act="happy") for i in range(4)}`). Üst üste duran kule kendiliğinden tek beden gibi zıplar. `bekle=1.6` hareketi sözdeki ana
+  denk getirir ("üç!"), `sure=12` sevinci uzatır.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.

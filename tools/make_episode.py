@@ -44,13 +44,13 @@ for ln in _tum:
     if ln[0] == "anne" and _re.search(r"(mış|miş|muş|müş|dı|di|du|dü|tı|ti|tu|tü): ?.+[!?.]$", x) and not _re.search(r"demiş|dedi|dersi|söylemiş", x):
         print("UYARI: aktarılan sözde 'demiş/dedi' yok olabilir:", x)
 # Vurgu denetimi: anlatım tekdüze kalmasın (kullanıcı, 2026-12-23)
-_anne = [ln[1] for ln in _tum if ln[0] == "anne"]
-if _anne:
-    _e, _v = sum("[" in x for x in _anne) / len(_anne), sum("*" in x for x in _anne) / len(_anne)
-    if _e < .6 or _v < .3:
-        print(f"UYARI: anlatım tekdüze kalabilir: Anne repliklerinin %{_e*100:.0f}'i duygu etiketli (en az %60), %{_v*100:.0f}'i *vurgulu* (en az %30)")
-    if _v > .75:
-        print("UYARI: vurgu çok fazla; her cümle bağırınca hiçbiri öne çıkmaz")
+for _k in sorted({ln[0] for ln in _tum}):   # kural bütün karakter seslerinde geçerli
+    _r = [ln[1] for ln in _tum if ln[0] == _k]
+    _e, _v = sum("[" in x for x in _r) / len(_r), sum("*" in x for x in _r) / len(_r)
+    if _e < .6 or (len(_r) >= 4 and _v < .3):
+        print(f"UYARI: ses tekdüze kalabilir: {_k} repliklerinin %{_e*100:.0f}'i duygu etiketli (en az %60), %{_v*100:.0f}'i *vurgulu* (en az %30)")
+    if len(_r) >= 4 and _v > .75:
+        print(f"UYARI: {_k}: vurgu çok fazla; her cümle bağırınca hiçbiri öne çıkmaz")
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

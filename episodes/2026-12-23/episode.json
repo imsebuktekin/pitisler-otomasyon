@@ -1369,10 +1369,20 @@
        "pause": 2.0,
        "do": {
         "0": {
-         "act": "happy"
+         "act": "happy",
+         "bekle": 1.6
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 1.6
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.6
         },
         "3": {
-         "act": "happy"
+         "act": "happy",
+         "bekle": 1.6
         }
        }
       },
@@ -1387,11 +1397,21 @@
        "pause": 3.4,
        "do": {
         "0": {
-         "act": "talk",
+         "act": "happy",
+         "sure": 12,
          "say": "Aiii-aaa!"
         },
+        "1": {
+         "act": "happy",
+         "sure": 12
+        },
+        "2": {
+         "act": "happy",
+         "sure": 12
+        },
         "3": {
-         "act": "talk",
+         "act": "happy",
+         "sure": 12,
          "say": "Ü-ürü-üü!"
         }
        }
@@ -1592,6 +1612,12 @@
         },
         "0": {
          "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
         }
        }
       }
@@ -1718,10 +1744,22 @@
        "model": "eleven_v4",
        "pause": 2.4,
        "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        },
         "4": {
          "act": "happy"
         },
-        "0": {
+        "5": {
          "act": "happy"
         }
        }
@@ -1735,11 +1773,17 @@
        "cam": "genis",
        "pause": 2.6,
        "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
         "2": {
          "act": "happy"
         },
         "3": {
-         "act": "talk",
+         "act": "happy",
          "say": "Ü-ürü-üü!"
         }
        }
@@ -1885,12 +1929,18 @@
        "model": "eleven_v4",
        "pause": 3.2,
        "do": {
-        "3": {
-         "act": "talk",
-         "say": "Ü-ürü-üü!"
+        "0": {
+         "act": "happy"
         },
         "1": {
          "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy",
+         "say": "Ü-ürü-üü!"
         }
        }
       },
@@ -1905,6 +1955,12 @@
        "pause": 2.2,
        "do": {
         "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
          "act": "happy"
         },
         "3": {

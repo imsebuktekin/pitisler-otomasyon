@@ -36,14 +36,15 @@ function oyna(seg, n, T0, W, H) {
   O.forEach(o => {
     const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
     let act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
-    let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0;
+    let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false;
     for (let f = 0; f < n; f++) {
       const t = T0 + f / FPS;
       while (li + 1 < L.length && L[li + 1].start <= t) {
         li++; const l = L[li], d = l.do && (l.do[i] || l.do[String(i)]);
         if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
         if (mv) { x = mv.x1; y = mv.y1; mv = null; }
-        if (d.act) act = d.act; if (d.size) size = d.size; if (d.x !== undefined) x = d.x;
+        if (d.act) { act = d.act; jt = l.start + (d.bekle || 0); js = d.sure || 3.4; yeni = true; } if (d.size)   // bekle: hareket replikten kaç sn sonra başlar; sure: sevinç kaç sn sürer
+ size = d.size; if (d.x !== undefined) x = d.x;
         if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
         if (d.enter) { vis = true; t0 = l.start; cik = null; }
         if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start, b: l.start + (d.dur || Math.max(.6, l.end - l.start)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit };
@@ -61,9 +62,10 @@ function oyna(seg, n, T0, W, H) {
       let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle') act1 = 'walk'; if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
       if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
       let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
-      if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && t > l.start + 3.4 && !konusan) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
+      if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && (t < jt || (t > Math.max(l.start, jt) + js && !konusan))) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
       if (o.tur === 'hayvan' && yh === 'walk' && hiz / ol > 2.5) yh = 'run';
-      if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; }
+      if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; yeni = yeni && h !== 'joy'; }
+      else if (yeni && h === 'joy' && t >= jt) { h2 = 'joy'; f2 = faz; tc = t; faz = 0; yeni = false; }   // zaten seviniyordu: aynı replikte sevinenlerle birlikte baştan başlar
       const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
       faz += df; f2 += 1 / ((SN[h2] || 2.6) * FPS);
       S[i].push({ ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
@@ -75,6 +77,19 @@ function oyna(seg, n, T0, W, H) {
     R.forEach((r, j) => { const q = r.q, alt = q.giden ? null : R.slice(0, j).filter(c => !c.q.giden && c.q.k > .5 && Math.abs(c.q.ax - q.ax) < .035 && c.q.ay - q.ay > .07).pop(), g = gec[r.i]; const hy = alt ? alt.q.wy + alt.q.boy * .62 : q.ay < .5 && !q.giden && q.wy > .3 ? q.wy : Math.min(q.wy, q.giden && g.ust ? 0 : q.wy), hz = alt ? alt.q.wz + .02 : q.wz;
       if (g.y !== null && !!alt !== g.ust) { g.a = f; g.dy = g.y - hy; g.dz = g.z - hz; } g.ust = !!alt; const u = clamp((f - g.a) / 14), w = 1 - yum(u);
       q.wy = Math.max(0, hy + g.dy * w + (u < 1 ? .45 * Math.sin(Math.PI * u) : 0)); q.wz = hz + g.dz * w; q.ust = !!alt; g.y = q.wy; g.z = q.wz; }); }
+  // Kule tek beden gibi sevinir: içlerinden biri zıplayınca hepsi aynı anda, aynı yükseklikte sıçrar; üsttekiler alttakinin sırtıyla iner kalkar.
+  const kb = S.map(() => ({ tc: -99, h2: 'idle', f2: 0, son: false, faz: 0 })), BP = 1.05 * FPS;
+  const egri = k => { k = ((k % 1) + 1) % 1; const u = (k - .20) / .44, hv = u > 0 && u < 1, q = k - .64, sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };   // motor3d/pitis.hpp zipla, basil, hiz ile aynı
+    return { hop: hv ? 4 * u * (1 - u) : 0, st: hv ? Math.abs(1 - 2 * u) : 0, sq: k < .20 ? sm(0, .13, k) * (1 - sm(.14, .20, k)) : q > 0 ? Math.exp(-9 * q) * Math.cos(24 * q) * sm(0, .03, q) * (1 - sm(.30, .36, q)) : 0 }; };
+  for (let f = 0; f < n; f++) { const ust = S.map((r, i) => i).filter(i => S[i][f].ust), kule = new Map();
+    for (const i of ust) { const alt = S.map((r, j) => j).filter(j => j !== i && O[j].tur === 'hayvan' && !S[j][f].ust && !S[j][f].giden && S[j][f].k > .5 && Math.abs(S[j][f].ax - S[i][f].ax) < .035)[0]; if (alt !== undefined) kule.set(alt, [...(kule.get(alt) || [alt]), i]); }
+    const uye = new Set(); for (const [alt, R0] of kule) { const R = R0.sort((a, b) => S[b][f].ay - S[a][f].ay), bas = R.find(i => S[i][f].h === 'joy'); if (bas === undefined) continue;
+      const faz = S[bas][f].faz, e = egri(faz); let cok = 0;
+      for (const i of R) { const q = S[i][f], b = kb[i]; uye.add(i); if (!b.son) { b.tc = f; b.h2 = q.h === 'joy' ? q.h2 : q.h; b.f2 = q.h === 'joy' ? q.f2 : q.faz; }
+        b.faz = faz; q.h = 'joy'; q.h2 = b.h2; q.f2 = b.f2 + (f - b.tc) / ((SN[b.h2] || 2.6) * FPS); q.faz = faz; q.kar = clamp((f - b.tc) / 6.5);
+        q.sic = q.kar * (.42 * e.hop * (S[alt][f].ol - q.ol) + cok); cok += q.boy * .62 * (.08 * e.st - .15 * e.sq); } }
+    S.forEach((r, i) => { const b = kb[i], q = r[f]; if (uye.has(i)) { b.son = true; b.bit = null; return; } if (b.son) { b.son = false; b.bit = f; b.sic = r[f - 1].sic || 0; }
+      if (b.bit != null && f - b.bit < 7 && q.h !== 'joy') { q.h2 = 'joy'; q.f2 = b.faz + (f - b.bit) / BP; q.kar = (f - b.bit) / 6.5; q.sic = b.sic * (1 - q.kar); } }); }
   // Bakışlar: dinleyen konuşana/hareket edene bakar; konuşan kameraya biraz döner. Dönüş yumuşaktır.
   O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = 0); return; }
     let y1 = 1.02 * S[i][0].yon, y2 = y1;
@@ -170,7 +185,7 @@ function hazirla(TL, W, H) {
     const met = kam.map((K, f) => {
       const A = []; oy.S.forEach((x, i) => { const q = x[f], o = oy.O[i]; if (!o.b3 || q.k < .02 || Math.abs(q.wx) > 13) return; const ts = f / FPS, baz = o.tur === 'hayvan' ? 1.02 : o.tur === 'arac' ? 1.05 : 0;
         const tit = q.tit * Math.sin(ts * 26) * (o.tur === 'esya' ? .035 : .05), uc = q.uc ? .25 * Math.sin(ts * 3 + i) + .5 : 0;
-        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
+        A.push([o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc + (q.sic || 0)), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
       const ky = akar ? Math.max(...oy.S.map(x => x[f].kay), 0) || Math.min(...oy.S.map(x => x[f].kay)) : 0;
       return ['F', ad, H > W ? 1 : 0, isik, r(f / FPS), akar ? r(((ky % 17) + 17) % 17 + .0001) : 0, ...K.goz.map(r), ...K.hed.map(r), r(K.gen), ...K.net.map(r), r(K.diy), 0, toz, A.length].join(' ') + '\n' + A.join('\n') + '\n'; });
     F.push({ seg, kart, f0, f1, T0, oy, kam, met }); });
