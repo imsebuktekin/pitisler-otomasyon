@@ -122,7 +122,7 @@ void insan(Stage&d,const Kisi&P,const Act&a){
   V D=eklem(S,E,kl*.50f,kl*.50f,hin);float R=P.kolR;
   uzuv(d,T,TEN_,S,D,E,0,1,P.ten,[&](float u){return R*mix(1.18f,.80f,u);});V yo=norm(norm(E-D)+V{0,(a.idle&&ada?.45f:0),0});el(d,T,E-norm(E-D)*.01f,yo,av,P.el,P.ten,j,kapa,j);
   if(anne||ada){ // balon kol
-   V k0=S+V{-.045f*j,.012f,0},k1=kivrim(S,D,E,.30f);float B0=anne?.112f:.098f;d.loft(CLOTH,22,30,[&](float u){float w=B0*powf(sinf(pi*(.006f+.894f*u)),.50f);return Vertex{T(mix(k0,k1,u)),cl*1.02f,gray(w)};});V t=norm(k1-k0);Space c={T(k1),T.B*up(-t,Z)};turn(d,CLOTH,c,anne?C(0x1ba6b4):C(0xf0508f),{{-.022f,B0*.62f,B0*.62f},{-.018f,B0*.74f,B0*.74f},{.018f,B0*.74f,B0*.74f},{.024f,B0*.62f,B0*.62f}},24,8);}
+   V k0=S+V{(anne?-.050f:-.045f)*j,anne?.034f:.012f,0},k1=kivrim(S,D,E,.30f);float B0=anne?.112f:.098f;d.loft(CLOTH,22,30,[&](float u){float w=B0*powf(sinf(pi*(.006f+.894f*u)),.50f);return Vertex{T(mix(k0,k1,u)),cl*1.02f,gray(w)};});V t=norm(k1-k0);Space c={T(k1),T.B*up(-t,Z)};turn(d,CLOTH,c,anne?C(0x1ba6b4):C(0xf0508f),{{-.022f,B0*.62f,B0*.62f},{-.018f,B0*.74f,B0*.74f},{.018f,B0*.74f,B0*.74f},{.024f,B0*.62f,B0*.62f}},24,8);}
   else{float R0=baba?.092f:.084f,R1=baba?.086f:.088f,ub=baba?.40f:.40f;pat(d,T.child(S+V{-.012f*j,.004f,0}),gray(R0*1.04f),cl,1,0,28,1);uzuv(d,T,CLOTH,S,D,E,.0f,ub,cl,[&](float u){return mix(R0,R1,u/ub);},16);V e0=kivrim(S,D,E,ub-.05f),e1=kivrim(S,D,E,ub);Space c={T(e1),T.B*up(norm(e0-e1),Z)};turn(d,CLOTH,c,baba?C(0xe4e6ea):cl*.86f,{{-.010f,R1*.82f,R1*.82f},{-.008f,R1*1.05f,R1*1.05f},{.016f,R1*1.05f,R1*1.05f},{.020f,R1*.95f,R1*.95f}},26,8);}}
  // ---- kafa ----
  float nod=a.walk?.03f*sinf(ph*2-.8f):a.run?-.10f+.06f*sinf(ph-.4f):a.joy?-.16f*a.hop-.12f*hiz(a.k-.03f)+.12f*a.sq:a.sad?.30f+.04f*sinf(ph):a.sleep?.34f:a.talk?-.02f+.055f*sinf(ph*2-.6f):.03f*sinf(ph-.7f);
@@ -131,13 +131,24 @@ void insan(Stage&d,const Kisi&P,const Act&a){
  // ---- saç ----
  V sc=P.sac,sk=sc*.80f,sa=sc*1.16f;float lag=a.joy?.10f*hiz(a.k-.07f):0,sal=a.walk?.030f*sinf(ph-.9f):a.run?.03f*sinf(ph*2):a.talk?.018f*sinf(ph-1.0f):a.idle?.012f*sinf(ph-1):0,geri=a.run?.16f:a.walk?.035f:0;
  auto yz=[&](float az,float th,float o){V p=kafaN(K,az,cosf(th));return p+norm(bol(p,K*K))*o;};
- if(anne){
-  baslik(d,h,K,sc,.075f,[&](float A){float q=fabsf(A);return key(q,{{0,.62f},{.30f,.80f},{.75f,1.12f},{1.05f,1.60f},{1.35f,2.05f},{1.9f,2.55f},{3.2f,2.6f}});});
-  for(int i=0;i<26;i++){float f=mix(1.05f,tau-1.05f,i/25.f),z=rnd(i*5+3),b=f>pi?f-tau:f;bool one2=fabsf(b)<1.75f;float Ln=(one2?.90f:.86f)+.10f*z,dg=.060f+.018f*z;vector<V> Q;float bs=b*(one2?.62f:.9f);
-   Q.push_back(yz(bs*.55f,.28f,.050f));Q.push_back(yz(bs*.85f,.75f,.085f));Q.push_back(yz(b,1.20f,.095f+.012f*(i&1)));
-   for(int m=0;m<6;m++){float t=m/5.f,y=.02f-Ln*t,R=1.20f+.16f*t+.14f*sinf(pi*t)*(one2?.6f:.8f),w=dg*sinf(7.4f*t+z*.9f+.6f);float az=b+(one2?.13f*t*(b>0?1:-1):0)+.07f*sinf(6.5f*t+z*3);float ot=.09f*powf(t,3.f);Q.push_back({(K.x*R+w+ot)*sinf(az)+sal*t*t*2,y-lag*t*.8f,(K.z*(R-.05f)+w+ot*.5f)*cosf(az)-geri*t*t-(one2?.03f:.0f)});}
-   tutam(d,h,Q,V{sinf(b),.15f,cosf(b)},.122f+.024f*z,.058f,i%3==0?sk:i%3==1?sc:sa,.16f,.35f,36);}
-  for(int j:{-1,1}){tutam(d,h,{yz(.03f*j,.42f,.055f),yz(.42f*j,.72f,.078f),yz(.86f*j,1.10f,.080f),yz(1.16f*j,1.55f,.070f),{K.x*1.13f*j,-.24f,K.z*.36f},{K.x*1.24f*j,-.46f,K.z*.30f}},V{.5f*j,.5f,1},.088f,.038f,sa,.12f,.5f,30);pat(d,h.child({K.x*1.05f*j,-.165f,.0f}),gray(.028f),C(0xffc93c),1,0,16,1,PANE);}}
+ if(anne){ // Onaylı çizimdeki gibi: ortadan ayrık, kulak arkasına atılmış, omuzda dışa kıvrılan yumuşak dalgalar. Tek bütün hacim; tutamlar yüzeye oyulur.
+  baslik(d,h,K,sc,.045f,[&](float A){float q=fabsf(A);return key(q,{{0,.50f},{.30f,.56f},{.70f,.72f},{1.05f,.95f},{1.30f,1.22f},{1.62f,1.40f},{1.90f,2.2f},{3.2f,2.45f}});});
+  const float te=.40f;   // tel boyunca t: 0 ayrım çizgisi, te kulak hizası, 1 uç.  W: -1 sol ön kenar, 0 ense, +1 sağ ön kenar
+  auto tepe=[&](float W,float t){float gx=W*5.5f+.30f*sinf(4.5f*t+W*2.6f)*s(.1f,.5f,t);return powf(fabsf(cosf(pi*gx)),.75f);};
+  auto tel=[&](float W,float t,V&n){float j=W<0?-1.f:1.f,w=1-fabsf(W),b0=s(0,1,w),az=mix(1.80f,pi,powf(w,.85f)),z0=mix(.70f,-.55f,b0);
+   V D0={0,cosf(z0),sinf(z0)},D1={sinf(az),.03f,cosf(az)};D1=norm(D1);float no=floorf(W*5.5f+.5f),rs=.5f+.5f*sinf(no*2.4f+1.1f);
+   float q=min(1.f,t/te),om=acosf(clamp(dot(D0,D1),-1.f,1.f)),so=max(.05f,sinf(om));V D=norm(D0*(sinf((1-q)*om)/so)+D1*(sinf(q*om)/so)+V{.10f,-.10f,.42f}*((1-b0)*sinf(pi*q)*.80f));
+   float kab=(.050f+.060f*s(0,.30f,q)+.018f*s(.4f,1,q))*mix(1.f,mix(.18f,1.f,s(0,.20f,w)),1-s(.75f,1.f,q));V p=D*K;n=norm(bol(p,K*K));p=p+n*kab;p.x*=j;n.x*=j;if(t<=te)return p;
+   float f=(t-te)/(1-te),L=mix(.66f,.80f,b0)+.09f*rs+.05f*tepe(W,1),ka=7.6f*f+1.5f*w+.5f*j,dal=s(0,.30f,f);
+   float a2=az-(1-b0)*.42f*s(0,.55f,f)+dal*.075f*sinf(ka+.9f),R=1+.16f*s(0,.55f,f)+.05f*sinf(pi*f)+dal*.115f*sinf(ka-1.2f)+.20f*powf(f,4.f)*(.5f+.5f*rs)-.10f*b0*s(.2f,1,f);
+   V u={sinf(a2)*j,0,cosf(a2)};p={u.x*(K.x+kab)*R+sal*f*f*2,.03f*K.y-L*f+.05f*powf(f,5.f)*rs-lag*f*.8f,u.z*(K.z+kab)*R-.075f*s(0,.6f,f)*(1-b0)-geri*f*f};n=norm(u+V{0,.10f*cosf(ka-1.2f)*dal,0});return p;};
+  for(int yuz:{1,-1})d.grid(SAC_,260,84,[&](float u,float v){float W=2*(yuz>0?u:1-u)-1,t=v*.9995f+.0002f;V n;V p=tel(W,t,n);float r=tepe(W,t),y=s(.02f,.30f,t),ke=sqrtf(max(0.f,1-powf(fabsf(W),26.f)))*sqrtf(max(0.f,1-powf(t,18.f)));
+   float ince=.0045f*sinf(W*92+4*sinf(t*4+W*5))*y,g=(.030f+mix(.020f,.058f,s(.2f,.95f,t))*y*(r-.35f)+ince)*ke;p=p+n*(yuz>0?g:-.034f*ke);
+   return Vertex{h(p),mix(sk*.80f,sa,.18f+.72f*r)*(1+.05f*sinf(W*41+3*t)),{W*1.7f,0,t*.42f}};});
+  // öne düşen birkaç kalın lüle: bütünün üstünde, aynı akışı izler
+  for(int j:{-1,1})for(int i=0;i<4;i++){float W0=j*(.985f-.20f*i),z=rnd(i*7+j+5),t0=.10f+.10f*i;vector<V> Q;for(int m=0;m<11;m++){float t=mix(t0,.93f+.06f*z,m/10.f);V n;V p=tel(W0+j*(.030f*sinf(6*t+i)),t,n);Q.push_back(p+n*(-.045f+.080f*s(0,.35f,m/10.f)+.018f*sinf(pi*m/10.f)));}
+   V n;tel(W0,.7f,n);tutam(d,h,Q,n,.074f+.014f*z,.044f,i&1?sc*1.04f:sa,.10f,.06f,56);}
+  for(int j:{-1,1})pat(d,h.child({K.x*1.05f*j,-.165f,.0f}),gray(.028f),C(0xffc93c),1,0,16,1,PANE);}
  auto kisa=[&](float A){float q=fabsf(A);return key(q,{{0,.92f},{.55f,.98f},{.95f,1.16f},{1.18f,1.62f},{1.30f,1.66f},{1.50f,1.30f},{1.78f,1.36f},{2.05f,2.10f},{3.2f,2.35f}});};
  if(baba){baslik(d,h,K,sc,.052f,kisa);
   for(int i=0;i<22;i++){float z=rnd(i*7+1),q=(i%11)/10.f,b=mix(-1.10f,1.02f,q),kt=i/11;float yk=(.070f+.040f*z)*(kt?.75f:1);V p0=yz(b,kt?.62f:.93f+.07f*sinf(i*2.1f),.018f),p1=yz(b*.95f+.05f,kt?.42f:.66f,.075f+yk*.62f),p2=yz(b*.80f+.25f,kt?.24f:.38f,.070f+yk*.92f),p3=p2+V{.15f+.05f*z,.020f+.045f*z-.05f*lag*8*.2f,-.10f-.05f*z};
@@ -156,7 +167,7 @@ void insan(Stage&d,const Kisi&P,const Act&a){
     tutam(d,h,Q,V{1.f*j,0,u.z},.100f+.018f*z,.056f,i%3==0?sk:i%3==1?sc:sa,.12f,.40f,30);}}}
 }
 bool insanCiz(Stage&d,const string&ad,const Act&a){auto C=[](unsigned x){return rgb(x);};Kisi P;P.ad=ad;V ten=C(0xffc096);
- if(ad=="anne3"){P.kiz=1;P.ten=ten;P.sac=C(0x7e3a1c);P.kas=C(0x4a2114);P.iris=C(0x7a4320);P.kalca=1.00f;P.omuz=.60f;P.kafa=1.155f;P.omuzX=.235f;P.kol=.70f;P.kolR=.050f;P.K={.375f,.415f,.365f};P.goz=.62f;}
+ if(ad=="anne3"){P.kiz=1;P.ten=ten;P.sac=C(0x632a16);P.kas=C(0x4a2114);P.iris=C(0x7a4320);P.kalca=1.00f;P.omuz=.60f;P.kafa=1.155f;P.omuzX=.235f;P.kol=.70f;P.kolR=.050f;P.K={.375f,.415f,.365f};P.goz=.62f;}
  else if(ad=="baba3"){P.ten=C(0xf6b488);P.sac=C(0x4a2a1c);P.kas=C(0x33190f);P.iris=C(0x6b3a1c);P.kalca=1.01f;P.omuz=.63f;P.kafa=1.165f;P.omuzX=.250f;P.kol=.76f;P.kolR=.062f;P.bacX=.112f;P.K={.375f,.415f,.365f};P.goz=.58f;P.el=1.15f;}
  else if(ad=="ada3"){P.kiz=P.cocuk=1;P.ten=ten;P.sac=C(0x9a5226);P.kas=C(0x5e2f16);P.iris=C(0x8a4c22);P.kalca=.60f;P.omuz=.40f;P.kafa=.885f;P.omuzX=.172f;P.kol=.48f;P.kolR=.043f;P.bacX=.085f;P.K={.400f,.400f,.375f};P.goz=.67f;P.el=.88f;}
  else if(ad=="uras3"){P.cocuk=1;P.ten=ten;P.sac=C(0xf7b92c);P.kas=C(0x9a5f1e);P.iris=C(0x2f93dc);P.kalca=.64f;P.omuz=.43f;P.kafa=.920f;P.omuzX=.200f;P.kol=.50f;P.kolR=.046f;P.bacX=.095f;P.K={.400f,.405f,.375f};P.goz=.66f;P.el=.90f;}
