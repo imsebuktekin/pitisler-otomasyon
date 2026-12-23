@@ -1,257 +1,383 @@
 {
- "updated": "2026-12-23T09:33:23+00:00",
+ "updated": "2026-12-23T19:29:35+00:00",
  "videos": {
   "rU1UhpVSZuI": {
    "date": "2026-11-30",
    "kind": "long",
    "views": 186,
-   "likes": 1
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 186
+   }
   },
   "2W7S8rEVBYw": {
    "date": "2026-11-30",
    "kind": "short",
-   "views": 79,
-   "likes": 0
+   "views": 84,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 84
+   }
   },
   "J5VkjVIITbs": {
    "date": "2026-12-01",
    "kind": "long",
-   "views": 726,
-   "likes": 1
+   "views": 727,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 727
+   }
   },
   "8BuBDCW-ecw": {
    "date": "2026-12-01",
    "kind": "short",
-   "views": 78,
-   "likes": 0
+   "views": 86,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 86
+   }
   },
   "ilayFIUQx-c": {
    "date": "2026-12-02",
    "kind": "long",
    "views": 559,
-   "likes": 2
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 559
+   }
   },
   "T1FnHE3zlLc": {
    "date": "2026-12-02",
    "kind": "short",
-   "views": 273,
-   "likes": 1
+   "views": 277,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 277
+   }
   },
   "mPZ-cyUcRzc": {
    "date": "2026-12-03",
    "kind": "long",
    "views": 239,
-   "likes": 4
+   "likes": 4,
+   "gecmis": {
+    "2026-12-23": 239
+   }
   },
   "BhOkifvaIQE": {
    "date": "2026-12-03",
    "kind": "short",
-   "views": 9469,
-   "likes": 59
+   "views": 9878,
+   "likes": 66,
+   "gecmis": {
+    "2026-12-23": 9878
+   }
   },
   "DPOEzFFIcT4": {
    "date": "2026-12-04",
    "kind": "long",
    "views": 150,
-   "likes": 2
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 150
+   }
   },
   "SrGBpi-jL3c": {
    "date": "2026-12-04",
    "kind": "short",
-   "views": 75,
-   "likes": 2
+   "views": 83,
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 83
+   }
   },
   "MlGuLI6QzKs": {
    "date": "2026-12-05",
    "kind": "long",
    "views": 496,
-   "likes": 1
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 496
+   }
   },
   "x33WNlIkZpA": {
    "date": "2026-12-06",
    "kind": "long",
    "views": 601,
-   "likes": 2
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 601
+   }
   },
   "YFzjWntc02Y": {
    "date": "2026-12-07",
    "kind": "long",
-   "views": 123,
-   "likes": 1
+   "views": 124,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 124
+   }
   },
   "oNjbfNtqdxQ": {
    "date": "2026-12-07",
    "kind": "short",
-   "views": 20,
-   "likes": 0
+   "views": 21,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 21
+   }
   },
   "7IqilmWdzo8": {
    "date": "2026-12-08",
    "kind": "long",
    "views": 687,
-   "likes": 0
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 687
+   }
   },
   "h1YyZ_z_iRw": {
    "date": "2026-12-08",
    "kind": "short",
-   "views": 34,
-   "likes": 1
+   "views": 35,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 35
+   }
   },
   "tKDOBGRSRxI": {
    "date": "2026-12-09",
    "kind": "long",
-   "views": 428,
-   "likes": 2
+   "views": 430,
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 430
+   }
   },
   "eeGOD7B0pGw": {
    "date": "2026-12-09",
    "kind": "short",
-   "views": 10,
-   "likes": 0
+   "views": 11,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 11
+   }
   },
   "MzQS0U-SzUY": {
    "date": "2026-12-10",
    "kind": "long",
-   "views": 564,
-   "likes": 0
+   "views": 567,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 567
+   }
   },
   "hvIRG9mT0Yo": {
    "date": "2026-12-10",
    "kind": "short",
-   "views": 100,
-   "likes": 0
+   "views": 106,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 106
+   }
   },
   "pM8bEOooua0": {
    "date": "2026-12-11",
    "kind": "long",
-   "views": 101,
-   "likes": 0
+   "views": 104,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 104
+   }
   },
   "J29wETNfWEY": {
    "date": "2026-12-11",
    "kind": "short",
-   "views": 15,
-   "likes": 1
+   "views": 16,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 16
+   }
   },
   "20czEzpYyZQ": {
    "date": "2026-12-12",
    "kind": "long",
-   "views": 379,
-   "likes": 0
+   "views": 386,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 386
+   }
   },
   "HXTakGsextQ": {
    "date": "2026-12-13",
    "kind": "long",
-   "views": 417,
-   "likes": 1
+   "views": 435,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 435
+   }
   },
   "UA-P49rJD8Q": {
    "date": "2026-12-14",
    "kind": "long",
-   "views": 276,
-   "likes": 1
+   "views": 278,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 278
+   }
   },
   "d9WtbyzrBks": {
    "date": "2026-12-14",
    "kind": "short",
-   "views": 73,
-   "likes": 0
+   "views": 76,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 76
+   }
   },
   "fiB3k3J9dAM": {
    "date": "2026-12-15",
    "kind": "long",
-   "views": 435,
-   "likes": 1
+   "views": 439,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 439
+   }
   },
   "rFw_qhXovgY": {
    "date": "2026-12-15",
    "kind": "short",
-   "views": 9,
-   "likes": 0
+   "views": 10,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 10
+   }
   },
   "jCFRkPxiqyQ": {
    "date": "2026-12-16",
    "kind": "long",
-   "views": 521,
-   "likes": 1
+   "views": 526,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 526
+   }
   },
   "90rxcRLrnR4": {
    "date": "2026-12-16",
    "kind": "short",
-   "views": 7,
-   "likes": 0
+   "views": 9,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 9
+   }
   },
   "tlcPVc_vVdA": {
    "date": "2026-12-17",
    "kind": "long",
-   "views": 1874,
-   "likes": 3
+   "views": 1880,
+   "likes": 3,
+   "gecmis": {
+    "2026-12-23": 1880
+   }
   },
   "8IcUBQOhXQ4": {
    "date": "2026-12-17",
    "kind": "short",
-   "views": 110,
-   "likes": 0
+   "views": 121,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 121
+   }
   },
   "-TVeR7Ke_Ig": {
    "date": "2026-12-18",
    "kind": "long",
-   "views": 566,
-   "likes": 2
+   "views": 574,
+   "likes": 2,
+   "gecmis": {
+    "2026-12-23": 574
+   }
   },
   "cG0XnAe4Ii4": {
    "date": "2026-12-18",
    "kind": "short",
-   "views": 4,
-   "likes": 0
+   "views": 5,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 5
+   }
   },
   "RMMRRuuwH5Q": {
    "date": "2026-12-19",
    "kind": "long",
-   "views": 758,
-   "likes": 0
+   "views": 761,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 761
+   }
   },
   "KCpHwi9nXlY": {
    "date": "2026-12-20",
    "kind": "long",
-   "views": 596,
-   "likes": 1
+   "views": 598,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 598
+   }
   },
   "AOMQ3WlbwcM": {
    "date": "2026-12-21",
    "kind": "long",
-   "views": 474,
-   "likes": 1
+   "views": 624,
+   "likes": 1,
+   "gecmis": {
+    "2026-12-23": 624
+   }
   },
   "Hc82quOZlJ8": {
    "date": "2026-12-21",
    "kind": "short",
-   "views": 9,
-   "likes": 0
+   "views": 14,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 14
+   }
   },
   "cDwBMnJ_03o": {
    "date": "2026-12-22",
    "kind": "long",
-   "views": 551,
-   "likes": 4
+   "views": 578,
+   "likes": 4,
+   "gecmis": {
+    "2026-12-23": 578
+   }
   },
   "VVhAhXrfSOY": {
    "date": "2026-12-22",
    "kind": "short",
-   "views": 1,
-   "likes": 0
+   "views": 2,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 2
+   }
   },
   "q80Df5lHOq0": {
    "date": "2026-12-23",
    "kind": "long",
-   "views": 2,
-   "likes": 0
+   "views": 480,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 480
+   }
   },
   "-5zOtjXgL54": {
    "date": "2026-12-23",
    "kind": "short",
-   "views": 0,
-   "likes": 0
+   "views": 2,
+   "likes": 0,
+   "gecmis": {
+    "2026-12-23": 2
+   }
   }
  }
 }
