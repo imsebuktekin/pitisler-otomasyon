@@ -1,7 +1,7 @@
 # Pitişler — Günlük Bölüm Görevi
 
 > **KANAL PAKETİ (kullanıcı onayladı, 2026-12-24 itibarıyla GEÇERLİ; eski süre, etiket ve kapak yazısı kurallarının yerine geçer; dayanağı docs/KANAL_PAKET_ANALIZI.md):**
-> 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, `engine/thumb.js` kendisi çizer). O alana (x > .65, y < .33) kahraman ya da eşya koyma.
+> 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, Uras önde, altlarında oval logo; tasarım kalıbı; `engine/thumb.js` kendisi çizer). O alana (x > .72, y < .38) kahraman ya da eşya koyma.
 > 2. **Kapak yazısı:** en çok **3 kelime** ve velinin yazacağı bir **arama sorgusu** ("KEMER NASIL|TAKILIR?"). Süre etiketi küçük ve yalnız "{DK} DAKİKA"; soru sayısı kapakta yazmaz.
 > 3. **Kapak rengi canlı** (doygunluk en az ~0,54, kendiliğinden). Kapakta gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` filmden kare alır.
 > 4. **Başlık en çok 62 karakter** (Shorts dahil): aranan cümle + olay + "| Pitişler". Uzunsa `make_episode.py` durur. Masal adı uzunsa sondaki "| Pitişler" düşer.

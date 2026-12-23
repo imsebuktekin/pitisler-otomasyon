@@ -39,7 +39,7 @@ const moods = (Array.isArray(th.mood) ? th.mood : [th.mood || 'wow', th.mood || 
 const SP = require('./sprites.js'), ARKA = require('./arka.js');
 // KÖŞE MASKOTU alanı ve mevsimi (kışın bereli)
 const AY = +(ep.date || '2026-01').slice(5, 7), MEV = th.mevsim || (AY === 12 || AY <= 2 ? 'kis' : AY >= 6 && AY <= 8 ? 'yaz' : 'bahar');
-const KOSE = { x0: 1250, x1: 1896, y1: 350 };   // amblemin alanı: sahnedeki kahraman ve eşya buraya girmez
+const KOSE = { x0: 1385, x1: 1896, y1: 400 };   // amblemin alanı: sahnedeki kahraman ve eşya buraya girmez
 const DEFS3 = SP.defs(JSON.stringify([th, hero, props]), { kapak: true, W, H, arka: (w, h) => ARKA.defs([bg, 'park'], w, h) }); C.setBuyuk(true);
 const VEH = require('./vehicles.js');
 const HEROES0 = require('./heroes.js');
@@ -177,9 +177,11 @@ if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
 }
 // KÖŞE MASKOTU (kullanıcı, 2026-12-24): Uras ile Ada'nın yalnız kafaları, yüzleri izleyiciye dönük, çevrelerinde 5 px beyaz kontur (1280'lik kapakta).
 { const M = {}; for (const k of ['uras3', 'ada3']) { const f = path.join(__dirname, '../assets/maskot', k + (MEV === 'kis' ? '_kis' : '') + '.webp'), b = fs.readFileSync(f), [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim().split(',').map(Number); M[k] = { u: 'data:image/webp;base64,' + b.toString('base64'), w, h }; }
-  // iki kafa aynı ölçekte; aralarında boşluk; alan KOSE
-  const ara = 14, o = (KOSE.x1 - KOSE.x0 - 24 - ara) / (M.uras3.w + M.ada3.w), alt = 30 + Math.max(M.uras3.h, M.ada3.h) * o, k = (n, x) => `<image href="${M[n].u}" x="${x.toFixed(1)}" y="${(alt - M[n].h * o).toFixed(1)}" width="${(M[n].w * o).toFixed(1)}" height="${(M[n].h * o).toFixed(1)}" filter="url(#mkon)"/>`;
-  s += `<defs><filter id="mkon" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="7.5" result="b"/><feFlood flood-color="#fff"/><feComposite in2="b" operator="in" result="k"/><feDropShadow in="k" dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".28" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${k('uras3', KOSE.x0 + 12)}${k('ada3', KOSE.x0 + 12 + M.uras3.w * o + ara)}`; }
+  // TASARIM KALIBI (kullanıcı): kafalar bitişik, Uras önde (Ada'nın saçı onun arkasında kalır), altlarında yatay oval kanal logosu
+  const ic = .245, tw = M.uras3.w + M.ada3.w * (1 - ic), o = 500 / tw, x0 = KOSE.x1 - 500, alt = 24 + Math.max(M.uras3.h + 59, M.ada3.h) * o, cene = alt - 59 * o, k = (n, x) => `<image href="${M[n].u}" x="${x.toFixed(1)}" y="${((n === 'uras3' ? cene : alt) - M[n].h * o).toFixed(1)}" width="${(M[n].w * o).toFixed(1)}" height="${(M[n].h * o).toFixed(1)}" filter="url(#mkon)"/>`;
+  const lx = x0 + M.uras3.w * o * .95 - 183, ly = cene - 2;
+  s += `<defs><filter id="mkon" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="7.5" result="b"/><feFlood flood-color="#fff"/><feComposite in2="b" operator="in" result="k"/><feDropShadow in="k" dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".28" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><clipPath id="mkes"><rect x="${(x0 + M.uras3.w * o - 14).toFixed(0)}" y="0" width="900" height="${H}"/></clipPath><g clip-path="url(#mkes)">${k('ada3', x0 + M.uras3.w * o - M.ada3.w * o * ic)}</g>${k('uras3', x0)}
+  <g transform="translate(${lx.toFixed(1)},${ly.toFixed(1)}) scale(1.22)"><rect width="300" height="84" rx="42" fill="#5B3FD6" stroke="#fff" stroke-width="6.2"/><text x="150" y="60" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`; }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
