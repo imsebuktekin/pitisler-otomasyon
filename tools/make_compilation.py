@@ -134,6 +134,7 @@ def main():
     chapters = []
     for d, e, ci, ch, sec in picked:
         ch = json.loads(json.dumps(ch))
+        ch["gun"] = d   # fon müziği kaynak günün konseptine göre seçilir (tools/build.py fon_plani)
         if not ch.get("ara"):  # eski bölümler: açıklama için arama cümlesi config/ara_eski.json'da (kullanıcı, 2026-12-19)
             ch["ara"] = ARA_ESKI.get(d, {}).get(ch["title"])
         for sc in ch["scenes"]:

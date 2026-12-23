@@ -3,6 +3,7 @@
 Kullanım: python3 tools/build.py episodes/2026-12-01
 Çıktı:    <bölüm>/build/timeline_long.json, mix_long.wav, timeline_short.json, mix_short.wav
 """
+import datetime
 import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -164,6 +165,25 @@ def ada_outro(t):
     return f, st, d, seg
 
 
+def fon_plani(ep, chapters, total):
+    """Pazar derlemesinde her bölüm KENDİ gününün müziğiyle çalar (kullanıcı, 2026-12-23: müzik videonun konseptine uysun). [(dosya, baş, son)]"""
+    p = []
+    for ch, c in zip(ep["chapters"], chapters):
+        f = fon({**ep, **({"date": ch["gun"], "muzik": None} if ch.get("gun") else {})})
+        if not p: p.append([f, 0, total])
+        elif p[-1][0] != f: p[-1][2] = c["start"]; p.append([f, c["start"], total])
+    return p or [[fon(ep), 0, total]]
+
+
+def fon(ep):
+    """Fon müziği (kullanıcı, 2026-12-23: eskisi çok çocuksuydu): salı/çarşamba masal, cuma yaratici, öbür günler ogretici. EP["muzik"] ile seçilebilir."""
+    g = datetime.date.fromisoformat(ep["date"][:10]).weekday() if ep.get("date") else 0
+    ad = ep.get("muzik") or {1: "masal", 2: "masal", 4: "yaratici"}.get(g, "ogretici")
+    f = os.path.join(ROOT, "assets/music", f"bg_{ad}.ogg")
+    if not os.path.exists(f): raise SystemExit(f"Fon müziği yok: {f} (ogretici, masal, yaratici)")
+    return f
+
+
 def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
     """clips: [(dosya, başlangıç, hız)], sfx: [(tür, zaman)] ya da [(assets/sfx adı, zaman, ses, en uzun sn)],
     amb: [(assets/sfx adı, başlangıç, bitiş)] döngülü ortam sesi"""
@@ -191,14 +211,19 @@ def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
         inputs += ["-stream_loop", "-1", "-i", os.path.join(SFX_DIR, k + ".mp3")]
         filt.append(f"[{ai}]aformat=channel_layouts=stereo,atrim=0:{b - a:.2f},afade=t=in:d=1,afade=t=out:st={max(0, b - a - 1.2):.2f}:d=1.2,volume=0.16,adelay={int(a * 1000)}:all=1[m{j}]")
         labels.append(f"[m{j}]")
-    bgf = os.path.join(ROOT, "assets/music/bg.mp3")
-    if bg and os.path.exists(bgf):
-        bgi = inputs.count("-i")
-        inputs += ["-stream_loop", "-1", "-i", bgf]
-        vol = "volume=0.28"
+    if bg:
+        plan = bg if isinstance(bg, list) else [[bg, 0, total]]
+        for j, (bgf, a, b) in enumerate(plan):   # müzik değişirken 1,5 sn yumuşak geçiş
+            bgi = inputs.count("-i")
+            inputs += ["-stream_loop", "-1", "-i", bgf]
+            u = min(total, b + (1.5 if j < len(plan) - 1 else 0)) - a
+            gecis = ("afade=t=in:d=1.5," if j else "") + (f"afade=t=out:st={max(0, u - 1.5):.2f}:d=1.5," if j < len(plan) - 1 else "")
+            filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{u:.2f},{gecis}adelay={int(a * 1000)}:all=1[f{j}]")
+        filt.append("".join(f"[f{j}]" for j in range(len(plan))) + f"amix=inputs={len(plan)}:normalize=0[fon]")
+        vol = "volume=0.36"
         for a, b in music_off:
             vol += f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0"
-        filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg0]")
+        filt.append(f"[fon]atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg0]")
         # Konuşma varken müzik kendiliğinden kısılır (yan zincir), cümle bitince yükselir
         vl = [l for l in labels if l.startswith("[c")]
         filt.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,asplit=2[vbus][vkey]")
@@ -420,7 +445,7 @@ def build_long(ep_dir, ep):
     off.append((t, t + outro_len))
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_long.wav")
-    mix(clips, sfx, total, out, off, amb=amb)
+    mix(clips, sfx, total, out, off, bg=fon_plani(ep, chapters, total), amb=amb)
     tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters, "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_long.json"), "w"), ensure_ascii=False, indent=1)
     return tl
@@ -461,7 +486,7 @@ def build_short(ep_dir, ep):
     segs.append({"type": "outro", "start": t, "end": t + outro_len, **oseg})
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
-    mix(clips, sfx, total, out, off, amb=amb)
+    mix(clips, sfx, total, out, off, bg=fon(ep), amb=amb)
     tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
     return tl
