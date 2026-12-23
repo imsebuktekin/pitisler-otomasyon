@@ -20,7 +20,7 @@
 
 > **KAPAK BAŞLIĞI VE ANNE SESİ (kullanıcı, 2026-12-22):** Kapaktaki kahverengi tabela KALKTI; başlık zeminsiz, büyük, kabartma renkli harflerle sol üstte durur (`engine/thumb.js`, kendiliğinden). Anne'nin sesi ElevenLabs'te yenilendi; ses kimliği aynı (`dUbpJ5qw9ZFmjWPvD77r`, "Demet"), yeni üretilen tüm Anne replikleri yeni sesle çıkar. Eski bölümlerin hazır kayıtları (derlemelerde) eski sesle kalır.
 
-> **SESLER VE MÜZİK (kullanıcı, 2026-12-23):** 24 Aralık'tan itibaren tüm videolarda onaylanan sesler çalar; `tools/build.py` günün müziğini (öğretici, masal, yaratıcı) ve hayvan seslerini kendisi seçer. Yeni müzik ve efekt yalnızca **ACE-Step 1.5** ile üretilir (`tools/muzik/`), başka yerde üretilmez. Onaylanan hayvan sesleri gerçek CC0 kayıttır (`assets/sfx/KAYNAK.md`). Konuşma sesleri ElevenLabs'te kalır.
+> **SESLER VE MÜZİK (kullanıcı, 2026-12-23):** 24 Aralık'tan itibaren tüm videolarda onaylanan sesler çalar; `tools/build.py` günün müziğini (öğretici, masal, yaratıcı) ve hayvan seslerini kendisi seçer. Yeni müzik ve efekt yalnızca **ACE-Step 1.5** ile üretilir (`tools/muzik/`), başka yerde üretilmez. Koşu, ağır adım, sihir ve zıplama sesleri de ACE-Step'tendir (onaylı). Onaylanan hayvan sesleri gerçek CC0 kayıttır (`assets/sfx/KAYNAK.md`). Konuşma sesleri ElevenLabs'te kalır.
 
 > **ADLAR (kullanıcı, 2026-12-23):** Videoda, başlıkta ve açıklamada "Baba İbrahim" ya da "Anne Demet" denmez; kısaca **"Baba"** ve **"Anne"**.
 

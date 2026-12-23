@@ -15,3 +15,7 @@ Gerçek kayıtlar: FSD50K / Freesound, hepsi CC0 1.0 (telifsiz). Dosya adları: 
 - kurt: "Howling wolves", Kingcornz, freesound 378334, http://creativecommons.org/publicdomain/zero/1.0/
 - ordek: "Ducks", Zandtekenaar, freesound 416519, http://creativecommons.org/publicdomain/zero/1.0/
 - tavuk: "chicken-clucking-shortened.mp3", sampa.sp.br, freesound 155145, http://creativecommons.org/publicdomain/zero/1.0/
+
+# Hareket sesleri (kullanıcı onayı, 2026-12-23)
+
+run, turtle_steps, magic, boing: ACE-Step 1.5 (MIT) ile üretildi, ücretsiz.
