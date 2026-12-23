@@ -25,7 +25,8 @@ MODELLER = {
    anne3='', baba3='', ada3='', uras3=''),   # aile (insan.hpp); hayvan türü gibi oynar
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
-   koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀')}
+   koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀',
+   yilbasi_agaci='🎄', yilbasi_agaci1='', yilbasi_agaci2='', sus_kirmizi='', sus_sari='', sus_mavi='', yildiz='', hediye='🎁', isik_dizisi='', sus_kutusu='', kurabiye='', kardan_adam='⛄', saat='')}
 
 def derle():
     if os.environ.get('CIZ'): return Path(os.environ['CIZ'])

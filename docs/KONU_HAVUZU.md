@@ -42,6 +42,20 @@ Pazartesi/perşembe öğretici sırası:
    Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
+**31 ARALIK 2026 PERŞEMBE = YILBAŞI HAZIRLIĞI (kullanıcı isteği, 2026-12-23; tarih sabit, sırayı beklemez; 28 Aralık pazartesi 3. maddeyi kullanır)**
+   Evde ağaç süsleme ve yılbaşı hazırlığı. Öğretici bölüm + 4 soru, 3B aile oynar (Anne anlatır), `bg="home"`, kurabiye için `mutfak`, dışarısı `winter`.
+   Akış önerisi (her adım sahnede yapılır, eşya elde ya da ortada görünür):
+   - Süs kutusu açılır: içinden neler çıktı? Renkler (kırmızı, sarı, mavi süs).
+   - Ağaç birlikte süslenir: `@cam_agaci` → `@yilbasi_agaci1` → `@yilbasi_agaci2` → `@yilbasi_agaci` (önceki `exit`, yenisi aynı yerde `enter`). Süsleri sayma ve sırayla dizme (kırmızı, sarı, kırmızı, sarı… sırada ne var?).
+   - Uras üst dala yetişemez, Baba yardım eder: yüksek yere büyük uzanır. Işığın fişini yalnızca büyükler takar.
+   - Yıldız en tepeye: yukarıda / aşağıda / yanında kavramları.
+   - Kurabiye süsleme (eller yıkanır, fırını büyükler açar), hediyeyi kendi elimizle hazırlama ve paylaşma, dağınıklığı birlikte toplama.
+   - Kardan adam; akşam geriye sayma 10'dan 1'e (`@saat`) ve "Mutlu yıllar!" sevinci, hepsi aynı anda zıplar.
+   Pekiştirme soruları (4): "Ağacın tepesine ne taktık?", "Sırada hangi renk süs var?", "Işığın fişini kim takar?", "Birden önce hangi sayı var?" (geri sayım: 3, 2, …?)
+   Eşyalar HAZIR (2026-12-23, ücretsiz çizildi, denendi): `@yilbasi_agaci1 @yilbasi_agaci2 @yilbasi_agaci @sus_kirmizi @sus_sari @sus_mavi @yildiz @hediye @isik_dizisi @sus_kutusu @kurabiye @kardan_adam @saat`.
+   Denenen yerleşim: ağaç `x=.62,y=.74,size=640,z=-1.2`; elde süs `size=70,tut=<oyuncu no>`; kutu `size=170`; hediye `size=130`.
+   Kapak: süslü ağaç + sevinçli Ada ve Uras, başlık "AĞACI|SÜSLÜYORUZ!", `outfit="party"`, "{DK} DAKİKA • 4 SORU". Aranan sözler: yılbaşı ağacı süsleme, yılbaşı hazırlığı, yeni yıl çocuk videosu.
+   Listeler: aliskanliklar. Noel Baba ve dinî içerik yok; konu ailece yeni yılı karşılama.
 3. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
 4. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
 5. Çiftlikte saklambaç: sesinden bil — 523M/197M
