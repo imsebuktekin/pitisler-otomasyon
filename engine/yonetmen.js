@@ -18,7 +18,7 @@ const uygun = seg => { const sc = seg && seg.scene, sh = sc && sc.show; return !
 
 // ---------- Oyuncular: kare kare durum ----------
 function oyna(seg, n, T0, W, H) {
-  const dik = H > W, L = seg.lines, sh = seg.scene.show, GEN = dik ? 6.6 : 10, YOLLU = ['road', 'sehir'].includes(ARKA.coz(seg.scene.bg)[0]), bas = seg.start;
+  const dik = H > W, L = seg.lines, sh = seg.scene.show, GEN = dik ? ((sh.actors || []).some(a => a.e === '@araba_ici') ? 9.2 : 6.6) : 10, YOLLU = ['road', 'sehir'].includes(ARKA.coz(seg.scene.bg)[0]), bas = seg.start;
   const O = (sh.actors || []).map((a0, i) => {
     const b3 = SP.ucBe(a0.e), k = b3 ? anahtar(a0.e) : null, kat = k && SP.KAT3[k], tur = kat ? kat.tur : 'duz';
     const boyut = s => { const m = (s * (dik ? .92 : 1)) / PX; return kat ? m / (Math.max(kat.w, kat.h) * BIRIM) : m; };
