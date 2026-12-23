@@ -19,8 +19,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **Fon müziği: ESKİSİ GİBİ (kullanıcı, 2026-12-23: "müzikleri eskisi gibi bırak, değişiklik gerekirse sonra yaparız"):** bütün videolarda `assets/music/bg.mp3` çalar; `EP["muzik"]` YAZMA.
-  Denenen kredisiz müzikler (`bg_ogretici/masal/yaratici.ogg`, `tools/muzik_uret.py`) yedekte durur; kullanıcı istemeden kullanılmaz, yeni müzik üretilmez.
+- **Fon müziği: şimdilik ESKİSİ (kullanıcı, 2026-12-23):** bütün videolarda `assets/music/bg.mp3` çalar; `EP["muzik"]` YAZMA, sabah bölümünde yeni müzik üretme.
+  30 Aralık 2026'da ElevenLabs kredisi yenilenince yeni müzikler yapılacak (zamanlanmış görev var). Kullanıcının tarifi: "daha çocuksu olsun ama yenilik ve heyecan çağrıştırsın";
+  öğretici, masal ve yaratıcılık için konsepte uygun ayrı tarz. Denenen sakin piyano/yaylı müzikler "belgesel müziği gibi" bulundu, o tarz YAPILMAZ. Kullanıcı onaylamadan yeni müzik kullanılmaz.
 - **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** **ONAYLANDI, 24 Aralık 2026'dan itibaren TÜM videolarda sabit (kullanıcı: "tempo, vurgu, tonlama, hız ve aralar gayet iyi, bunu koru"): hız 1,03 + cümle arası 0,79 sn (kullanıcı aynı gün önce %20, sonra %10 artırttı); kullanıcı istemeden DEĞİŞTİRME.** Örnek: `episodes/2026-12-24`.
   Anlatıcı hızı 1,03 kat (`SPEECH_TEMPO`; kullanıcı "çok iyi, hiç oynama" dedi, DEĞİŞTİRME; 1,4 ve 1,2 fazla hızlıydı, 1,14 %10 yavaşlatıldı).
   Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,79-1,00 sn, "?" ile biten
