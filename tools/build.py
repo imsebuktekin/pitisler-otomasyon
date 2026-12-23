@@ -226,7 +226,7 @@ def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
         filt.append(f"[fon]atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg0]")
         # Konuşma varken müzik kendiliğinden kısılır (yan zincir), cümle bitince yükselir
         vl = [l for l in labels if l.startswith("[c")]
-        filt.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,asplit=2[vbus][vkey]")
+        filt.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,asplit=2[vbus][vk0];[vk0]apad[vkey]")   # apad: müzik son replikle birlikte kesilmesin
         filt.append("[bg0][vkey]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=260:makeup=1[bg]")
         labels = [l for l in labels if not l.startswith("[c")] + ["[vbus]", "[bg]"]
     # Efektler ayrı veri yolunda: yumuşak sıkıştırma + tiz yumuşatma (kullanıcı, 2026-12-20: toplu sevinçte tırmalayan ses)
