@@ -52,7 +52,7 @@ CH.append(dict(title="Klik! Kemer Takıldı", emoji="💺", ara="Emniyet kemeri 
     ("anne", "[playful] Klik! Kemerimi taktım! [warmly] dedi Uras.", {"cam": "yakin", "do": {0: dict(act="happy", say="Klik!")}}),
     ("anne", "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba.", {"do": {2: dict(act="talk", say="Kemerler tamam mı?")}}),
     ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Haydi, yola çıkıyoruz!", {"cam": "genis", "zoom": 1.75, "do": {i: dict(act="happy", bekle=1.35) for i in range(3)}}),
-    ("anne", "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 0: dict(act="happy"), 1: dict(act="happy", say="Yaşasın!")}}),
+    ("anne", "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 2: dict(act="idle"), 0: dict(act="happy"), 1: dict(act="happy", say="Yaşasın!")}}),
   ]),
 ]))
 EP["chapters"] = CH

@@ -26,3 +26,8 @@ Bütün yeteneklerin tek yöntemde birleşmiş hâli: **3B sahne + oyunculuk + a
 Şeritte bak: konuşan görünüyor mu, biri kadrajda yarım mı, eşya oyuncuyu kapatıyor mu, ışık duyguya uyuyor mu. Balonlar için birkaç kare: `node engine/render.js <timeline> x --frame 42 --png /tmp/k.jpg`.
 Tam video oturumda çizilmez (yayın makinesi çizer, uzun bölüm yaklaşık 1-1,5 saat). Bu yüzden (kullanıcı, 2026-12-24: önce denetçi) READY en geç **08:00 TR**'de gönderilmiş olmalı.
 Sorun çıkarsa tek sahne için `show=dict(..., film=False)` eski katmanlı sahneyi kullanır.
+
+## Araba sahnesi (denetçi bulguları, 2026-12-24)
+- Araba giderken (`act="drive"`) sürücüye `act="idle"` ver: elleri direksiyonda durur. Sevinen çocuklardır.
+- Arabaya binmemiş büyükte `otur=True` olmaz; kışın kışlığını `tools/mevsim.py` kendisi giydirir.
+- Shorts ve uzun video 25 kare/sn'dir (film motoruyla aynı); değiştirme, yoksa görüntü sesten kayar.

@@ -114,7 +114,11 @@ void insan(Stage&d,const Kisi&P,const Act&a){
  // emniyet kemeri (otururken)
  {float gw=anne||baba?.25f:.20f,gd=anne?.215f:baba?.200f:.170f,ys=OY-.04f,yb=.085f;V kay=uras?C(0xff8a2a):C(0x2f6fe8);float k=OTUR?KEMER:0,k1=sat(k/.75f),k2=sat((k-.55f)/.45f);auto yz=[&](float x,float y){return gd*sqrtf(max(.03f,1-sq(x/(gw*1.02f))))+.016f+(anne||ada?.02f*s(.16f,.02f,y):0);};
   V A={gw*.62f,ys,0},B={-gw*.70f,yb,0};auto serit=[&](V p,V q,float Lx,float w){V t=norm(q-p),n=norm(cross(t,Z));d.grid(CLOTH,40,6,[&](float u,float v){V c=mix(p,q,u*Lx)+n*((v-.5f)*w);return Vertex{T(c.x,c.y,yz(c.x,c.y)+.010f*(1-sq(2*v-1))),kay,{u*3,v,0}};},true);};
-  float w=k>.01f?1:.004f;serit(A,B,max(.02f,k1),.105f*w);serit(B,{gw*.80f,yb-.02f,0},max(.02f,k2),k>.55f?.095f:.0005f);V u=mix(A,B,k1);Space tk=T.child({u.x,u.y,yz(u.x,u.y)+.012f});kutu(d,tk,V{.070f,.056f,.022f}*w,C(0xdfe4ee),.35f,PANE,20);kutu(d,tk.child({0,-.003f,.022f}),V{.040f,.030f,.012f}*w,k>=.995f?C(0x35c46c):C(0xee3b45),.4f,PANE,16);}
+  float w=k>.01f?1:.004f;
+  // omzun üstünden arkaya, koltuğa giden parça: kemer göğüste havada başlamaz (denetçi, 2026-12-24)
+  if(k>.01f){V t0=norm(B-A),n0=norm(cross(t0,Z)),p[4]={{A.x,A.y,yz(A.x,A.y)},{A.x*1.02f,P.omuz+.015f,yz(A.x,A.y)*1.02f},{A.x*1.00f,P.omuz+.085f,.02f},{A.x*.98f,P.omuz+.045f,-.20f}};
+   d.grid(CLOTH,30,6,[&](float u,float v){float i=1-u;V c=p[0]*(i*i*i)+p[1]*(3*i*i*u)+p[2]*(3*i*u*u)+p[3]*(u*u*u);V n=norm(mix(n0,V{1,0,0}*(n0.x<0?-1.f:1.f),sat(u*1.6f)));V q=c+n*((v-.5f)*.105f);return Vertex{T(q.x,q.y,q.z+.010f*(1-sq(2*v-1))*(1-u)),kay,{u,v,0}};},true);}
+  serit(A,B,max(.02f,k1),.105f*w);serit(B,{gw*.80f,yb-.02f,0},max(.02f,k2),k>.55f?.095f:.0005f);V u=mix(A,B,k1);Space tk=T.child({u.x,u.y,yz(u.x,u.y)+.012f});kutu(d,tk,V{.070f,.056f,.022f}*w,C(0xdfe4ee),.35f,PANE,20);kutu(d,tk.child({0,-.003f,.022f}),V{.040f,.030f,.012f}*w,k>=.995f?C(0x35c46c):C(0xee3b45),.4f,PANE,16);}
  // ---- kollar ----
  float kl=P.kol,ku=a.joy?s(.10f,.32f,a.k)*(1-s(.74f,.98f,a.k)):0;
  for(int j:{-1,1}){float p=ph+(j>0?pi:0);V S={SX*j,OY-.045f,-.005f},E={(SX+.085f)*j,OY-kl*.93f,.045f+.010f*sinf(ph)},hin={.55f*j,-.1f,-1};float kapa=.32f;V av={-1.f*j,0,.35f};

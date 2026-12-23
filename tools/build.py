@@ -493,7 +493,7 @@ def build_short(ep_dir, ep):
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
     mix(clips, sfx, total, out, off, bg=fon(ep), amb=amb)
-    tl = {"mode": "short", "fps": 30, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
+    tl = {"mode": "short", "fps": FPS, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
     return tl
 

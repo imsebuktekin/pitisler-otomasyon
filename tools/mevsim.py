@@ -15,6 +15,10 @@ def _degis(o, ek):
     if isinstance(o, list): return [_degis(v, ek) for v in o]
     return o + ek if isinstance(o, str) and AILE.match(o) else o
 
+def _disarida(show):   # araba kesiti sahnesinde arabaya binmemiş (otur=True olmayan) büyükler dışarıdadır: kışlık giyer
+    for a in show.get("actors", []) if isinstance(show, dict) else []:
+        if isinstance(a.get("e"), str) and AILE.match(a["e"]) and not a.get("otur"): a["e"] += EK["kis"]
+
 def giydir(EP):
     m, say = mevsim(EP["date"]), {}
     def sec(bg, metin, *ust):
@@ -24,7 +28,9 @@ def giydir(EP):
     for ch in EP["chapters"]:
         for sc in ch["scenes"]:
             if sc.get("show"):
-                k = sec(sc.get("bg"), str(sc["show"]), sc.get("kiyafet"), ch.get("kiyafet"), EP.get("kiyafet")); sc["show"] = _degis(sc["show"], EK[k]); say[k] = say.get(k, 0) + 1
+                k = sec(sc.get("bg"), str(sc["show"]), sc.get("kiyafet"), ch.get("kiyafet"), EP.get("kiyafet"))
+                if m == "kis" and k == "bahar" and "araba_ici" in str(sc["show"]): _disarida(sc["show"])
+                sc["show"] = _degis(sc["show"], EK[k]); say[k] = say.get(k, 0) + 1
     th = EP.get("thumbnail") or {}
     EP["thumbnail"] = _degis(th, EK[th.get("kiyafet") or sec(th.get("bg"), str(th.get("scene")))]); EP["thumbnail"].setdefault("mevsim", m)
     return f"Mevsim: {m}; sahne kıyafetleri: {say}"

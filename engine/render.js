@@ -12,7 +12,7 @@ const TL = require('./sprites.js').boyla(JSON.parse(fs.readFileSync(args[0], 'ut
 const OUT = args[1];
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const VERT = TL.mode === 'short';
-const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = TL.fps || 25;
+const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = 25;   // film motoruyla (yonetmen.js) AYNI olmalı: 30 olunca Shorts filmi sese göre kaydı ve sonunda düz sahneye düştü (denetçi, 2026-12-24)
 const ROOT = path.join(__dirname, '..');
 
 const TS = require('./textstyle.js');
@@ -486,7 +486,7 @@ function drawPromo(t) {
   if (p0 === undefined) return '';
   const u = t - p0, tSub = 1.5, tLike = 2.9;
   const inK = ease(u / 0.35) * (u > PROMO_LEN - 0.4 ? clamp((PROMO_LEN - u) / 0.4) : 1);
-  const sc = (VERT ? 1.05 : 0.9) * inK, x0 = VERT ? (W - 586 * sc) / 2 : 40, y0 = VERT ? 1140 : 130;
+  const sc = (VERT ? 1.05 : 0.9) * inK, x0 = VERT ? (W - 586 * sc) / 2 : 40, y0 = VERT ? 1470 : 130;
   const subDone = u >= tSub, likeDone = u >= tLike;
   const press = tc => (u >= tc && u < tc + 0.2) ? 0.88 : 1;
   const ring = subDone ? Math.sin((u - tSub) * 28) * 18 * Math.max(0, 1 - (u - tSub) / 1.2) : 0;
@@ -549,11 +549,13 @@ function drawFilm(x, t) {
   // Konuşma balonları: başın üstünde; kadraj darsa yanda
   O.forEach((o, i) => { const q = S[i][f], sy = q.say; if (!sy || t < sy.a || t >= sy.b || q.k < .3) return; const kb = kutular.find(k => k[0] === i); if (!kb) return; const [, bas, sz] = kb;
     const kk = EF.yay(t - sy.a) * (1 - clamp((t - sy.b + .18) / .18)), fz = VERT ? 50 : 54, bw = Math.max(200, [...sy.txt].length * fz * .60 + 76), ust = VERT ? 560 : 78; let bx = bas[0], by = bas[1] - 88;
-    if (by < ust) { by = ust; const yon = bas[0] > W * .5 ? -1 : 1; if (bas[1] < ust + 60) bx = bas[0] + yon * (sz * .52 + bw / 2 + 10); }
+    if (by < ust) { by = ust; let yon = bas[0] > W * .5 ? -1 : 1; const dolu = y => kutular.some(k => k[0] !== i && O[k[0]].tur === 'hayvan' && (k[1][0] - bas[0]) * y > 0 && Math.abs(k[1][0] - bas[0]) < sz * .52 + bw + 40), sig = y => bas[0] + y * (sz * .30 + bw) > 24 && bas[0] + y * (sz * .30 + bw) < W - 24;
+      if (dolu(yon) && !dolu(-yon) && sig(-yon)) yon = -yon;   // balon yandaki kahramanın üstüne düşmez: sözü o söylüyor sanılır
+      if (bas[1] < ust + 60) bx = bas[0] + yon * (sz * .52 + bw / 2 + 10); }
     // Kulede altta duran konuşuyorsa balon üsttekinin yüzünü kapatmaz: başın yanına, kadrajın geniş tarafına geçer (kamera kayarken yön değiştirmez)
     const yuk = S.some((r, j) => { const p = r[f]; return j !== i && p.ust && p.k > .3 && p.wy > q.wy + .1 && Math.abs(p.wx - q.wx) < .5; }); let yn = 0;
     if (yuk) { yn = bas[0] > W * .5 ? -1 : 1; bx = bas[0] + yn * (sz * .42 + bw / 2 + 30); by = bas[1] + sz * .24; }
-    bx = clamp(bx, bw / 2 + 24, W - bw / 2 - 24); by = EF.ayir([bx, by, bw, 116], bal); bal.push([bx, by, bw, 116]); const ux = clamp(bas[0] - bx, -bw / 2 + 60, bw / 2 - 60);
+    bx = clamp(bx, bw / 2 + (!VERT && by < 200 ? 310 : 24), W - bw / 2 - 24); by = EF.ayir([bx, by, bw, 116], bal); bal.push([bx, by, bw, 116]); const ux = clamp(bas[0] - bx, -bw / 2 + 60, bw / 2 - 60);
     s += `<g transform="translate(${bx.toFixed(1)},${by.toFixed(1)}) scale(${kk.toFixed(3)})"><g transform="translate(0,7)" opacity=".22"><rect x="${-bw / 2}" y="-52" width="${bw}" height="104" rx="52" fill="#1B1030"/></g><path d="${yn ? `M ${-yn * (bw / 2 - 34)} 14 Q ${-yn * (bw / 2 + 10)} 34 ${-yn * (bw / 2 + 34)} 30 Q ${-yn * (bw / 2 + 14)} 14 ${-yn * (bw / 2 - 22)} -18 Z` : `M ${ux - 24} 40 Q ${ux} 58 ${ux + (bas[0] > bx ? 16 : -16)} 88 Q ${ux + 24} 66 ${ux + 28} 40 Z`}" fill="#fff" stroke="#3B1F7A" stroke-width="7" stroke-linejoin="round"/><rect x="${-bw / 2}" y="-52" width="${bw}" height="104" rx="52" fill="#fff" stroke="#3B1F7A" stroke-width="7"/>${yn ? `<ellipse cx="${-yn * (bw / 2 - 42)}" rx="38" ry="36" fill="#fff"/>` : `<rect x="${ux - 21}" y="34" width="46" height="15" fill="#fff"/>`}<text y="19" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${esc(sy.txt)}</text></g>`; });
   if (sh.sign && !VERT) { const u = t - seg.start, k = EF.yay(u - .2) * (1 - clamp((u - 3.2) / .35)); if (k > .01) s += `<g transform="translate(${W / 2},150) scale(${k})">${pill(0, 0, sh.sign, 48, '#8E5CE6')}</g>`; }
   return s;
@@ -576,7 +578,7 @@ function frameSVG(t) {
     if (cur) {
       const nm = { baba: ['Baba', '#F28C28'], anne: ['Anne', '#1FB5A6'], ada: ['Ada', '#E24E8E'], uras: ['Uras', '#2F7BD6'] }[cur.who];
       const txt = cur.text.length > 62 ? cur.text.slice(0, 61) + '…' : cur.text;
-      const fsz = Math.min(38, Math.floor(800 / (txt.length * 0.52)));
+      const fsz = Math.min(38, Math.floor(740 / (txt.length * 0.52)));
       s += `<g transform="translate(540,${230 + hk.length * 120})"><rect x="-505" y="-50" width="1010" height="100" rx="50" fill="#fff" opacity=".95" stroke="${nm[1]}" stroke-width="7"/>
         <rect x="-495" y="-40" width="160" height="80" rx="40" fill="${nm[1]}"/><text x="-415" y="15" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="40" fill="#fff">${nm[0]}</text>
         <text x="-315" y="15" font-family="Pitis" font-weight="600" font-size="${fsz}" fill="#3B1F7A">${esc(txt)}</text></g>`;
