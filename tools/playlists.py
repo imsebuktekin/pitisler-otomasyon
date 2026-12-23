@@ -57,7 +57,7 @@ def episode_keys(ep, episodes_dir=None):
                 all_tales = all_tales and bool(se.get("masal"))
                 keys += episode_keys(se)
         if not all_tales:  # "Çocuk Masalları" listesine yalnızca tamamı masal olan video girer (pazar karışık derlemesi girmez)
-            keys = [k for k in keys if k != "masallar"]
+            keys = [k for k in keys if k not in ("masallar", "dikkat")]   # dikkat listesi de yalnız kendi konusundadır (kullanıcı, 2026-12-23)
         return list(dict.fromkeys(keys + ["derlemeler"]))
     keys = list(ep.get("playlists") or [])
     if ep.get("masal") and "masallar" not in keys:
@@ -201,6 +201,7 @@ if __name__ == "__main__":
                 for vid in v["cikar"]:
                     if Y.remove_from_playlist(v["id"], vid):
                         print(f"  - {k} -> {vid} çıkarıldı")
+        audit()   # her video mutlaka bir konu listesinde olsun (kullanıcı kuralı)
     elif sys.argv[1] == "show":
         for k, v in load().items():
             if not k.startswith("_"):

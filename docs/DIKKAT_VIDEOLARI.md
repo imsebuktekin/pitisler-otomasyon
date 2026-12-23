@@ -8,7 +8,7 @@
 3. **Neden?** Tek kısa cümle, sonra doğrusu sahnede yapılır; çocuk bunu bir kez daha kendisi yapar.
 4. Bölümde **3-4 uyarı**, fazlası değil. Uyarı olumlu söylenir: "Koşma!" yerine "Yavaş yürüyoruz, el ele!".
 5. Sonda 4 soru: "Asansörde düğmeye kim basar?" Kapak: olay anı ya da DOĞRU ✓ / YANLIŞ ✗.
-6. `EP["playlists"]` içine `"dikkat"` yaz. Yabancı konusu özellikle yumuşak anlatılır: kötü adam yok, kural "önce Anne'ye sor".
+6. `EP["playlists"]` içine ilk sıraya `"dikkat"` yaz: video ve Shorts'u YouTube'daki **"Eğitici Dikkat Videoları"** listesine girer (kullanıcı, 2026-12-23; unutma). Yabancı konusu özellikle yumuşak anlatılır: kötü adam yok, kural "önce Anne'ye sor".
 
 ## Liste (öncelik sırasıyla)
 Ücretsiz YouTube taraması, 2026-12-23: Türkçe ve İngilizce 71 arama. Sayılar toplam izlenmedir ve yalnız konuya uyan başlıklar sayıldı; videolar izlenmedi, liste YouTube'un tamamı değildir.

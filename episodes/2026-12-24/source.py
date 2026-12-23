@@ -13,7 +13,7 @@ EP = dict(
   thumbnail=dict(style="masal", title="KLİK!|KEMER TAKILDI", bg="sehir", badge="{DK} DAKİKA • 4 SORU", badge_yer="sol", glow_x=.72,
                  scene=[dict(e="@araba", x=.20, y=.575, size=450, z=1), dict(e="@uras3", x=.468, ayak=.822, size=352, z=3, act="happy"), dict(e="@ada3", x=.612, ayak=.822, size=352, z=3, act="happy"),
                         dict(e="@anne3", x=.762, ayak=.822, size=352, z=2), dict(e="@baba3", x=.94, ayak=.822, size=352, z=2, flip=True)]),
-  playlists=["aliskanliklar", "tasitlar"],
+  playlists=["dikkat", "aliskanliklar", "tasitlar"],
   description=dict(greeting_emoji="🚗", hook="Uras ile Ada arabayla parka gidiyor. Ama Uras kemerini takmayı unutmuş!", intro="Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
     bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner", "🔒 Klik! Emniyet kemeri"], question="❓ Kemer takınca hangi ses gelir?", method="", parent_note="Video 2-5 yaş için hazırlandı."),
   hashtags=["pitişler", "emniyetkemeri", "okulöncesi"], tags=["emniyet kemeri", "arabada güvenlik", "çocuk koltuğu"],
