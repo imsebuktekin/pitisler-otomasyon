@@ -2,7 +2,7 @@
 
 python3 tools/kadro.py  -> son yayınların beğeni oranını karşılaştırır, bu haftanın ağırlığını yazar (config/kadro.json).
 Bölümün kadrosu source.py'deki EP["kadro"] ("aile", "hayvan" ya da "karma") alanından, yoksa sahnedeki 3B oyunculardan bulunur.
-Yalnız 3B aile döneminin (24 Aralık 2026 ve sonrası) bölümleri sayılır; hafta sonu derlemeleri sayılmaz.
+Yalnız 3B aile döneminin (24 Aralık 2026 ve sonrası) bölümleri sayılır; pazar derlemesi sayılmaz.
 """
 import datetime as dt, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,7 +24,7 @@ def kadro(ep):
 def main():
     st = oku(os.path.join(ROOT, "config/video_stats.json"), {"videos": {}})["videos"]; T = {k: dict(video=0, izlenme=0, begeni=0) for k in ("aile", "hayvan", "karma")}
     for v in st.values():
-        if v["date"] < BAS or v["kind"] != "long" or "likes" not in v or dt.date.fromisoformat(v["date"]).weekday() > 4: continue
+        if v["date"] < BAS or v["kind"] != "long" or "likes" not in v or dt.date.fromisoformat(v["date"][:10]).weekday() == 6: continue
         t = T[kadro(oku(os.path.join(ROOT, "episodes", v["date"], "episode.json"), {}))]; t["video"] += 1; t["izlenme"] += v["views"]; t["begeni"] += v["likes"]
     oran = {k: 100 * (t["begeni"] + 1) / (t["izlenme"] + 50) for k, t in T.items()}   # küçük sayılar tek başına karar vermesin
     A, H = T["aile"], T["hayvan"]; pay = 50

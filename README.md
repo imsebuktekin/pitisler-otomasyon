@@ -1,12 +1,12 @@
 # Pitişler Otomasyon
 
-Pitişler YouTube kanalı için her gün 7-8 dakikalık eğitici bir çizgi film ve bir Shorts, cuma günleri 10 dakikayı aşan bir yaratıcılık videosu, cumartesi (haftanın iki masalı: salı + çarşamba) ve pazar (pazartesi-cuma 5 bölüm) günleri ise derleme videolarını üretir ve yayınlar.
+Pitişler YouTube kanalı için her gün 7-8 dakikalık eğitici bir çizgi film ve bir Shorts, cuma günleri 10 dakikayı aşan bir yaratıcılık videosu, perşembe iki video, pazar günü ise haftanın dört videosunun derlemesini üretir ve yayınlar.
 
 ## Akış
 1. **Her sabah (Türkiye saatiyle ~05:40)** Claude zamanlanmış görevi trendleri tarar, `episodes/<tarih>/source.py` senaryosunu yazar,
    ElevenLabs ile Baba, Anne, Ada ve Uras'ı seslendirir, şarkıyı üretir ve `READY` dosyasıyla depoya gönderir.
 2. **GitHub Actions** (`Bölümü üret ve yayınla`) zaman çizelgesini ve ses miksajını kurar, videoyu, Shorts'u ve kapağı oluşturur,
-   YouTube'a yükler: uzun video **11:00**'de, Shorts **18:00**'de yayına girer. Açıklamalara bölümler ve kanaldaki diğer videoların
+   YouTube'a yükler: uzun video **11:00**'de, Shorts **17:00**'de yayına girer. Açıklamalara bölümler ve kanaldaki diğer videoların
    bağlantıları otomatik eklenir; eski videoların bağlantı listeleri güncellenir.
 
 ## Elle çalıştırma

@@ -17,7 +17,7 @@ KARE = 12
 KARELER = {'idle': (24, 2.6), 'talk': (24, 1.25), 'walk': (20, .85), 'run': (14, .52), 'joy': (24, 1.05), 'sad': (12, 2.2), 'sleep': (12, 3.0),
            'drive': (30, 1.6), 'dig': (30, 2.8), 'collect_mavi': (30, 3.0), 'collect_sari': (30, 3.0), 'collect_yesil': (30, 3.0)}
 HAREKETLER = {'hayvan': ['idle', 'talk', 'walk', 'run', 'joy', 'sad', 'sleep'], 'arac': ['drive', 'idle', 'joy'], 'esya': ['idle']}
-GEZEGEN = ('gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn')   # konuşan kahramanlar: python3 motor3d/uret.py kapak gunes,ay,... kapak | korku
+GEZEGEN = ('gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn', 'merkur', 'venus', 'uranus', 'neptun', 'brokoli', 'domates', 'patlican', 'sebze_havuc')   # konuşan kahramanlar: python3 motor3d/uret.py kapak gunes,ay,... kapak | korku
 KAPAK = {'hayvan': ['kapak', 'joy', 'run', 'sad', 'sleep', 'korku'], 'arac': ['drive'], 'esya': ['idle']}   # kapak ve yakın plan için büyük tek kareler
 KAZAN = 'damperli cop mikser vinc itfaiye kepce ekskavator cekici saplanan'.split()
 MODELLER = {
@@ -27,7 +27,8 @@ MODELLER = {
    anne3='', baba3='', ada3='', uras3=''),   # aile (insan.hpp); hayvan türü gibi oynar
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
-   koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀',
+   koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', karton_kutu='📦', karton_ev='', karton_araba='', brokoli='🥦', domates='🍅', patlican='🍆', sebze_havuc='', balon_kirmizi='🎈', balon_sari='', balon_mavi='', balon_yesil='', yuruyen_merdiven='',
+   saturn='🪐', merkur='', venus='', uranus='', neptun='', gunes='☀',
    yilbasi_agaci='🎄', yilbasi_agaci1='', yilbasi_agaci2='', sus_kirmizi='', sus_sari='', sus_mavi='', yildiz='', hediye='🎁', isik_dizisi='', sus_kutusu='', kurabiye='', kardan_adam='⛄', saat='',
    testi='🏺', havuc='🥕', uzum='🍇', ekmek='🍞', ag='', gitar='🎸')}
 

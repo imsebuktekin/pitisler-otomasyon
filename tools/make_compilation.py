@@ -5,6 +5,7 @@ Bölümler baştan sona birleştirilir; yalnızca aradaki "Bugün Neler Öğrend
 tekrar eden şarkılar çıkarılır.
 
 Kullanım: python3 tools/make_compilation.py 2026-12-05            (hafta sonu modu, tarihe göre günler otomatik)
+          python3 tools/make_compilation.py 2027-01-27 --seri gezegenler   (config/seriler.json serisinin tamamı, yeni ses gerekmez)
           python3 tools/make_compilation.py 2026-12-03 --hedef 8 --gun 14   (acil mod: son N günden hedef dakikalık tekrar)
 Çıktı:    episodes/<tarih>/episode.json + audio/ (kaynak bölümlerden kopyalanan sesler)
 """
@@ -67,30 +68,6 @@ _ap = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 ARA_ESKI = json.load(open(_ap)) if os.path.exists(_ap) else {}
 
 
-def arsiv_masallari(day, haric, adet=2):
-    """Cumartesi videosuna arşivden masal seçer (kullanıcı, 2026-12-23): en uzun süredir cumartesiye girmemiş olanlar önce, eşitlikte çok izlenen önce.
-    Son 14 gün içinde cumartesiye girmiş masal tekrar kullanılmaz; yeterli masal yoksa olanla yetinilir."""
-    sp = os.path.join(ROOT, "config", "video_stats.json")
-    izl = {x["date"]: x["views"] for x in json.load(open(sp)).get("videos", {}).values() if x.get("kind") == "long"} if os.path.exists(sp) else {}
-    son = {}
-    for d in sorted(os.listdir(EP)):   # masal -> en son girdiği cumartesi
-        p = os.path.join(EP, d, "episode.json")
-        if d < day.isoformat() and os.path.exists(p) and dt.date.fromisoformat(d).weekday() == 5:
-            for s in json.load(open(p)).get("sources", []):
-                son[s] = d
-    sinir = (day - dt.timedelta(days=14)).isoformat()
-    aday = []
-    for d in sorted(os.listdir(EP)):
-        p = os.path.join(EP, d, "episode.json")
-        if d in haric or d >= day.isoformat() or not os.path.exists(p) or not os.path.exists(os.path.join(EP, d, "published.json")):
-            continue
-        e = json.load(open(p))
-        if e.get("masal") and e.get("type") != "compilation" and son.get(d, "") <= sinir:
-            aday.append((son.get(d, ""), -izl.get(d, 0), d, e))
-    aday.sort(key=lambda x: x[:3])
-    return [(d, e) for _, _, d, e in aday[:adet]]
-
-
 def main():
     date = sys.argv[1]
     target = float(sys.argv[sys.argv.index("--hedef") + 1]) * 60 if "--hedef" in sys.argv else 20 * 60
@@ -107,11 +84,21 @@ def main():
             e = json.load(open(p))
             if e.get("type") != "compilation":
                 src.append((d, e))
-    weekend = "--hedef" not in sys.argv and day.weekday() in (5, 6)
-    if weekend:
-        week = [(day - dt.timedelta(days=o)).isoformat() for o in ((5, 4, 3, 2, 1) if day.weekday() == 5 else (6, 5, 4, 3, 2))]
-        # Paz: haftanın 5 günü (Pzt-Cum) | Cmt: haftanın iki masalı, Salı + Çarşamba (kullanıcı, 2026-12-18; cuma artık yaratıcılık günü)
-        want = [week[1], week[2]] if day.weekday() == 5 else week
+    if day.weekday() == 5 and "--hedef" not in sys.argv and "--seri" not in sys.argv:
+        sys.exit("Cumartesi artık yeni bölüm günüdür (kullanıcı, 2026-12-23); derleme yalnızca pazar.")
+    seri = sys.argv[sys.argv.index("--seri") + 1] if "--seri" in sys.argv else None
+    weekend = bool(seri) or ("--hedef" not in sys.argv and day.weekday() == 6)
+    if seri:   # serinin bütün bölümleri sırayla tek videoda: --seri gezegenler (kullanıcı, 2026-12-23)
+        src = []
+        for d in json.load(open(os.path.join(ROOT, "config", "seriler.json")))[seri]:
+            if not os.path.exists(os.path.join(EP, d, "published.json")):
+                sys.exit(f"{d} henüz yayınlanmadı: seri bitmeden birleştirilmez")
+            src.append((d, json.load(open(os.path.join(EP, d, "episode.json")))))
+    elif weekend:
+        # PAZAR = pazartesi + salı + perşembe 13:00 (günün ikinci videosu) + cumartesi (kullanıcı, 2026-12-23). Çarşamba, masal ve cuma girmez.
+        gun = lambda o: (day - dt.timedelta(days=o)).isoformat()
+        per2 = gun(3) + "-2"
+        want = [gun(6), gun(5), per2 if os.path.exists(os.path.join(EP, per2, "episode.json")) else gun(3), gun(1)]
         src = []
         for d in want:
             p = os.path.join(EP, d, "episode.json")
@@ -119,8 +106,6 @@ def main():
                 src.append((d, json.load(open(p))))
             else:
                 print(f"UYARI: {d} bölümü yok, derlemeye alınmadı")
-        if day.weekday() == 5:
-            src += arsiv_masallari(day, {d for d, _ in src}, 4 - len(src))
     if not src:
         sys.exit("Derlenecek bölüm yok")
     picked, total = [], 13.0
@@ -164,9 +149,9 @@ def main():
         ch["gun"] = d   # fon müziği kaynak günün konseptine göre seçilir (tools/build.py fon_plani)
         if not ch.get("ara"):  # eski bölümler: açıklama için arama cümlesi config/ara_eski.json'da (kullanıcı, 2026-12-19)
             ch["ara"] = ARA_ESKI.get(d, {}).get(ch["title"])
-        if weekend and day.weekday() == 5 and ci == 0 and d != src[0][0]:   # ikinci ve sonraki masallarda yeniden "Merhaba, bugün masal zamanı" denmez
+        if weekend and ci == 0 and d != src[0][0]:   # ikinci ve sonraki masallarda yeniden "Merhaba, bugün masal zamanı" denmez
             ls = ch["scenes"][0].get("lines", [])
-            if len(ls) > 1 and ls[0]["text"].startswith("Merhaba") and "dinleyece" not in ls[0]["text"]:
+            if len(ls) > 1 and ls[0]["text"].startswith("Merhaba") and not any(x in ls[0]["text"] for x in ("dinleyece", "tanıyaca")):
                 ilk = ls.pop(0)
                 for k, v in (ilk.get("do") or {}).items():
                     ls[0].setdefault("do", {}).setdefault(k, v)
@@ -191,7 +176,7 @@ def main():
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
     dk = round(total / 60)
     heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
-    days_tr = "Haftanın iki masalı + arşiv" if day.weekday() == 5 else "Pazartesiden cumaya"
+    days_tr = seri or "Pazartesi, salı, perşembe 13:00, cumartesi"
     if weekend:
         import re
         def short_name(t):
@@ -208,6 +193,9 @@ def main():
         # KURAL (kullanıcı, 2026-12-05): başlıkta, kapakta ve açıklamada "derleme" yazılmaz; yalnızca içerik yazılır.
         tail = " | {DK} Dakika Eğitici Çizgi Film | Pitişler"
         joined = " • ".join(short)
+        for n in range(len(short), 1, -1):   # tam adlar sığdığı kadar (yarım sözcük yazma)
+            if len(" • ".join(short[:n]) + tail.replace("{DK}", "20")) <= 100:
+                joined = " • ".join(short[:n]); break
         if len(joined + tail.replace("{DK}", "20")) > 100:
             # Hepsi sığmıyorsa her konunun ilk kelimesi (ör. pazar: "Kar, Hayvanlar, Taşıtlar, Renkler ve Trenler"); hiçbir konu düşmesin
             def kw(t):
@@ -244,7 +232,9 @@ def main():
             "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
             "chapters": chapters,
         }
-        if day.weekday() == 5:   # cumartesi masal videosu: aranan masal adları + "Çizgi Film Masal", kapakta tek olay anı
+        if seri:
+            ep.update(json.load(open(os.path.join(ROOT, "config", "seriler.json")))["_video"][seri])
+        elif all(e.get("masal") for _, e in src):   # yalnız masallardan oluşan video: aranan masal adları + "Çizgi Film Masal", kapakta tek olay anı
             adlar = [re.sub(r"\s+Masalı$", "", s) for s in short]
             kuy = " | {DK} Dakika Çizgi Film Masal | Pitişler"
             while len(", ".join(adlar) + kuy) > 98 and len(adlar) > 2:
@@ -257,6 +247,20 @@ def main():
             ep["description"].update(hook=", ".join(adlar) + ": {DK} dakika çizgi film masal!",
                                      intro=f"Anne'nin sesinden {len(src)} masal: " + ", ".join(short) + ". Uyku öncesi ya da dinlenme saatinde birlikte izleyin.",
                                      question="❓ En çok hangi masalı sevdiniz? Çocuğunuzla birlikte anlatın!")
+        # Shorts: her videodan bir soru, "Bil Bakalım" (yeni ses gerekmez; kullanıcı, 2026-12-23: her video için Shorts)
+        soru, gorulen = [], set()
+        for ci, ch in enumerate(chapters):
+            if ch["gun"] in gorulen: continue
+            for si, sc in enumerate(ch["scenes"]):
+                if (sc.get("show") or {}).get("type") == "choice" and any(l.get("answer") for l in sc.get("lines", [])) and not any("dört soru" in l["text"].lower() or "üç soru" in l["text"].lower() for l in sc["lines"]):
+                    soru.append([ci, si]); gorulen.add(ch["gun"]); break
+        if soru:
+            soru = soru[:4]
+            ep["short"] = {"sahneler": soru, "hook": f"BİL BAKALIM|{len(soru)} SORU!", "cover": {"who": "ada", "word": "BİL BAKALIM!", "color": "#F7941D"},
+                           "title": f"Bil Bakalım! {len(soru)} Soru 🧠 Çocuklar İçin Bilmece | Pitişler #shorts",
+                           "description": {"greeting_emoji": "🧠⭐", "hook": f"Çocuklar için {len(soru)} eğlenceli soru!", "intro": "Bu haftanın videolarından sorular. Cevaplar videoda!",
+                                           "bullets": [f"🎬 {t}" for t in short], "question": "❓ Kaç soruyu bildin?", "parent_note": "Video 2-5 yaş için hazırlandı. Cevabı önce çocuğunuza söyletin."},
+                           "hashtags": ["shorts", "çocuklariçinbilmece", "çocukvideoları", "pitişler"]}
         json.dump(ep, open(os.path.join(out_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
         print(f"Hafta sonu derlemesi ({days_tr}): {len(chapters)} bölüm, tahmini {total / 60:.1f} dk, kaynaklar: {', '.join(d for d, _ in src)}")
         print("Başlık:", ep["title"], f"({len(ep['title'])} karakter)")

@@ -1,6 +1,6 @@
 """Kanal videolarının izlenme sayılarını config/video_stats.json dosyasına yazar.
 
-Cumartesi derlemesi haftanın iki masalıdır: salı, çarşamba (kullanıcı, 2026-12-18); izlenme sayıları raporlama ve acil mod için tutulur.
+İzlenme sayıları raporlama ve acil mod için tutulur.
 GitHub Actions'ta .github/workflows/stats.yml ile çalışır (gizli değerler: YT_*).
 """
 import datetime as dt, json, os, sys
@@ -44,7 +44,7 @@ def main():
     bugun = dt.date.today()
     for v, x in data["videos"].items():
         x["gecmis"] = dict(eski.get(v, {}).get("gecmis", {}))
-        if (bugun - dt.date.fromisoformat(x["date"])).days <= 45:
+        if (bugun - dt.date.fromisoformat(x["date"][:10])).days <= 45:
             x["gecmis"][bugun.isoformat()] = x["views"]
     json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)
     import kadro; kadro.main()   # aile / hayvan dengesi

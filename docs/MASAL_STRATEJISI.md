@@ -34,8 +34,8 @@ Uzun video medyanı 496, Shorts medyanı 34. Eski masal kapaklarında kahramanla
 2. Kapak: tek "olay anı", 1-3 büyük yüz, karşıt duygular; başlık yalnız masalın adı. Eski 7 masalın kapağı yeni 3B tarzla yenilendi (2026-12-23).
 3. Başlık masalın aranan adıyla başlar, "Çizgi Film Masal" eklenir ("3D" yazılmaz).
 4. Kendi kahraman serimiz: tutan masalın kahramanları 3-4 haftada bir yeni özgün macerada (ör. Üç Domuzcuk Kardan Ev Yapıyor).
-5. Cumartesi: haftanın 2 masalı + arşivden 2 uyumlu masal, 15-20 dakika (yeni seslendirme yok).
-6. Her masalın açıklamasında benzer masallara ve cumartesi videosuna bağlantı; masal listesinde en iyi olan başta.
+5. Masal günü perşembe, haftada bir; masal hafta sonu derlemesine girmez (kullanıcı, 2026-12-23).
+6. Her masalın açıklamasında benzer masallara bağlantı; masal listesinde en iyi olan başta.
 7. Mevsim takvimi: olaydan 2-3 hafta önce yayımla.
 8. Dört hafta sonra ölç: masal medyanı (şimdi ~500), arama sırası, kapağı yenilenenlerin artışı. Tutmayanı bırak.
 

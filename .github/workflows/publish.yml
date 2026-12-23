@@ -23,12 +23,18 @@ on:
         type: boolean
         default: false
 
+      ikinci:
+        description: "Günün ikinci videosu (iş akışı kendisi başlatır)"
+        type: boolean
+        default: false
+
 concurrency:
   group: publish
   cancel-in-progress: false
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   publish:
@@ -41,7 +47,13 @@ jobs:
         id: ep
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then D="${{ github.event.inputs.date }}";
-          else D=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && { [ ! -f "episodes/$d/published.json" ] || [ -f "episodes/$d/REPLACE" ]; } && echo "$d"; done | tail -1); fi
+          else
+            HAZIR=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && { [ ! -f "episodes/$d/published.json" ] || [ -f "episodes/$d/REPLACE" ]; } && echo "$d"; done || true)
+            # En yeni günün ilk hazır videosu: perşembe önce 2027-01-07 (11:00), sonra 2027-01-07-2 (13:00)
+            GUN=$(echo "$HAZIR" | tail -1 | cut -c1-10); D=$(echo "$HAZIR" | grep "^$GUN" | head -1 || true)
+          fi
+          # Aynı güne ikinci çalıştırma zaten yayınladıysa bir daha çizme
+          if [ "${{ github.event.inputs.ikinci }}" = "true" ] && [ -f "episodes/$D/published.json" ]; then echo "$D zaten yayınlandı"; exit 0; fi
           if [ -z "$D" ]; then echo "Yayınlanacak bölüm yok"; exit 0; fi
           echo "dir=episodes/$D" >> "$GITHUB_OUTPUT"
           echo "Bölüm: $D"
@@ -117,5 +129,15 @@ jobs:
           [ -f "$D/published.json" ] || exit 0
           git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
           if [ -f "$D/REPLACE" ] && [ "${{ job.status }}" = "success" ]; then git rm -q "$D/REPLACE"; fi
-          git add "$D/published.json" config/playlists.json; git commit -m "Yayınlandı: $D" || exit 0
+          git add "$D/published.json" config/playlists.json; [ -f docs/ILGILI_VIDEO.md ] && git add docs/ILGILI_VIDEO.md; git commit -m "Yayınlandı: $D" || exit 0
           git pull --rebase -q && git push
+
+      # Perşembe iki video: ilki bitince ikincisi (episodes/<tarih>-2, 13:00) başlar; ilki hata verse de ikincisi denenir
+      - name: Günün ikinci videosunu başlat
+        if: always() && steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          D=$(basename "${{ steps.ep.outputs.dir }}"); I="${D:0:10}-2"
+          [ "$D" != "$I" ] || exit 0
+          git pull -q --rebase || true
+          if [ -f "episodes/$I/READY" ] && [ ! -f "episodes/$I/published.json" ]; then gh workflow run publish.yml --ref main -f date="$I" -f ikinci=true; echo "$I başlatıldı"; fi

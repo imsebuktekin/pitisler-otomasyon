@@ -80,7 +80,7 @@ function draw3(k, size, o) {
     govde = kare(`s3_${k}_${h}`, v, i, sc, 0, taban);
   }
   // Temas gölgesi: havadayken küçülür ve açılır (taste-skill "contact shadow" kuralı)
-  const uc = ['bulut', 'ay', 'gunes', 'dunya', 'mars', 'jupiter', 'saturn', 'roket'].includes(k), gk = 1 - .32 * hop, gw = s.w * sc * (s.tur === 'arac' ? .56 : .50) * gk;
+  const uc = ['bulut', 'ay', 'gunes', 'dunya', 'mars', 'jupiter', 'saturn', 'merkur', 'venus', 'uranus', 'neptun', 'roket'].includes(k), gk = 1 - .32 * hop, gw = s.w * sc * (s.tur === 'arac' ? .56 : .50) * gk;
   const golge = o.golge === false || uc ? '' : `<ellipse cx="0" cy="${(taban - size * .012).toFixed(1)}" rx="${gw.toFixed(1)}" ry="${(gw * .19).toFixed(1)}" fill="url(#s3g)" opacity="${(1 - .45 * hop).toFixed(2)}"/>`;
   return golge + govde;
 }

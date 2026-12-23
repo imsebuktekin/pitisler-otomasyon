@@ -25,7 +25,7 @@ Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-
 8. ★ Kendi kurabiyeni süsle (Zencefilli Kurabiye teması, 101M; hikâyesi masal günü anlatılmadıysa) · yaratici
 9. ★ Karton kutudan roket yapıp gezegen turu — gezegenler 564M · yaratici
 
-Pazartesi/perşembe öğretici sırası:
+Eski öğretici sıra (yayın takvimi bitince):
 1. Roketle gezegen turu — 564M (cuma 9. madde kullanıldıysa farklı yorum: gezegenleri büyükten küçüğe dizelim) [kullanıldı: 2026-12-21]
 2. **ARABAYA BİNERKEN GÜVENLİK (kullanıcı isteği, 2026-12-21; sıradaki öğretici: 2026-12-24 perşembe)** [İLK ÜÇ BÖLÜM HAZIR (kaldırım, arkaya binme, kemer): `episodes/2026-12-24/source.py`, sesleri de üretildi; aynen koru, devamını yaz] — çok izlenen taşıt + güvenli
    davranış temaları (taşıtlar 688M, "Lion Family: yürüyen merdivende oynamayın" tipi güvenlik videoları). Aile arabayla parka/dedeye gidiyor;
@@ -42,7 +42,48 @@ Pazartesi/perşembe öğretici sırası:
    Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
-**31 ARALIK 2026 PERŞEMBE = YILBAŞI HAZIRLIĞI (kullanıcı isteği, 2026-12-23; tarih sabit, sırayı beklemez; 28 Aralık pazartesi 3. maddeyi kullanır)**
+**YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi: karton, sebze, balon, yürüyen merdiven/güvenlik.
+   Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Aşağıdaki adlar KONUDUR; başlığı `tools/arama.py` ile ayrıca seç.
+   | Tarih | Konu |
+   |---|---|
+   | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) |
+   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) |
+   | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) |
+   | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) |
+   | 2 Ocak cmt | Yürüyen merdivende güvenlik: el tutma, sarı çizgi, ayakkabı bağı (`@yuruyen_merdiven`) |
+   | 4 Ocak pzt | Kartondan araba yapıp yarışıyoruz (`@karton_araba`) |
+   | 5 Ocak sal | Sebzeler saklandı: hangi sebze nerede? (yer sözcükleri) |
+   | 7 Ocak per 13:00 | Hangi balon patladı? (büyük-küçük) |
+   | 9 Ocak cmt | Mağazada kaybolunca ne yapılır? (yerinde dur, görevliye söyle) |
+   | 11 Ocak pzt | Kartondan kale |
+   | 12 Ocak sal | Sebze çorbası (`@tencere`) |
+   | 14 Ocak per 13:00 | Balonla şişirme ve uçurma: hangisi uçar, hangisi düşer? |
+   | 16 Ocak cmt | Asansörde ne yapılır? (asansör modeli eklenecek) |
+   | 18 Ocak pzt | Kartondan roket |
+   | 19 Ocak sal | Sebzeler ve renkleri |
+   | 21 Ocak per 13:00 | Balonları sayıyoruz: 1'den 10'a |
+   | 23 Ocak cmt | Parkta güvenlik: kaydırakta sıra bekleme |
+   Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
+
+   **ÇARŞAMBA (sırası değişmez):**
+   | Tarih | Bölüm |
+   |---|---|
+   | 30 Aralık | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
+   | 6 Ocak | Konuşan Gezegenler 2: Dünya ve Mars. Su, canlılar ve arkadaşı Ay; Mars paslı tozu yüzünden kırmızı |
+   | 13 Ocak | Konuşan Gezegenler 3: Jüpiter ve Satürn. Jüpiter en büyük, dev kırmızı lekesi bir fırtına; Satürn'ün halkası sayısız buz ve kaya |
+   | 20 Ocak | Konuşan Gezegenler 4: Uranüs ve Neptün. Uranüs yan yatmış döner; Neptün en uzak, çok rüzgârlı. Sonda sekizi sıraya geçer |
+   | 27 Ocak | **Konuşan Gezegenler: sekizi tek videoda** |
+   | 3, 10, 17, 24 Şubat | T-Rex · Triceratops (üç boynuz saymaca) · Uzun boyunlu dinozor (uzun/kısa) · Dinozor yumurtası |
+   - Modeller HAZIR (2026-12-23): karton, sebze (yüzlü, konuşur), balon, yürüyen merdiven, 8 gezegen. Örnek görseller ve kapaklar: `docs/ornekler/`. Yürüyen merdivende basamaklar yan camın arkasında kalıyor: binen kahramanın görünmesini `tools/film_onizle.js` ile denetle.
+   - **SIRA DEĞİŞMEZ (kullanıcı, 2026-12-23: "gezegen listesini sıraya koy ve sırayla kendilerini anlatsınlar"):** Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün (Güneş'e yakınlık). Her gezegen aynı düzenle gelir: sahneye girer,
+     "Ben Merkür'üm! Güneş'e en yakın benim!" diye kendi sesiyle 4-6 kısa cümle konuşur, bir numarasını yapar, sıradakini çağırır. Her bölümün başında önceki gezegenler sırayla bir kez sayılır. Her gezegenin kısmı ayrı `chapter` olsun.
+   - **Dizi bitince tek video: "Konuşan Gezegenler" (kullanıcı, 2026-12-23): 27 Ocak çarşamba.** `python3 tools/make_compilation.py 2027-01-27 --seri gezegenler`: dört bölümü sırayla birleştirir, yeni ses gerekmez; başlık ve kapak `config/seriler.json`'da hazır. "Derleme" sözü yazılmaz.
+   - Anne açar ("Merhaba çocuklar! Bugün Merkür ile Venüs'ü tanıyacağız."), sonra gezegen kendini anlatır (tanıtma yasağı yalnızca aile içindir). Sonda 4 soru. Şarkı yok, kredi sınırı aynı.
+   - `bg="space"`; `@gunes @ay @merkur @venus @dunya @mars @jupiter @saturn @uranus @neptun` konuşur (`act="talk"`), sevinir (`happy`), üzülür (`sad`). Kapak: koyu uzay, TEK dev gezegen yüzü, en çok 2 kelime, `act="happy"` ya da `act="korku"`.
+   - Bilgiler gerçek olmalı; emin olmadığın sayıyı yazma. MiniYo'nun sözü, melodisi, çizimi kullanılmaz (docs/MINIYO_ANALIZI.md).
+   - Dinozor modelleri henüz YOK; 3 Şubat'tan önce `motor3d/`'ye eklenir.
+   - Karar: 11 Mart, `python3 tools/seri_karsilastir.py` (her bölümün 14. gün izlenmesi). %20'den az fark beraberliktir.
+**31 ARALIK 2026 PERŞEMBE 13:00 = YILBAŞI HAZIRLIĞI (kullanıcı isteği, 2026-12-23; tarih sabit; klasör `episodes/2026-12-31-2`)**
    Evde ağaç süsleme ve yılbaşı hazırlığı. Öğretici bölüm + 4 soru, 3B aile oynar (Anne anlatır), `bg="home"`, kurabiye için `mutfak`, dışarısı `winter`.
    Akış önerisi (her adım sahnede yapılır, eşya elde ya da ortada görünür):
    - Süs kutusu açılır: içinden neler çıktı? Renkler (kırmızı, sarı, mavi süs).
@@ -56,22 +97,6 @@ Pazartesi/perşembe öğretici sırası:
    Denenen yerleşim: ağaç `x=.62,y=.74,size=640,z=-1.2`; elde süs `size=70,tut=<oyuncu no>`; kutu `size=170`; hediye `size=130`.
    Kapak: süslü ağaç + sevinçli Ada ve Uras, başlık "AĞACI|SÜSLÜYORUZ!", `outfit="party"`, "{DK} DAKİKA • 4 SORU". Aranan sözler: yılbaşı ağacı süsleme, yılbaşı hazırlığı, yeni yıl çocuk videosu.
    Listeler: aliskanliklar. Noel Baba ve dinî içerik yok; konu ailece yeni yılı karşılama.
-**PAZARTESİ SERİLERİ (kullanıcı onayı, 2026-12-23; tarihler SABİT, sırayı beklemez).** İki konu yarışır, tutandan devam edilir.
-   | Pazartesi | Bölüm | Olay (ders olayın içinde) |
-   |---|---|---|
-   | 4 Ocak | Konuşan Satürn | Halkasını merak eder: halka tek parça değil, milyonlarca buz ve kaya parçası |
-   | 11 Ocak | Konuşan Jüpiter | En büyük gezegen; dev kırmızı lekesi Dünya'dan büyük bir fırtına |
-   | 18 Ocak | Konuşan Mars | Neden kırmızı? Paslı toz; keşif aracı onu ziyaret eder |
-   | 25 Ocak | Güneş ile Ay | Saklambaç oynarlar: gündüz ve gece nasıl olur? |
-   | 1 Şubat | T-Rex | Kısa kollarıyla ne yapar? Arkadaşları yardım eder |
-   | 8 Şubat | Triceratops | Üç boynuz saymaca |
-   | 15 Şubat | Uzun Boyunlu Dinozor | Yüksek yapraklara yetişir; uzun / kısa |
-   | 22 Şubat | Dinozor yumurtası | Yumurtadan kim çıkacak? |
-   - Anne açar ("Merhaba çocuklar! Bugün Satürn'ü tanıyacağız."), sonra gezegen kendini "Ben Satürn'üm!" diye anlatır (tanıtma yasağı yalnızca aile içindir). Sonda 4 soru. Şarkı yok, kredi sınırı aynı.
-   - `bg="space"`; `@gunes @ay @dunya @mars @jupiter @saturn` artık konuşur (`act="talk"`), sevinir (`happy`), üzülür (`sad`). Kapak: koyu uzay, TEK dev gezegen yüzü, en çok 2 kelime, `act="happy"` ya da `act="korku"`.
-   - Bilgiler gerçek olmalı; emin olmadığın sayıyı yazma. MiniYo'nun sözü, melodisi, çizimi kullanılmaz (docs/MINIYO_ANALIZI.md).
-   - Dinozor modelleri henüz YOK; 1 Şubat'tan önce `motor3d/`'ye eklenir.
-   - Karar: 8 Mart, `python3 tools/seri_karsilastir.py` (her bölümün 14. gün izlenmesi). %20'den az fark beraberliktir. 1 ve 8 Mart aşağıdaki normal sıradan.
 3. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
 4. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
 5. Çiftlikte saklambaç: sesinden bil — 523M/197M
@@ -82,18 +107,18 @@ Pazartesi/perşembe öğretici sırası:
 **MASAL TAKVİMİ (kullanıcı onayladı, 2026-12-23; aşağıdaki eski sıradan ÖNCE gelir):** çok bilinen ama aramada ilk 10'u zayıf masallar önce.
 | Tarih | Masal | Not |
 |---|---|---|
-| 29 Aralık salı | Zencefilli Kurabiye Adam | Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
-| 30 Aralık çarşamba | Ağustos Böceği ile Karınca | `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
-| 5 Ocak salı | Altın Yumurtlayan Tavuk | `@tavuk`; altın yumurta modeli eklenecek |
-| 6 Ocak çarşamba | Karga ile Tilki | `@karga @tilki`; peynir modeli eklenecek |
-| 12 Ocak salı | Çizmeli Kedi | `@kedi`; çizme ve şapka gerekir |
-| 13 Ocak çarşamba | Üç Küçük Domuzcuk Kardan Ev Yapıyor | KENDİ SERİMİZ, 1. özgün macera (kış) |
-| 19 Ocak salı | Sihirli Fasulye | aşağıdaki 4. madde |
-| 20 Ocak çarşamba | İki İnatçı Keçi | `@keci @kopru` hazır |
+| 31 Aralık perşembe 11:00 | Zencefilli Kurabiye Adam | Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
+| 7 Ocak perşembe 11:00 | Ağustos Böceği ile Karınca | `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
+| 14 Ocak perşembe 11:00 | Üç Küçük Domuzcuk Kardan Ev Yapıyor | KENDİ SERİMİZ, 1. özgün macera (kış) |
+| 21 Ocak perşembe 11:00 | Altın Yumurtlayan Tavuk | `@tavuk`; altın yumurta modeli eklenecek |
+| 28 Ocak perşembe 11:00 | Karga ile Tilki | `@karga @tilki`; peynir modeli eklenecek |
+| 4 Şubat perşembe 11:00 | Çizmeli Kedi | `@kedi`; çizme ve şapka gerekir |
+| 11 Şubat perşembe 11:00 | Sihirli Fasulye | aşağıdaki 4. madde |
+| 18 Şubat perşembe 11:00 | İki İnatçı Keçi | `@keci @kopru` hazır |
 Sonrası: Çirkin Ördek Yavrusu, Kurt ve 7 Küçük Oğlak, Üç Ayı, Kırmızı Başlıklı Kız. 3-4 haftada bir kendi serimiz: en çok izlenen masalın kahramanına yeni macera.
 Mevsim masalı, gününden 2-3 hafta önce yayınlanır. 20 Ocak'ta ölçüm yap (docs/MASAL_STRATEJISI.md) ve sırayı sonuca göre güncelle.
 
-Masal günleri (salı ve çarşamba) sırası:
+Masal günü (perşembe) sırası:
 1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M [kullanıldı: 2026-12-22]
 2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M [kullanıldı: 2026-12-23]
 3. ★ Zencefilli Kurabiye Adam: çocukların süslediği kurabiye fırından kaçar, kovalamaca, sonunda arkadaş olur (yenmez) — 101M
@@ -105,7 +130,7 @@ Masal günleri (salı ve çarşamba) sırası:
 9. Holle Anne: yardımseverlik — 19M
 (★ = yaratıcılık)
 
-**Masal temaları (salı ve çarşamba):**
+**Masal temaları (perşembe):**
 | Tema (kaynak izlenme) | Bizim yorum fikirleri |
 |---|---|
 | Zencefilli Kurabiye Adam (101M, 86M, 32M) | Fırından kaçan kurabiye taşıt yarışına karışır, sonunda herkesle paylaşılır (kimse yenmez) · Kaçan top/balon kovalamacası |
@@ -119,7 +144,7 @@ Masal günleri (salı ve çarşamba) sırası:
 | Pinokyo / Jack ve Fasulye Sırığı (33M, 34M) | Doğruyu söyleyince burnu değil fidan büyür (dürüstlük) · Sihirli fasulye: bitki büyütme |
 | Holle Anne / Tembel Kız (19M, 16M) | Çalışkanlık ve yardımseverlik: yardım eden hayvana altın yaprak yağar |
 
-**Öğretici ve yaratıcılık temaları (pazartesi, perşembe, cuma):**
+**Öğretici ve yaratıcılık temaları (pazartesi, salı, çarşamba, cuma):**
 | Tema (kaynak izlenme) | Bizim yorum fikirleri |
 |---|---|
 | Renkler (parmak ailesi 1189M) | Boya kovaları devrilen kamyonlar: renkleri karıştır · Yağmurdan sonra gökkuşağı tamiri |
@@ -191,7 +216,7 @@ Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve 
 - [ ] Ce-ee! Saklambaç Oynuyoruz: Bebek Nerede? — "Ce-eee Şarkısı" 141M
 - [ ] Zıpla, Koş, Dön: Hareket ve Spor Günü — "ZIPLA! Spor Şarkısı" 242M
 
-## Masallar (salı ve çarşamba; kullanıcı, 2026-12-06 ve 2026-12-18)
+## Masallar (perşembe; kullanıcı, 2026-12-23)
 Kaynaklar: masal.org (çocuk/Ezop/La Fontaine/Keloğlan/Türk masalları), uykumasallari.com (2 yaş, hayvan, kısa masallar),
 TRT Çocuk Ebeveyn Akademisi masallar. **Klasik masallar** (herkesin): olay örgüsünü kendi sözlerimizle anlat.
 **Site yazarlarının modern masalları:** yalnızca tema; kendi hikâyemizi yaz. Kullanılanı `[kullanıldı: TARİH]` diye işaretle.

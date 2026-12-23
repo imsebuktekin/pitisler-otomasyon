@@ -10,7 +10,7 @@ const FPS = 25, PX = 175, BIRIM = 3.7 / 640;             // PX: sahnede 1 birim 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, yum = k => { k = clamp(k); return k * k * k * (k * (6 * k - 15) + 10); };
 const SAHNE = new Set(['park', 'farm', 'road', 'sehir', 'orman', 'winter', 'night', 'sea', 'space', 'home', 'mutfak', 'insaat']), IC = new Set(['home', 'mutfak']);
 const ISIK = { deniz: 'gunduz' };
-const GEZEGEN = new Set(['gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn']);   // yüzü olan, konuşan gök cisimleri
+const GEZEGEN = new Set(['gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn', 'merkur', 'venus', 'uranus', 'neptun', 'brokoli', 'domates', 'patlican', 'sebze_havuc']);   // yüzü olan, konuşan gök cisimleri
 const SN = { walk: .85, run: .52, idle: 2.6, talk: 1.25, joy: 1.05, sad: 2.2, sleep: 3, drive: 1.6, dig: 2.8 };
 const ADIM = { walk: 1.05, run: 1.9, drive: 2.9 };        // bir döngüde gidilen yol (ölçek 1 için)
 const INSAN = new Set(['anne3', 'baba3', 'ada3', 'uras3']), MERKEZ = { trompet: 1.0, davul: .62 };   // tutulan nesnenin orta yüksekliği (model birimi)
@@ -27,7 +27,7 @@ function oyna(seg, n, T0, W, H) {
   });
   const yer = (o, x, y, size) => {                        // 2B yerleşim → dünya: ayak çizgisi derinliği belirler
     const ayak = 470 + (y - .5) * 640 + size * .45; let z = clamp((ayak - 770) / 62, -4, 1.8), yy = 0;
-    if (o.tur === 'esya' && !['bulut', 'ay', 'gunes', 'dunya', 'mars', 'jupiter', 'saturn', 'kum', 'camur', 'camur_on'].includes(o.k)) z = Math.min(z - .9, -1.1);
+    if (o.tur === 'esya' && !['bulut', 'ay', 'gunes', 'dunya', 'mars', 'jupiter', 'saturn', 'merkur', 'venus', 'uranus', 'neptun', 'kum', 'camur', 'camur_on'].includes(o.k)) z = Math.min(z - .9, -1.1);
     else if (ayak < 640) { yy = (690 - ayak) / PX; z = -.4; }
     if (o.tur === 'hayvan' && yy === 0) z += ((o.i % 3) - 1) * .30;   // yan yana koşanlar iç içe girmez
     if (YOLLU && o.tur === 'arac') { z = -2.75 + clamp((y - .75) * 1.5, -.5, .35); yy = .085; }   // araçlar yolda gider

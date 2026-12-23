@@ -172,17 +172,18 @@ def fon_plani(ep, chapters, total):
     """Pazar derlemesinde her bölüm KENDİ gününün müziğiyle çalar (kullanıcı, 2026-12-23: müzik videonun konseptine uysun). [(dosya, baş, son)]"""
     p = []
     for ch, c in zip(ep["chapters"], chapters):
-        f = fon({**ep, **({"date": ch["gun"], "muzik": None} if ch.get("gun") else {})})
+        kay = os.path.join(ROOT, "episodes", ch.get("gun") or "-", "episode.json")
+        f = fon(json.load(open(kay)) if os.path.exists(kay) else ep)
         if not p: p.append([f, 0, total])
         elif p[-1][0] != f: p[-1][2] = c["start"]; p.append([f, c["start"], total])
     return p or [[fon(ep), 0, total]]
 
 
 def fon(ep):
-    """Fon müziği konsepte göre (kullanıcı onayı, 2026-12-23): salı/çarşamba masal, cuma yaratici, öbür günler ogretici.
+    """Fon müziği konsepte göre (kullanıcı onayı, 2026-12-23): masal bölümü masal, yaratıcılık bölümü ya da cuma yaratici, ötekiler ogretici.
     Dosyası olmayan tür (onay bekleyen) eski bg.mp3 ile çalar. EP["muzik"] ile seçilebilir."""
     g = datetime.date.fromisoformat(ep["date"][:10]).weekday() if ep.get("date") else 0
-    f = os.path.join(ROOT, "assets/music", f"bg_{ep.get('muzik') or {1: 'masal', 2: 'masal', 4: 'yaratici'}.get(g, 'ogretici')}.ogg")
+    f = os.path.join(ROOT, "assets/music", f"bg_{ep.get('muzik') or ('masal' if ep.get('masal') else 'yaratici' if ep.get('yaratici') or g == 4 else 'ogretici')}.ogg")
     return f if os.path.exists(f) else os.path.join(ROOT, "assets/music/bg.mp3")
 
 
@@ -457,8 +458,11 @@ def build_short(ep_dir, ep):
     sh = ep.get("short")
     if not sh:
         return None
-    ch = ep["chapters"][sh["chapter"]]
-    scs = [ch["scenes"][i] for i in sh.get("scenes", range(len(ch["scenes"])))]
+    if sh.get("sahneler"):   # farklı bölümlerden sahneler: [[bölüm, sahne], ...] (pazar "Bil Bakalım")
+        scs = [ep["chapters"][c]["scenes"][i] for c, i in sh["sahneler"]]
+    else:
+        ch = ep["chapters"][sh["chapter"]]
+        scs = [ch["scenes"][i] for i in sh.get("scenes", range(len(ch["scenes"])))]
     t, segs, clips, sfx, off, amb = 0.3, [], [], [], [], []
     tempo = max(SPEECH_TEMPO, sh.get("tempo", SPEECH_TEMPO))
     for sc in scs:

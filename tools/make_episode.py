@@ -40,6 +40,12 @@ if _ad or _re.search(r"İbrahim|Demet", str(EP.get("title", "")) + str(EP.get("i
     raise SystemExit("AD KURALI: 'İbrahim' / 'Demet' yazma, kısaca 'Baba' / 'Anne' de: " + " | ".join(_ad))
 if EP.get("masal") and not _re.search(r"Masalı\b.*\| Çizgi Film Masal \| Pitişler$", str(EP.get("title", ""))):   # masal stratejisi (kullanıcı, 2026-12-23)
     print("UYARI: masal başlığı '<Masal adı> Masalı <emoji> | Çizgi Film Masal | Pitişler' biçiminde olmalı ('3D' yazılmaz):", EP.get("title"))
+if not EP.get("arama"):   # kullanıcı, 2026-12-23: başlık, aranma ihtimali en yüksek cümleye göre seçilir
+    print('UYARI: EP["arama"] eksik: velinin YouTube/Google\'da yazacağı cümle (tools/arama.py ile seç)')
+elif not str(EP["title"]).lower().replace("i̇", "i").startswith(EP["arama"].lower().split()[0]):
+    print("UYARI: başlık aranan cümleyle başlamalı:", EP["arama"], "/", EP["title"])
+_dz = [ch["ara"] for ch in EP["chapters"] if ch.get("ara") and not ch["ara"].strip().endswith("?")]
+if _dz: print("UYARI: zaman damgası soru cümlesi olmalı (ör. 'Arabada çocuklar nereye oturur?'):", " | ".join(_dz))
 eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
 if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
     print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))

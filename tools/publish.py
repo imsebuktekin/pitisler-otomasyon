@@ -1,4 +1,4 @@
-"""Bölümü YouTube'a yükler: uzun video 11:00'de, Shorts 18:00'de (Türkiye saati) yayına girer.
+"""Bölümü YouTube'a yükler: uzun video 11:00'de (perşembenin ikinci videosu EP["saat"]=13 ile 13:00'te), Shorts 17:00'de (Türkiye saati) yayına girer.
 
 Kullanım: python3 tools/publish.py episodes/2026-12-01 [--now]
   --now : zamanlamadan hemen herkese açık yayınla (deneme için)
@@ -90,6 +90,14 @@ def schedule(date, hour, now_flag):
     return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def ilgili_video_yaz(ep, sh, state):
+    """YouTube API'sinde Shorts'un "İlgili video" alanı yok (2026-12-23'te bakıldı): Studio'da elle seçilir. Liste en yeni başta."""
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "ILGILI_VIDEO.md")
+    bas = "# Shorts → ilgili video (YouTube Studio'da elle seçilir)\nBağlantıyı aç → \"İlgili video\" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.\n\n"
+    eski = open(p).read().split("\n\n", 1)[-1] if os.path.exists(p) else ""
+    open(p, "w").write(bas + f"- [ ] {ep['date']} [{short_title(sh['title'])}](https://studio.youtube.com/video/{state['short']}/edit) → **{short_title(ep['title'])}** (https://youtu.be/{state['long']})\n" + eski)
+
+
 def main():
     ep_dir = sys.argv[1].rstrip("/")
     now_flag = "--now" in sys.argv
@@ -116,7 +124,7 @@ def main():
     # 1) Uzun video
     if "long" not in state:
         desc = build_description(ep["description"], tl["chapters"], alakali(ep["title"], live), ep["hashtags"])
-        at = schedule(ep["date"], 11, now_flag)
+        at = schedule(ep["date"], int(ep.get("saat", 11)), now_flag)
         v = Y.upload_video(os.path.join(b, "long.mp4"), ep["title"], desc, ep["tags"], privacy="public", publish_at=at)
         state["long"] = v["id"]
         json.dump(state, open(state_f, "w"), indent=1)
@@ -132,11 +140,12 @@ def main():
     if sh and "short" not in state and os.path.exists(os.path.join(b, "short.mp4")):
         links = [(ep["title"], state["long"])] + alakali(ep["title"], live)   # Shorts: ilk bağlantı hep kendi uzun videosu
         desc = build_description(sh["description"], None, links, sh["hashtags"])
-        at = schedule(ep["date"], 18, now_flag)
+        at = schedule(ep["date"], 17 if ep["date"] >= "2026-12-25" else 18, now_flag)   # 17:00 (kullanıcı, 2026-12-23)
         v = Y.upload_video(os.path.join(b, "short.mp4"), sh["title"], desc, sh.get("tags", ep["tags"]), privacy="public", publish_at=at)
         state["short"] = v["id"]
         json.dump(state, open(state_f, "w"), indent=1)
         print("Shorts yüklendi:", v["id"], "yayın:", at or "hemen")
+        ilgili_video_yaz(ep, sh, state)
 
     # 3) Uzun videonun açıklamasına Shorts'u ekle
     if state.get("short"):
