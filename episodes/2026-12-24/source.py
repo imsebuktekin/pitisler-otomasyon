@@ -1,4 +1,7 @@
 # 24 Aralık 2026 (perşembe) — ÖĞRETİCİ: arabada güvenli yolculuk (Bremen tarzı 3B film; kullanıcı, 2026-12-23)
+# KULLANICI TALİMATI (2026-12-23): "Yarınki videoyu yaptığımız son kurallar ve taslaklarla, verdiğin örnek video doğrultusunda yap."
+#   Yani: 3B aile (gerçek boylar), onaylı ses ve vurgu, cümle arası 0,79 sn (build.py yapar), anlatılan her nesne sahnede, kapakta çakışma yok, 4 pekiştirme sorusu.
+#   Kalan dersler için fikir: kapı ve cam (elini, başını dışarı çıkarma), sürücüyü rahatsız etmeme, arabadan kaldırım tarafından inme, parkta kapanış. Bölüm toplamı en fazla 3.000 kredi (şimdiye dek ~956).
 # İLK ÜÇ BÖLÜM HAZIR (kullanıcı onayladı, sesleri audio/ içinde): c0, c1 ve c2 repliklerini DEĞİŞTİRME; devamını CH'ye ekle.
 # Araba içi: @araba_ici (yandan kesit; surus=True, act="drive" = yolda) + oyuncularda otur=True; do içinde kemer=1 takar ("klik" sesi: "sfx": "klik").
 # 2026-12-23: kullanıcı onayıyla hayvanların yerine 3B AİLE oynuyor; bölümün devamında da Uras, Ada ve Baba İbrahim'i kullan.
