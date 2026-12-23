@@ -1020,8 +1020,8 @@
       {
        "id": "c5s0l2",
        "who": "anne",
-       "text": "Horoz bir ağaca çıkıp etrafa bakmış: Işık görüyorum! Orada bir kulübe var!",
-       "say": "Horoz bir ağaca çıkıp etrafa bakmış: Işık görüyorum! Orada bir kulübe var!",
+       "text": "Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.",
+       "say": "Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.",
        "model": "eleven_flash_v2_5",
        "pause": 2.4,
        "do": {
@@ -1304,8 +1304,8 @@
       {
        "id": "c7s0l0",
        "who": "anne",
-       "text": "Eşek bir fikir bulmuş: Üst üste çıkalım!",
-       "say": "Eşek bir fikir bulmuş: Üst üste çıkalım!",
+       "text": "Üst üste çıkalım! demiş eşek.",
+       "say": "Üst üste çıkalım! demiş eşek.",
        "model": "eleven_flash_v2_5",
        "pause": 2.2,
        "do": {

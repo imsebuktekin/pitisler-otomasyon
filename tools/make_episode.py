@@ -38,6 +38,11 @@ if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba
 eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
 if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
     print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))
+# Aktarılan söz "demiş/dedi" ile bağlanır (kullanıcı, 2026-12-23)
+for ln in _tum:
+    x = _temiz(ln[1])
+    if ln[0] == "anne" and _re.search(r"(mış|miş|muş|müş|dı|di|du|dü|tı|ti|tu|tü): ?.+[!?.]$", x) and not _re.search(r"demiş|dedi|dersi|söylemiş", x):
+        print("UYARI: aktarılan sözde 'demiş/dedi' yok olabilir:", x)
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

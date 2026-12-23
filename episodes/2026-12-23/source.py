@@ -114,7 +114,7 @@ CH.append(dict(title="Ormanda Akşam", emoji="🌲", ara="Bremen Mızıkacılar�
   dict(bg="orman@gunbatimi", show=dict(type="story", actors=cast()), lines=[
     ("anne", "[softly] Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.", {"cam": "genis", "pause": 2.4, "do": {0: dict(enter=1, x=-.1, act="walk", to=.22), 1: dict(enter=1, x=-.2, act="walk", to=.36), 2: dict(enter=1, x=-.3, act="walk", to=.5), 3: dict(enter=1, x=-.4, act="walk", to=.64)}}),
     ("anne", "[sadly] Bremen çok uzaktaymış. Karınları da acıkmış.", {"pause": 2.4, "do": {0: dict(act="sad"), 1: dict(act="sad"), 2: dict(act="idle"), 3: dict(act="idle")}}),
-    ("anne", "[curious] Horoz bir ağaca çıkıp etrafa bakmış: Işık görüyorum! Orada bir kulübe var!", {"pause": 2.4, "do": {3: dict(act="happy", toy=.5, say="Işık var!")}}),
+    ("anne", "[curious] Horoz bir ağaca çıkıp etrafa bakmış. Işık görüyorum! Orada bir kulübe var! demiş.", {"pause": 2.4, "do": {3: dict(act="happy", toy=.5, say="Işık var!")}}),
   ]),
 ]))
 
@@ -133,7 +133,7 @@ CH.append(dict(title="Kule Konseri", emoji="🗼", ara="Bremen Mızıkacıları 
   dict(bg="orman@gece", show=dict(type="story", actors=cast(a6=V, a11=dict(hidden=False, x=.6), a7=dict(hidden=False, x=.72),
        a4=dict(hidden=False, x=.6), a5=dict(hidden=False, x=.84), a0=dict(hidden=False, x=.26),
        a1=dict(x=.26, y=.6), a2=dict(x=.26, y=.42), a3=dict(x=.26, y=.26))), lines=[
-    ("anne", "[curious] Eşek bir fikir bulmuş: Üst üste çıkalım!", {"pause": 2.2, "do": {0: dict(act="talk", say="Üst üste!")}}),
+    ("anne", "[curious] Üst üste çıkalım! demiş eşek.", {"pause": 2.2, "do": {0: dict(act="talk", say="Üst üste!")}}),
     ("anne", "Köpek eşeğin sırtına çıkmış.", {"pause": 2.6, "do": {1: dict(enter=1)}}),
     ("anne", "Kedi köpeğin sırtına...", {"pause": 2.4, "do": {2: dict(enter=1)}}),
     ("anne", "[excited] Horoz da en tepeye!", {"pause": 2.6, "do": {3: dict(enter=1)}}),

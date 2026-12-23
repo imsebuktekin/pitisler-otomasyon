@@ -7,9 +7,12 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
-# Konuşma hızı (kullanıcı, 2026-12-21: "konuşmalar çok yavaş, %20 hızlandır; videolar kısalabilir"): bütün replikler 1,2 kat
-# hızlı çalınır (atempo, ses tonu korunur); replik araları da aynı oranda kısalır. Cevap beklemeleri ("pause") değişmez.
-SPEECH_TEMPO = 1.2
+# Konuşma hızı (kullanıcı, 2026-12-21: %20 hızlandır; 2026-12-23: "anlatım hâlâ çok yavaş, %15-20 daha hızlandır"): bütün replikler
+# 1,4 kat hızlı çalınır (atempo, ses tonu korunur); replik araları da kısalır.
+SPEECH_TEMPO = 1.4
+# Olay/masal sahnesinde cümleler arası bekleme (pause) da kısalır: yavaşlık hissinin çoğu buradan geliyordu.
+# Çocuğa soru ya da "sen de yap" daveti (soru işareti, [to the viewer], wait=True) kısalmaz.
+STORY_PAUSE, STORY_PAUSE_MAX = 0.45, 1.5
 GAP = round(0.38 / SPEECH_TEMPO, 3)  # replikler arası doğal boşluk
 CHAPTER_CARD = 2.8  # bölüm başlık kartı
 
@@ -313,6 +316,15 @@ def song_timing(ep_dir, scene, t0):
     return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
 
 
+def bekleme(ln, story):
+    p = float(ln.get("pause", 0))
+    x = ln.get("text", "").strip().lower()  # tasarruf modunda duygu etiketleri silindiği için metinden anlaşılır
+    davet = x.endswith("?") or ("sen de" in x and not re.search(r"demiş|dedi", x))
+    if not story or ln.get("wait") or davet:
+        return p
+    return min(p * STORY_PAUSE, STORY_PAUSE_MAX)
+
+
 def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.5):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
@@ -327,7 +339,7 @@ def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.5):
         d = dur(f) / tempo
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
         clips.append((f, t, tempo))
-        t += d + (GAP if gap is None else gap) + float(ln.get("pause", 0))
+        t += d + (GAP if gap is None else gap) + bekleme(ln, (scene.get("show") or {}).get("type") == "story")
     return lines, clips, t + tail, []
 
 

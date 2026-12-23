@@ -37,6 +37,8 @@ Pazartesi/perşembe öğretici sırası:
    - Baş, el ve kol camdan dışarı çıkarılmaz; cam düğmeleri ve kapı kolu oyuncak değildir (çocuk kilidi).
    - Şoförün dikkati dağıtılmaz: bağırma, top atma yok; sert oyuncaklar çantada durur.
    - Araba tam durunca, büyük "tamam" deyince inilir; çocuk arabada asla yalnız bırakılmaz ve yalnız kalmaz.
+   **Kullanıcı, 2026-12-23: Bremen bölümünün tarzında yap** — sahneler `show type="story"` 3B film, akıcı masal anlatımı, hızlı
+   konuşma, aktarılan sözlerde "dedi" ("Kemerimi taktım! dedi tavşan."). Aile 2B olduğu için olayı 3B hayvanlar ve araba canlandırsın.
    Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.

@@ -19,8 +19,13 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **KONUŞMA HIZI (kullanıcı, 2026-12-21):** Bütün replikler 1,2 kat hızlı çalınır (`tools/build.py` `SPEECH_TEMPO`); replik
-  araları da kısalır. Bu yüzden süre hedefleri %20 kısalır: öğretici ve masal bölümleri **6-7 dakika** (alt sınır 5), Shorts aynı.
+- **KONUŞMA HIZI (kullanıcı, 2026-12-21 ve 2026-12-23):** Bütün replikler **1,4 kat** hızlı çalınır (`tools/build.py` `SPEECH_TEMPO`);
+  olay/masal sahnelerinde `pause` da kendiliğinden kısalır (x0,45, en çok 1,5 sn). Çocuğa soru ("?" ile biten) ve "sen de …" daveti
+  kısalmaz; başka bir replikte tam bekleme gerekiyorsa `wait=True` yaz. Öğretici ve masal bölümleri **4-6 dakika** (bu, belgedeki
+  eski 7-8 / 6-7 dakika hedeflerinin yerine geçer). Süreyi beklemeyle doldurma: kredi sınırı içinde daha çok olay ve cümle yaz.
+- **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
+  belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
+  sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.
   Cuma yaratıcılık videosu yine **10 dakikayı geçer** (konuşmasız yapım sahneleri ve "Sen de yap" beklemeleriyle uzatılır).
   Yazarken replikleri yavaşlatmak için uzatma; cevap beklemeleri (`pause`) değişmez.
 - **SESLER (kullanıcı, 2026-12-20):** Hayvan sesleri çizgi film tarzında yeniden üretildi (assets/sfx, kısa ve yumuşak).
@@ -439,7 +444,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
    `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 5:00-8:30 arasında olmalı (hedef 7-8 dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 4:00-7:00 arasında olmalı (cuma 10+ dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.
