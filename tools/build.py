@@ -9,11 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
 # RİTİM (kullanıcı, 2026-12-23: "anlatıcı hızı eskisi gibi kalsın, anlatımlar arasında sessiz boşluk olmasın; ya anlatım ya müzik ya
 # hareket olacak; video kısalırsa önemli değil"): ses 1,2 kat; cümleler neredeyse peş peşe; boşlukta müzik yükselir.
-SPEECH_TEMPO = 1.03   # kullanıcı, 2026-12-23: 1,2 → 1,14 → %10 daha sakin: 1,03
+SPEECH_TEMPO = 1.03   # kullanıcı, 2026-12-23: 1,2 → 1,14 → %10 daha sakin: 1,03 ("çok iyi, hiç oynama")
 HARF_SINIR = 14.4      # saniyede en çok harf: kaydı zaten hızlı olan replik ayrıca hızlandırılmaz ("jet gibi" cümle olmaz)
-ARA = 0.27            # iki replik arası nefes payı
-ARA_EN_COK = 0.44     # "pause" yazılmış olsa da sıradan replikte en uzun ara
-SORU_BEKLE = 1.3      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
+ARA = 0.30            # iki replik arası nefes payı
+ARA_EN_COK = 0.48     # "pause" yazılmış olsa da sıradan replikte en uzun ara
+SORU_BEKLE = 1.43      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
 YAPIM_SAHNESI = 4.0   # bundan uzun "pause" bilerek konuşmasız hareket sahnesidir (cuma yapımı): kısalmaz
 GAP = ARA
 CHAPTER_CARD = 1.5  # bölüm başlık kartı
