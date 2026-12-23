@@ -1,0 +1,1946 @@
+{
+ "date": "2026-12-23",
+ "masal": true,
+ "title": "Bremen Mızıkacıları Masalı 🫏🎺 | Dört Dostun Bandosu | Pitişler ile Masal Zamanı",
+ "intro_title": "Bremen Mızıkacıları",
+ "thumbnail": {
+  "style": "masal",
+  "title": "BREMEN|MIZIKACILARI",
+  "bg": "farm@gunbatimi",
+  "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.72,
+  "scene": [
+   {
+    "e": "@horoz",
+    "x": 0.6615,
+    "y": 0.182,
+    "size": 270,
+    "z": 1,
+    "act": "happy"
+   },
+   {
+    "e": "@kedi",
+    "x": 0.677,
+    "y": 0.338,
+    "size": 345,
+    "z": 2,
+    "act": "happy"
+   },
+   {
+    "e": "@kopek",
+    "x": 0.654,
+    "y": 0.525,
+    "size": 410,
+    "z": 3,
+    "act": "happy",
+    "flip": true
+   },
+   {
+    "e": "@esek",
+    "x": 0.7135,
+    "y": 0.7056,
+    "size": 640,
+    "z": 4,
+    "act": "happy"
+   },
+   {
+    "e": "@trompet",
+    "x": 0.88,
+    "y": 0.8,
+    "size": 270,
+    "z": 5,
+    "rot": -10
+   },
+   {
+    "e": "@davul",
+    "x": 0.4167,
+    "y": 0.642,
+    "size": 255,
+    "z": 0.5
+   }
+  ]
+ },
+ "playlists": [
+  "masallar",
+  "hayvanlar"
+ ],
+ "description": {
+  "greeting_emoji": "🫏🎺",
+  "hook": "Yaşlı eşek, köpek, kedi ve horoz müzisyen olmak için yola çıkıyor! Tencereden davul, kovadan trompet... Ormandaki kulübede neler olacak? Anne'nin anlattığı, kahramanlarla canlandırılan bir masal.",
+  "intro": "Anne bugün sana Bremen Mızıkacıları masalını anlatıyor. Dört dost yolda tanışıyor, eşyalardan çalgı yapıyor ve gece ormanda üst üste çıkıp ilk konserlerini veriyor!",
+  "bullets": [
+   "🫏 Yaşlı eşek müzisyen olmaya karar veriyor",
+   "🐶🐱🐓 Köpek, kedi ve horoz bandoya katılıyor",
+   "🥁 Tencereden davul, kaşıktan baget: kendi çalgımızı yapıyoruz",
+   "❓ Soru: Ü-ürü-üü diye kim öter?",
+   "🌙 Gece ormanda ışıklı bir kulübe",
+   "🗼 Üst üste dört dost: kule konseri!",
+   "⭐ Masalın dersi: Herkesin bir yeteneği var, birlikte daha güzel!"
+  ],
+  "question": "❓ Masalın ortasında sana soruyoruz: Ü-ürü-üü diye kim öter?",
+  "method": "Masalı Anne sakin ve akıcı bir dille anlatır; kahramanlar anlatılan her cümleyi canlandırır. Her hayvanın sesi bir ritme dönüşür, çocuk sesleri tekrar ederek masala katılır. Sahneler 3B film gibi akar; ışık masalın duygusuna göre değişir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. İzledikten sonra evde bir tencere ve tahta kaşıkla davul yapın, her aile üyesi bir hayvan sesi seçsin ve küçük bir bando kurun. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "masal",
+  "çocukmasalları",
+  "bremenmızıkacıları",
+  "pitişler",
+  "masaldinle",
+  "okulöncesi"
+ ],
+ "tags": [
+  "bremen mızıkacıları masalı",
+  "bremen mızıkacıları",
+  "eşek köpek kedi horoz masalı",
+  "çocuk masalları",
+  "masal dinle",
+  "masal",
+  "uyku masalı",
+  "hayvan masalları",
+  "grimm masalları",
+  "okul öncesi masal",
+  "2-5 yaş",
+  "pitişler"
+ ],
+ "chapters": [
+  {
+   "title": "Masal Zamanı",
+   "emoji": "✨",
+   "ara": "Bremen Mızıkacıları masalı nasıl anlatılır?",
+   "scenes": [
+    {
+     "bg": "farm@sabah",
+     "show": {
+      "type": "story",
+      "sign": "🎺 Bremen Mızıkacıları",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 420,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz.",
+       "say": "Merhaba çocuklar! Bugün Bremen Mızıkacıları masalını dinleyeceğiz.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "walk",
+         "to": 0.34
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "say": "Hazır mısın? Bir varmış, bir yokmuş...",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yaşlı Eşek",
+   "emoji": "🫏",
+   "ara": "Bremen Mızıkacıları masalında eşek neden yola çıkar?",
+   "scenes": [
+    {
+     "bg": "farm@sabah",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.34,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Bir zamanlar bir çiftlikte yaşlı ama neşeli bir eşek yaşarmış.",
+       "say": "Bir zamanlar bir çiftlikte yaşlı ama neşeli bir eşek yaşarmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş.",
+       "say": "Eşek artık ağır çuvalları taşıyamıyormuş. Ama şarkı söylemeyi çok seviyormuş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "0": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Bir sabah demiş ki: Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım!",
+       "say": "Bir sabah demiş ki: Ben müzisyen olacağım! Bremen şehrine gidip bando kuracağım!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.3,
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Bremen'e!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Eski bir kovayı trompet yapmış ve yola koyulmuş. Aiii-aaa! Aiii-aaa!",
+       "say": "Eski bir kovayı trompet yapmış ve yola koyulmuş. Aiii-aaa! Aiii-aaa!",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.2,
+       "do": {
+        "9": {
+         "enter": 1,
+         "x": 0.44
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.9
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Köpek ve Kedi Katıldı",
+   "emoji": "🐶",
+   "ara": "Masalda köpek ve kedi hangi çalgıyı çalar?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": -0.1,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.6,
+        "y": 0.82,
+        "size": 330,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@kedi",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Yolda yorgun bir köpekle karşılaşmış.",
+       "say": "Yolda yorgun bir köpekle karşılaşmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.3
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Köpek artık hızlı koşamıyormuş, çok üzgünmüş.",
+       "say": "Köpek artık hızlı koşamıyormuş, çok üzgünmüş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "1": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Gel bizimle! Sen de davul çal! demiş eşek.",
+       "say": "Gel bizimle! Sen de davul çal! demiş eşek.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "talk",
+         "say": "Gel bizimle!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Köpek kuyruğuyla davula vurmuş: Bum, bum, hav!",
+       "say": "Köpek kuyruğuyla davula vurmuş: Bum, bum, hav!",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.2,
+       "do": {
+        "8": {
+         "enter": 1,
+         "x": 0.48
+        },
+        "1": {
+         "act": "happy",
+         "say": "Bum bum hav!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Biraz ileride bir kedi, bir duvarın üstünde mırlıyormuş.",
+       "say": "Biraz ileride bir kedi, bir duvarın üstünde mırlıyormuş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "2": {
+         "enter": 1,
+         "x": 0.84,
+         "act": "sad"
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.22
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.42
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "anne",
+       "text": "Kedi bir tencere ile kaşık bulmuş: Tın tın, miyav!",
+       "say": "Kedi bir tencere ile kaşık bulmuş: Tın tın, miyav!",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.2,
+       "do": {
+        "10": {
+         "enter": 1,
+         "x": 0.7
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.62,
+         "say": "Tın tın miyav!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Horoz da Geldi",
+   "emoji": "🐓",
+   "ara": "Bremen Mızıkacıları masalındaki dört hayvan kimdir?",
+   "scenes": [
+    {
+     "bg": "park",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.14,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.46,
+        "y": 0.82,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bir çiftliğin çitinde bir horoz, bütün gücüyle ötüyormuş.",
+       "say": "Bir çiftliğin çitinde bir horoz, bütün gücüyle ötüyormuş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "3": {
+         "enter": 1,
+         "x": 0.76,
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Ü-ürü-üü! Ü-ürü-üü!",
+       "say": "Ü-ürü-üü! Ü-ürü-üü!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "rooster",
+       "pause": 2.4,
+       "do": {
+        "3": {
+         "act": "talk",
+         "say": "Ü-ürü-üü!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Ne güzel sesin var! Bizim bandomuza gel! demiş dostlar.",
+       "say": "Ne güzel sesin var! Bizim bandomuza gel! demiş dostlar.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Bandoya gel!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Böylece dört dost olmuşlar: eşek, köpek, kedi ve horoz.",
+       "say": "Böylece dört dost olmuşlar: eşek, köpek, kedi ve horoz.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.6,
+       "do": {
+        "3": {
+         "act": "walk",
+         "to": 0.62
+        },
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! Hep birlikte yola devam etmişler.",
+       "say": "Aiii-aaa, bum bum hav, tın tın miyav, ü-ürü-üü! Hep birlikte yola devam etmişler.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 3.4,
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 1.1
+        },
+        "1": {
+         "act": "walk",
+         "to": 1.2
+        },
+        "2": {
+         "act": "walk",
+         "to": 1.3
+        },
+        "3": {
+         "act": "walk",
+         "to": 1.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kim Ötüyor?",
+   "emoji": "❓",
+   "ara": "Ü-ürü-üü diye hangi hayvan öter?",
+   "scenes": [
+    {
+     "bg": "park",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "@horoz",
+        "label": "Horoz"
+       },
+       {
+        "emoji": "@kedi",
+        "label": "Kedi"
+       },
+       {
+        "emoji": "@kopek",
+        "label": "Köpek"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Bandoda kim ü-ürü-üü diye ötüyor? Horoz mu, kedi mi, köpek mi?",
+       "say": "Bandoda kim ü-ürü-üü diye ötüyor? Horoz mu, kedi mi, köpek mi?",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.0
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "Üç... iki... bir...",
+       "model": "eleven_flash_v2_5",
+       "pause": 0.6
+      },
+      {
+       "id": "c4s0l2",
+       "who": "ada",
+       "text": "Horoz!",
+       "say": "[excited] Horoz!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Bravo! Horoz ü-ürü-üü diye öter.",
+       "say": "Bravo! Horoz ü-ürü-üü diye öter.",
+       "model": "eleven_flash_v2_5",
+       "pause": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ormanda Akşam",
+   "emoji": "🌲",
+   "ara": "Bremen Mızıkacıları ormanda ne gördü?",
+   "scenes": [
+    {
+     "bg": "orman@gunbatimi",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 420,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.",
+       "say": "Akşam olmuş. Dört dost ormanın içinde çok yorulmuşlar.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.4,
+       "do": {
+        "0": {
+         "enter": 1,
+         "x": -0.1,
+         "act": "walk",
+         "to": 0.22
+        },
+        "1": {
+         "enter": 1,
+         "x": -0.2,
+         "act": "walk",
+         "to": 0.36
+        },
+        "2": {
+         "enter": 1,
+         "x": -0.3,
+         "act": "walk",
+         "to": 0.5
+        },
+        "3": {
+         "enter": 1,
+         "x": -0.4,
+         "act": "walk",
+         "to": 0.64
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Bremen çok uzaktaymış. Karınları da acıkmış.",
+       "say": "Bremen çok uzaktaymış. Karınları da acıkmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "0": {
+         "act": "sad"
+        },
+        "1": {
+         "act": "sad"
+        },
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Horoz bir ağaca çıkıp etrafa bakmış: Işık görüyorum! Orada bir kulübe var!",
+       "say": "Horoz bir ağaca çıkıp etrafa bakmış: Işık görüyorum! Orada bir kulübe var!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "3": {
+         "act": "happy",
+         "toy": 0.5,
+         "say": "Işık var!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Işıklı Kulübe",
+   "emoji": "🏡",
+   "ara": "Bremen Mızıkacıları kulübede kimi buldu?",
+   "scenes": [
+    {
+     "bg": "orman@gece",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 420,
+        "hidden": true
+       },
+       {
+        "e": "@kopek",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.8,
+        "y": 0.82,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.6,
+        "y": 0.82,
+        "size": 360,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@tilki",
+        "x": 0.84,
+        "y": 0.82,
+        "size": 320,
+        "hidden": false,
+        "act": "sad"
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": false
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Kulübenin önünde bir kurt ile bir tilki oturuyormuş.",
+       "say": "Kulübenin önünde bir kurt ile bir tilki oturuyormuş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Ne sessiz bir gece... Hiç müzik yok, demiş tilki.",
+       "say": "Ne sessiz bir gece... Hiç müzik yok, demiş tilki.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "5": {
+         "act": "sad",
+         "say": "Ne sessiz..."
+        }
+       }
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Keşke biri bize müzik çalsa, demiş kurt.",
+       "say": "Keşke biri bize müzik çalsa, demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "sad",
+         "say": "Keşke müzik olsa"
+        }
+       }
+      },
+      {
+       "id": "c6s0l3",
+       "who": "anne",
+       "text": "Dört dost çalıların arkasından bakmış ama göremiyorlarmış.",
+       "say": "Dört dost çalıların arkasından bakmış ama göremiyorlarmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "0": {
+         "enter": 1,
+         "x": 0.12,
+         "act": "idle"
+        },
+        "1": {
+         "enter": 1,
+         "x": 0.26,
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kule Konseri",
+   "emoji": "🗼",
+   "ara": "Bremen Mızıkacıları neden üst üste çıktı?",
+   "scenes": [
+    {
+     "bg": "orman@gece",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.26,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.26,
+        "y": 0.6,
+        "size": 330,
+        "hidden": true
+       },
+       {
+        "e": "@kedi",
+        "x": 0.26,
+        "y": 0.42,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@horoz",
+        "x": 0.26,
+        "y": 0.26,
+        "size": 270,
+        "hidden": true
+       },
+       {
+        "e": "@kurt",
+        "x": 0.6,
+        "y": 0.82,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.84,
+        "y": 0.82,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": false
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Eşek bir fikir bulmuş: Üst üste çıkalım!",
+       "say": "Eşek bir fikir bulmuş: Üst üste çıkalım!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "talk",
+         "say": "Üst üste!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Köpek eşeğin sırtına çıkmış.",
+       "say": "Köpek eşeğin sırtına çıkmış.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.6,
+       "do": {
+        "1": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Kedi köpeğin sırtına...",
+       "say": "Kedi köpeğin sırtına...",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "2": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "anne",
+       "text": "Horoz da en tepeye!",
+       "say": "Horoz da en tepeye!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.6,
+       "do": {
+        "3": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "anne",
+       "text": "Bir, iki, üç... Ve hep birlikte çalmaya başlamışlar!",
+       "say": "Bir, iki, üç... Ve hep birlikte çalmaya başlamışlar!",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Aiii-aaa! Bum bum hav! Tın tın miyav! Ü-ürü-üü!",
+       "say": "Aiii-aaa! Bum bum hav! Tın tın miyav! Ü-ürü-üü!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "rooster",
+       "cam": "genis",
+       "pause": 3.4,
+       "do": {
+        "0": {
+         "act": "talk",
+         "say": "Aiii-aaa!"
+        },
+        "3": {
+         "act": "talk",
+         "say": "Ü-ürü-üü!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte Konser",
+   "emoji": "🎶",
+   "ara": "Bremen Mızıkacıları masalı nasıl biter?",
+   "scenes": [
+    {
+     "bg": "orman@masal",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.26,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.26,
+        "y": 0.6,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.26,
+        "y": 0.42,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@horoz",
+        "x": 0.26,
+        "y": 0.26,
+        "size": 270,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.88,
+        "y": 0.82,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": false
+       },
+       {
+        "e": "@masa",
+        "x": 0.76,
+        "y": 0.82,
+        "size": 280,
+        "hidden": false
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Kurt ile tilki yerlerinden hop diye sıçramışlar!",
+       "say": "Kurt ile tilki yerlerinden hop diye sıçramışlar!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Ama korkmamışlar. Gülümsemişler ve alkışlamışlar!",
+       "say": "Ama korkmamışlar. Gülümsemişler ve alkışlamışlar!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "cheer",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "happy",
+         "say": "Bravo!"
+        },
+        "5": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Ne güzel müzik! Gelin, bizimle sofraya oturun! demiş kurt.",
+       "say": "Ne güzel müzik! Gelin, bizimle sofraya oturun! demiş kurt.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.3,
+       "do": {
+        "4": {
+         "act": "talk",
+         "say": "Sofraya buyurun!"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Dört dost kuleden inmiş. Tilki sıcacık bir çorba getirmiş.",
+       "say": "Dört dost kuleden inmiş. Tilki sıcacık bir çorba getirmiş.",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.6,
+       "do": {
+        "3": {
+         "to": 0.1,
+         "toy": 0.82
+        },
+        "2": {
+         "to": 0.4,
+         "toy": 0.82
+        },
+        "1": {
+         "to": 0.52,
+         "toy": 0.82
+        },
+        "10": {
+         "enter": 1,
+         "x": 0.76
+        }
+       }
+      },
+      {
+       "id": "c8s0l4",
+       "who": "anne",
+       "text": "Sonra kurt da davula, tilki de tencereye vurmuş. Altı kişilik bir bando olmuşlar!",
+       "say": "Sonra kurt da davula, tilki de tencereye vurmuş. Altı kişilik bir bando olmuşlar!",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 3.4,
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "5": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yeni Evimiz",
+   "emoji": "🏡",
+   "ara": "Bremen Mızıkacıları sonunda nerede yaşadı?",
+   "scenes": [
+    {
+     "bg": "orman@masal",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.14,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.44,
+        "y": 0.82,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@horoz",
+        "x": 0.56,
+        "y": 0.82,
+        "size": 270,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": 0.7,
+        "y": 0.82,
+        "size": 360,
+        "hidden": false
+       },
+       {
+        "e": "@tilki",
+        "x": 0.86,
+        "y": 0.82,
+        "size": 320,
+        "hidden": false
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": false
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 200,
+        "hidden": true
+       },
+       {
+        "e": "@trompet",
+        "x": 0.3,
+        "y": 0.7,
+        "size": 190,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Dört dost Bremen'e hiç gitmemiş. Neden mi?",
+       "say": "Dört dost Bremen'e hiç gitmemiş. Neden mi?",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Çünkü aradıkları şeyi bulmuşlar: Onları seven yeni arkadaşlar!",
+       "say": "Çünkü aradıkları şeyi bulmuşlar: Onları seven yeni arkadaşlar!",
+       "model": "eleven_flash_v2_5",
+       "pause": 2.4,
+       "do": {
+        "4": {
+         "act": "happy"
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Her akşam kulübenin önünde konser vermişler. Bütün orman dinlemeye gelmiş.",
+       "say": "Her akşam kulübenin önünde konser vermişler. Bütün orman dinlemeye gelmiş.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.6,
+       "do": {
+        "2": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "talk",
+         "say": "Ü-ürü-üü!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Masaldan Ne Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Bremen Mızıkacıları masalının dersi nedir?",
+   "scenes": [
+    {
+     "bg": "farm@gunbatimi",
+     "show": {
+      "type": "story",
+      "sign": "⭐ Masalın Dersi",
+      "actors": [
+       {
+        "e": "@esek",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 420,
+        "hidden": false
+       },
+       {
+        "e": "@kopek",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 330,
+        "hidden": false
+       },
+       {
+        "e": "@kedi",
+        "x": 0.54,
+        "y": 0.82,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@horoz",
+        "x": 0.68,
+        "y": 0.82,
+        "size": 270,
+        "hidden": false
+       },
+       {
+        "e": "@kurt",
+        "x": 0.62,
+        "y": 0.82,
+        "size": 360,
+        "hidden": true
+       },
+       {
+        "e": "@tilki",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 320,
+        "hidden": true
+       },
+       {
+        "e": "@ev",
+        "x": 0.78,
+        "y": 0.7,
+        "size": 620,
+        "hidden": true
+       },
+       {
+        "e": "@masa",
+        "x": 0.72,
+        "y": 0.82,
+        "size": 280,
+        "hidden": true
+       },
+       {
+        "e": "@davul",
+        "x": 0.84,
+        "y": 0.82,
+        "size": 200,
+        "hidden": false
+       },
+       {
+        "e": "@trompet",
+        "x": 0.84,
+        "y": 0.6,
+        "size": 190,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.66,
+        "y": 0.82,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@fener",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Eşek yaşlıydı, köpek yorgundu. Ama hepsinin güzel bir yeteneği vardı.",
+       "say": "Eşek yaşlıydı, köpek yorgundu. Ama hepsinin güzel bir yeteneği vardı.",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Masalın dersi şu: Herkesin bir yeteneği vardır. Birlikte çalınca en güzel müzik çıkar!",
+       "say": "Masalın dersi şu: Herkesin bir yeteneği vardır. Birlikte çalınca en güzel müzik çıkar!",
+       "model": "eleven_flash_v2_5",
+       "cam": "genis",
+       "pause": 2.2,
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l2",
+       "who": "anne",
+       "text": "Şimdi sen de çal: Bum bum, tın tın, ü-ürü-üü!",
+       "say": "Şimdi sen de çal: Bum bum, tın tın, ü-ürü-üü!",
+       "model": "eleven_flash_v2_5",
+       "pause": 3.2,
+       "do": {
+        "3": {
+         "act": "talk",
+         "say": "Ü-ürü-üü!"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l3",
+       "who": "anne",
+       "text": "Gökten üç elma düşmüş: biri eşeğe, biri horoza, biri de bu masalı dinleyen sana!",
+       "say": "Gökten üç elma düşmüş: biri eşeğe, biri horoza, biri de bu masalı dinleyen sana!",
+       "model": "eleven_flash_v2_5",
+       "sfx": "magic",
+       "cam": "genis",
+       "pause": 2.2,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "3": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 7,
+  "scenes": [
+   0
+  ],
+  "hook": "ÜST ÜSTE|DÖRT DOST!",
+  "cover": {
+   "who": "ada",
+   "word": "Ü-ÜRÜ-ÜÜ!",
+   "color": "#F7941D",
+   "hero": "@horoz"
+  },
+  "title": "Üst Üste Dört Dost! 🫏🐶🐱🐓 Bremen Mızıkacıları | Pitişler #shorts",
+  "description": {
+   "greeting_emoji": "🫏🎺",
+   "hook": "Eşek, köpek, kedi ve horoz üst üste çıkıp ilk konserini veriyor!",
+   "intro": "Bremen Mızıkacıları masalının en sevilen anı.",
+   "bullets": [
+    "🗼 Hayvan kulesi",
+    "🎶 Aiii-aaa, bum bum, tın tın, ü-ürü-üü!"
+   ],
+   "question": "❓ Sen hangi hayvanın sesini çıkarırsın?",
+   "parent_note": "Video 2-5 yaş için hazırlandı. Masalın tamamı kanalımızda."
+  },
+  "hashtags": [
+   "shorts",
+   "masal",
+   "bremenmızıkacıları",
+   "pitişler",
+   "çocukmasalları"
+  ]
+ }
+}

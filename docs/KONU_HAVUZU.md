@@ -49,7 +49,7 @@ Pazartesi/perşembe öğretici sırası:
 
 Masal günleri (salı ve çarşamba) sırası:
 1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M [kullanıldı: 2026-12-22]
-2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M
+2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M [kullanıldı: 2026-12-23]
 3. ★ Zencefilli Kurabiye Adam: çocukların süslediği kurabiye fırından kaçar, kovalamaca, sonunda arkadaş olur (yenmez) — 101M
 4. ★ Sihirli Fasulye: ekilen fasulye bulutlara uzanır, yukarıda hayal ülkesi (Jack ve Fasulye Sırığı teması) — 34M
 5. ★ Ağustos Böceği ile Karınca (yaratıcı yorum): böceğin müziği kışın herkesi neşelendirir, emek ve sanat birlikte — 14M
