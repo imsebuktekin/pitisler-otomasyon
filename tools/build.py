@@ -56,8 +56,11 @@ SFX = {
 # ElevenLabs'ten üretilmiş gerçek sesler (assets/sfx/<ad>.mp3, tek seferlik üretildi, her bölümde kullanılır)
 SFX_DIR = os.path.join(ROOT, "assets/sfx")
 ANIMAL_SND = {"🐄": "cow", "🐮": "cow", "🐑": "sheep", "🐏": "sheep", "🐶": "dog", "🐕": "dog", "🐱": "cat", "🐈": "cat",
-              "🐓": "rooster", "🐔": "rooster", "🦆": "duck", "🦁": "lion", "🐸": "frog", "🐝": "bee", "🦉": "owl",
-              "🐴": "horse", "🐎": "horse", "🐥": "chicks", "🐤": "chicks", "🐣": "chicks"}
+              "🐓": "rooster", "🐔": "hen", "🦆": "duck", "🦁": "lion", "🐸": "frog", "🐝": "bee", "🦉": "owl",
+              "🐴": "horse", "🐎": "horse", "🐥": "chicks", "🐤": "chicks", "🐣": "chicks", "🐺": "wolf",
+              # 3B kahramanlar (assets/sprites3d): sahneye girince ya da konuşunca kendi gerçek sesi
+              "@inek": "cow", "@kuzu": "sheep", "@kopek": "dog", "@kedi": "cat", "@horoz": "rooster", "@tavuk": "hen", "@ordek": "duck", "@aslan": "lion",
+              "@kurbaga": "frog", "@ari": "bee", "@baykus": "owl", "@at": "horse", "@civciv": "chicks", "@karga": "crow", "@kurt": "wolf"}
 AMB = {"winter": "amb_winter", "snow": "amb_winter", "park": "amb_forest", "farm": "amb_forest", "forest": "amb_forest",
        "garden": "amb_forest", "night": "amb_forest", "meadow": "amb_forest", "village": "amb_forest", "road": "amb_city", "city": "amb_city"}
 

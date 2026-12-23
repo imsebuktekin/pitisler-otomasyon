@@ -1,7 +1,6 @@
-# Onay bekleyen sesler (2026-12-23)
+# Hayvan sesleri (kullanıcı onayı, 2026-12-23)
 
-Buradaki hiçbir dosya videolarda çalmaz; kullanıcı onaylarsa hayvanlar `assets/sfx/`, müzik `assets/music/` altına taşınır.
-`bg_yaratici.ogg`: ACE-Step 1.5 (y2:5). Hayvanlar: gerçek kayıt, FSD50K / Freesound, hepsi CC0 1.0 (telifsiz).
+Gerçek kayıtlar: FSD50K / Freesound, hepsi CC0 1.0 (telifsiz). Dosya adları: inek = cow.mp3, kopek = dog.mp3, kedi = cat.mp3, horoz = rooster.mp3, kurbaga = frog.mp3, aslan = lion.mp3, koyun = sheep.mp3, at = horse.mp3, ordek = duck.mp3, baykus = owl.mp3, karga = crow.mp3, kurt = wolf.mp3, tavuk = hen.mp3
 
 - aslan: "lion_growls.wav", stratcat322, freesound 270383, http://creativecommons.org/publicdomain/zero/1.0/
 - at: "horse's whinny", Kubuzz, freesound 347036, http://creativecommons.org/publicdomain/zero/1.0/

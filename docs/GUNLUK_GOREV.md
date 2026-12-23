@@ -20,7 +20,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
 
 ## Kanal kimliği (değiştirme)
 - **Fon müziği konsepte göre (kullanıcı onayı, 2026-12-23):** `tools/build.py` kendisi seçer: pazartesi/perşembe `bg_ogretici` (neşeli marimba), salı/çarşamba `bg_masal`
-  (oyunbaz piyano), cuma `bg_yaratici` (onay bekliyor; dosya yoksa eski `bg.mp3` çalar), pazar derlemesinde her bölüm kendi gününün müziğiyle. Hepsi yalnızca **ACE-Step 1.5** ile
+  (oyunbaz piyano), cuma `bg_yaratici` (zıplayan piyano, akustik davul; onaylı), pazar derlemesinde her bölüm kendi gününün müziğiyle. Hepsi yalnızca **ACE-Step 1.5** ile
   üretildi (ücretsiz, MIT; betikler `tools/muzik/`); başka yerde müzik üretme. Tarz: çocuksu ama yenilik ve heyecan veren; belgesel ya da pop havası YOK. Sabah bölümünde yeni müzik üretilmez.
 - **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** **ONAYLANDI, 24 Aralık 2026'dan itibaren TÜM videolarda sabit (kullanıcı: "tempo, vurgu, tonlama, hız ve aralar gayet iyi, bunu koru"): hız 1,03 + cümle arası 0,79 sn (kullanıcı aynı gün önce %20, sonra %10 artırttı); kullanıcı istemeden DEĞİŞTİRME.** Örnek: `episodes/2026-12-24`.
   Anlatıcı hızı 1,03 kat (`SPEECH_TEMPO`; kullanıcı "çok iyi, hiç oynama" dedi, DEĞİŞTİRME; 1,4 ve 1,2 fazla hızlıydı, 1,14 %10 yavaşlatıldı).
@@ -56,7 +56,9 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.
   Cuma yaratıcılık videosu yine **10 dakikayı geçer** (konuşmasız yapım sahneleri ve "Sen de yap" beklemeleriyle uzatılır).
   Yazarken replikleri yavaşlatmak için uzatma; cevap beklemeleri (`pause`) değişmez.
-- **SESLER (kullanıcı, 2026-12-20):** Hayvan sesleri çizgi film tarzında yeniden üretildi (assets/sfx, kısa ve yumuşak).
+- **SESLER (kullanıcı, 2026-12-23: "karakter ve hayvan sesleri gerçeğe yakın olsun", örnekleri "hepsi süper" diye onayladı):** `assets/sfx/` hayvanları artık gerçek kayıttır
+  (inek, köpek, kedi, horoz, tavuk, kurbağa, aslan, koyun, at, ördek, baykuş, karga, kurt; kaynak `assets/sfx/KAYNAK.md`). 3B hayvan (`@inek`…) sahneye girince ya da
+  konuşunca `build.py` sesini kendisi çalar. Yeni müzik ve müzikal efekt yalnızca **ACE-Step 1.5** ile üretilir (`tools/muzik/`); sabah bölümünde yeni efekt üretilmez, depodakiler kullanılır.
   Toplu sevinçte (2+ kahraman aynı replikte happy/cheer/jump/spin) yalnızca TEK kısa yumuşak alkış çalar; aynı anda en fazla 2 efekt
   (`tools/build.py` `thin_sfx`). Senaryoda aynı replikte her hayvana ayrı `snd=` verme.
 - **VİDEO GİRİŞİ (kullanıcı kuralı, 2026-12-19):** Girişte kimse kendini tanıtmaz: **"Merhaba, ben İbrahim / ben Ada / ben Uras…"
@@ -335,14 +337,13 @@ taşıtlarla: hızlı yarış arabası ile sabırlı traktör), aynı yorum 14 g
   (yürüyeni takip eder), diğer cümlelerde geniş plan. Replikte `"cam": "wide"` geniş planı zorlar, `"zoom": 1.5` daha yakın çeker.
   Her sahnede yakın ve geniş planlar karışık olsun; tek planda 3 replikten fazla kalma.
 - **Zengin ses tasarımı:** ayak sesleri, hayvan sesleri, ortam sesi (kuş cıvıltısı, rüzgâr), sihir pırıltısı, alkış. Bizde sesler
-  **ElevenLabs'ten** üretilmiş kalıcı kütüphanede: `assets/sfx/` (rabbit_hop, turtle_steps, run, snore, cheer, magic, boing, splash,
+  kalıcı kütüphanede: `assets/sfx/` (rabbit_hop, turtle_steps, run, snore, cheer, magic, boing, splash,
   owl, cow, sheep, dog, cat, rooster, duck, lion, frog, bee, horse, chicks; ortam: amb_forest, amb_winter). Motor (build.py
   `story_sfx`) hareketlere göre sesi kendisi koyar: run → koşu/tavşan zıplaması, yavaş walk (🐢🐘🐻) → ağır adım, sleep → horlama,
   cheer → alkış, happy/spin → sihir, jump → boing; hayvan sahneye girince (`enter`) ya da konuşunca (`say`/`actor`) kendi sesi.
   Elle eklemek için replikte `"sfx": "owl"` ya da `do` içinde `snd="frog"`. Ortam sesi sahnenin `bg`'sine göre otomatik
-  (park/farm/forest/night → orman, winter → kış rüzgârı). Kütüphanede olmayan bir ses gerekirse ElevenLabs `creative_generate_in_flow`
-  (`node_type="sfx"`, `model_id="eleven_text_to_sound_v3"`, `generations_count=1`, ~17 kredi) ile bir kez üret,
-  `assets/sfx/<ad>.mp3` olarak kaydet ve depoya gönder (bir daha üretme); adı build.py `ANIMAL_SND`'e ekle.
+  (park/farm/forest/night → orman, winter → kış rüzgârı). Kütüphanede olmayan bir ses gerekirse ElevenLabs'te ÜRETME
+  (kullanıcı, 2026-12-23: sesler ACE-Step'ten); sabah bölümünde depodakilerle yetin, eksik sesi raporda yaz.
 - **İfadeli kahramanlar:** sevinç, şaşkınlık, üzüntü, yorgunluk her an görünür (`happy`, `surprise` yerine `jump`, `sad`, `tired`).
 - **Kapak = masalın en önemli anı + masalın adı büyük ve süslü** (aşağıda).
 
