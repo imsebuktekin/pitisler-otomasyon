@@ -20,7 +20,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
 
 ## Kanal kimliği (değiştirme)
 - **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,03 kat (`SPEECH_TEMPO`; kullanıcı "çok iyi, hiç oynama" dedi, DEĞİŞTİRME; 1,4 ve 1,2 fazla hızlıydı, 1,14 %10 yavaşlatıldı).
-  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,27-0,43 sn, "?" ile biten
+  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,33-0,49 sn, "?" ile biten
   ya da "sen de …" repliğinden sonra en çok 1,29 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
   4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
