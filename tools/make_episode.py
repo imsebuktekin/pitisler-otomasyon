@@ -51,6 +51,11 @@ for _k in sorted({ln[0] for ln in _tum}):   # kural bütün karakter seslerinde 
         print(f"UYARI: ses tekdüze kalabilir: {_k} repliklerinin %{_e*100:.0f}'i duygu etiketli (en az %60), %{_v*100:.0f}'i *vurgulu* (en az %30)")
     if len(_r) >= 4 and _v > .75:
         print(f"UYARI: {_k}: vurgu çok fazla; her cümle bağırınca hiçbiri öne çıkmaz")
+# Anlatılan her nesne sahnede görünür (kullanıcı, 2026-12-23); eksik varsa bölüm yazılmaz
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nesne_denetim
+if nesne_denetim.yazdir(EP) and "--nesne-gec" not in sys.argv:
+    sys.exit("DURDU: anlatılan nesne sahnede yok. Oyuncu ekle (elde tutulacaksa tut=<oyuncu no>) ya da sözü değiştir; gösterilmesi gerekmiyorsa replikte gorsel_yok=\"sebep\" yaz.")
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

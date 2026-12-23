@@ -13,7 +13,7 @@ struct Hay{
  string ek="";                  // yele aslan boynuz yun leke cizgi maske hortum
  V ekRenk=rgb(0x6b4326);V iris=rgb(0x7a4320);int tuy=CLOTH;float gozK=1;};
 // Oturma ve emniyet kemeri (araba sahnesi): model adına "_o<0-100>" eklenir, sayı kemerin ne kadar çekildiğidir (0 = takılı değil, 100 = klik).
-inline bool OTUR=false;inline float KEMER=0;
+inline bool OTUR=false,TUT=false;/* TUT: iki eliyle nesne tutuyor (aile; model adına "_t") */inline float KEMER=0;
 void oturus(Stage&d,Space r,const Hay&H,const Act&a,float by,float sy){
  float gx=H.govde.x,gy=H.govde.z*sy,gz=H.govde.y;V kc=H.karin;
  pat(d,r.child({0,by-.10f,gz*.62f}),{gx*.72f,gy*.72f,gz*.46f},kc,3,.01f,40,.95f,H.tuy);

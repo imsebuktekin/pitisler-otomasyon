@@ -8,7 +8,7 @@ const P = require('./props.js');
 const { pop, clamp, lerp, rnd } = P;
 
 const args = process.argv.slice(2);
-const TL = JSON.parse(fs.readFileSync(args[0], 'utf8'));
+const TL = require('./sprites.js').boyla(JSON.parse(fs.readFileSync(args[0], 'utf8')));
 const OUT = args[1];
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const VERT = TL.mode === 'short';
@@ -44,10 +44,10 @@ function slots(cast, small = false) {
   const k = small ? (VERT ? 0.78 : 0.68) : 1;
   if (VERT) {
     const xs = { 1: [540], 2: [300, 780], 3: [190, 540, 890], 4: [150, 400, 680, 930] }[order.length] || [];
-    return order.map((c, i) => ({ who: c, x: xs[i], y: small ? 1840 : 1690, s: (ADULT[c] ? 0.62 : 0.68) * k }));
+    return order.map((c, i) => ({ who: c, x: xs[i], y: small ? 1840 : 1690, s: (.64) * k }));
   }
   const xs = (small ? { 1: [170], 2: [170, 1750], 3: [130, 320, 1790], 4: [130, 320, 1600, 1790] } : { 1: [330], 2: [300, 1620], 3: [220, 470, 1640], 4: [200, 450, 1470, 1720] })[order.length] || [];
-  return order.map((c, i) => ({ who: c, x: xs[i], y: small ? 1075 : 1060, s: (ADULT[c] ? 0.66 : 0.72) * k }));
+  return order.map((c, i) => ({ who: c, x: xs[i], y: small ? 1075 : 1060, s: (.68) * k }));
 }
 function drawCast(cast, t, speaker, opts = {}) {
   let s = '';

@@ -30,7 +30,7 @@ def fetch(ids):
     for i in range(0, len(ids), 50):
         _, r = Y._req("GET", Y.API + "/videos?part=statistics&id=" + ",".join(ids[i:i + 50]), tok)
         for it in r.get("items", []):
-            out[it["id"]] = int(it["statistics"].get("viewCount", 0))
+            out[it["id"]] = (int(it["statistics"].get("viewCount", 0)), int(it["statistics"].get("likeCount", 0)))
     return out
 
 
@@ -38,8 +38,9 @@ def main():
     ids = episode_ids()
     views = fetch(ids)
     data = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-            "videos": {v: {"date": ids[v][0], "kind": ids[v][1], "views": n} for v, n in sorted(views.items(), key=lambda x: ids[x[0]])}}
+            "videos": {v: {"date": ids[v][0], "kind": ids[v][1], "views": n[0], "likes": n[1]} for v, n in sorted(views.items(), key=lambda x: ids[x[0]])}}
     json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)
+    import kadro; kadro.main()   # aile / hayvan dengesi
     print(f"{len(views)} video yazıldı → {OUT}")
 
 

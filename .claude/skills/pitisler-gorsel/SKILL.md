@@ -5,7 +5,8 @@ description: Pitişler videoları, Shorts'ları ve kapakları için görsel, ark
 # Pitişler görsel yeteneği
 
 Kullanıcı kararı (2026-12-22): 23 Aralık 2026'dan itibaren tüm görseller, arka planlar ve hareketler bu yetenekle yapılır; ücretli görsel üretimi yapılmaz.
-Aile (Anne, Baba İbrahim, Ada, Uras) kullanıcının onayladığı 2B çizimlerdir ve öyle kalır; hayvan, araç, eşya ve mekân 3B'dir.
+Aile (Anne, Baba İbrahim, Ada, Uras) film sahnelerinde 3B'dir (kullanıcı, 2026-12-23): `@anne3 @baba3 @ada3 @uras3` (`motor3d/insan.hpp`). Soru kartı gibi düz ekranlarda onaylı 2B çizimleri kalır.
+**Metinde geçen her nesne sahnede görünür**; elde tutulan nesne `tut=<oyuncu no>` ile bağlanır (docs/GUNLUK_GOREV.md).
 
 **ÖNCE OKU: `kurallar/sinema.md`.** Olay ve masal sahneleri artık gerçek 3B film olarak çekilir (akan kamera, ışık, lens, oyunculuk, canlı doğa); video çizgi film gibi akmalı (kullanıcı, 2026-12-22).
 
@@ -14,7 +15,8 @@ Aile (Anne, Baba İbrahim, Ada, Uras) kullanıcının onayladığı 2B çizimler
 |---|---|---|
 | Hayvan, araç, eşya | `assets/sprites3d/` (liste: `katalog.json`) | `e="@esek"` ya da emojisi `e="🐶"` |
 | Arka plan | `assets/arka/` + `engine/arka.js` | `bg="farm"`, gökyüzü seçerek `bg="farm@gunbatimi"` |
-| Aile hareketleri | `assets/sprites/<ad>_<hareket>.webp` | kendiliğinden (idle, talk, joy) |
+| 3B aile (film) | `assets/sprites3d/` | `e="@anne3"` (`@baba3 @ada3 @uras3`) |
+| 2B aile (düz ekran) | `assets/sprites/<ad>_<hareket>.webp` | kendiliğinden (idle, talk, joy) |
 | Efekt | `engine/efekt.js` | kendiliğinden (yaylı giriş, patlama, ışıltı, sabit hızlı yürüyüş, yumuşak kamera) |
 | 3B motor ve modeller | `motor3d/` | yeni model eklemek için |
 

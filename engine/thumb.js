@@ -8,7 +8,7 @@ const C = require('./characters.js'), P = require('./props.js');
 const TS = require('./textstyle.js');
 const FONTS = require('./fonts.js');
 
-const ep = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+const ep = require('./sprites.js').boyla(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
 const th = ep.thumbnail || {};
 const W = 1920, H = 1080;
 const esc = TS.esc;
@@ -84,7 +84,7 @@ const DRAW = { uras: C.uras, ada: C.ada, anne: C.anne, baba: C.baba };
 const spots = kids.length === 1 ? [[470, 1640, 2.2]] : [[330, 1690, 2.0], [790, 1500, 1.75]];
 kids.slice(0, 2).forEach((who, i) => {
   const [x, y, sc] = spots[i];
-  s += kontur(`<g transform="translate(${x},${y}) scale(${sc})">${DRAW[who]({ mood: moods[i] || 'wow', armL: 150, armR: i ? 40 : 130 })}${wear(who)}</g>`);
+  s += kontur(`<g transform="translate(${x},${y}) scale(${sc * 1.17})">${DRAW[who]({ mood: moods[i] || 'wow', armL: 150, armR: i ? 40 : 130 })}${wear(who)}</g>`);
 });
 if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, kullanıcı 2026-12-06): yüzü olan TEK nesne/hayvan
   // kareyi doldurur (~%60), izleyiciye bakar; düz canlı arka plan; yazı en fazla 1 kısa satır; th.group: aynı nesneden 2-5 tane
@@ -93,7 +93,7 @@ if (th.style === 'dev') {  // "dev kahraman" düzeni (MiniBebe kapak tekniği, k
   const n = Math.max(1, Math.min(5, th.group || 1));
   if (n === 1) s += HEROES0.has(hero) ? emoji(1180, 560, hero, 780, -4) : hero[0] === '@' ? emoji(1180, 540, hero, 820, -4) : emoji(1180, 470, hero, 600, -4);  // emoji 600 üstünde bulanıklaşır
   else for (let i = 0; i < n; i++) { const x = 560 + (i + 0.5) * (1260 / n), y = 620 + (i % 2 ? 70 : -30); s += emoji(x, y, hero, Math.min(560, 1500 / n), (i % 2 ? 6 : -6)); }
-  if (th.kid !== false) { const who = kids[0]; s += kontur(`<g transform="translate(300,${H + 330}) scale(1.65)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`); }
+  if (th.kid !== false) { const who = kids[0]; s += kontur(`<g transform="translate(300,${H + 330}) scale(1.93)">${DRAW[who]({ mood: moods[0] || 'wow', armL: 150, armR: 130 })}${wear(who)}</g>`); }
 }
 if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masalın EN ÖNEMLİ ANI tek karede, kahramanlar büyük ve ifadeli,
   // masalın adı zeminsiz, kabartma renkli harflerle (baslik). Anlatıcı gösterilmez.
@@ -130,7 +130,7 @@ if (th.style === 'dogru_yanlis') {  // DOĞRU ✓ / YANLIŞ ✗ bölünmüş kap
   s += `<rect x="${W / 2}" width="${W / 2}" height="${H}" fill="#E63946" opacity=".16"/><rect width="${W / 2}" height="${H}" fill="#2FB86B" opacity=".14"/>`;
   if (th.hero) s += `<g opacity=".95">${emoji(W / 2, H * 0.5, th.hero, 520)}</g>`;
   s += `<rect x="${W / 2 - 14}" width="28" height="${H}" fill="#fff"/><rect x="${W / 2 - 6}" width="12" height="${H}" fill="#F5A33A"/>`;
-  const kid = (who, x, mood, flip) => kontur(`<g transform="translate(${x},${H + 360}) scale(${flip ? -1.85 : 1.85},1.85)">${DRAW[who]({ mood, armL: 150, armR: 150 })}</g>`);
+  const kid = (who, x, mood, flip) => kontur(`<g transform="translate(${x},${H + 360}) scale(${flip ? -2.16 : 2.16},2.16)">${DRAW[who]({ mood, armL: 150, armR: 150 })}</g>`);
   s += kid(L.who || 'uras', W * 0.25, 'happy', false) + kid(R.who || 'ada', W * 0.75, 'wow', true);
   if (L.prop) s += emoji(W * 0.25 + 260, H * 0.55, L.prop, 170);
   if (R.prop) s += emoji(W * 0.75 - 260, H * 0.55, R.prop, 170);

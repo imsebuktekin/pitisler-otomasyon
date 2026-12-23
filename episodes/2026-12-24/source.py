@@ -18,7 +18,7 @@ CH.append(dict(title="Parka Gidiyoruz", emoji="🚗", ara="Çocuklar arabaya han
   dict(bg="sehir", show=dict(type="story", actors=[   # Baba Ayı arabayı sürüyor; çocuklar kaldırım tarafında bekliyor
       dict(e="@tavsan", x=.60, y=.80, size=430, flip=True), dict(e="@kedi", x=.78, y=.80, size=380, flip=True), dict(e="@araba", x=-.3, y=.75, size=640)]), lines=[
     ("anne", "[warmly] Merhaba çocuklar! [excited] Bugün arabada *güvenle* yolculuk yapmayı öğreneceğiz!", {"do": {0: dict(act="happy"), 1: dict(act="happy")}}),
-    ("anne", "[happy] Tavşan ile Kedi parka gidiyor! İşte, Baba Ayı'nın kırmızı arabası geldi.", {"cam": "genis", "do": {2: dict(act="drive", to=.20, dur=3.0), 1: dict(act="happy", bekle=2.6), 0: dict(act="happy", bekle=2.6)}}),
+    ("anne", "[happy] Tavşan ile Kedi parka gidiyor! İşte, Baba Ayı'nın kırmızı arabası geldi.", {"cam": "genis", "gorsel_yok": "Baba Ayı arabanın içinde", "do": {2: dict(act="drive", to=.20, dur=3.0), 1: dict(act="happy", bekle=2.6), 0: dict(act="happy", bekle=2.6)}}),
     ("anne", "[curious] Arabaya hangi taraftan bineriz? [slowly] Her zaman *kaldırım* tarafından!", {"cam": "genis", "do": {2: dict(act="idle"), 0: dict(act="walk", to=.48, dur=2.6), 1: dict(act="walk", to=.65, dur=2.6)}}),
   ]),
 ]))

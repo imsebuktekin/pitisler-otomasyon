@@ -12,6 +12,7 @@ const SAHNE = new Set(['park', 'farm', 'road', 'sehir', 'orman', 'winter', 'nigh
 const ISIK = { deniz: 'gunduz' };
 const SN = { walk: .85, run: .52, idle: 2.6, talk: 1.25, joy: 1.05, sad: 2.2, sleep: 3, drive: 1.6, dig: 2.8 };
 const ADIM = { walk: 1.05, run: 1.9, drive: 2.9 };        // bir döngüde gidilen yol (ölçek 1 için)
+const INSAN = new Set(['anne3', 'baba3', 'ada3', 'uras3']), MERKEZ = { trompet: 1.0, davul: .62 };   // tutulan nesnenin orta yüksekliği (model birimi)
 const anahtar = e => (e[0] === '@' ? e.slice(1) : SP.byEmoji(e));
 const uygun = seg => { const sc = seg && seg.scene, sh = sc && sc.show; return !!(seg.type === 'scene' && sh && sh.type === 'story' && sh.film !== false && sh.camera !== false && SAHNE.has(ARKA.coz(sc.bg)[0]) && (sh.actors || []).some(a => SP.ucBe(a.e))); };
 
@@ -105,6 +106,12 @@ function oyna(seg, n, T0, W, H) {
         const y0 = on >= 0 && !q.konusan ? S[on][f] : q.konusan && !q.yazar ? S.map(r => r[f]).filter((r, j) => j !== i && O[j].tur === 'hayvan' && r.k > .5).sort((a, b) => Math.abs(a.wx - q.wx) - Math.abs(b.wx - q.wx))[0] : null;
         if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
       y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
+  // tut=<oyuncu no>: nesne (trompet, davul, kepçe…) o oyuncunun elinde/önünde durur, onunla yürür ve zıplar. do içinde tut=<no> alır, tut=-1 bırakır.
+  O.forEach((o, i) => { let kim = o.a0.tut ?? -1, li = -1, g = null; for (let f = 0; f < n; f++) { const q = S[i][f], t = T0 + f / FPS;
+      while (li + 1 < L.length && L[li + 1].start <= t) { li++; const d = L[li].do && (L[li].do[i] || L[li].do[String(i)]); if (d && d.tut !== undefined) kim = d.tut; }
+      const h = kim >= 0 && S[kim] && S[kim][f]; if (!h) { g = null; continue; }
+      const ol = h.boy, il = ol * (o.a0.tut_ileri ?? (INSAN.has(O[kim].k) ? .21 : .42)), yk = ol * (o.a0.tut_yuk ?? (INSAN.has(O[kim].k) ? .55 : .48)) - q.ol * (o.kat ? MERKEZ[o.k] ?? o.kat.h * BIRIM / 2 : 0), e = h.h === 'joy' ? egri(h.faz).hop * .42 * h.ol : 0, H1 = [h.wx + Math.sin(h.yaw) * il, h.wy + (h.sic || 0) + yk + e, h.wz + Math.cos(h.yaw) * il + .05];
+      g = g ? Math.min(1, g + 1 / 8) : f ? 1 / 8 : 1; [q.wx, q.wy, q.wz] = g < 1 ? [q.wx, q.wy, q.wz].map((x, j) => lerp(x, H1[j], yum(g))) : H1; q.yaw = h.yaw - Math.PI / 2 * (o.a0.tut_yan ?? 0); h.tutan = 1; q.k = Math.max(q.k, h.k * (o.a0.hidden && !q.k ? 0 : 1)); q.giden = h.giden; } });
   // Arabanın içindekiler araba giderken birlikte hafifçe sallanır
   O.forEach((o, i) => { if (o.a0.surus || o.a0.otur) S[i].forEach((q, f) => { if (S.some((r, j) => O[j].a0.surus && r[f].h === 'drive')) q.sic = (q.sic || 0) + .018 * Math.abs(Math.sin(f * .33)) + .012 * Math.sin(f * .19); }); });
   // İkincil hareket: ana hareketin üstüne eklenen yay katmanı. Kalkışta çöker, duruşta basılır, söze başlarken dikleşir; üst beden geriden gelir.
@@ -184,7 +191,7 @@ function izdus(K, p, W) {
 }
 
 function hazirla(TL, W, H) {
-  const F = []; TL.segments.forEach((seg, s) => {
+  SP.boyla(TL.segments); const F = []; TL.segments.forEach((seg, s) => {
     if (!uygun(seg)) return; const on = TL.segments[s - 1], kart = on && on.type === 'chapter' && on.style === 'story' ? on : null;
     const f0 = Math.round((kart ? kart.start : seg.start) * FPS), f1 = Math.round(seg.end * FPS), n = f1 - f0, T0 = f0 / FPS; if (n < 2) return;
     const oy = oyna(seg, n, T0, W, H), kam = cek(seg, n, T0, W, H, oy, kart ? (seg.start - T0) + .9 : 0), sc = seg.scene, [ad, g] = ARKA.coz(sc.bg), gk = g || ARKA.GOK_OF[ad] || 'gunduz', isik = ISIK[gk] || gk;
@@ -192,7 +199,7 @@ function hazirla(TL, W, H) {
     const met = kam.map((K, f) => {
       const A = []; oy.S.forEach((x, i) => { const q = x[f], o = oy.O[i]; if (!o.b3 || q.k < .02 || Math.abs(q.wx) > 13) return; const ts = f / FPS, baz = o.tur === 'hayvan' ? 1.02 : o.tur === 'arac' ? 1.05 : 0;
         const tit = q.tit * Math.sin(ts * 26) * (o.tur === 'esya' ? .035 : .05), uc = q.uc ? .25 * Math.sin(ts * 3 + i) + .5 : 0;
-        A.push([o.a0.otur ? `${o.k}_o${Math.round(q.kem * 100)}` : o.k, q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc + (q.sic || 0)), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
+        A.push([o.k + (q.tutan && INSAN.has(o.k) ? '_t' : '') + (o.a0.otur ? `_o${Math.round(q.kem * 100)}` : ''), q.h, r(((q.faz % 1) + 1) % 1), q.h2, r(((q.f2 % 1) + 1) % 1), r(q.kar), r(q.wx), r(q.wy + uc + (q.sic || 0)), r(q.wz), r(q.yaw - baz + q.donus * 5), r(q.ol * q.k), r(q.donus * 2.2 + (q.giden && q.h === 'run' ? .05 : 0)), r(tit + q.donus * 1.3), Math.floor((q.faz * 30) % 30 + 30) % 30, r(q.es), r(q.gec)].join(' ')); });
       const ky = akar ? Math.max(...oy.S.map(x => x[f].kay), 0) || Math.min(...oy.S.map(x => x[f].kay)) : 0;
       return ['F', ad, H > W ? 1 : 0, isik, r(f / FPS), akar ? r(((ky % 17) + 17) % 17 + .0001) : 0, ...K.goz.map(r), ...K.hed.map(r), r(K.gen), ...K.net.map(r), r(K.diy), 0, toz, A.length].join(' ') + '\n' + A.join('\n') + '\n'; });
     F.push({ seg, kart, f0, f1, T0, oy, kam, met }); });

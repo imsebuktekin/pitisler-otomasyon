@@ -9,7 +9,7 @@
 #include <string>
 using std::string;
 // Malzemeler: CLOTH = yumuşak oyuncak yüzeyi, PANE = parlak (göz, cam, boyalı metal), WOOD_ = tahta, FUR_ = tüylü, BRICK_ = tuğla
-const int WOOD_=40,FUR_=41,BRICK_=42,GLOW_=43,STRAW_=44,GRASS_=45;
+const int WOOD_=40,FUR_=41,BRICK_=42,GLOW_=43,STRAW_=44,GRASS_=45,TEN_=46,SAC_=47;
 // Film modu (film.hpp): ışık rengi, gölge gücü, sis ve ön zemin; hareketsiz sprite çizimini etkilemez
 inline bool FILM=false,YOLLU=false;inline float ONZ=5.2f,GOLGE=.4f,KENAR=1,SIS=0;inline V ANAHTAR={1,1,1},DOLGU={1,1,1},SISRENK={220,235,250};
 inline V bol(V a,V b){return {a.x/b.x,a.y/b.y,a.z/b.z};}
@@ -55,14 +55,15 @@ void agiz(Stage&d,Space e,V r,float wid,float y0,float dep,float egri,float kal=
   if(dep>.07f||FILM)d.grid(CLOTH,20,8,[&](float u,float v){float a=2*u-1,x=wid*.55f*a,y=y0-dep*(.95f-.5f*(1-a*a)*(1-v));y=max(y,y0+egri*sq(x/wid)-dep*(1-sq(x/wid))*.94f);return Vertex{e(x,y,Zz(x,y,.036f)),tongue,{x,y,0}};});}
  d.tube(CLOTH,24,8,[&](float u){float a=2*u-1,x=wid*1.05f*a,y=y0+egri*1.08f*a*a;return e(x,y,Zz(x,y,.032f));},dark,kal);}
 // Göz: kapalı ise kavis; açık ise beyaz + iris + bebek + iki parlama
+inline float IRISK=1; // iris büyüklüğü (aile: 1,17)
 void goz(Stage&d,Space eye,float k,int j,Act a,V iris,bool kapali,float bak=0){
  if(FILM){float ac=kapali?.03f:1-.92f*a.blink,kp=kapali?1:.02f,y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,(kapali?.055f:-.05f)*k);},dark,.021f*k*kp);eye=eye.child({0,-.03f*(1-ac)*k,kapali?-.09f*k:0},M{X,Y*ac,Z});kapali=false;a.blink=0;}
  if(a.blink>.82f)kapali=true;else if(a.blink>0)eye=eye.child({0,-.05f*a.blink*k,0},M{X,Y*(1-.80f*a.blink),Z}); // kapak iniyor
  bak+=.026f*a.look;
  if(kapali){float y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,.055f*k);},dark,.021f*k);return;}
  pat(d,eye,V{.128f,.158f,.06f}*k,wht,1,0,30,1,PANE);float ox=(-.012f*j+bak)*k,oy=(a.sad?-.03f:-.005f)*k;
- pat(d,eye.child({ox,oy,.032f*k}),V{.096f,.120f,.042f}*k,iris,1,0,28,1,PANE);
- pat(d,eye.child({ox,oy,.050f*k}),V{.066f,.086f,.032f}*k,dark,1,0,24,1,PANE);
+ pat(d,eye.child({ox,oy,.032f*k}),V{.096f*IRISK,.120f*IRISK,.042f}*k,iris,1,0,28,1,PANE);
+ pat(d,eye.child({ox,oy,.050f*k}),V{.066f*IRISK,.086f*IRISK,.032f}*k,dark,1,0,24,1,PANE);
  pat(d,eye.child({.022f*k,.045f*k,.076f*k}),V{.028f,.032f,.012f}*k,wht,1,0,14,1,PANE);
  pat(d,eye.child({-.04f*k,-.045f*k,.072f*k}),V{.014f,.016f,.01f}*k,wht,1,0,10,1,PANE);}
 void kas(Stage&d,Space e,int j,Act a,V c,float k=1){float ic=a.sad?.06f:0; // üzgünken iç uçlar kalkar
@@ -79,9 +80,12 @@ V Stage::material(int m,V p,V n,V v,V c,V uv,int x,int y,float z){
  if(m==CLOTH)grit=1+.028f*noise(uv*V{60,70,52})+.03f*noise(uv*9);
  else if(m==FUR_){float a=noise(uv*V{26,90,26}+V{0,noise(uv*7)*2,0});grit=1+.085f*a+.05f*noise(uv*V{70,160,70});}
  else if(m==WOOD_){float t=uv.x*1.7f+uv.z*2.3f;float rr=sinf(uv.y*46+3.2f*noise(V{t,uv.y*3,2}));grit=.95f+.07f*rr+.05f*noise(uv*V{9,60,9});}
+ else if(m==SAC_){float a=noise(uv*V{95,95,5});grit=1+.13f*a+.06f*noise(uv*V{210,210,9});}
+ else if(m==TEN_)base=base*V{.965f,.945f,.93f}+V{.085f,.018f,0}*(1-l*shadow);   // ten: gölgede sıcak kalır
  else if(m==STRAW_)grit=1+.16f*noise(uv*V{70,7,70})+.08f*noise(uv*V{140,18,140});
  else if(m==GRASS_)grit=1+.10f*noise(p*V{9,9,9})+.09f*noise(p*V{34,34,34})+.10f*noise(p*1.1f);
  else if(m==BRICK_){float h=uv.y*9;int r=int(floorf(h+100));float w=(fabsf(n.x)>.9f?uv.z:uv.x)*4.2f+(r&1)*.5f;float fx=fabsf(frac(w+100)-.5f),fy=fabsf(frac(h+100)-.5f);
    float harc=max(s(.44f,.48f,fx),s(.39f,.45f,fy));c=mix(c*(1+.10f*noise(V{floorf(w+100),float(r),3}*1.7f)),rgb(0xf0dcc8),harc);}
  V q=c*base*grit+V{30,30,38}*ANAHTAR*(KENAR*pow4(1-e))*(m==GRASS_?.3f:1);float gl=pow8(sat(dot(n,norm(v+lamp))));q+=gray(m==PANE?120*gl*gl*gl+16*gl:m==GRASS_?2*gl:18*gl)*shadow;
+ if(m==SAC_){float b=sat(dot(n,norm(v+lamp+Y*.35f)));q+=(c*.45f+V{40,34,26})*(.62f*pow8(b)*b*b*(.75f+.9f*noise(uv*V{70,70,4})))*shadow;}
  q=q*(.42f+.58f*occ);if(SIS>0)q=mix(q,SISRENK,SIS*s(10.f,30.f,z));return q;}

@@ -101,4 +101,17 @@ function aile(k, ht, h, t) {
   const v = a.hareket[h], u = ((t / v.sn) % 1 + 1) % 1, i = Math.floor(u * v.n) % v.n;
   return kare(`ail_${k}_${h}`, v, i, ht / a.h, 0, 0);
 }
-module.exports = { sec, KAT3: K3, defs, has, byEmoji, get, raw, drawFit, ucB, ucBe, aile, sade, katalog: KAT };
+// AİLENİN GERÇEK BOYLARI (kullanıcı, 2026-12-23): Baba 180, Anne 165, Uras 120, Ada 100 cm. Video, araba, kapak, Shorts: her yerde bu oran.
+// Aynı sahnedeki aile üyelerinin `size` değeri tek ölçeğe çekilir: en büyük yazılana göre herkes kendi santimetresini alır. `do` içindeki size aile için geçersizdir.
+const BOY = { baba3: 180, anne3: 165, uras3: 120, ada3: 100 };
+function boyla(o) {
+  if (!o || typeof o !== 'object') return o;
+  if (Array.isArray(o)) {
+    const k = e => typeof e === 'string' && e[0] === '@' && BOY[e.slice(1)] && S[e.slice(1)] ? e.slice(1) : null, A = o.map((a, i) => [a, a && k(a.e), i]).filter(x => x[1]);
+    if (A.length) { const uz = m => Math.max(S[m].w, S[m].h) / S[m].h, px = Math.max(...A.map(([a, m]) => (a.size || 260) / uz(m) / BOY[m])); for (const [a, m] of A) a.size = +(px * BOY[m] * uz(m)).toFixed(2); }
+    o.forEach(boyla); return o;
+  }
+  if (Array.isArray(o.show && o.show.actors)) for (const l of o.lines || []) for (const [i, d] of Object.entries(l.do || {})) { const a = o.show.actors[i]; if (a && typeof a.e === 'string' && BOY[a.e.slice(1)]) delete d.size; }
+  Object.values(o).forEach(boyla); return o;
+}
+module.exports = { boyla, BOY, sec, KAT3: K3, defs, has, byEmoji, get, raw, drawFit, ucB, ucBe, aile, sade, katalog: KAT };

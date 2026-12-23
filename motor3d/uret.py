@@ -21,7 +21,8 @@ KAPAK = {'hayvan': ['kapak', 'joy', 'run', 'sad', 'sleep'], 'arac': ['drive'], '
 KAZAN = 'damperli cop mikser vinc itfaiye kepce ekskavator cekici saplanan'.split()
 MODELLER = {
  'hayvan': dict(domuz='🐷🐖', kedi='🐱🐈', kopek='🐶🐕', at='🐴🐎', inek='🐮🐄', keci='🐐', kuzu='🐑🐏', aslan='🦁', ayi='🐻', tilki='🦊', kurt='🐺', tavsan='🐰🐇',
-   fare='🐭🐁', sincap='🐿', fil='🐘', horoz='🐓', tavuk='🐔', civciv='🐥🐤🐣', ordek='🦆', karga='', baykus='🦉', kaplumbaga='🐢', kurbaga='🐸', esek='🫏', ari='🐝', balik='🐟🐠', karinca='🐜'),
+   fare='🐭🐁', sincap='🐿', fil='🐘', horoz='🐓', tavuk='🐔', civciv='🐥🐤🐣', ordek='🦆', karga='', baykus='🦉', kaplumbaga='🐢', kurbaga='🐸', esek='🫏', ari='🐝', balik='🐟🐠', karinca='🐜',
+   anne3='', baba3='', ada3='', uras3=''),   # aile (insan.hpp); hayvan türü gibi oynar
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
    koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀')}

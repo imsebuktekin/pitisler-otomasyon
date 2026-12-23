@@ -1,10 +1,10 @@
 name: İzlenme sayılarını güncelle
 
-# İzlenme sayılarını config/video_stats.json'a yazar (cumartesi 04:37 TR). Cumartesi derlemesi haftanın iki masalıdır (salı, çarşamba)
+# İzlenme sayılarını config/video_stats.json'a yazar (pazartesi ve cumartesi 04:37 TR; aile/hayvan ağırlığını da hesaplar: config/kadro.json). Cumartesi derlemesi haftanın iki masalıdır (salı, çarşamba)
 # (kullanıcı, 2026-12-07); bu sayılar yalnızca raporlama ve acil mod için tutulur.
 on:
   schedule:
-    - cron: "37 1 * * 6"
+    - cron: "37 1 * * 1,6"
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,5 +32,5 @@ jobs:
       - name: Depoya yaz
         run: |
           git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"
-          git add config/video_stats.json; git commit -m "İzlenme sayıları güncellendi" || exit 0
+          git add config/video_stats.json config/kadro.json; git commit -m "İzlenme sayıları güncellendi" || exit 0
           git pull --rebase -q && git push

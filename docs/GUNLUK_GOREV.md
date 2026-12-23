@@ -343,6 +343,21 @@ taşıtlarla: hızlı yarış arabası ile sabırlı traktör), aynı yorum 14 g
 - **İfadeli kahramanlar:** sevinç, şaşkınlık, üzüntü, yorgunluk her an görünür (`happy`, `surprise` yerine `jump`, `sad`, `tired`).
 - **Kapak = masalın en önemli anı + masalın adı büyük ve süslü** (aşağıda).
 
+**ANLATILAN HER ŞEY SAHNEDE GÖRÜNÜR (kullanıcı, 2026-12-23; tüm videolar):** Her cümleyi yazarken sor: "Bu cümledeki nesneler ekranda mı?"
+- Elde tutulan, çalınan, taşınan nesne ayrı oyuncudur ve kahramana bağlanır: `dict(e="@trompet", size=150, hidden=True, tut=0)` → 0 numaralı oyuncunun önünde durur,
+  onunla yürür ve zıplar. `do` içinde `tut=2` başkasına verir, `tut=-1` bırakır. Aile iki eliyle tutar. Yer ayarı (kahramanın boyuna oranla): `tut_ileri` (hayvan .42, aile .21), `tut_yuk` (nesnenin ortası; hayvan .48, aile .55), `tut_yan=1` (yan çevirir).
+- Nesne tanıtıldığı sahnede bir görünüp kaybolmaz: sonraki sahnelerde hâlâ kullanılıyorsa hepsinde vardır (Bremen'in sonunda dört dost çalarken çalgılar da ellerinde olmalıydı).
+- `make_episode.py` eksik nesnede DURUR. Yanlış alarmsa (benzetme, soru) replikte `"gorsel_yok": "sebep"` yaz. Denetim yalnız `tools/nesne_denetim.py` `SOZLUK`'teki
+  sözcükleri tanır: yeni bir nesne anlatıyorsan sözlüğe de ekle ve film şeridine bakarak gözünle doğrula.
+
+**AİLE VE HAYVAN DENGESİ (kullanıcı, 2026-12-23):** 3B aile `@anne3 @baba3 @ada3 @uras3`, hayvanlarla aynı hareketleri yapar (idle, talk, walk, run, happy, sad, sleep; `otur=True`, `kemer`, `hop`).
+- Sabah `config/kadro.json`'a bak: `aile` ve `hayvan` yüzdesi haftanın sahne ağırlığıdır (veri azken 50/50). `EP["kadro"]` = "aile", "hayvan" ya da "karma" yaz.
+- Başlangıç düzeni: pazartesi aile, salı hayvan masalı, çarşamba insan kahramanlı ya da karma masal (Ada ve Uras masalın içine girebilir), perşembe aile, cuma karma (aile yapar, hayvanlar katılır).
+  Ağırlık değişirse önce cuma ve çarşamba o tarafa kayar; az beğenilen taraf haftada en az %30 kalır.
+- **Gerçek boylar (kullanıcı, 2026-12-23): Baba 180, Anne 165, Uras 120, Ada 100 cm.** Motor bu oranı film, araba, kapak ve soru ekranlarında kendisi korur
+  (`engine/sprites.js` `boyla`): sahnedeki en büyük `size` ölçeği belirler, ötekiler ona göre ayarlanır. Açık alanda Baba'ya 560, kesit arabada 465 (`yuk=1.035`; çocuklar `yuk=1.09`) yaz.
+- Anne sahnedeyken anlatım repliğine `"actor": <Anne'nin numarası>` yaz: ağzı onun sesiyle oynar. Yazılı kahraman sözünde `say` o kahramandadır.
+
 **KİTAP YOK, CANLANDIRMA VAR (kullanıcı, 2026-12-06):** Masal anlatılırken kitap sayfası çevrilmez, kitap gösterilmez. Masal,
 kahramanların sahnede o an anlatılanı **yaparak** oynadığı bir canlandırma animasyonudur.
 

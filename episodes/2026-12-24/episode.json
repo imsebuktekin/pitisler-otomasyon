@@ -110,6 +110,7 @@
        "say": "[happy] Tavşan ile Kedi parka gidiyor! İşte, Baba Ayı'nın kırmızı arabası geldi.",
        "model": "eleven_v4",
        "cam": "genis",
+       "gorsel_yok": "Baba Ayı arabanın içinde",
        "do": {
         "2": {
          "act": "drive",

@@ -18,7 +18,7 @@ function cover(W, H, c, t = 0) {
   s += `<defs>${KDEF}<radialGradient id="khale"><stop offset="0" stop-color="#FFF9D8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF9D8" stop-opacity="0"/></radialGradient></defs><ellipse cx="${W / 2}" cy="${H * .55}" rx="${W * .75}" ry="${H * .38}" fill="url(#khale)"/>`;
   const who = c.who || 'ada', ucb = c.hero && HZ.has(c.hero), arac = c.hero && !ucb && VEH.has(c.hero), yan = !!c.hero;
   const sc = vert ? (yan ? 1.95 : 2.4) : 1.2, fy = vert ? H * .86 : H * .98, kx = yan ? W * (vert ? .27 : .32) : W / 2;
-  const cocuk = `<g filter="url(#kkontur)"><g transform="translate(${kx},${fy - (yan && vert ? H * .06 : 0)}) scale(${sc})">${C[who]({ buyuk: true, mood: 'happy' })}</g></g>`;
+  const cocuk = `<g filter="url(#kkontur)"><g transform="translate(${kx},${fy - (yan && vert ? H * .06 : 0)}) scale(${(sc * ({ ada: 1.2, uras: 1.125, anne: 1.05 }[who] || 1)).toFixed(4)})">${C[who]({ buyuk: true, mood: 'happy' })}</g></g>`;
   s += cocuk;
   if (yan) {  // ana nesne büyük ve önde
     const hx = W * (vert ? .66 : .68), sz = vert ? 700 : 640, k = EF.yay(t + .25), hy = fy - sz * .45;
