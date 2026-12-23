@@ -3,7 +3,7 @@ name: Bölümü üret ve yayınla
 on:
   push:
     branches: [main]
-    paths: ["episodes/*/READY", "episodes/*/REPLACE"]
+    paths: ["episodes/*/READY", "episodes/*/REPLACE", "episodes/*/DENETLE"]
   workflow_dispatch:
     inputs:
       date:
@@ -29,24 +29,30 @@ on:
         default: false
 
 concurrency:
-  group: publish
+  # Denetim çizimi (commit iletisinde [denetle]) yayın sırasını tutmaz
+  group: ${{ contains(github.event.head_commit.message, '[denetle]') && format('denetle-{0}', github.sha) || 'publish' }}
   cancel-in-progress: false
 
 permissions:
   contents: write
   actions: write
 
+env:
+  # Yalnız çiz ve denetçiye ver: YouTube'a hiçbir şey yüklenmez
+  YALNIZ: ${{ github.event.inputs.yalniz_ciz == 'true' || contains(github.event.head_commit.message, '[denetle]') }}
+
 jobs:
-  publish:
+  bul:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    outputs: { dir: "${{ steps.ep.outputs.dir }}", sha: "${{ steps.ep.outputs.sha }}" }
     steps:
       - uses: actions/checkout@v4
-
+        with: { fetch-depth: 2 }
       - name: Bölümü bul
         id: ep
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then D="${{ github.event.inputs.date }}";
+          elif [ "$YALNIZ" = "true" ]; then D=$(git diff --name-only HEAD~1 HEAD -- "episodes/*/DENETLE" | tail -1 | cut -d/ -f2);
           else
             HAZIR=$(ls -d episodes/*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && { [ ! -f "episodes/$d/published.json" ] || [ -f "episodes/$d/REPLACE" ]; } && echo "$d"; done || true)
             # En yeni günün ilk hazır videosu: perşembe önce 2027-01-07 (11:00), sonra 2027-01-07-2 (13:00)
@@ -55,8 +61,51 @@ jobs:
           # Aynı güne ikinci çalıştırma zaten yayınladıysa bir daha çizme
           if [ "${{ github.event.inputs.ikinci }}" = "true" ] && [ -f "episodes/$D/published.json" ]; then echo "$D zaten yayınlandı"; exit 0; fi
           if [ -z "$D" ]; then echo "Yayınlanacak bölüm yok"; exit 0; fi
+          # Denetçi onayı olmayan ya da onaydan sonra değişen bölüm yayınlanmaz (kullanıcı, 2026-12-24)
+          [ "$YALNIZ" = "true" ] || python3 tools/denetci.py kapi "episodes/$D"
           echo "dir=episodes/$D" >> "$GITHUB_OUTPUT"
           echo "Bölüm: $D"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Film sahnelerini 8 makine bölüşür (kullanıcı, 2026-12-24: yeni öykü + eski öyküler ~15 dakika). Biri takılırsa eksik parçayı "publish" kendisi çizer.
+  film:
+    needs: bul
+    if: needs.bul.outputs.dir
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    continue-on-error: true
+    strategy: { fail-fast: false, matrix: { pay: [0, 1, 2, 3, 4, 5, 6, 7] } }
+    env: { D: "${{ needs.bul.outputs.dir }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ needs.bul.outputs.sha }}" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && npm install --no-audit --no-fund
+      - run: python3 tools/build.py "$D"
+      - uses: actions/cache/restore@v4
+        with: { path: .film, key: "film-${{ needs.bul.outputs.dir }}-${{ github.run_id }}", restore-keys: "film-${{ needs.bul.outputs.dir }}-\nfilm-" }
+      - name: Payını çiz
+        run: |
+          mkdir -p .film; touch .bas
+          node engine/render.js "$D/build/timeline_long.json" x.mp4 --film-payi ${{ matrix.pay }}/8
+          [ -f "$D/build/timeline_short.json" ] && node engine/render.js "$D/build/timeline_short.json" x.mp4 --film-payi ${{ matrix.pay }}/8
+          mkdir -p yeni; find .film -name '*.mp4' ! -name '*.tmp.mp4' -newer .bas -exec cp {} yeni/ \;; ls yeni | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "film-${{ matrix.pay }}", path: yeni, retention-days: 1, compression-level: 0, if-no-files-found: ignore }
+
+  publish:
+    needs: [bul, film]
+    if: ${{ !cancelled() && needs.bul.outputs.dir }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Bölüm
+        id: ep
+        run: echo "dir=${{ needs.bul.outputs.dir }}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
         if: steps.ep.outputs.dir
@@ -66,9 +115,10 @@ jobs:
         if: steps.ep.outputs.dir
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-dejavu-core
           npm install --no-audit --no-fund
           npx playwright install --with-deps chromium
+          pip install -q --break-system-packages numpy pillow
 
       - name: Ses zaman çizelgesi ve miksaj
         if: steps.ep.outputs.dir
@@ -78,7 +128,13 @@ jobs:
       - name: Film önbelleğini getir
         if: steps.ep.outputs.dir
         uses: actions/cache/restore@v4
-        with: { path: .film, key: "film-${{ github.run_id }}", restore-keys: "film-" }
+        with: { path: .film, key: "film-${{ needs.bul.outputs.dir }}-${{ github.run_id }}", restore-keys: "film-${{ needs.bul.outputs.dir }}-\nfilm-" }
+
+      - name: Öbür makinelerin çizdiği parçaları al
+        if: steps.ep.outputs.dir
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { pattern: "film-*", path: .film, merge-multiple: true }
 
       - name: Uzun videoyu oluştur
         if: steps.ep.outputs.dir
@@ -91,6 +147,22 @@ jobs:
           [ -f "$D/build/timeline_short.json" ] && node engine/render.js "$D/build/timeline_short.json" "$D/build/short.mp4"
           node engine/thumb.js "$D/episode.json" "$D/build/thumbnail.jpg"
 
+      # Ölçüm HATA verirse yükleme yapılmaz; kare sayfaları her durumda "denetim" dalına gider (denetçi ajan oradan okur)
+      - name: Denetçi ölçümü
+        id: olcum
+        if: steps.ep.outputs.dir
+        continue-on-error: true
+        run: python3 tools/denetci.py olc "${{ steps.ep.outputs.dir }}"
+
+      - name: Kare sayfalarını denetçiye ver
+        if: steps.ep.outputs.dir && env.YALNIZ == 'true'
+        run: |
+          D="${{ steps.ep.outputs.dir }}"; T=$(mktemp -d); G=$(basename "$D")
+          git fetch -q --depth 1 origin denetim && git worktree add -q --detach "$T/w" FETCH_HEAD || git worktree add -q --detach "$T/w"
+          mkdir "$T/k"; ls -d "$T/w/"20*/ 2>/dev/null | tail -4 | xargs -r -I{} cp -r {} "$T/k/"; rm -rf "$T/k/$G"; cp -r "$D/build/denetim" "$T/k/$G"
+          cd "$T/k"; git init -q -b denetim; git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"; git add -A; git commit -qm "Denetim: $G"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" denetim
+
       - name: Film önbelleğini sakla
         if: steps.ep.outputs.dir
         continue-on-error: true
@@ -98,10 +170,14 @@ jobs:
       - uses: actions/cache/save@v4
         if: steps.ep.outputs.dir
         continue-on-error: true
-        with: { path: .film, key: "film-${{ github.run_id }}" }
+        with: { path: .film, key: "film-${{ needs.bul.outputs.dir }}-${{ github.run_id }}" }
+
+      - name: Ölçüm kapısı
+        if: steps.ep.outputs.dir && steps.olcum.outcome == 'failure'
+        run: echo "::error::Denetçi ölçümü HATA buldu, video yüklenmedi. Düzeltip yeniden gönder."; exit 1
 
       - name: YouTube'a yükle
-        if: steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
+        if: steps.ep.outputs.dir && env.YALNIZ != 'true'
         env:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -123,7 +199,7 @@ jobs:
           retention-days: 7
 
       - name: Yayın kaydını depoya yaz
-        if: always() && steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
+        if: always() && steps.ep.outputs.dir && env.YALNIZ != 'true'
         run: |
           D="${{ steps.ep.outputs.dir }}"
           [ -f "$D/published.json" ] || exit 0
@@ -134,7 +210,7 @@ jobs:
 
       # Perşembe iki video: ilki bitince ikincisi (episodes/<tarih>-2, 13:00) başlar; ilki hata verse de ikincisi denenir
       - name: Günün ikinci videosunu başlat
-        if: always() && steps.ep.outputs.dir && github.event.inputs.yalniz_ciz != 'true'
+        if: always() && steps.ep.outputs.dir && env.YALNIZ != 'true'
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           D=$(basename "${{ steps.ep.outputs.dir }}"); I="${D:0:10}-2"

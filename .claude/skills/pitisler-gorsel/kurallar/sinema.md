@@ -24,5 +24,5 @@ Bütün yeteneklerin tek yöntemde birleşmiş hâli: **3B sahne + oyunculuk + a
 ## Denetim (göndermeden önce ZORUNLU)
 `python3 tools/build.py <bölüm>` → `node tools/film_onizle.js <bölüm>/build/timeline_long.json /tmp/film.jpg 0-120 2 8` (120'şer saniye; Shorts için `timeline_short.json`).
 Şeritte bak: konuşan görünüyor mu, biri kadrajda yarım mı, eşya oyuncuyu kapatıyor mu, ışık duyguya uyuyor mu. Balonlar için birkaç kare: `node engine/render.js <timeline> x --frame 42 --png /tmp/k.jpg`.
-Tam video oturumda çizilmez (yayın makinesi çizer, uzun bölüm yaklaşık 1-1,5 saat). Bu yüzden READY en geç **08:00 TR**'de gönderilmiş olmalı.
+Tam video oturumda çizilmez (yayın makinesi çizer, uzun bölüm yaklaşık 1-1,5 saat). Bu yüzden (kullanıcı, 2026-12-24: önce denetçi) READY en geç **08:00 TR**'de gönderilmiş olmalı.
 Sorun çıkarsa tek sahne için `show=dict(..., film=False)` eski katmanlı sahneyi kullanır.

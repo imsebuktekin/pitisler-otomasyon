@@ -13,7 +13,7 @@ const ISIK = { deniz: 'gunduz' };
 const GEZEGEN = new Set(['gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn', 'merkur', 'venus', 'uranus', 'neptun', 'brokoli', 'domates', 'patlican', 'sebze_havuc']);   // yüzü olan, konuşan gök cisimleri
 const SN = { walk: .85, run: .52, idle: 2.6, talk: 1.25, joy: 1.05, sad: 2.2, sleep: 3, drive: 1.6, dig: 2.8 };
 const ADIM = { walk: 1.05, run: 1.9, drive: 2.9 };        // bir döngüde gidilen yol (ölçek 1 için)
-const INSAN = new Set(['anne3', 'baba3', 'ada3', 'uras3']), MERKEZ = { trompet: 1.0, davul: .62 };   // tutulan nesnenin orta yüksekliği (model birimi)
+const INSAN = new Set(['anne3', 'baba3', 'ada3', 'uras3'].flatMap(k => [k, k + '_kis', k + '_bahar'])), MERKEZ = { trompet: 1.0, davul: .62 };   // tutulan nesnenin orta yüksekliği (model birimi)
 const anahtar = e => (e[0] === '@' ? e.slice(1) : SP.byEmoji(e));
 const uygun = seg => { const sc = seg && seg.scene, sh = sc && sc.show; return !!(seg.type === 'scene' && sh && sh.type === 'story' && sh.film !== false && sh.camera !== false && SAHNE.has(ARKA.coz(sc.bg)[0]) && (sh.actors || []).some(a => SP.ucBe(a.e))); };
 
@@ -213,20 +213,21 @@ function derle() {
   const cc = spawnSync('which', ['clang++']).status === 0; execFileSync(cc ? 'clang++' : 'g++', ['-std=c++20', '-O3', '-march=native', '-w', ...(cc ? ['-ffast-math'] : ['-fno-math-errno', '-ffp-contract=fast']), path.join(K, 'main.cpp'), '-o', exe], { stdio: 'inherit' }); return exe;
 }
 // Kareleri çizer: önbellek .film/<özet>.mp4 (hafta sonu videoları hafta içi çizilen sahneleri yeniden kullanır) → tmp/<kare>.jpg
-async function ciz(F, W, H, a, b, tmp, isci) {
+async function ciz(F, W, H, a, b, tmp, isci, pay = null) {   // pay [k, n]: yalnız k. payı önbelleğe çizer (yayın makineleri işi bölüşür)
   const exe = derle(); if (b - a === 1) { const x = F.find(q => a >= q.f0 && a < q.f1); if (x) execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${H}`, '-i', '-', '-q:v', '2', path.join(tmp, String(a).padStart(6, '0') + '.jpg')], { input: execFileSync(exe, ['film', W, H], { input: x.met[a - x.f0], maxBuffer: 1e9 }) }); return; }   // tek kare önizleme
   const ON = path.join(__dirname, '..', '.film'); fs.mkdirSync(ON, { recursive: true });
   const surum = crypto.createHash('sha1'); fs.readdirSync(path.dirname(exe)).filter(f => /\.(hpp|cpp)$/.test(f)).sort().forEach(f => surum.update(fs.readFileSync(path.join(path.dirname(exe), f)))); const cad = path.join(path.dirname(exe), 'cad', 'model'); if (fs.existsSync(cad)) fs.readdirSync(cad).sort().forEach(f => surum.update(fs.readFileSync(path.join(cad, f)))); const sv = surum.digest('hex');
   const isler = []; for (const x of F) for (let i = 0; i < x.met.length; i += 75) { const j = Math.min(x.met.length, i + 75); if (x.f0 + j <= a || x.f0 + i >= b) continue; const m = x.met.slice(i, j).join(''); isler.push({ f: x.f0 + i, n: j - i, m, ad: crypto.createHash('sha1').update(sv + m).digest('hex').slice(0, 20) }); }
   // Süre bütçesi: normal bölüm tam çözünürlük; önbellekte olmayan sahne çok uzunsa küçük çizilip büyütülür
-  const yeni = isler.filter(x => !['', '_k'].some(e => fs.existsSync(path.join(ON, `${x.ad}_${W}${e}.mp4`)))).reduce((s, x) => s + x.n, 0), k = yeni > 25 * 1100 ? .5 : yeni > 25 * 560 ? 2 / 3 : 1, w = Math.round(W * k / 2) * 2, h = Math.round(H * k / 2) * 2, ek = k < 1 ? '_k' : '';
+  const yeni = isler.filter(x => !['', '_k'].some(e => fs.existsSync(path.join(ON, `${x.ad}_${W}${e}.mp4`)))).reduce((s, x) => s + x.n, 0), k = pay ? 1 : yeni > 25 * 1100 ? .5 : yeni > 25 * 560 ? 2 / 3 : 1, w = Math.round(W * k / 2) * 2, h = Math.round(H * k / 2) * 2, ek = k < 1 ? '_k' : '';
   process.stderr.write(`[film] ${F.length} sahne, ${isler.length} parça (${yeni} yeni kare, ${w}x${h})\n`); let bitti = 0;
   const bekle = p => new Promise((ok, no) => p.on('close', c => c ? no(new Error('film adımı ' + c)) : ok()));
   const yap = async x => { let d = ['', '_k'].map(e => path.join(ON, `${x.ad}_${W}${e}.mp4`)).find(fs.existsSync);
     if (!d) { d = path.join(ON, `${x.ad}_${W}${ek}.mp4`); const c = spawn(exe, ['film', w, h], { stdio: ['pipe', 'pipe', 'inherit'] }), g = d + `.${process.pid}.tmp.mp4`, e = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${w}x${h}`, '-r', '25', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-vf', 'scale=out_color_matrix=bt709', g], { stdio: ['pipe', 'inherit', 'inherit'] });
       c.stdout.pipe(e.stdin); c.stdin.end(x.m); await Promise.all([bekle(c), bekle(e)]); fs.renameSync(g, d); }
-    await bekle(spawn('ffmpeg', ['-v', 'error', '-y', '-i', d, '-vf', `scale=${W}:${H}:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc`, '-q:v', '2', '-start_number', String(x.f), path.join(tmp, '%06d.jpg')], { stdio: 'inherit' }));
+    if (!pay) await bekle(spawn('ffmpeg', ['-v', 'error', '-y', '-i', d, '-vf', `scale=${W}:${H}:flags=lanczos:in_color_matrix=bt709:out_color_matrix=bt601:out_range=pc`, '-q:v', '2', '-start_number', String(x.f), path.join(tmp, '%06d.jpg')], { stdio: 'inherit' }));
     if (++bitti % 10 === 0) process.stderr.write(`[film] ${bitti}/${isler.length}\n`); };
+  if (pay) { for (let i = isler.length - 1; i >= 0; i--) if (i % pay[1] !== pay[0]) isler.splice(i, 1); }
   let s = 0; await Promise.all(Array.from({ length: isci }, async () => { while (s < isler.length) await yap(isler[s++]); }));
 }
 module.exports = { uygun, hazirla, ciz, izdus, derle, FPS };

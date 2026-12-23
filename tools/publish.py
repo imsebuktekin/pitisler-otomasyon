@@ -10,7 +10,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import youtube_api as Y
 
 TR = dt.timezone(dt.timedelta(hours=3))
-SUB = "🔔 Yeni videoları kaçırmamak için Pitişler'e abone olun!"
+ESKI_SUB = "🔔 Yeni videoları kaçırmamak için Pitişler'e abone olun!"
+SUB = "🔔 Tek tıkla abone ol: https://www.youtube.com/channel/UCGptFHf2vCEwt7xs3-o304Q?sub_confirmation=1"   # kullanıcı, 2026-12-24
 MAX_LINKS = 18
 UPDATE_OLD = 15  # her gün açıklaması güncellenecek eski video sayısı (kota dostu)
 
@@ -44,9 +45,9 @@ def link_block(links):
 def build_description(d, chapters, links, hashtags):
     # İlk ~150 karakter arama sonucunda görünür: "Merhaba!" + anahtar kelime ve videonun vaadi (hook), sonra karşılama
     if d.get("hook"):
-        L = [f"Merhaba! {d['hook']} {d.get('greeting_emoji', '🌈')}", f"Pitişler kanalına hoş geldin! {d['intro']}", ""]
+        L = [f"Merhaba! {d['hook']} {d.get('greeting_emoji', '🌈')}", f"Pitişler kanalına hoş geldin! {d['intro']}", "", SUB, ""]
     else:
-        L = [f"Merhaba! Pitişler kanalına hoş geldin! {d.get('greeting_emoji', '🌈')}", d["intro"], ""]
+        L = [f"Merhaba! Pitişler kanalına hoş geldin! {d.get('greeting_emoji', '🌈')}", d["intro"], "", SUB, ""]
     if d.get("method"):  # "Neden bu yöntem?" — ebeveyne güven veren kısa öğretim yaklaşımı (MusBaby'den uyarlandı)
         L += [d["method"], ""]
     L += d["bullets"]
@@ -55,11 +56,11 @@ def build_description(d, chapters, links, hashtags):
     L.append("")
     if chapters:
         L.append("⏱️ Bölümler")
-        for i, c in enumerate(chapters):
+        for i, c in enumerate([c for c in chapters if not c.get("gizli")]):   # arkadaki eski öykülerin her biri tek damga
             # Zaman damgaları Google aramasına benzer (kullanıcı, 2026-12-19): bölümün "ara" alanı, yoksa başlığı
             L.append(f"{'0:00' if i == 0 else ts(c['start'])} {c.get('ara') or c['title']}")
         L.append("")
-    L += [f"👨‍👩‍👧 Ebeveynlere not: {d['parent_note']}", "", SUB, ""]
+    L += [f"👨‍👩‍👧 Ebeveynlere not: {d['parent_note']}", ""]
     if links:
         L += [link_block(links), ""]
     L.append(" ".join(h if h.startswith("#") else "#" + h for h in hashtags))
@@ -169,7 +170,7 @@ def main():
         kendi = next((x for x in allv if x[1] == SAHIP.get(v["id"])), None)   # eski Shorts: kendi uzun videosu başta kalsın
         if kendi:
             others = [kendi] + [x for x in others if x != kendi]
-        nd = replace_links(v["snippet"].get("description", ""), others)
+        nd = replace_links(v["snippet"].get("description", "").replace(ESKI_SUB, SUB), others)   # eski videolara da tek tık abone
         if nd != v["snippet"].get("description", ""):
             Y.update_description(v["id"], nd)
     print("Eski videoların bağlantıları güncellendi")

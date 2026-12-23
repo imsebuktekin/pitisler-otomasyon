@@ -33,6 +33,7 @@ Araç `act="drive"` ile yerinde durursa yolun çizgileri akar.
 5. Yeni gelen `hidden=True` + `enter=1` ile gelir (yıldız patlaması kendiliğinden).
 
 ## Kapak
+- **YENİ KURALLAR (kullanıcı, 2026-12-24, aşağıdakilerden önce gelir):** sağ üst köşede Uras ve Ada'nın kafaları (maskot) sabit (x > .65, y < .33 boş kalsın), yazı en çok 3 kelimelik arama sorgusu, süre etiketi küçük, renk canlı. En iyi arka plan gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` (önce `tools/build.py`). Kapakta kahramanın yüzü kadrajın en az üçte biri olsun. Mevsim kıyafeti: `tools/mevsim.py`.
 `thumbnail=dict(style="masal", title="BREMEN|MIZIKACILARI", bg="farm@gunbatimi", badge="{DK} DAKİKA • MASAL", badge_yer="sol", glow_x=.72, scene=[...])`
 - Bu düzen (`style="masal"`) öğretici ve yaratıcılık günlerinde de kullanılır (örnek: `ornekler/araba_guvenligi.json`); kabartma başlık yalnız bu düzendedir.
 - `scene` öğesi: `dict(e="@esek", x=.71, y=.70, size=640, act="happy", z=4, flip=False, rot=0)`; `z` öndekini belirler. Ayak hizası `y*1080 + .45*size`.

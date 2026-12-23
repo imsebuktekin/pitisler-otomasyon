@@ -623,6 +623,9 @@ async function filmHazirla(a, b, isci) {
 process.on('exit', () => { if (FTMP) fs.rmSync(FTMP, { recursive: true, force: true }); });
 
 (async () => {
+  if (opt('--film-payi')) {   // ör. --film-payi 0/8: yalnız film parçalarının payını .film önbelleğine çizer
+    FILM = YON.hazirla(TL, W, H); if (FILM) await YON.ciz(FILM, W, H, 0, Math.ceil(TL.duration * FPS), null, Math.max(1, os.cpus().length), opt('--film-payi').split('/').map(Number)); process.exit(0);
+  }
   const browser = await chromium.launch({ args: ['--disable-checker-imaging'] });  // büyük kareler çözülmeden ekran alınmasın
   if (opt('--frame') !== null) {
     const ft = Math.round(parseFloat(opt('--frame')) * FPS); await filmHazirla(ft, ft + 1, 1);

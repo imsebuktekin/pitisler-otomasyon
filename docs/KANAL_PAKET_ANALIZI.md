@@ -1,5 +1,5 @@
 # Büyük kanalların paketi: başlık, kapak, açıklama, süre (2026-12-23, ücretsiz veri)
-> **DURUM: ÖNERİ, kullanıcı onayı bekliyor. Onaydan önce hiçbir kural değişmez.**
+> **DURUM: ONAYLANDI (kullanıcı, 2026-12-24). Uygulanan kurallar: CLAUDE.md "KANAL PAKETİ".**
 
 Kapsam: docs/BUYUK_KANALLAR.md'deki 10 kanal. Başlık ve süre: son 60 uzun video; açıklama ve kapak: kanal başına son 6 + en çok izlenen 5 (kanalın son 500 videosu içinden).
 Videolar izlenmedi. Bunlar ortak alışkanlıklardır, büyümenin kanıtlanmış nedeni değil. Yayın sıklığı ve saati güvenilir okunamadı.

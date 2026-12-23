@@ -6,7 +6,7 @@ Yalnız 3B aile döneminin (24 Aralık 2026 ve sonrası) bölümleri sayılır; 
 """
 import datetime as dt, json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BAS, EN_AZ, AILE = "2026-12-24", 3, {"@anne3", "@baba3", "@ada3", "@uras3"}
+BAS, EN_AZ, AILE = "2026-12-24", 3, {k + m for k in ("@anne3", "@baba3", "@ada3", "@uras3") for m in ("", "_kis", "_bahar")}
 oku = lambda p, v=None: json.load(open(p)) if os.path.exists(p) else v
 
 def kadro(ep):

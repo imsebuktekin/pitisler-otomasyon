@@ -3,16 +3,16 @@
 #   Yani: 3B aile (gerçek boylar), onaylı ses ve vurgu, cümle arası 0,79 sn (build.py yapar), anlatılan her nesne sahnede, kapakta çakışma yok, 4 pekiştirme sorusu.
 #   Kalan dersler için fikir: kapı ve cam (elini, başını dışarı çıkarma), sürücüyü rahatsız etmeme, arabadan kaldırım tarafından inme, parkta kapanış. Bölüm toplamı en fazla 3.000 kredi (şimdiye dek ~956).
 # İLK ÜÇ BÖLÜM HAZIR (kullanıcı onayladı, sesleri audio/ içinde): c0, c1 ve c2 repliklerini DEĞİŞTİRME; devamını CH'ye ekle.
+# YENİ KURALLAR (kullanıcı, 2026-12-24): CLAUDE.md KANAL PAKETİ geçerli: başlık, kapak ve kış kıyafeti HAZIR; yeni bölümlerde veda yok, arkaya eski öyküleri make_episode.py ekler, READY'den önce DENETÇİ (docs/GUNLUK_GOREV.md).
 # Araba içi: @araba_ici (yandan kesit; surus=True, act="drive" = yolda) + oyuncularda otur=True; do içinde kemer=1 takar ("klik" sesi: "sfx": "klik").
 # 2026-12-23: kullanıcı onayıyla hayvanların yerine 3B AİLE oynuyor; bölümün devamında da Uras, Ada ve Baba'yı kullan.
 # Sıra: 0 URAS, 1 ADA, 2 BABA, 3 araba (dıştan ya da kesit)
 EP = dict(
   date="2026-12-24", kadro="aile",
-  title="Arabaya Binerken Ne Yapmalıyız? 🚗 Klik! Emniyet Kemeri | Pitişler",
+  title="Emniyet Kemeri Nasıl Takılır? 🚗 Klik! Uras Unuttu | Pitişler", arama="emniyet kemeri nasıl takılır",   # aranan cümle (tools/arama.py, 2026-12-24); en çok 62 karakter
   intro_title="Arabada Güvenli Yolculuk",
-  thumbnail=dict(style="masal", title="KLİK!|KEMER TAKILDI", bg="sehir", badge="{DK} DAKİKA • 4 SORU", badge_yer="sol", glow_x=.72,
-                 scene=[dict(e="@araba", x=.20, y=.575, size=450, z=1), dict(e="@uras3", x=.468, ayak=.822, size=352, z=3, act="happy"), dict(e="@ada3", x=.612, ayak=.822, size=352, z=3, act="happy"),
-                        dict(e="@anne3", x=.762, ayak=.822, size=352, z=2), dict(e="@baba3", x=.94, ayak=.822, size=352, z=2, flip=True)]),
+  # Kapak (yeni kurallar, 2026-12-24): gerçek film karesi (kemer takılma anı), 3 kelimelik arama sorgusu; Ada-Uras amblemi, süre etiketi ve canlı renk kendiliğinden
+  thumbnail=dict(style="masal", title="KEMER NASIL|TAKILIR?", bg="sehir", badge="{DK} DAKİKA", badge_yer="sol", kare=dict(replik="c2s0l3", ek=.6)),
   playlists=["dikkat", "aliskanliklar", "tasitlar"],
   description=dict(greeting_emoji="🚗", hook="Uras ile Ada arabayla parka gidiyor. Ama Uras kemerini takmayı unutmuş!", intro="Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
     bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner", "🔒 Klik! Emniyet kemeri"], question="❓ Kemer takınca hangi ses gelir?", method="", parent_note="Video 2-5 yaş için hazırlandı."),

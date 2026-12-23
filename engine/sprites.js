@@ -105,6 +105,7 @@ function aile(k, ht, h, t) {
 // AİLENİN GERÇEK BOYLARI (kullanıcı, 2026-12-23): Baba 180, Anne 165, Uras 120, Ada 100 cm. Video, araba, kapak, Shorts: her yerde bu oran.
 // Aynı sahnedeki aile üyelerinin `size` değeri tek ölçeğe çekilir: en büyük yazılana göre herkes kendi santimetresini alır. `do` içindeki size aile için geçersizdir.
 const BOY = { baba3: 180, anne3: 165, uras3: 120, ada3: 100 };
+for (const k of Object.keys(BOY)) for (const m of ['_kis', '_bahar']) BOY[k + m] = BOY[k];   // mevsim kıyafetleri (tools/mevsim.py) aynı boydadır
 function boyla(o) {
   if (!o || typeof o !== 'object') return o;
   if (Array.isArray(o)) {

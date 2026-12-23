@@ -14,35 +14,35 @@
  ],
  "_video": {
   "gezegenler": {
-   "title": "Konuşan Gezegenler 🪐 Gezegenler Kendini Anlatıyor | Çizgi Film | Pitişler",
+   "title": "Gezegenler Çocuklar İçin 🪐 Konuşan Gezegenler | Pitişler",
    "intro_title": "Konuşan Gezegenler",
    "thumbnail": {
     "style": "masal",
     "title": "KONUŞAN|GEZEGENLER",
     "bg": "space",
-    "badge": "{DK} DAKİKA • 8 GEZEGEN",
+    "badge": "{DK} DAKİKA",
     "badge_yer": "sol",
     "outfit": "none",
     "scene": [
      {
       "e": "@jupiter",
-      "x": 0.8,
-      "ayak": 0.6,
+      "x": 0.42,
+      "ayak": 0.965,
       "size": 350,
       "act": "happy",
       "z": 2
      },
      {
       "e": "@dunya",
-      "x": 0.555,
-      "ayak": 0.8,
+      "x": 0.655,
+      "ayak": 0.93,
       "size": 255,
       "act": "happy",
       "z": 3
      },
      {
       "e": "@mars",
-      "x": 0.85,
+      "x": 0.86,
       "ayak": 0.97,
       "size": 235,
       "act": "korku",

@@ -404,7 +404,7 @@ def build_long(ep_dir, ep):
     masal = bool(ep.get("masal"))
     promo = [1.0]  # açılış
     for ci, ch in enumerate(ep["chapters"]):
-        chapters.append({"title": ch["title"], "ara": ch.get("ara"), "start": round(t, 2)})  # ara: açıklamadaki Google aramasına benzeyen zaman damgası
+        chapters.append({"title": ch["title"], "ara": ch.get("ara"), "start": round(t, 2), **({"gizli": True} if ch.get("gizli") else {}), **({"arka": True} if ch.get("arka") else {})})  # ara: açıklamadaki Google aramasına benzeyen zaman damgası
         # Masal: kısa bölüm geçişi, sahnenin arka planında (akıcı anlatım, kullanıcı 2026-12-06)
         card = MASAL_KART if masal else CHAPTER_CARD
         bg0 = next((sc.get("bg") for sc in ch["scenes"] if sc.get("bg")), "park")
@@ -501,7 +501,12 @@ def build_short(ep_dir, ep):
 if __name__ == "__main__":
     ep_dir = sys.argv[1].rstrip("/")
     ep = json.load(open(os.path.join(ep_dir, "episode.json")))
+    import arka_oyku
+    arka_oyku.ekle(ep_dir, ep)   # yeni öykü başta, eskiler arkada (kullanıcı, 2026-12-24)
     L = build_long(ep_dir, ep)
+    yeni = next((c["start"] for c in L["chapters"] if c.get("arka")), L["duration"])
+    print(f"Yeni öykü {yeni / 60:.1f} dk, toplam {L['duration'] / 60:.1f} dk")
+    if L["duration"] < 360: print("UYARI SÜRE: video en az 6 dakika olmalı (kullanıcı, 2026-12-24): yeni olay ekle ya da EP['arka'] ile eski öykü ekle")
     print(f"Uzun video: {L['duration'] / 60:.1f} dk, {len(L['chapters'])} bölüm")
     for c in L["chapters"]:
         print(f"  {int(c['start'] // 60)}:{int(c['start'] % 60):02d} {c['title']}")

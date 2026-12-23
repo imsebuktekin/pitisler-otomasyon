@@ -191,18 +191,11 @@ def main():
             return re.sub(r"\s+", " ", best).strip(" ,:-")
         short = [short_name(t) for t in topics]
         # KURAL (kullanıcı, 2026-12-05): başlıkta, kapakta ve açıklamada "derleme" yazılmaz; yalnızca içerik yazılır.
-        tail = " | {DK} Dakika Eğitici Çizgi Film | Pitişler"
-        joined = " • ".join(short)
-        for n in range(len(short), 1, -1):   # tam adlar sığdığı kadar (yarım sözcük yazma)
-            if len(" • ".join(short[:n]) + tail.replace("{DK}", "20")) <= 100:
-                joined = " • ".join(short[:n]); break
-        if len(joined + tail.replace("{DK}", "20")) > 100:
-            # Hepsi sığmıyorsa her konunun ilk kelimesi (ör. pazar: "Kar, Hayvanlar, Taşıtlar, Renkler ve Trenler"); hiçbir konu düşmesin
-            def kw(t):
-                w = re.sub(r"[^\w]", "", t.split()[0])
-                return w[:-1] if w.endswith(("leri", "ları")) else w
-            ks = list(dict.fromkeys(kw(t) for t in short))
-            joined = (", ".join(ks[:-1]) + " ve " + ks[-1]) if len(ks) > 1 else ks[0]
+        # Başlık en çok 62 karakter (kullanıcı, 2026-12-24): aranan adlar, sığdığı kadar
+        tail, joined = " | Pitişler", ""
+        for t in sorted(short, key=len):
+            y = f"{joined}, {t}" if joined else t
+            if len(y + tail) <= 62: joined = y
         def th_line(t):
             words = t.split()
             if len(t) <= 16:
@@ -211,6 +204,7 @@ def main():
             w = w[:-1] if w.endswith(("LERİ", "LARI")) else w
             return w[:16] + "!"   # uzun adı yarıda kesme: ilk kelime + ünlem ("HAYVANLAR!", "RENKLER!")
         order = short[::-1] if day.weekday() == 6 else short   # pazar: en yeni konular kapakta
+        # Kapak: en yeni bölümün kapağı ve arama yazısı (en çok 3 kelime)
         th_lines = [th_line(t.replace("ı", "I").replace("i", "İ").upper()) for t in order[:2]]
         first_src = src[0][1]
         ep = {
@@ -219,7 +213,7 @@ def main():
             "intro_title": short[0],
             "thumbnail": {"title": "|".join(th_lines), "hero": (heroes[::-1] if day.weekday() == 6 else heroes)[0], "props": (heroes[::-1] if day.weekday() == 6 else heroes)[1:3], "mood": ["wow", "happy"],
                           "bg": (first_src.get("thumbnail") or {}).get("bg") or next((sc.get("bg") for c in first_src["chapters"] for sc in c["scenes"] if sc.get("bg")), "sunburst"),
-                          "badge": "{DK} DAKİKA • " + f"{len(src)} KONU", "outfit": "none"},
+                          "badge": "{DK} DAKİKA", "outfit": "none"},
             "description": {
                 "greeting_emoji": "".join(dict.fromkeys(h for h in heroes if not h.startswith("@")))[:6] or "🌟",
                 "hook": ", ".join(t.split(":")[0].rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
@@ -232,12 +226,16 @@ def main():
             "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
             "chapters": chapters,
         }
+        ts = src[-1][1].get("thumbnail") or {}   # pazar kapağı: en yeni bölümün sahnesi ve arama yazısı (yeni kapak kuralları, 2026-12-24)
+        if not seri and day.weekday() == 6 and (ts.get("scene") or ts.get("kare")):
+            ep["thumbnail"] = {**ts, "badge": "{DK} DAKİKA"}
+            if ts.get("kare"): ep["thumbnail"]["kare"] = {**ts["kare"], "replik": f"{src[-1][0].replace('-', '')}_{ts['kare']['replik']}"}
         if seri:
             ep.update(json.load(open(os.path.join(ROOT, "config", "seriler.json")))["_video"][seri])
         elif all(e.get("masal") for _, e in src):   # yalnız masallardan oluşan video: aranan masal adları + "Çizgi Film Masal", kapakta tek olay anı
             adlar = [re.sub(r"\s+Masalı$", "", s) for s in short]
-            kuy = " | {DK} Dakika Çizgi Film Masal | Pitişler"
-            while len(", ".join(adlar) + kuy) > 98 and len(adlar) > 2:
+            kuy = " | Çizgi Film Masal"
+            while len(", ".join(adlar) + kuy.replace("{DK}", "20")) > 62 and len(adlar) > 2:
                 adlar.pop()
             t0 = first_src.get("thumbnail") or {}
             ep.update(masal_gunu=True, title=", ".join(adlar) + kuy,

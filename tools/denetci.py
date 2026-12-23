@@ -1,0 +1,101 @@
+"""DENETÇİ (kullanıcı, 2026-12-24): video ve görseller yayından ÖNCE denetlenir, tutarsızlık düzeltilir, ondan sonra yayınlanır.
+
+  python3 tools/denetci.py olc   episodes/<tarih>      çizilmiş videoyu ölçer + denetçi ajan için kare sayfaları çıkarır (build/denetim/); HATA varsa çıkış kodu 1
+  python3 tools/denetci.py onay  episodes/<tarih> --puan hikaye=9,gorsel=9,hareket=8,kapak=9,ses=9 --duzeltilen "..."   ajanın kararını yazar (hepsi en az 8)
+  python3 tools/denetci.py kapi  episodes/<tarih>      yayın kapısı: onay yoksa ya da bölüm onaydan sonra değiştiyse yayın durur
+
+Ritim ve titreme ölçümü "Claude Video 2.0" yeteneğinin (github.com/ItsssssJack/claude-video-2, MIT, © 2026 Claude Video Studio contributors) pacing_check.py
+yönteminden uyarlandı: sınırlar çocuk videosuna göre, ölçüm numpy ile uzun videoya uygun. Ajanın görevi: .claude/agents/pitisler-denetci.md
+"""
+import argparse, hashlib, json, os, re, subprocess, sys
+KONU = ("hikaye", "gorsel", "hareket", "kapak", "ses")
+oku = lambda p: json.load(open(p))
+imza = lambda D: hashlib.sha1(open(os.path.join(D, "episode.json"), "rb").read()).hexdigest()
+
+def bilgi(v):
+    q = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,duration", "-of", "json", v]))["streams"]
+    g = next(s for s in q if s["codec_type"] == "video"); a = next((s for s in q if s["codec_type"] == "audio"), None)
+    return g["width"], g["height"], float(g["duration"]), float(a["duration"]) if a else 0
+
+def ritim(v, w, h):
+    """Saniyede 10 kare, 160 piksel gri: donuk an, siyah/boş kare, titreme."""
+    import numpy as np
+    H = int(160 * h / w / 2) * 2; p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", v, "-vf", f"fps=10,scale=160:{H},format=gray", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
+    on, son, i, donuk, bos, tit, G = None, 0, 0, [], [], [], []
+    while len(b := p.stdout.read(160 * H)) == 160 * H:
+        f = np.frombuffer(b, np.uint8).reshape(H, 160).astype(np.int16)
+        if f.std() < 4: bos.append(i / 10)
+        if on is not None and (abs(f - on) > 14).mean() > .004:
+            if (i - son) / 10 > 2: donuk.append((son / 10, i / 10))
+            son = i
+        G.append(f)
+        if len(G) > 3: G.pop(0)
+        if len(G) == 3 and (abs(G[1] - G[0]) > 30).mean() > .10 and (abs(G[2] - G[0]) > 30).mean() < .2 * (abs(G[1] - G[0]) > 30).mean(): tit.append((i - 1) / 10)
+        on = f; i += 1
+    if (i - son) / 10 > 2: donuk.append((son / 10, i / 10))
+    return donuk, bos, tit
+
+def sessiz(v):
+    e = subprocess.run(["ffmpeg", "-hide_banner", "-i", v, "-vn", "-af", "silencedetect=n=-45dB:d=1.5", "-f", "null", "-"], capture_output=True, text=True).stderr
+    return [(round(float(b) - float(d), 1), float(d)) for b, d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", e)]
+
+def sayfalar(v, tl, cik, ad, sut):
+    """Her repliğin ortasından bir kare + altında metni: denetçi, söylenenle görüneni karşılaştırır. Arkadaki eski öykülerden bölüm başına 2 kare."""
+    from concurrent.futures import ThreadPoolExecutor
+    from io import BytesIO
+    from PIL import Image, ImageDraw, ImageFont
+    L, bl = [l for s in tl["segments"] for l in s.get("lines") or []], next((c["start"] for c in tl.get("chapters") or [] if c.get("arka")), 1e9)
+    eski = [l for l in L if l["start"] >= bl]; L = [l for l in L if l["start"] < bl] + eski[::max(1, len(eski) // 20)]
+    dik = tl.get("mode") == "short"; W, H = (270, 480) if dik else (480, 270); font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
+    def kare(l):
+        t = (l["start"] + l["end"]) / 2
+        return t, Image.open(BytesIO(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", v, "-frames:v", "1", "-vf", f"scale={W}:{H}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"])))
+    with ThreadPoolExecutor(4) as p: K = list(p.map(kare, L))
+    n = sut * (3 if dik else 6)
+    for s in range(0, len(L), n):
+        P = L[s:s + n]; S = Image.new("RGB", (sut * (W + 6), -(-len(P) // sut) * (H + 50)), "white"); d = ImageDraw.Draw(S)
+        for i, l in enumerate(P):
+            t, im = K[s + i]; x, y = i % sut * (W + 6), i // sut * (H + 50); S.paste(im, (x, y)); m = f"{int(t // 60)}:{t % 60:04.1f} {l.get('id', '')} {l.get('who', '')}: {l.get('text', '')}"; k = W // 8
+            d.text((x + 2, y + H + 2), m[:k] + "\n" + m[k:2 * k], fill="black", font=font)
+        S.save(os.path.join(cik, f"{ad}-{s // n + 1}.jpg"), quality=82)
+
+def olc(D):
+    B, cik = os.path.join(D, "build"), os.path.join(D, "build", "denetim"); os.makedirs(cik, exist_ok=True); H, U = [], []
+    ep = oku(os.path.join(D, "episode.json"))
+    for ad, dos, tlf, sut in (("uzun", "long.mp4", "timeline_long.json", 4), ("shorts", "short.mp4", "timeline_short.json", 6)):
+        v, t = os.path.join(B, dos), os.path.join(B, tlf)
+        if not os.path.exists(t): continue
+        if not os.path.exists(v): H.append(f"{ad}: video yok"); continue
+        tl = oku(t); w, h, sv, sa = bilgi(v); don, bos, tit = ritim(v, w, h)
+        if abs(sv - tl["duration"]) > 1 or abs(sv - sa) > 1: H.append(f"{ad}: görüntü {sv:.1f} sn, ses {sa:.1f} sn, plan {tl['duration']:.1f} sn")
+        if ad == "uzun" and sv < 360: H.append(f"uzun video {sv / 60:.1f} dk: en az 6 dakika olmalı")
+        if ad == "shorts" and sv > 180: H.append(f"Shorts {sv:.0f} sn: en çok 180 sn")
+        if len(bos) >= 5: H.append(f"{ad}: boş ya da siyah görüntü {bos[0]:.1f}. sn civarı (toplam {len(bos) / 10:.1f} sn)")
+        for a, b in don: (H if b - a > 6 else U).append(f"{ad}: {a:.1f}-{b:.1f} sn arası görüntü donuk")
+        for x in tit[:8]: U.append(f"{ad}: {x:.1f}. sn'de bir an görünüp kaybolan şey (titreme)")
+        for a, s in sessiz(v): (H if s > 4 else U).append(f"{ad}: {a:.1f}. sn'de {s:.1f} sn sessizlik")
+        sayfalar(v, tl, cik, ad, sut)
+    k = os.path.join(B, "thumbnail.jpg")
+    if not os.path.exists(k): H.append("kapak yok")
+    else:
+        import shutil; shutil.copy(k, os.path.join(cik, "kapak.jpg"))
+        if os.path.getsize(k) > 2_000_000: H.append("kapak 2 MB'tan büyük")
+    if len(ep["title"]) > 62: H.append(f"başlık {len(ep['title'])} karakter (en çok 62)")
+    json.dump({"bolum": os.path.basename(D), "imza": imza(D), "hata": H, "uyari": U}, open(os.path.join(cik, "rapor.json"), "w"), ensure_ascii=False, indent=1)
+    print("\n".join([f"HATA {x}" for x in H] + [f"UYARI {x}" for x in U]) or "Ölçüm temiz"); return 1 if H else 0
+
+def onay(D, puan, duz):
+    p = {k: float(v) for k, v in (x.split("=") for x in puan.split(","))}; eks = [k for k in KONU if p.get(k, 0) < 8]
+    if eks: print("ONAY YOK, 8'in altında ya da eksik:", ", ".join(eks), "-> düzelt, yeniden denetle"); return 1
+    json.dump({"karar": "onay", "imza": imza(D), "puan": p, "duzeltilen": duz}, open(os.path.join(D, "DENETIM.json"), "w"), ensure_ascii=False, indent=1); print("Denetçi onayı yazıldı"); return 0
+
+def kapi(D):
+    f = os.path.join(D, "DENETIM.json")
+    if not os.path.exists(f): print(f"::error::{D}: denetçi onayı yok (DENETIM.json). Yayın durdu; docs/GUNLUK_GOREV.md 'Denetçi'"); return 1
+    o = oku(f)
+    if o.get("karar") != "onay" or o.get("imza") != imza(D): print(f"::error::{D}: bölüm denetçi onayından sonra değişmiş. Yeniden denetle"); return 1
+    print("Denetçi onayı tamam:", o["puan"]); return 0
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(); a.add_argument("is_", choices=("olc", "onay", "kapi")); a.add_argument("bolum"); a.add_argument("--puan", default=""); a.add_argument("--duzeltilen", default="")
+    a = a.parse_args(); D = a.bolum.rstrip("/"); sys.exit(olc(D) if a.is_ == "olc" else onay(D, a.puan, a.duzeltilen) if a.is_ == "onay" else kapi(D))

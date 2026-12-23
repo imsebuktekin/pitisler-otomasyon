@@ -37,6 +37,9 @@ const kids = th.kids || ['uras', 'ada'];
 const moods = (Array.isArray(th.mood) ? th.mood : [th.mood || 'wow', th.mood || 'happy']).map(m => (m === 'happy' ? 'happy' : 'wow'));
 
 const SP = require('./sprites.js'), ARKA = require('./arka.js');
+// KÖŞE MASKOTU alanı ve mevsimi (kışın bereli)
+const AY = +(ep.date || '2026-01').slice(5, 7), MEV = th.mevsim || (AY === 12 || AY <= 2 ? 'kis' : AY >= 6 && AY <= 8 ? 'yaz' : 'bahar');
+const KOSE = { x0: 1250, x1: 1896, y1: 350 };   // amblemin alanı: sahnedeki kahraman ve eşya buraya girmez
 const DEFS3 = SP.defs(JSON.stringify([th, hero, props]), { kapak: true, W, H, arka: (w, h) => ARKA.defs([bg, 'park'], w, h) }); C.setBuyuk(true);
 const VEH = require('./vehicles.js');
 const HEROES0 = require('./heroes.js');
@@ -46,11 +49,20 @@ const KONTUR = `<filter id="kontur" x="-15%" y="-15%" width="130%" height="130%"
 const kontur = g => `<g filter="url(#kontur)">${g}</g>`;
 const fit = (txt, max, width) => Math.min(max, width / Math.max(1, [...txt].length * 0.8));
 
+// FİLMDEN KARE (2026-12-24): th.kare = {replik: "c2s0l2", ek: 2.5, zoom: 1.4, x: .4, y: .5} -> arka plan, o repliğin başından `ek` sn sonraki gerçek film karesidir (olay anı).
+let KARE = '';
+if (th.kare && fs.existsSync(tlf)) {
+  const Y = require('./yonetmen.js'), TL = JSON.parse(fs.readFileSync(tlf, 'utf8')), F = Y.hazirla(TL, W, H), ln = TL.segments.flatMap(g => g.lines || []).find(l => l.id === th.kare.replik);
+  if (F && ln) { const f = Math.round((ln.start + (th.kare.ek || .5)) * (TL.fps || 25)), tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'kpk-')); Y.ciz(F, W, H, f, f + 1, tmp, 1);   // tek kare eşzamanlı çizilir
+    const z = th.kare.zoom || 1, d = fs.readFileSync(path.join(tmp, String(f).padStart(6, '0') + '.jpg')).toString('base64'); fs.rmSync(tmp, { recursive: true });
+    KARE = `<image href="data:image/jpeg;base64,${d}" width="${W * z}" height="${H * z}" x="${(W / 2 - (th.kare.x ?? .5) * W * z).toFixed(0)}" y="${(H / 2 - (th.kare.y ?? .5) * H * z).toFixed(0)}"/>`; }
+  else console.log('UYARI kapak: film karesi bulunamadı', th.kare.replik);
+}
 let s = P.background(bg, W, H, 2.5, C.sunburst);
 if (winter && bg !== 'winter') s += P.snowfall(W, H, 3.7, 45, 1);
 // Işık: ana nesnenin arkasında parlak bir hale, kenarlarda hafif kararma (odak)
-s += `<defs><radialGradient id="glow" cx="0.68" cy="0.55" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".95"/><stop offset=".45" stop-color="#FFE27A" stop-opacity=".45"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
-  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B0F3D" stop-opacity=".45"/></radialGradient></defs>
+s += `<defs><radialGradient id="glow" cx="0.68" cy="0.55" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity=".6"/><stop offset=".45" stop-color="#FFE27A" stop-opacity=".25"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1B0F3D" stop-opacity=".22"/></radialGradient></defs>
   <rect width="${W}" height="${H}" fill="url(#glow)"/>`;
 // Işınlar (ana nesnenin arkasından)
 for (let i = 0; i < 16; i++) {
@@ -101,10 +113,11 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
   //   x,y: kare içinde 0-1 (yakındaki büyük, uzaktaki küçük), act: run|sleep|happy|cheer|sad|tired|think|surprise işareti.
   // th.scene yoksa th.heroes (1-3) + th.acts kullanılır.
   s = P.background(bg, W, H, 2.5, C.sunburst);
-  s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity="${ARKA.has(ARKA.coz(bg)[0]) ? .55 : .9}"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
-  for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
+  s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity="${ARKA.has(ARKA.coz(bg)[0]) ? .28 : .6}"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
+  if (KARE) s = KARE;
+  else for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
   const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗', love: '💖' };
-  let items = th.scene;
+  let items = th.scene || (KARE ? [] : null);
   if (!items) {
     const hs = (th.heroes || [hero]).slice(0, 3);
     const sp = hs.length === 1 ? [[.62, .5, 600]] : hs.length === 2 ? [[.72, .52, 560], [.45, .58, 420]] : [[.68, .5, 520], [.42, .6, 360], [.9, .62, 300]];
@@ -115,7 +128,8 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
   const kut = items.filter(it => SP.ucBe(it.e) && !it.ust && SP.get(it.e[0] === '@' ? it.e.slice(1) : SP.byEmoji(it.e)).tur === 'hayvan').map(it => { const m = SP.get(it.e[0] === '@' ? it.e.slice(1) : SP.byEmoji(it.e)), sz = olcu(it), sc = sz / Math.max(m.w, m.h), b = m.kapak[it.act === 'run' || it.act === 'walk' ? 'run' : it.act === 'sad' ? 'sad' : it.act === 'sleep' ? 'sleep' : 'kapak'] || Object.values(m.kapak)[0], q = sc / b.k, x = it.x * W;
     const taban = it.ayak !== undefined ? it.ayak * H : it.y * H + sz * .45, sol = it.flip ? x - (b.w - b.ox) * q : x - b.ox * q; return { it, x0: sol, x1: sol + b.w * q, y0: taban - b.oy * q, y1: taban + (b.h - b.oy) * q }; });
   kut.forEach((a, i) => { if (a.x0 < 0 || a.x1 > W || a.y0 < 0 || a.y1 > H) console.log(`UYARI kapak: ${a.it.e} kadrajdan taşıyor`);
-    if (th.style === 'masal') { const cak = (x0, x1, y0, y1) => Math.min(a.x1, x1) - Math.max(a.x0, x0) > 6 && Math.min(a.y1, y1) - Math.max(a.y0, y0) > 6; if (cak(60, W * .582, 0, H * .405)) console.log(`UYARI kapak: ${a.it.e} başlığın arkasında kalıyor`); if (badge && (th.badge_yer === 'sol' ? cak(30, W * .565, H * .835, H) : cak(W * .44, W - 30, H * .835, H))) console.log(`UYARI kapak: ${a.it.e} etiketin arkasında kalıyor`); }
+    if (Math.min(a.x1, KOSE.x1) - Math.max(a.x0, KOSE.x0) > 6 && a.y0 < KOSE.y1 - 6) console.log(`UYARI kapak: ${a.it.e} sağ üst köşedeki Ada-Uras ambleminin alanına giriyor`);
+    if (th.style === 'masal') { const cak = (x0, x1, y0, y1) => Math.min(a.x1, x1) - Math.max(a.x0, x0) > 6 && Math.min(a.y1, y1) - Math.max(a.y0, y0) > 6; if (cak(60, W * .582, 0, H * (titleLines.length > 1 ? .405 : .28))) console.log(`UYARI kapak: ${a.it.e} başlığın arkasında kalıyor`); if (badge && (th.badge_yer === 'sol' ? cak(30, 480, H * .89, H) : cak(W - 480, W - 30, H * .89, H))) console.log(`UYARI kapak: ${a.it.e} etiketin arkasında kalıyor`); }
     kut.slice(i + 1).forEach(b => { const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ox > 6 && oy > 6) console.log(`UYARI kapak: ${a.it.e} ile ${b.it.e} ${Math.round(ox)} px çakışıyor (aç ya da küçült; bilerek üst üsteyse ust=True)`); }); });
   if (process.env.KUTU) kut.forEach(k => console.log(k.it.e, Math.round(k.x0), Math.round(k.x1), Math.round(k.y0), Math.round(k.y1)));
   [...items].sort((p, q) => (p.z ?? p.y) - (q.z ?? q.y)).forEach(it => {
@@ -154,14 +168,18 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
   s = require('./cover.js').cover(W, H, { who: th.who || kids[0], word: th.word || titleLines[0], color: th.color, bg: th.color ? undefined : bg, hero: th.hero_side, mood: moods[0] });
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
-(th.style === 'dev' ? titleLines.slice(0, 1) : ['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const sz = fit(ln, 215, 1150); s += TS.title(55, 215 + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
-// Tek küçük etiket: süre ve içerik (sağ üst)
+(['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const iki = th.style === 'dev' && titleLines.length > 1, sz = fit(ln, iki ? 160 : 215, 1150); s += TS.title(55, (iki ? 180 : 215) + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
+// Küçük süre etiketi (kullanıcı, 2026-12-24: kapak yazısı kısaldı; soru sayısı açıklamadadır)
+badge = badge.split('•')[0].trim();
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
-  const fs_ = Math.min(th.style === 'masal' ? 86 : 109, 1300 / ([...badge].length * 0.64)), bw = [...badge].length * fs_ * 0.64 + 120, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
-  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="10"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
+  const fs_ = 50, bw = [...badge].length * fs_ * 0.66 + 70, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
+  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="7"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
-// Küçük logo (sağ alt)
-if (th.style !== 'tek') s += `<g transform="translate(${th.style === 'dogru_yanlis' ? W / 2 - 128 : th.style === 'dev' ? 30 : W - 290},${th.style === 'dev' ? H - 110 : 28}) scale(.85)"><rect width="300" height="92" rx="46" fill="#5B3FD6" stroke="#fff" stroke-width="7"/><text x="150" y="64" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="54" stroke="#fff" stroke-width="10" paint-order="stroke">${TS.rainbow('Pitişler')}</text></g>`;
+// KÖŞE MASKOTU (kullanıcı, 2026-12-24): Uras ile Ada'nın yalnız kafaları, yüzleri izleyiciye dönük, çevrelerinde 5 px beyaz kontur (1280'lik kapakta).
+{ const M = {}; for (const k of ['uras3', 'ada3']) { const f = path.join(__dirname, '../assets/maskot', k + (MEV === 'kis' ? '_kis' : '') + '.webp'), b = fs.readFileSync(f), [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim().split(',').map(Number); M[k] = { u: 'data:image/webp;base64,' + b.toString('base64'), w, h }; }
+  // iki kafa aynı ölçekte; aralarında boşluk; alan KOSE
+  const ara = 14, o = (KOSE.x1 - KOSE.x0 - 24 - ara) / (M.uras3.w + M.ada3.w), alt = 30 + Math.max(M.uras3.h, M.ada3.h) * o, k = (n, x) => `<image href="${M[n].u}" x="${x.toFixed(1)}" y="${(alt - M[n].h * o).toFixed(1)}" width="${(M[n].w * o).toFixed(1)}" height="${(M[n].h * o).toFixed(1)}" filter="url(#mkon)"/>`;
+  s += `<defs><filter id="mkon" x="-15%" y="-15%" width="130%" height="130%"><feMorphology in="SourceAlpha" operator="dilate" radius="7.5" result="b"/><feFlood flood-color="#fff"/><feComposite in2="b" operator="in" result="k"/><feDropShadow in="k" dx="0" dy="5" stdDeviation="6" flood-color="#000" flood-opacity=".28" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>${k('uras3', KOSE.x0 + 12)}${k('ada3', KOSE.x0 + 12 + M.uras3.w * o + ara)}`; }
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 ${FONTS.fontCSS()}
@@ -196,6 +214,10 @@ body{margin:0}</style></head><body><svg xmlns="http://www.w3.org/2000/svg" width
   await p.waitForTimeout(100);
   const png = process.argv[3] + '.png';
   await p.screenshot({ path: png }); await b.close();
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', 'scale=1280:720:flags=lanczos', '-q:v', '3', process.argv[3]]);
+  // Canlı renk (kullanıcı, 2026-12-24): büyük kanalların kapak doygunluğu ortalama 0,51, bizimki 0,38'di. Hedefe gelene kadar doygunluk artar (en çok 1,7 kat).
+  const HEDEF = .54, doy = vf => { const q = execFileSync('ffmpeg', ['-v', 'error', '-i', png, '-vf', vf + ',scale=160:90', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']); let t = 0; for (let i = 0; i < q.length; i += 3) { const m = Math.max(q[i], q[i + 1], q[i + 2]); t += m ? (m - Math.min(q[i], q[i + 1], q[i + 2])) / m : 0; } return t / (q.length / 3); };
+  let k = 1, vf = 'null', d = doy(vf); const d0 = d; while (d < HEDEF && k < 1.7) { k += .05; vf = `eq=saturation=${k.toFixed(2)}:contrast=1.05`; d = doy(vf); }
+  console.log(`Kapak renk doygunluğu ${d0.toFixed(2)} → ${d.toFixed(2)}`);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', vf + ',scale=1280:720:flags=lanczos', '-q:v', '3', process.argv[3]]);
   fs.unlinkSync(png);
 })();

@@ -10,3 +10,4 @@ package-lock.json
 .film/
 motor3d/ciz-film
 motor3d/ciz
+episodes/*/audio/ark_*

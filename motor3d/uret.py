@@ -24,7 +24,8 @@ MODELLER = {
  'hayvan': dict(domuz='🐷🐖', kedi='🐱🐈', kopek='🐶🐕', at='🐴🐎', inek='🐮🐄', keci='🐐', kuzu='🐑🐏', aslan='🦁', ayi='🐻', tilki='🦊', kurt='🐺', tavsan='🐰🐇',
    fare='🐭🐁', sincap='🐿', fil='🐘', horoz='🐓', tavuk='🐔', civciv='🐥🐤🐣', ordek='🦆', karga='', baykus='🦉', kaplumbaga='🐢', kurbaga='🐸', esek='🫏', ari='🐝', balik='🐟🐠', karinca='🐜',
    kurabiye_adam='', agustos='🦗',
-   anne3='', baba3='', ada3='', uras3=''),   # aile (insan.hpp); hayvan türü gibi oynar
+   anne3='', baba3='', ada3='', uras3='',   # aile (insan.hpp); hayvan türü gibi oynar
+   anne3_kis='', baba3_kis='', ada3_kis='', uras3_kis='', anne3_bahar='', baba3_bahar='', ada3_bahar='', uras3_bahar=''),   # mevsim kıyafetleri (kullanıcı, 2026-12-24)
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
    koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', karton_kutu='📦', karton_ev='', karton_araba='', brokoli='🥦', domates='🍅', patlican='🍆', sebze_havuc='', balon_kirmizi='🎈', balon_sari='', balon_mavi='', balon_yesil='', yuruyen_merdiven='',
@@ -78,6 +79,9 @@ def kaydet(m):
         n = KARELER.get(h, (24, 1))[0]; f = {'joy': 9, 'run': 3, 'kapak': 5}.get(h, 0)
         r = kareler(m, h, BW, BH, f if t != 'esya' else 0, 1, n if t != 'esya' else 1)[0]; b = kutu(r); r.crop(b).save(CIKTI / f'{m}_buyuk_{h}.webp', quality=88, alpha_quality=95, method=5)
         kay['kapak'][h] = {'w': b[2] - b[0], 'h': b[3] - b[1], 'ox': round(ax * K2 - b[0], 1), 'oy': round(ay * K2 - b[1], 1), 'k': K2}
+    asil = m.rsplit('_', 1)[0]
+    if asil in ('ada3', 'uras3', 'anne3', 'baba3') and asil != m:   # bere boyu uzatmasın: ölçek asıl modelden (gerçek boy oranı)
+        q = json.loads((CIKTI / f'{asil}.json').read_text()); kay.update(w=q['w'], h=q['h'])
     (CIKTI / f'{m}.json').write_text(json.dumps(kay, ensure_ascii=False)); print(m, flush=True); return kay
 
 def ekle(m, h):

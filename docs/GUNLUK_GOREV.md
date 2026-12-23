@@ -1,6 +1,16 @@
 # Pitişler — Günlük Bölüm Görevi
 
-> **GEÇERLİ KURAL:** Günlük bölümler **7-8 dakika** (bütçe yetmezse 5-6), bölüm başına **en fazla 3.000 ElevenLabs kredisi** (cuma: 4.500); pazar yeni seslendirme yok. Sabah mesajı bu belgeyle çelişirse bu belge geçerlidir.
+> **KANAL PAKETİ (kullanıcı onayladı, 2026-12-24 itibarıyla GEÇERLİ; eski süre, etiket ve kapak yazısı kurallarının yerine geçer; dayanağı docs/KANAL_PAKET_ANALIZI.md):**
+> 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, `engine/thumb.js` kendisi çizer). O alana (x > .65, y < .33) kahraman ya da eşya koyma.
+> 2. **Kapak yazısı:** en çok **3 kelime** ve velinin yazacağı bir **arama sorgusu** ("KEMER NASIL|TAKILIR?"). Süre etiketi küçük ve yalnız "{DK} DAKİKA"; soru sayısı kapakta yazmaz.
+> 3. **Kapak rengi canlı** (doygunluk en az ~0,54, kendiliğinden). Kapakta gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` filmden kare alır.
+> 4. **Başlık en çok 62 karakter** (Shorts dahil): aranan cümle + olay + "| Pitişler". Uzunsa `make_episode.py` durur. Masal adı uzunsa sondaki "| Pitişler" düşer.
+> 5. **Süre en az 6 dakika**, konuya göre uzar. Yeni öykünün uzunluğunu ElevenLabs kredisi belirler (dakikası ~400-550 kredi; bölüm sınırı aynı: 3.000, cuma 4.500).
+> 6. **Yeni öykü başta, eskiler arkada:** `make_episode.py` aynı temadan 1-3 yayınlanmış öyküyü seçer (`EP["arka"]`), toplam ~14-20 dakika olur, yeni ses gerekmez. Yeni öyküde veda etme ("Hoşça kal" yok): arkadan öykü gelir. Pazar videosuna eklenmez.
+> 7. **Tek tıkla abone** bağlantısı açıklamanın başındadır (kendiliğinden).
+> 8. **Mevsime uygun giyim ve tema:** senaryoda yine `@ada3 @uras3 @anne3 @baba3` yaz; kıyafeti `tools/mevsim.py` seçer (kış dışarısı: bere, atkı, bot; ev, okul ve araba içi: uzun kol). Kışın dış sahneye `bg="winter"` ya da `"park@kis"` ver; olayı da mevsimden seç (kar, yılbaşı, yağmur, plaj…).
+
+> **GEÇERLİ KURAL:** Günlük bölümler **en az 6 dakika** (yukarıdaki KANAL PAKETİ), bölüm başına **en fazla 3.000 ElevenLabs kredisi** (cuma: 4.500); pazar yeni seslendirme yok. Sabah mesajı bu belgeyle çelişirse bu belge geçerlidir.
 >
 > **HAFTALIK PROGRAM (kullanıcı, 2026-12-23 gecesi; 25 Aralık 2026'dan itibaren GEÇERLİ TEK PROGRAM, eski programların yerine geçer):**
 > | Gün | Video | Saat |
@@ -16,13 +26,13 @@
 > **BAŞLIK VE ZAMAN DAMGASI = ARAMA SORGUSU (kullanıcı, 2026-12-23):** Başlık konuyla birlikte seçilir ve velinin arama kutusuna yazma ihtimali en yüksek cümleyle başlar (`python3 tools/arama.py "konu"`; seçilen cümle `EP["arama"]`). Açıklamadaki bütün zaman damgaları da arama sorusu gibidir: "Arabada çocuklar nereye oturur?" (her bölümde `ara="...?"`).
 
 Bu görev her sabah otomatik çalışır. Gönderim yapılınca GitHub Actions videoyu oluşturur ve **uzun videoyu 11:00'de,
-Shorts'u 17:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da gönderilmiş olmalı.
+Shorts'u 17:00'de** (Türkiye saati) yayına alır. Denetim çizimi en geç **07:45**, onaylı READY en geç **09:15** ("Denetçi" bölümü).
 
 - **HAFTALIK PROGRAM:** yukarıdaki tablo. Uygulaması:
-  - **Pazartesi, salı, cumartesi, perşembe 13:00 ve çarşamba** = olay içinde öğretici video (7-8 dk) + sonda PEKİŞTİRME SORULARI (`badge="{DK} DAKİKA • 4 SORU"`) + Shorts.
+  - **Pazartesi, salı, cumartesi, perşembe 13:00 ve çarşamba** = olay içinde öğretici video (yeni öykü en az 6 dk, arkasında eskiler) + sonda PEKİŞTİRME SORULARI (`badge="{DK} DAKİKA"`) + Shorts.
   - **Perşembe 11:00** = masal ("Masal günü" bölümü). **Cuma** = "Cuma: Yaratıcılık günü" bölümü.
   - **Perşembenin ikinci videosu ayrı klasördedir:** `episodes/<tarih>-2` (ör. `episodes/2027-01-07-2`), içinde `EP["date"]="2027-01-07"` ve `EP["saat"]=13`. Önce 11:00 videosunun READY'si
-    (en geç 08:00), sonra ikincininki (en geç 09:30) gönderilir. İlki bitince ikincisinin çizimi kendiliğinden başlar. Yetişmesi için ikinci bölümün metnini çarşambadan yaz.
+    (en geç 09:15), sonra ikincininki (en geç 10:30) gönderilir. İlki bitince ikincisinin çizimi kendiliğinden başlar. Yetişmesi için ikinci bölümün metnini çarşambadan yaz.
   - **Cumartesi artık derleme DEĞİL, yeni bölümdür.** Derleme yalnızca pazar: `python3 tools/make_compilation.py $D` pazartesi, salı, perşembe 13:00 ve cumartesiyi kendisi seçer, Shorts'unu da kurar.
 - **Shorts "ilgili video":** YouTube'un programlama arayüzünde bu alan yok (2026-12-23'te bakıldı), Studio'da elle seçilir. Yayın betiği `docs/ILGILI_VIDEO.md`'ye hazır listeyi yazar
   (Shorts'un Studio bağlantısı + seçilecek uzun video). Sabah raporunda bu bağlantıyı ver. Shorts açıklamasının ilk bağlantısı zaten o uzun videodur.
@@ -37,7 +47,7 @@ Shorts'u 17:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   ya da "sen de …" repliğinden sonra en çok 1,71 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
   4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
-  Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video 3-6 dk olabilir, kalite önce gelir.
+  Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video en az 6 dakikadır (eski öyküler arkada).
   Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
 - **ANLATICI VURGUSU (kullanıcı, 2026-12-23; onaylandı, TÜM KARAKTER SESLERİ için kalıcı):** Kimse düz okumaz, oynar: Anne, Baba, Ada, Uras, hayvanlar.
   Hız (1,03 kat, en çok 14,4 harf/sn), cümle araları ve vurgu düzeni her seste aynıdır. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
@@ -115,7 +125,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
    Süreyi ücretsiz kısımlarla doldur: ARKA PLANDA OLAY SAHNELERİ (araçlar/hayvanlar konuşmasız hareket ederken `pause` ile
    aksiyonu izlet), izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
-   Hedef 7-8 dakika; bütçe yetmezse 5-6 dakika da kabul.
+   Yeni öykü hedefi en az 6 dakika; kredi yetmezse kısa kalır, toplamı arkadaki eski öyküler tamamlar.
 4. **Günlük bölümlerde ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
    tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
    "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**. Önceden yazılmış bir `source.py`'de şarkı varsa çıkar.
@@ -167,7 +177,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    - Duygu etiketlerini kullan: `[excited]`, `[giggles]`, `[laughs]`, `[whispering]`, `[gasps]`, `[warm]`, `[proud]`,
      `[sleepy]`, `[curious]` vb. Her replikte bir tane yeterli.
    - Önceki bölümlere küçük göndermeler yap (örneğin kardan adam Pamuk).
-3. **Yapı (7-8 dk hedef; bütçe yetmezse 5-6 dk kabul):**
+3. **Yapı (yeni öykü en az 6 dk; kredi yetmezse 4-5 dk):**
    - 6-8 bölüm (chapter). Toplam 55-75 replik, 420-560 kelime (seslendirme ≤ ~2.600 kredi).
    - Şarkı YOK (madde 4).
    - **HER ŞEY CANLANDIRILIR, RESİM GÖSTERİLMEZ — TÜM VİDEOLAR (günlük bölüm, masal, Shorts; kullanıcı, 2026-12-07):**
@@ -253,7 +263,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 5. **Başlık (arama + tıklanma):** Kalıp aynı: `Konu + 1-2 emoji | kısa açılım | kategori`. Kurallar:
    - Önce anahtar kelime araştırması (kredisiz, 2 dakika): `yt-dlp --flat-playlist --print "%(view_count)s | %(title)s" "ytsearch20:<konu> çocuk"`
      → ebeveynlerin aradığı ifadeyi seç ("hayvanlar ne yer", "renkleri öğreniyorum" gibi). Yaratıcının değil, izleyicinin dilini kullan.
-   - Anahtar kelime başlığın İLK 40-45 karakterinde olsun (telefonda başlık orada kesilir). Toplam ideal ≤ 60-70 karakter, asla 100'ü aşma.
+   - Anahtar kelime başlığın İLK 40-45 karakterinde olsun (telefonda başlık orada kesilir). Toplam EN ÇOK 62 karakter (kullanıcı, 2026-12-24).
    - Merak boşluğu açan soru ya da somut sayı işe yarar ("Kemik Kimin?", "5 Hayvan"). Vaat videoda karşılanmalı; abartı yok.
    - **Önerilen formül (MusBaby'nin en çok izlenen başlıklarından):** `Konu: somut kelimeler – sesler | Pitişler ile 2-5 Yaş Eğitim`
      örnek: `Hayvanları Tanıyalım 2: Koyun, Ördek, At – Mee, Vak Vak | Pitişler ile 2-5 Yaş Eğitim`. Aranan isimleri tek tek yaz;
@@ -296,9 +306,9 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 - **Kredi tasarrufu:** videoda aynen geçen bir replik soruda da kullanılacaksa (geri sayım, aynı soru, aynı cevap) yeni ses ÜRETME;
   `audio/<eski id>.mp3`'yi yeni replik kimliğine kopyala (metin birebir aynı olmalı). Örnek: `episodes/2026-12-10/source.py`
   (8 yeni replik, ~425 kredi).
-- **Kapak:** süre etiketine soru sayısını yaz: `badge="{DK} DAKİKA • 4 SORU"` (sayı bölümdeki soru sahnesi sayısıyla aynı olmalı).
+- **Kapak:** süre etiketine soru sayısını yaz: `badge="{DK} DAKİKA"` (sayı bölümdeki soru sahnesi sayısıyla aynı olmalı).
   Açıklamaya bir madde ekle: "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
-- Bu bölüm 7-8 dakikalık sürenin İÇİNDEdir (~1-1,5 dk); süre aşılırsa diğer bölümlerden kısalt.
+- Bu bölüm yeni öykü süresinin İÇİNDEdir (~1-1,5 dk); süre aşılırsa diğer bölümlerden kısalt.
 
 ## Cuma: Yaratıcılık günü — kullanıcı, 2026-12-18
 - **Süre: 10 dakikayı GEÇMELİ** (hedef 10,5-12 dk; 10:00'ın altı kabul edilmez). Kapak etiketi `badge="{DK} DAKİKA • YARAT"`.
@@ -431,7 +441,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
   yer bırak. Örnek: tavşan ağacın altında 💤 uyurken kaplumbağa ✨ bitiş bayrağına varıyor, baykuş 🎉 alkışlıyor.
 - Anlatıcı ve aile kapakta YOK. Kitap YOK.
 
-**Yapı (7-8 dk, aynı bütçe):**
+**Yapı (yeni öykü en az 6 dk, aynı bütçe):**
 1. Açılış (15-25 sn): masalın dünyası geniş planda, kahramanlar sahneye girer (hayvan sesleriyle), Anne'nin sesi: "Merhaba çocuklar! Bugün …
    masalını dinleyeceğiz. Bir varmış, bir yokmuş..." (giriş kuralı, kullanıcı 2026-12-19)
 2. Masal 4-6 bölümde (her biri 40-90 sn), bölümler arası kısa masal başlığı kartı.
@@ -504,11 +514,21 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
    `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 3:00-7:00 arasında olmalı (cuma 10+ dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Toplam süre en az 6:00 (hedef ~14-20 dk, arkadaki öykülerle). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
-9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
+9. **Denetçi, sonra gönder:** aşağıdaki "Denetçi" adımlarını bitir, onay yazılınca `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.
 10. **Rapor:** Konu ve gerekçesi, başlık, süre, Shorts başlığı, harcanan yaklaşık kredi ve sorunlar (kısa, Türkçe).
+
+## Denetçi (zorunlu; kullanıcı, 2026-12-24: "yayınlanmadan birlikte kontrol edin, tutarsız yerleri düzeltin, ondan sonra yayınla")
+Onaysız bölüm yayınlanmaz: `publish.yml`, `episodes/<bölüm>/DENETIM.json` yoksa ya da bölüm onaydan sonra değiştiyse durur. Pazar videosu ve perşembenin ikinci videosu da denetlenir.
+1. **Önce kendin bak:** `node tools/film_onizle.js` şeridi ve kapak. Görünen yanlışları düzelt.
+2. **Çizdir (en geç 07:45):** `date > episodes/$B/DENETLE`, `git add episodes/$B`, commit iletisi **`[denetle] $B`** (köşeli yazı şart, son commit olsun), push. Yalnız çizilir, YouTube'a gitmez (8 makine, yaklaşık 30-45 dk).
+3. **Kareleri al:** iş bitince `git fetch origin denetim && mkdir -p /tmp/denetim && git archive FETCH_HEAD $B | tar -x -C /tmp/denetim`.
+4. **Denetçi ajanı çağır** (kullanıcı istedi, her bölümde izinli): Agent aracı, `subagent_type="pitisler-denetci"`; listede yoksa `general-purpose` ajana "`.claude/agents/pitisler-denetci.md` dosyasını oku ve aynen uygula" de. Bölüm klasörünü ve `/tmp/denetim/$B` yolunu ver.
+5. **Birlikte düzeltin:** bulguların hepsini `source.py`'de (ya da motorda) düzelt, `make_episode.py` + `build.py`, değişen sahneyi `film_onizle.js` ile çizip aynı ajana göster. Hikâye ya da birden çok sahne değiştiyse 2. adımı yinele. Ses yeniden üretilmeden çözülebiliyorsa üretme.
+6. **Onay:** hepsi en az 8 ve `KARAR: ONAY` olunca `python3 tools/denetci.py onay episodes/$B --puan hikaye=..,gorsel=..,hareket=..,kapak=..,ses=.. --duzeltilen "..."`. Puanı ajan verir, sen uydurma.
+7. **Sonra** `READY` (en geç **09:15**; perşembenin ikincisi 10:30). Çizilen sahneler önbellekten gelir, kısa sürer. Son videoda ölçüm HATA bulursa yükleme yapılmaz: iş akışını izle, düzelt, yeniden gönder.
 
 ## Pazar: Derleme (0 kredi)
 - **KURAL (kullanıcı, 2026-12-05):** Hafta sonu videolarının başlığında, kapağında, açıklamasında ve etiketlerinde "derleme",
@@ -523,7 +543,7 @@ PAZAR yeni bölüm ÜRETME (cumartesi yeni bölüm günüdür). Pazar sadece şu
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
 4. `episode.json`'daki başlığı ve kapağı gözden geçir: başlıkta konular emojisiz ve kısa, `{DK}` yayında gerçek süreyle dolar. Başlığı arama sorgusu kuralına göre elle yaz. Shorts kendiliğinden kurulur (her videodan bir soru).
    Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et. Kapak hafta içi kapaklardan biriyle aynı kalmasın: bölümlerin kahramanlarını tek sahnede, çakışmadan yan yana koy.
-5. `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
+5. "Denetçi" adımları, sonra `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
 
 ## Ölçüm disiplini ve haftalık inceleme (youtube-data-skills paketinden uyarlandı)
 - Aynı anda yalnızca TEK şeyi değiştir (ör. kapak stili ya da başlık kalıbı) ve 2-4 hafta izle. Kanalın en çok izlenen videolarının

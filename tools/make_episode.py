@@ -38,8 +38,14 @@ if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba
 _ad = [_temiz(ln[1]) for ln in _tum if _re.search(r"İbrahim|IBRAHIM|Anne Demet|Demet Anne", _temiz(ln[1]))]
 if _ad or _re.search(r"İbrahim|Demet", str(EP.get("title", "")) + str(EP.get("intro", ""))):   # kullanıcı, 2026-12-23: kısaca Anne / Baba
     raise SystemExit("AD KURALI: 'İbrahim' / 'Demet' yazma, kısaca 'Baba' / 'Anne' de: " + " | ".join(_ad))
-if EP.get("masal") and not _re.search(r"Masalı\b.*\| Çizgi Film Masal \| Pitişler$", str(EP.get("title", ""))):   # masal stratejisi (kullanıcı, 2026-12-23)
+if EP.get("masal") and not _re.search(r"Masalı\b.*\| Çizgi Film Masal( \| Pitişler)?$", str(EP.get("title", ""))):   # masal stratejisi (kullanıcı, 2026-12-23)
     print("UYARI: masal başlığı '<Masal adı> Masalı <emoji> | Çizgi Film Masal | Pitişler' biçiminde olmalı ('3D' yazılmaz):", EP.get("title"))
+for _ad2, _bs in (("Başlık", EP["title"]), ("Shorts başlığı", (EP.get("short") or {}).get("title", "").replace("#shorts", "").strip())):   # kullanıcı, 2026-12-24
+    if len(_bs) > 62:
+        raise SystemExit(f"BAŞLIK KURALI: {_ad2} en çok 62 karakter ({len(_bs)}): {_bs}")
+_kt = str((EP.get("thumbnail") or {}).get("title", "")).replace("|", " ").split()
+if len(_kt) > 3 or sum(map(len, _kt)) > 24:
+    raise SystemExit("KAPAK YAZISI KURALI: en çok 3 kelimelik arama sorgusu (ör. 'KEMER NASIL|TAKILIR?'): " + " ".join(_kt))
 if not EP.get("arama"):   # kullanıcı, 2026-12-23: başlık, aranma ihtimali en yüksek cümleye göre seçilir
     print('UYARI: EP["arama"] eksik: velinin YouTube/Google\'da yazacağı cümle (tools/arama.py ile seç)')
 elif not str(EP["title"]).lower().replace("i̇", "i").startswith(EP["arama"].lower().split()[0]):
@@ -85,6 +91,11 @@ for ci, ch in enumerate(EP["chapters"]):
             if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")):
                 jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": model, "prompt": say})
         sc["lines"] = out
+import mevsim, arka_oyku
+print(mevsim.giydir(EP))
+_sn = sum(len(l["text"]) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"]) / 14 + sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"]) * .85 + 20
+EP["arka"] = arka_oyku.sec(EP, _sn)
+print(f"Yeni öykü ~{_sn / 60:.1f} dk (hedef en az 6; kredi yetmiyorsa kısa kalabilir). Arkaya: {', '.join(EP['arka']) or 'yok'}")
 json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
 json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)
 n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])

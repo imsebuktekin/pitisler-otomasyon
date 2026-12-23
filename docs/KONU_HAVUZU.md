@@ -43,11 +43,11 @@ Eski öğretici sıra (yayın takvimi bitince):
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
 **YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi. Pazartesi karton, salı sebze ya da balon, **perşembe 13:00 ve cumartesi EĞİTİCİ DİKKAT VİDEOSU** (kuralları ve tam liste: docs/DIKKAT_VIDEOLARI.md).
-   Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Çizgi Film | Pitişler" gelir.
+   Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Pitişler" gelir; toplam en çok 62 karakter (kullanıcı, 2026-12-24).
    | Tarih | Konu | Başlık |
    |---|---|---|
    | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) | **Kartondan Ev Yapımı** 🏠 Yağmur Yağınca Ne Oldu? |
-   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) | **Sebzeleri Öğreniyorum** 🥦 Uras Brokoli Yemek İstemiyor! |
+   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) | **Sebzeleri Öğreniyorum** 🥦 Uras Brokoli Yemiyor! |
    | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) | **Renkli Balonlar** 🎈 Balonlar Uçtu! Kim Yakalayacak? |
    | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Yıldız Nereye Gitti? |
    | 2 Ocak cmt | DİKKAT: yürüyen merdiven (`@yuruyen_merdiven`) | **Yürüyen Merdiven** Çizgi Film 🛗 Dikkat, Ayağına Bak! |
@@ -70,7 +70,7 @@ Eski öğretici sıra (yayın takvimi bitince):
    Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
 
    **ÇARŞAMBA (sırası değişmez):**
-   Başlık: tek gezegenin aranan adıyla başlar, ör. "**Merkür Gezegeni** ve Venüs 🪐 Konuşan Gezegenler 1 | Pitişler"; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
+   Başlık: tek gezegenin aranan adıyla başlar, ör. "**Merkür Gezegeni** ve Venüs 🪐 Konuşan Gezegenler | Pitişler"; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
    | Tarih | Bölüm |
    |---|---|
    | 30 Aralık | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
@@ -100,7 +100,7 @@ Eski öğretici sıra (yayın takvimi bitince):
    Pekiştirme soruları (4): "Ağacın tepesine ne taktık?", "Sırada hangi renk süs var?", "Işığın fişini kim takar?", "Birden önce hangi sayı var?" (geri sayım: 3, 2, …?)
    Eşyalar HAZIR (2026-12-23, ücretsiz çizildi, denendi): `@yilbasi_agaci1 @yilbasi_agaci2 @yilbasi_agaci @sus_kirmizi @sus_sari @sus_mavi @yildiz @hediye @isik_dizisi @sus_kutusu @kurabiye @kardan_adam @saat`.
    Denenen yerleşim: ağaç `x=.62,y=.74,size=640,z=-1.2`; elde süs `size=70,tut=<oyuncu no>`; kutu `size=170`; hediye `size=130`.
-   Kapak: süslü ağaç + sevinçli Ada ve Uras, başlık "AĞACI|SÜSLÜYORUZ!", `outfit="party"`, "{DK} DAKİKA • 4 SORU". Aranan sözler: yılbaşı ağacı süsleme, yılbaşı hazırlığı, yeni yıl çocuk videosu.
+   Kapak: süslü ağaç + sevinçli Ada ve Uras, başlık "YILBAŞI AĞACI|SÜSLEME", `outfit="party"`, "{DK} DAKİKA". Aranan sözler: yılbaşı ağacı süsleme, yılbaşı hazırlığı, yeni yıl çocuk videosu.
    Listeler: aliskanliklar. Noel Baba ve dinî içerik yok; konu ailece yeni yılı karşılama.
 3. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
 4. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
@@ -114,7 +114,7 @@ Eski öğretici sıra (yayın takvimi bitince):
 |---|---|---|
 | 31 Aralık perşembe 11:00 | Zencefilli Kurabiye Adam | Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
 | 7 Ocak perşembe 11:00 | Ağustos Böceği ile Karınca | `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
-| 14 Ocak perşembe 11:00 | Üç Küçük Domuzcuk Kardan Ev Yapıyor | KENDİ SERİMİZ, 1. özgün macera (kış) |
+| 14 Ocak perşembe 11:00 | Üç Küçük Domuzcuk Kardan Ev Yapıyor (başlık: "Üç Küçük Domuzcuk Masalı ⛄ Kardan Ev | Çizgi Film Masal") | KENDİ SERİMİZ, 1. özgün macera (kış) |
 | 21 Ocak perşembe 11:00 | Altın Yumurtlayan Tavuk | `@tavuk`; altın yumurta modeli eklenecek |
 | 28 Ocak perşembe 11:00 | Karga ile Tilki | `@karga @tilki`; peynir modeli eklenecek |
 | 4 Şubat perşembe 11:00 | Çizmeli Kedi | `@kedi`; çizme ve şapka gerekir |
