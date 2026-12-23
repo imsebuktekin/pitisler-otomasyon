@@ -176,10 +176,11 @@ def fon_plani(ep, chapters, total):
 
 
 def fon(ep):
-    """Fon müziği: hepsinde bg.mp3 (kullanıcı, 2026-12-23: "müzikleri eskisi gibi bırak"). EP["muzik"]="ogretici|masal|yaratici" yalnızca kullanıcı isterse."""
-    f = os.path.join(ROOT, "assets/music", f"bg_{ep['muzik']}.ogg" if ep.get("muzik") else "bg.mp3")
-    if not os.path.exists(f): raise SystemExit(f"Fon müziği yok: {f}")
-    return f
+    """Fon müziği konsepte göre (kullanıcı onayı, 2026-12-23): salı/çarşamba masal, cuma yaratici, öbür günler ogretici.
+    Dosyası olmayan tür (onay bekleyen) eski bg.mp3 ile çalar. EP["muzik"] ile seçilebilir."""
+    g = datetime.date.fromisoformat(ep["date"][:10]).weekday() if ep.get("date") else 0
+    f = os.path.join(ROOT, "assets/music", f"bg_{ep.get('muzik') or {1: 'masal', 2: 'masal', 4: 'yaratici'}.get(g, 'ogretici')}.ogg")
+    return f if os.path.exists(f) else os.path.join(ROOT, "assets/music/bg.mp3")
 
 
 def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
