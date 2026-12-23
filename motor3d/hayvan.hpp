@@ -89,7 +89,7 @@ void hayvan(Stage&d,const Hay&H,const Act&a,int kare,int n){
  for(int j:{-1,1}){goz(d,h.child({gx*j,gy,gz},ry(j*.40f)*rx(-.1f)),H.gozK,j,a,H.iris,kap);
   if(!krb)kas(d,h.child({gx*j,.115f+.215f*H.gozK,gz-.02f},ry(j*.4f)),j,a,mix(H.renk,dark,.45f));
   pat(d,h.child({H.kafa.x*.62f*j,-.12f,H.kafa.z*.71f},ry(.75f*j)),{.105f,.075f,.03f},blush,5,.01f,20);}
- float ac=agizAcik(a),eg=a.sad?-.06f:.075f;
+ float ac=agizAcik(a),eg=a.korku?-.045f:a.sad?-.06f:.075f;
  if(H.burun=="domuz"){Space sn=h.child({0,-.075f,.53f});pat(d,sn,{.205f,.150f,.135f},H.burunRenk,7,.008f,36,.8f);for(int j:{-1,1})pat(d,sn.child({.072f*j,.005f,.122f}),{.030f,.048f,.02f},mouthc,1,0,16);
   agiz(d,h,H.kafa,.215f,-.262f-(a.sad?.03f:0),ac,eg);}
  else if(H.burun=="genis"){V R={.30f,.215f,.27f};Space sn=h.child({0,-.24f,H.kafa.z*.83f});pat(d,sn,R,H.burunRenk,7,.008f,40,.88f);for(int j:{-1,1})pat(d,sn.child({.125f*j,.085f,.215f},ry(.4f*j)),{.034f,.042f,.02f},mix(H.burunRenk,dark,.7f),1,0,16);
@@ -131,7 +131,7 @@ void kus(Stage&d,const Kus&K,const Act&a,int kare,int n){
  for(int j:{-1,1}){float gk=bay?1.05f:K.kafa/.33f*.70f;goz(d,h.child({(bay?.165f:K.kafa*.52f)*j,.055f,K.kafa*(bay?.93f:.80f)},ry(j*(bay?.28f:.55f))),gk,j,a,K.iris,kap);
   if(!bay)pat(d,h.child({K.kafa*.70f*j,-.085f,K.kafa*.66f},ry(.8f*j)),{.06f,.045f,.02f},blush,5,.01f,16);}
  // gaga
- float ac=a.talk?.08f+.46f*fabsf(sinf(ph*2.5f)):a.joy?.42f:.06f;if(a.sad||a.sleep)ac=0;float gl=K.gagaT=="uzun"?.36f:K.gagaT=="yassi"?.30f:.21f,gw=K.gagaT=="yassi"?.145f:bay?.07f:.092f;
+ float ac=a.korku?.62f:a.talk?.08f+.46f*fabsf(sinf(ph*2.5f)):a.joy?.42f:.06f;if(a.sad||a.sleep)ac=0;float gl=K.gagaT=="uzun"?.36f:K.gagaT=="yassi"?.30f:.21f,gw=K.gagaT=="yassi"?.145f:bay?.07f:.092f;
  for(int j:{1,-1}){Space g=h.child({0,-.075f,K.kafa*.80f},rx(-j*ac*.55f+(bay?.55f:0)));d.loft(CLOTH,18,18,[&](float u){float w=K.gagaT=="yassi"?gw*(.75f+.35f*sinf(pi*u*.9f))*powf(1-u*u*u*u,.5f):gw*powf(1-u,.75f);w=max(w,.003f);return Vertex{g(0,j*.022f-(K.gagaT=="yassi"?0:.07f*u*u)*(j>0),gl*u*(j>0?1:.86f)),K.gaga*(j>0?1:.88f),{w*(K.gagaT=="yassi"?1.f:.72f),w*(K.gagaT=="yassi"?.34f:1.f),0}};},Y);}
  if(ac>.2f)pat(d,h.child({0,-.085f,K.kafa*.90f}),{gw*.6f,.03f,.08f},mouthc,1,0,16);
  if(K.ek=="ibik"){for(int i=0;i<4;i++){float t=.55f-.42f*i;pat(d,h.child({0,K.kafa*1.0f*cosf(t*.9f)+.045f,K.kafa*.9f*sinf(t)},rx(t*.8f)),{.042f,.115f-.012f*abs(i-1),.075f},K.ekRenk,i,.01f,20,.95f);}for(int j:{-1,1})pat(d,h.child({.045f*j,-.235f,K.kafa*.86f}),{.043f,.095f,.035f},K.ekRenk,2,.01f,18);}

@@ -6,51 +6,26 @@
  "thumbnail": {
   "style": "masal",
   "title": "KIRMIZI|TAVUK",
-  "bg": "farm",
+  "bg": "mutfak",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.66,
   "scene": [
    {
     "e": "@tavuk",
-    "x": 0.62,
-    "y": 0.56,
-    "size": 380,
-    "act": "happy"
+    "x": 0.778,
+    "ayak": 0.93,
+    "size": 850,
+    "act": "happy",
+    "z": 3
    },
    {
-    "e": "🍞",
-    "x": 0.85,
-    "y": 0.5,
-    "size": 230,
-    "act": "happy"
-   },
-   {
-    "e": "🌾",
-    "x": 0.93,
-    "y": 0.62,
-    "size": 190
-   },
-   {
-    "e": "@kedi",
-    "x": 0.42,
-    "y": 0.64,
-    "size": 200,
-    "act": "happy"
-   },
-   {
-    "e": "@kopek",
-    "x": 0.27,
-    "y": 0.64,
-    "size": 210,
-    "act": "happy"
-   },
-   {
-    "e": "@ordek",
-    "x": 0.13,
-    "y": 0.66,
-    "size": 170,
-    "act": "cheer"
+    "e": "@ekmek",
+    "x": 0.33,
+    "ayak": 0.8,
+    "size": 480,
+    "z": 2
    }
   ]
  },

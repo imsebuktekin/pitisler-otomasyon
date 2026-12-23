@@ -175,6 +175,23 @@ def add_to_playlist(playlist_id, video_id, position=None):
     return r
 
 
+def move_to_top(playlist_id, video_id):
+    """Videoyu listenin başına alır; zaten baştaysa dokunmaz. Taşındıysa True."""
+    tok, page, sira = access_token(), "", 0
+    while True:
+        _, r = _req("GET", f"{API}/playlistItems?part=contentDetails&maxResults=50&playlistId={playlist_id}{page}", tok)
+        for i in r.get("items", []):
+            if i["contentDetails"]["videoId"] == video_id:
+                if sira == 0:
+                    return False
+                _req("PUT", f"{API}/playlistItems?part=snippet", tok, {"id": i["id"], "snippet": {"playlistId": playlist_id, "position": 0, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
+                return True
+            sira += 1
+        if not r.get("nextPageToken"):
+            return False
+        page = "&pageToken=" + r["nextPageToken"]
+
+
 def update_title(video_id, title):
     tok = access_token()
     sn = get_video(video_id)["snippet"]

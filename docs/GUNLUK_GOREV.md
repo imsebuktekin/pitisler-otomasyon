@@ -14,7 +14,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
     Süre, kredi, sesler, Shorts ve diğer ayarlar aynı. Aşağıdaki "Masal günleri" bölümünü uygula. Aynı hafta iki farklı masal.
   - **Cuma = YARATICILIK GÜNÜ** (kullanıcı, 2026-12-18): **10 dakikayı geçen** (hedef 10,5-12 dk) uzun yaratıcılık videosu + Shorts.
     Aşağıdaki "Cuma: Yaratıcılık günü" bölümünü uygula. Cuma artık masal DEĞİLDİR.
-- **Cumartesi:** YALNIZCA haftanın **iki masalının (salı + çarşamba bölümleri)** derlemesi, tarih sırasıyla (kullanıcı, 2026-12-18). Cuma yaratıcılık videosu cumartesiye GİRMEZ. Masallardan biri yoksa betik uyarır ve olanı kullanır.
+- **Cumartesi:** haftanın **iki masalı (salı + çarşamba) + arşivden iki masal**, 15-20 dakika (kullanıcı, 2026-12-23; arşivi betik seçer: uzun süredir girmemiş ve çok izlenen). Cuma yaratıcılık videosu cumartesiye GİRMEZ. Masallardan biri yoksa betik uyarır ve olanı kullanır.
 - **Pazar:** YALNIZCA **hafta boyunca yayınlanan tüm videoların** (pazartesi-cuma: 2 öğretici bölüm, 2 masal, 1 uzun yaratıcılık videosu) tek uzun videoda birleşimi (kullanıcı, 2026-12-05 ve 2026-12-10).
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
@@ -306,6 +306,10 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 - Cumartesi derlemesine GİRMEZ; pazar derlemesine girer.
 
 ## Masal günleri (salı ve çarşamba) — kullanıcı, 2026-12-06; 2026-12-18'den itibaren cuma yok
+- **MASAL STRATEJİSİ (kullanıcı onayladı, 2026-12-23):** masalı `docs/KONU_HAVUZU.md` "Masal takvimi"nden al; önce `docs/MASAL_STRATEJISI.md` oku.
+- **Kapak:** masalın tek "olay anı"; 1-3 büyük yüz; duygular zıt (korkan `act="korku"` ile gülen `act="happy"`). Başlıkta yalnız masalın adı. Ana kahraman sağ sütunda
+  (x > .59, `ayak=.93`, size 560-860), ikinci kahraman sol orta bantta (`ayak=.825`, size ≤ 450). Hazır 7 örnek: `episodes/2026-12-08, 09, 11, 15, 16, 18, 22` `thumbnail`.
+- **Shorts:** masalın en gerilimli anı soruyla biter ("Kurt evi üfleyebilecek mi?"), cevabı uzun videodadır; açıklamadaki ilk bağlantı o masaldır (kendiliğinden).
 - **Masalda da her cümle canlandırılır, resim gösterilmez** (kullanıcı, 2026-12-07; tüm videolar için geçerli kural, yukarıda
   "HER ŞEY CANLANDIRILIR"): kahramanlar anlatılan şeyi sahnede yapar; bilmece dışında `item`/`items`/`text` sahnesi yok.
 **Kaynaklar (konu seçimi için; her sabah birine bak, kullanılan masalı `docs/KONU_HAVUZU.md` "Masallar" bölümünde işaretle):**
@@ -428,8 +432,7 @@ anlatım replikleri arası boşluk kısalır). `EP["playlists"] = ["masallar", .
 eksik olay yok, hep Anne'nin sesi. Kapak (`node engine/thumb.js`) ve en az 4 kare (bölüm kartı, iki masal sahnesi, final) ve bir Shorts karesi aç; kahramanların doğru yöne baktığını,
 üst üste binmediğini, hareketin anlatılanla aynı olduğunu, yakın/geniş planların değiştiğini gözle kontrol et; `build/mix_long.wav`'da
 1-2 yerde efekt seslerinin konuşmayı bastırmadığını dinle (ffmpeg ile kesit al).
-- **Başlık:** `<Masal adı> Masalı <emoji> | <ders/kısa açılım> | Pitişler ile Masal Zamanı` (ör. "Tavşan ile Kaplumbağa Masalı 🐢🐇 | Acele
-  Eden Kazanır mı? | Pitişler ile Masal Zamanı"). Etiketlere "çocuk masalları, masal dinle, uyku masalı, hayvan masalları, okul öncesi" ekle.
+- **Başlık (kullanıcı, 2026-12-23):** `<Masalın YouTube'da aranan adı> Masalı <emoji> | Çizgi Film Masal | Pitişler` (ör. "Ağustos Böceği ile Karınca Masalı 🐜🎵 | Çizgi Film Masal | Pitişler"). "3D" YAZILMAZ. `make_episode.py` denetler. Etiketlere "çizgi film masal, çocuk masalları, masal dinle, uyku masalı, hayvan masalları, okul öncesi" ekle.
 
 ## MiniBebe'den öğrenilen teknikler (kullanıcı, 2026-12-06; 1,39 milyon abone, 931 milyon izlenme)
 Kanalın 486 videosu izlenmeye göre incelendi. Uygula (karakterlerini, şarkı adlarını, sözlerini KOPYALAMA):
@@ -501,12 +504,12 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 Cumartesi ve pazar yeni bölüm ÜRETME. Sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.
-2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba)**, pazarsa **pazartesiden cumaya 5 videonun tamamını**
+2. `python3 tools/make_compilation.py $D` — tarih cumartesiyse o haftanın **iki masalını (salı + çarşamba) ve arşivden iki masalı**, pazarsa **pazartesiden cumaya 5 videonun tamamını**
    bölümlerini baştan sona birleştirir (aradaki vedalar ve tekrar eden şarkılar çıkarılır, sesler kopyalanır, kredi harcanmaz).
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
 4. `episode.json`'daki başlığı ve kapağı gözden geçir: başlıkta konular emojisiz ve kısa, `{DK}` yayında gerçek süreyle dolar. Shorts yok.
-   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et.
+   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et. Cumartesi kapağı salı masalınınkiyle aynı kalmasın: iki masalın kahramanlarını tek sahnede yan yana koy, başlık haftanın en çok aranan masalının adı.
 5. `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
 
 ## Ölçüm disiplini ve haftalık inceleme (youtube-data-skills paketinden uyarlandı)

@@ -6,43 +6,34 @@
  "thumbnail": {
   "style": "masal",
   "title": "ASLAN İLE|FARE",
-  "bg": "park",
+  "bg": "orman",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.62,
   "scene": [
    {
-    "e": "🌳",
-    "x": 0.14,
-    "y": 0.56,
-    "size": 440
-   },
-   {
     "e": "@aslan",
-    "x": 0.6,
-    "y": 0.55,
-    "size": 560,
-    "act": "surprise"
+    "x": 0.757,
+    "ayak": 0.93,
+    "size": 850,
+    "act": "korku",
+    "z": 2
    },
    {
-    "e": "🕸️",
-    "x": 0.6,
-    "y": 0.5,
-    "size": 420
+    "e": "@ag",
+    "x": 0.764,
+    "ayak": 0.965,
+    "size": 690,
+    "z": 3
    },
    {
     "e": "@fare",
-    "x": 0.88,
-    "y": 0.5,
-    "size": 240,
-    "act": "happy"
-   },
-   {
-    "e": "@baykus",
-    "x": 0.32,
-    "y": 0.22,
-    "size": 190,
-    "act": "cheer"
+    "x": 0.3,
+    "ayak": 0.825,
+    "size": 470,
+    "act": "happy",
+    "z": 4
    }
   ]
  },

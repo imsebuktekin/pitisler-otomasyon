@@ -17,16 +17,18 @@ KARE = 12
 KARELER = {'idle': (24, 2.6), 'talk': (24, 1.25), 'walk': (20, .85), 'run': (14, .52), 'joy': (24, 1.05), 'sad': (12, 2.2), 'sleep': (12, 3.0),
            'drive': (30, 1.6), 'dig': (30, 2.8), 'collect_mavi': (30, 3.0), 'collect_sari': (30, 3.0), 'collect_yesil': (30, 3.0)}
 HAREKETLER = {'hayvan': ['idle', 'talk', 'walk', 'run', 'joy', 'sad', 'sleep'], 'arac': ['drive', 'idle', 'joy'], 'esya': ['idle']}
-KAPAK = {'hayvan': ['kapak', 'joy', 'run', 'sad', 'sleep'], 'arac': ['drive'], 'esya': ['idle']}   # kapak ve yakın plan için büyük tek kareler
+KAPAK = {'hayvan': ['kapak', 'joy', 'run', 'sad', 'sleep', 'korku'], 'arac': ['drive'], 'esya': ['idle']}   # kapak ve yakın plan için büyük tek kareler
 KAZAN = 'damperli cop mikser vinc itfaiye kepce ekskavator cekici saplanan'.split()
 MODELLER = {
  'hayvan': dict(domuz='🐷🐖', kedi='🐱🐈', kopek='🐶🐕', at='🐴🐎', inek='🐮🐄', keci='🐐', kuzu='🐑🐏', aslan='🦁', ayi='🐻', tilki='🦊', kurt='🐺', tavsan='🐰🐇',
    fare='🐭🐁', sincap='🐿', fil='🐘', horoz='🐓', tavuk='🐔', civciv='🐥🐤🐣', ordek='🦆', karga='', baykus='🦉', kaplumbaga='🐢', kurbaga='🐸', esek='🫏', ari='🐝', balik='🐟🐠', karinca='🐜',
+   kurabiye_adam='', agustos='🦗',
    anne3='', baba3='', ada3='', uras3=''),   # aile (insan.hpp); hayvan türü gibi oynar
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
    koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', saturn='🪐', gunes='☀',
-   yilbasi_agaci='🎄', yilbasi_agaci1='', yilbasi_agaci2='', sus_kirmizi='', sus_sari='', sus_mavi='', yildiz='', hediye='🎁', isik_dizisi='', sus_kutusu='', kurabiye='', kardan_adam='⛄', saat='')}
+   yilbasi_agaci='🎄', yilbasi_agaci1='', yilbasi_agaci2='', sus_kirmizi='', sus_sari='', sus_mavi='', yildiz='', hediye='🎁', isik_dizisi='', sus_kutusu='', kurabiye='', kardan_adam='⛄', saat='',
+   testi='🏺', havuc='🥕', uzum='🍇', ekmek='🍞', ag='', gitar='🎸')}
 
 def derle():
     if os.environ.get('CIZ'): return Path(os.environ['CIZ'])
@@ -86,6 +88,12 @@ def ekle(m, h):
     S.save(CIKTI / f'{m}_{h}.webp', quality=76, alpha_quality=88, method=5)
     kay['hareket'][h] = {'n': n, 'sn': sure, 'c': c, 'cw': cw, 'ch': ch, 'ox': round(ax - x0, 1), 'oy': round(ay - y0, 1)}; j.write_text(json.dumps(kay, ensure_ascii=False)); print(m, h, flush=True)
 
+def kapak_ekle(m, h):
+    """Var olan modele tek büyük kapak karesi ekler (ör. korku). Duruş ölçüsü ilk hareketten alınır."""
+    H = 640; W = int(H * 1.3); j = CIKTI / f'{m}.json'; kay = json.loads(j.read_text()); il = next(iter(kay['hareket'])); b = kutu(kareler(m, il, W, H, 0, 1, KARELER[il][0])[0]); ax, ay = (b[0] + b[2]) / 2, b[3]
+    r = kareler(m, h, int(W * 2.2), int(H * 2.2), 0, 1, 24)[0]; b = kutu(r); r.crop(b).save(CIKTI / f'{m}_buyuk_{h}.webp', quality=88, alpha_quality=95, method=5)
+    kay['kapak'][h] = {'w': b[2] - b[0], 'h': b[3] - b[1], 'ox': round(ax * 2.2 - b[0], 1), 'oy': round(ay * 2.2 - b[1], 1), 'k': 2.2}; j.write_text(json.dumps(kay, ensure_ascii=False)); print(m, 'kapak', h, flush=True)
+
 SAHNELER = 'park farm road sehir orman winter night sea space home mutfak insaat'.split()
 def sahne(ad):
     A = KOK / 'assets' / 'arka'; A.mkdir(exist_ok=True)
@@ -105,6 +113,9 @@ if __name__ == '__main__':
         katalog()
     if mod == 'ekle':   # ekle araba,otobus idle
         with ThreadPoolExecutor(2) as ex: list(ex.map(lambda m: ekle(m, sys.argv[3]), ml))
+        katalog()
+    if mod == 'kapak':  # kapak aslan,fare korku
+        with ThreadPoolExecutor(2) as ex: list(ex.map(lambda m: kapak_ekle(m, sys.argv[3]), ml))
         katalog()
     if mod == 'sahne':  # sahne park,farm | sahne hepsi
         with ThreadPoolExecutor(2) as ex: list(ex.map(sahne, SAHNELER if ml == ['hepsi'] else ml))

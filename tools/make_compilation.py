@@ -1,5 +1,5 @@
 """Hafta sonu derlemeleri (yeni seslendirme yok, 0 kredi):
-  - Cumartesi: o haftanın iki MASALI (SALI + ÇARŞAMBA bölümleri) birleşimi (kullanıcı, 2026-12-07; 2026-12-18'de cuma çıkarıldı)
+  - Cumartesi: o haftanın iki MASALI (SALI + ÇARŞAMBA) + arşivden İKİ masal, 15-20 dakika (kullanıcı, 2026-12-23: masal stratejisi)
   - Pazar:     o haftanın PAZARTESİ-CUMA 5 bölümünün tamamı (kullanıcı, 2026-12-05)
 Bölümler baştan sona birleştirilir; yalnızca aradaki "Bugün Neler Öğrendik" vedaları (sonuncusu hariç) ve
 tekrar eden şarkılar çıkarılır.
@@ -67,6 +67,30 @@ _ap = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 ARA_ESKI = json.load(open(_ap)) if os.path.exists(_ap) else {}
 
 
+def arsiv_masallari(day, haric, adet=2):
+    """Cumartesi videosuna arşivden masal seçer (kullanıcı, 2026-12-23): en uzun süredir cumartesiye girmemiş olanlar önce, eşitlikte çok izlenen önce.
+    Son 14 gün içinde cumartesiye girmiş masal tekrar kullanılmaz; yeterli masal yoksa olanla yetinilir."""
+    sp = os.path.join(ROOT, "config", "video_stats.json")
+    izl = {x["date"]: x["views"] for x in json.load(open(sp)).get("videos", {}).values() if x.get("kind") == "long"} if os.path.exists(sp) else {}
+    son = {}
+    for d in sorted(os.listdir(EP)):   # masal -> en son girdiği cumartesi
+        p = os.path.join(EP, d, "episode.json")
+        if d < day.isoformat() and os.path.exists(p) and dt.date.fromisoformat(d).weekday() == 5:
+            for s in json.load(open(p)).get("sources", []):
+                son[s] = d
+    sinir = (day - dt.timedelta(days=14)).isoformat()
+    aday = []
+    for d in sorted(os.listdir(EP)):
+        p = os.path.join(EP, d, "episode.json")
+        if d in haric or d >= day.isoformat() or not os.path.exists(p) or not os.path.exists(os.path.join(EP, d, "published.json")):
+            continue
+        e = json.load(open(p))
+        if e.get("masal") and e.get("type") != "compilation" and son.get(d, "") <= sinir:
+            aday.append((son.get(d, ""), -izl.get(d, 0), d, e))
+    aday.sort(key=lambda x: x[:3])
+    return [(d, e) for _, _, d, e in aday[:adet]]
+
+
 def main():
     date = sys.argv[1]
     target = float(sys.argv[sys.argv.index("--hedef") + 1]) * 60 if "--hedef" in sys.argv else 20 * 60
@@ -95,6 +119,8 @@ def main():
                 src.append((d, json.load(open(p))))
             else:
                 print(f"UYARI: {d} bölümü yok, derlemeye alınmadı")
+        if day.weekday() == 5:
+            src += arsiv_masallari(day, {d for d, _ in src}, 4 - len(src))
     if not src:
         sys.exit("Derlenecek bölüm yok")
     picked, total = [], 13.0
@@ -128,7 +154,8 @@ def main():
             picked.append((d, e, ci, ch, sec))
             total += sec
     # Hikâye akışı bozulmasın diye kaynak bölüm ve bölüm sırasına göre diz
-    picked.sort(key=lambda x: (x[0], x[2]))
+    sira = {d: i for i, (d, _) in enumerate(src)}   # cumartesi: haftanın yeni masalları başta, arşiv sonda
+    picked.sort(key=lambda x: (sira[x[0]], x[2]))
     out_dir = os.path.join(EP, date)
     os.makedirs(os.path.join(out_dir, "audio"), exist_ok=True)
     chapters = []
@@ -137,6 +164,12 @@ def main():
         ch["gun"] = d   # fon müziği kaynak günün konseptine göre seçilir (tools/build.py fon_plani)
         if not ch.get("ara"):  # eski bölümler: açıklama için arama cümlesi config/ara_eski.json'da (kullanıcı, 2026-12-19)
             ch["ara"] = ARA_ESKI.get(d, {}).get(ch["title"])
+        if weekend and day.weekday() == 5 and ci == 0 and d != src[0][0]:   # ikinci ve sonraki masallarda yeniden "Merhaba, bugün masal zamanı" denmez
+            ls = ch["scenes"][0].get("lines", [])
+            if len(ls) > 1 and ls[0]["text"].startswith("Merhaba") and "dinleyece" not in ls[0]["text"]:
+                ilk = ls.pop(0)
+                for k, v in (ilk.get("do") or {}).items():
+                    ls[0].setdefault("do", {}).setdefault(k, v)
         for sc in ch["scenes"]:
             if sc.get("audio"):
                 new = f"{d}_{sc['audio']}"
@@ -158,7 +191,7 @@ def main():
     emojis = [c.get("emoji") for c in chapters if c.get("emoji")]
     dk = round(total / 60)
     heroes = [(e.get("thumbnail") or {}).get("hero") or ((e.get("thumbnail") or {}).get("emoji") or ["⭐"])[0] for _, e in src]
-    days_tr = "Haftanın iki masalı" if day.weekday() == 5 else "Pazartesiden cumaya"
+    days_tr = "Haftanın iki masalı + arşiv" if day.weekday() == 5 else "Pazartesiden cumaya"
     if weekend:
         import re
         def short_name(t):
@@ -211,6 +244,19 @@ def main():
             "tags": ["eğitici çizgi film", "çocuk videoları {DK} dakika", "okul öncesi eğitim", "pitişler", "ada ve uras"] + [t.lower() for t in short][:6],
             "chapters": chapters,
         }
+        if day.weekday() == 5:   # cumartesi masal videosu: aranan masal adları + "Çizgi Film Masal", kapakta tek olay anı
+            adlar = [re.sub(r"\s+Masalı$", "", s) for s in short]
+            kuy = " | {DK} Dakika Çizgi Film Masal | Pitişler"
+            while len(", ".join(adlar) + kuy) > 98 and len(adlar) > 2:
+                adlar.pop()
+            t0 = first_src.get("thumbnail") or {}
+            ep.update(masal_gunu=True, title=", ".join(adlar) + kuy,
+                      thumbnail={**t0, "style": "masal", "badge": "{DK} DAKİKA • " + f"{len(src)} MASAL"} if t0.get("scene") else ep["thumbnail"],
+                      hashtags=["çocukmasalları", "masaldinle", "çizgifilmmasal", "uykuöncesimasallar", "pitişler"],
+                      tags=["çizgi film masal", "çocuk masalları", "masal dinle", "uyku öncesi masallar", "türkçe masallar", "hayvan masalları", "pitişler"] + [s.lower() for s in short])
+            ep["description"].update(hook=", ".join(adlar) + ": {DK} dakika çizgi film masal!",
+                                     intro=f"Anne'nin sesinden {len(src)} masal: " + ", ".join(short) + ". Uyku öncesi ya da dinlenme saatinde birlikte izleyin.",
+                                     question="❓ En çok hangi masalı sevdiniz? Çocuğunuzla birlikte anlatın!")
         json.dump(ep, open(os.path.join(out_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
         print(f"Hafta sonu derlemesi ({days_tr}): {len(chapters)} bölüm, tahmini {total / 60:.1f} dk, kaynaklar: {', '.join(d for d, _ in src)}")
         print("Başlık:", ep["title"], f"({len(ep['title'])} karakter)")

@@ -49,6 +49,8 @@ Hazır: `@masa @sandalye @sandik @kuyu @fener @tencere @kopru @degirmen`. Mobily
 
 Yılbaşı eşyaları (`motor3d/yilbasi.hpp`): `@yilbasi_agaci1 @yilbasi_agaci2 @yilbasi_agaci` (az süslü, süslü, ışıklı ve yıldızlı), `@sus_kirmizi @sus_sari @sus_mavi @yildiz @hediye @isik_dizisi @sus_kutusu @kurabiye @kardan_adam @saat`.
 
+Masal kahramanları ve eşyaları (`motor3d/masal.hpp`): `@kurabiye_adam @agustos` (bütün hareketler), `@testi @havuc @uzum @ekmek @ag @gitar`. Kapakta şaşkın/korkmuş yüz: `act="korku"` (aile dışında bütün hayvanlarda var; yeni hayvanda `uret.py kapak <model> korku`).
+
 ## Yeni model ekleme (katalogda yoksa; kredisiz)
 1. Hayvan → `motor3d/hayvan.hpp`, araç/eşya → `arac.hpp`, mekân → `sahne.hpp`. En yakın mevcut modeli örnek al; +Z ön, +Y yukarı, yüz SAĞA bakar.
 2. Adını ve emojisini `motor3d/uret.py` `MODELLER`'e (mekânı `SAHNELER`'e) ekle.

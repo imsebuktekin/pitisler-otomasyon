@@ -24,10 +24,19 @@ def short_title(t):
     return t.replace("#shorts", "").split(" | ")[0].strip()
 
 
+def masal_mi(t):
+    return "masal" in t.replace("I", "ı").replace("İ", "i").lower() and "#shorts" not in t.lower()
+
+
+def alakali(title, links):
+    """Masal videosunun altında önce öbür masallar listelenir: izleyen aile masaldan masala geçsin (kullanıcı, 2026-12-23: masal stratejisi)."""
+    return sorted(links, key=lambda x: not masal_mi(x[0])) if masal_mi(title) or ("masal" in title.lower() and "#shorts" in title.lower()) else links
+
+
 def link_block(links):
     out = []
     for i, (title, vid) in enumerate(links[:MAX_LINKS]):
-        lead = "👉 Yeni Videomuz" if i == 0 else "👉 Videomuz"
+        lead = "👉 Masalımız" if masal_mi(title) else "👉 Yeni Videomuz" if i == 0 else "👉 Videomuz"
         out.append(f'{lead} "{short_title(title)}" Yayında! Hemen İzle: https://www.youtube.com/watch?v={vid}')
     return "\n---\n".join(out)
 
@@ -106,7 +115,7 @@ def main():
 
     # 1) Uzun video
     if "long" not in state:
-        desc = build_description(ep["description"], tl["chapters"], live, ep["hashtags"])
+        desc = build_description(ep["description"], tl["chapters"], alakali(ep["title"], live), ep["hashtags"])
         at = schedule(ep["date"], 11, now_flag)
         v = Y.upload_video(os.path.join(b, "long.mp4"), ep["title"], desc, ep["tags"], privacy="public", publish_at=at)
         state["long"] = v["id"]
@@ -121,7 +130,7 @@ def main():
     # 2) Shorts
     sh = ep.get("short")
     if sh and "short" not in state and os.path.exists(os.path.join(b, "short.mp4")):
-        links = [(ep["title"], state["long"])] + live
+        links = [(ep["title"], state["long"])] + alakali(ep["title"], live)   # Shorts: ilk bağlantı hep kendi uzun videosu
         desc = build_description(sh["description"], None, links, sh["hashtags"])
         at = schedule(ep["date"], 18, now_flag)
         v = Y.upload_video(os.path.join(b, "short.mp4"), sh["title"], desc, sh.get("tags", ep["tags"]), privacy="public", publish_at=at)
@@ -132,13 +141,25 @@ def main():
     # 3) Uzun videonun açıklamasına Shorts'u ekle
     if state.get("short"):
         links = [(sh["title"], state["short"])] + live
+        links = alakali(ep["title"], links)
         Y.update_description(state["long"], build_description(ep["description"], tl["chapters"], links, ep["hashtags"]))
 
     # 4) Eski videoların bağlantı listesini güncelle (en yeni videolar başta)
     new = [(ep["title"], state["long"])] + ([(sh["title"], state["short"])] if state.get("short") else [])
     allv = new + live
+    SAHIP = {}
+    kok = os.path.dirname(ep_dir)
+    for d in os.listdir(kok):
+        pp = os.path.join(kok, d, "published.json")
+        if os.path.exists(pp):
+            p = json.load(open(pp))
+            if p.get("short") and p.get("long"):
+                SAHIP[p["short"]] = p["long"]
     for v in existing[:UPDATE_OLD]:
-        others = [x for x in allv if x[1] != v["id"]]
+        others = alakali(v["snippet"]["title"], [x for x in allv if x[1] != v["id"]])
+        kendi = next((x for x in allv if x[1] == SAHIP.get(v["id"])), None)   # eski Shorts: kendi uzun videosu başta kalsın
+        if kendi:
+            others = [kendi] + [x for x in others if x != kendi]
         nd = replace_links(v["snippet"].get("description", ""), others)
         if nd != v["snippet"].get("description", ""):
             Y.update_description(v["id"], nd)
@@ -159,6 +180,7 @@ def main():
         if state.get("short"):
             PL.add("shorts", [state["short"]])
         print("Oynatma listeleri güncellendi:", ", ".join(dict.fromkeys(keys + ["tum_bolumler"])))
+        PL.en_iyi_masal_basa()
         PL.audit()                                              # kanalda listesiz video kalmasın
     except SystemExit as e:
         print("Oynatma listesi güncellenemedi:", e)

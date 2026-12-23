@@ -131,6 +131,24 @@ def collect_tales(episodes_dir=None):
     add("masallar", [i for i in ids if i])
 
 
+def en_iyi_masal_basa():
+    """En çok izlenen uzun masal "Çocuk Masalları" listesinin başında durur (kullanıcı, 2026-12-23: masal stratejisi)."""
+    kok = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    V = json.load(open(os.path.join(kok, "config", "video_stats.json"))).get("videos", {})
+    aday = []
+    for v, x in V.items():
+        p = os.path.join(kok, "episodes", x["date"], "episode.json")
+        if x.get("kind") == "long" and os.path.exists(p) and json.load(open(p)).get("masal"):
+            aday.append((x["views"], v))
+    pid = load().get("masallar", {}).get("id")
+    if aday and pid:
+        v = max(aday)[1]
+        try:
+            print("Masal listesi başı:", v, "taşındı" if Y.move_to_top(pid, v) else "zaten başta")
+        except SystemExit as e:
+            print("Masal listesi sıralanamadı:", str(e)[:200])
+
+
 def audit():
     """Kanaldaki her videoyu denetler: uzun videolar tum_bolumler + konu listesinde, Shorts shorts + konu listesinde olmalı."""
     import re
@@ -168,6 +186,7 @@ if __name__ == "__main__":
     elif sys.argv[1] == "sync":
         sync_titles()
         collect_tales()
+        en_iyi_masal_basa()
         # "olustur": true olan listeler video beklemeden şimdi oluşturulur (ör. Yaratıcı Videolar, kullanıcı 2026-12-18)
         for k, v in load().items():
             if not k.startswith("_") and v.get("olustur") and not v.get("id"):

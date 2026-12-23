@@ -8,42 +8,41 @@
   "title": "ÜÇ KÜÇÜK|DOMUZCUK",
   "bg": "park",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.66,
   "scene": [
    {
-    "e": "@ev_tugla",
-    "x": 0.8,
-    "y": 0.5,
-    "size": 330
-   },
-   {
-    "e": "@domuz",
-    "x": 0.42,
-    "y": 0.66,
-    "size": 230,
-    "act": "happy"
-   },
-   {
-    "e": "@domuz",
-    "x": 0.56,
-    "y": 0.68,
-    "size": 200,
-    "act": "cheer"
-   },
-   {
-    "e": "@domuz",
-    "x": 0.68,
-    "y": 0.7,
-    "size": 170,
-    "act": "happy"
-   },
-   {
     "e": "@kurt",
-    "x": 0.16,
-    "y": 0.66,
-    "size": 250,
-    "act": "idle"
+    "x": 0.155,
+    "ayak": 0.825,
+    "size": 450,
+    "act": "run",
+    "z": 2
+   },
+   {
+    "e": "@domuz",
+    "x": 0.435,
+    "ayak": 0.825,
+    "size": 435,
+    "act": "korku",
+    "z": 3
+   },
+   {
+    "e": "@domuz",
+    "x": 0.712,
+    "ayak": 0.94,
+    "size": 560,
+    "act": "korku",
+    "z": 4
+   },
+   {
+    "e": "@domuz",
+    "x": 0.918,
+    "ayak": 0.86,
+    "size": 310,
+    "act": "korku",
+    "z": 3
    }
   ]
  },

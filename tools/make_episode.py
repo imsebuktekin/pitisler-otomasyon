@@ -38,6 +38,8 @@ if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba
 _ad = [_temiz(ln[1]) for ln in _tum if _re.search(r"İbrahim|IBRAHIM|Anne Demet|Demet Anne", _temiz(ln[1]))]
 if _ad or _re.search(r"İbrahim|Demet", str(EP.get("title", "")) + str(EP.get("intro", ""))):   # kullanıcı, 2026-12-23: kısaca Anne / Baba
     raise SystemExit("AD KURALI: 'İbrahim' / 'Demet' yazma, kısaca 'Baba' / 'Anne' de: " + " | ".join(_ad))
+if EP.get("masal") and not _re.search(r"Masalı\b.*\| Çizgi Film Masal \| Pitişler$", str(EP.get("title", ""))):   # masal stratejisi (kullanıcı, 2026-12-23)
+    print("UYARI: masal başlığı '<Masal adı> Masalı <emoji> | Çizgi Film Masal | Pitişler' biçiminde olmalı ('3D' yazılmaz):", EP.get("title"))
 eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
 if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
     print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))

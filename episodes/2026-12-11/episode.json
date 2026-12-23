@@ -6,44 +6,41 @@
  "thumbnail": {
   "style": "masal",
   "title": "TİLKİ İLE|ÜZÜMLER",
-  "bg": "park",
+  "bg": "park@gunbatimi",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.62,
   "scene": [
    {
     "e": "🌳",
-    "x": 0.62,
-    "y": 0.44,
-    "size": 560
-   },
-   {
-    "e": "🍇",
-    "x": 0.7,
-    "y": 0.2,
-    "size": 200,
-    "act": "love"
+    "x": 0.9,
+    "ayak": 0.93,
+    "size": 1080,
+    "z": 0
    },
    {
     "e": "@tilki",
-    "x": 0.56,
-    "y": 0.66,
-    "size": 520,
-    "act": "think"
+    "x": 0.735,
+    "ayak": 0.95,
+    "size": 585,
+    "act": "korku",
+    "z": 3
    },
    {
-    "e": "@sincap",
-    "x": 0.88,
-    "y": 0.5,
-    "size": 220,
-    "act": "happy"
+    "e": "@uzum",
+    "x": 0.885,
+    "ayak": 0.52,
+    "size": 300,
+    "z": 2
    },
    {
     "e": "@baykus",
-    "x": 0.36,
-    "y": 0.24,
-    "size": 170,
-    "act": "cheer"
+    "x": 0.28,
+    "ayak": 0.82,
+    "size": 365,
+    "act": "happy",
+    "z": 2
    }
   ]
  },

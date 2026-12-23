@@ -8,50 +8,40 @@
   "title": "KOCAMAN|HAVUÇ",
   "bg": "farm",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.66,
   "scene": [
    {
-    "e": "🥕",
-    "x": 0.78,
-    "y": 0.46,
-    "size": 460,
-    "act": "happy"
+    "e": "@havuc",
+    "x": 0.8,
+    "ayak": 0.95,
+    "size": 960,
+    "z": 1
    },
    {
     "e": "@tavsan",
-    "x": 0.6,
-    "y": 0.66,
-    "size": 330,
-    "act": "cheer"
-   },
-   {
-    "e": "@ayi",
-    "x": 0.42,
-    "y": 0.66,
-    "size": 330,
-    "act": "happy"
-   },
-   {
-    "e": "@kopek",
-    "x": 0.27,
-    "y": 0.76,
-    "size": 230,
-    "act": "happy"
+    "x": 0.475,
+    "ayak": 0.83,
+    "size": 385,
+    "act": "korku",
+    "z": 3
    },
    {
     "e": "@kedi",
-    "x": 0.15,
-    "y": 0.8,
-    "size": 200,
-    "act": "happy"
+    "x": 0.27,
+    "ayak": 0.825,
+    "size": 410,
+    "act": "happy",
+    "z": 3
    },
    {
     "e": "@fare",
-    "x": 0.93,
-    "y": 0.62,
-    "size": 150,
-    "act": "cheer"
+    "x": 0.09,
+    "ayak": 0.815,
+    "size": 290,
+    "act": "happy",
+    "z": 3
    }
   ]
  },

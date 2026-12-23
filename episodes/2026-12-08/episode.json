@@ -8,41 +8,32 @@
   "title": "TAVŞAN İLE|KAPLUMBAĞA",
   "bg": "park",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.62,
   "scene": [
    {
-    "e": "🌳",
-    "x": 0.15,
-    "y": 0.58,
-    "size": 440
+    "e": "@kaplumbaga",
+    "x": 0.787,
+    "ayak": 0.93,
+    "size": 750,
+    "act": "happy",
+    "z": 3
    },
    {
     "e": "@tavsan",
-    "x": 0.22,
-    "y": 0.76,
-    "size": 330,
-    "act": "sleep"
+    "x": 0.2,
+    "ayak": 0.815,
+    "size": 560,
+    "act": "sleep",
+    "z": 2
    },
    {
     "e": "🏁",
-    "x": 0.88,
-    "y": 0.44,
-    "size": 300
-   },
-   {
-    "e": "@baykus",
-    "x": 0.75,
-    "y": 0.2,
-    "size": 210,
-    "act": "cheer"
-   },
-   {
-    "e": "@kaplumbaga",
-    "x": 0.58,
-    "y": 0.5,
-    "size": 560,
-    "act": "happy"
+    "x": 0.5,
+    "ayak": 0.8,
+    "size": 270,
+    "z": 1
    }
   ]
  },

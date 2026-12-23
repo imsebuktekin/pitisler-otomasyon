@@ -63,6 +63,20 @@ Pazartesi/perşembe öğretici sırası:
 7. İtfaiye ağaçtaki kediyi kurtarıyor — 688M
 8. Hayvan baş harfleri · Hayvanlar ne yer · El yıkama · Gölgeden hayvan bilmece
 
+**MASAL TAKVİMİ (kullanıcı onayladı, 2026-12-23; aşağıdaki eski sıradan ÖNCE gelir):** çok bilinen ama aramada ilk 10'u zayıf masallar önce.
+| Tarih | Masal | Not |
+|---|---|---|
+| 29 Aralık salı | Zencefilli Kurabiye Adam | Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
+| 30 Aralık çarşamba | Ağustos Böceği ile Karınca | `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
+| 5 Ocak salı | Altın Yumurtlayan Tavuk | `@tavuk`; altın yumurta modeli eklenecek |
+| 6 Ocak çarşamba | Karga ile Tilki | `@karga @tilki`; peynir modeli eklenecek |
+| 12 Ocak salı | Çizmeli Kedi | `@kedi`; çizme ve şapka gerekir |
+| 13 Ocak çarşamba | Üç Küçük Domuzcuk Kardan Ev Yapıyor | KENDİ SERİMİZ, 1. özgün macera (kış) |
+| 19 Ocak salı | Sihirli Fasulye | aşağıdaki 4. madde |
+| 20 Ocak çarşamba | İki İnatçı Keçi | `@keci @kopru` hazır |
+Sonrası: Çirkin Ördek Yavrusu, Kurt ve 7 Küçük Oğlak, Üç Ayı, Kırmızı Başlıklı Kız. 3-4 haftada bir kendi serimiz: en çok izlenen masalın kahramanına yeni macera.
+Mevsim masalı, gününden 2-3 hafta önce yayınlanır. 20 Ocak'ta ölçüm yap (docs/MASAL_STRATEJISI.md) ve sırayı sonuca göre güncelle.
+
 Masal günleri (salı ve çarşamba) sırası:
 1. ★ Üç Küçük Domuzcuk: her domuzcuk kendi evini tasarlar, kepçe ve mikserle sağlamını birlikte yaparlar — 42M [kullanıldı: 2026-12-22]
 2. ★ Bremen Mızıkacıları: dört dost evdeki eşyalardan çalgı yapıp bando kurar (şarkısız; ritim ve sesler) — 14M [kullanıldı: 2026-12-23]

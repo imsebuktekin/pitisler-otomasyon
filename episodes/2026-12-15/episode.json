@@ -8,53 +8,25 @@
   "title": "KARGA İLE|TESTİ",
   "bg": "park",
   "badge": "{DK} DAKİKA • MASAL",
+  "badge_yer": "sol",
+  "glow_x": 0.7,
   "outfit": "none",
-  "glow_x": 0.62,
   "scene": [
    {
-    "e": "🌳",
-    "x": 0.86,
-    "y": 0.42,
-    "size": 420
-   },
-   {
-    "e": "🏺",
-    "x": 0.6,
-    "y": 0.66,
-    "size": 330
-   },
-   {
     "e": "@karga",
-    "x": 0.44,
-    "y": 0.5,
-    "size": 430,
-    "act": "think"
+    "x": 0.772,
+    "ayak": 0.93,
+    "size": 820,
+    "act": "happy",
+    "flip": true,
+    "z": 3
    },
    {
-    "e": "🪨",
-    "x": 0.32,
-    "y": 0.8,
-    "size": 110
-   },
-   {
-    "e": "🪨",
-    "x": 0.4,
-    "y": 0.84,
-    "size": 90
-   },
-   {
-    "e": "💧",
-    "x": 0.68,
-    "y": 0.36,
-    "size": 120,
-    "act": "happy"
-   },
-   {
-    "e": "@sincap",
-    "x": 0.86,
-    "y": 0.72,
-    "size": 200,
-    "act": "happy"
+    "e": "@testi",
+    "x": 0.42,
+    "ayak": 0.822,
+    "size": 292,
+    "z": 2
    }
   ]
  },

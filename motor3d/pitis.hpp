@@ -16,7 +16,7 @@ inline V bol(V a,V b){return {a.x/b.x,a.y/b.y,a.z/b.z};}
 const V wht=rgb(0xffffff),dark=rgb(0x2c1a1c),mouthc=rgb(0xa02b3e),tongue=rgb(0xf2768f),blush=rgb(0xff7f96);
 // Hareket eğrileri (canlandırma ilkeleri): hazırlık (çömelme) → fırlama (uzama) → havada süzülme → iniş (basılma) → sönümlenen salınım.
 // hop: yükseklik 0-1, sq: basılma(+), st: düşey hız (uzama ve gecikmeli parçalar için), blink: göz kapağı 0-1, look: bakış yönü, jest: el/pati jesti.
-struct Act{string ad;float k=0,ph=0,hop=0,sq=0,st=0,bob=0,blink=0,look=0,jest=0;bool walk=0,run=0,joy=0,talk=0,sad=0,sleep=0,idle=0,dig=0;};
+struct Act{string ad;float k=0,ph=0,hop=0,sq=0,st=0,bob=0,blink=0,look=0,jest=0;bool walk=0,run=0,joy=0,talk=0,sad=0,sleep=0,idle=0,dig=0,korku=0;};
 inline float zipla(float k){k-=floorf(k);float u=(k-.20f)/.44f;return u>0&&u<1?4*u*(1-u):0;}
 inline float basil(float k){k-=floorf(k);if(k<.20f)return s(0,.13f,k)*(1-s(.14f,.20f,k));if(k>.64f){float q=k-.64f;return exp(-q*9.f)*cosf(q*24.f)*s(0,.03f,q)*(1-s(.30f,.36f,q));}return 0;}
 inline float hiz(float k){k-=floorf(k);float u=(k-.20f)/.44f;return u>0&&u<1?(1-2*u):0;}
@@ -31,6 +31,7 @@ inline Act act(string a,float k){Act r;r.ad=a;r.k=k;r.ph=tau*k;float s1=sinf(r.p
  if(r.talk){r.blink=darbe(k,.62f,.07f);r.jest=s(.05f,.28f,k)*(1-s(.68f,.95f,k));r.sq=.10f*sinf(r.ph*2);}
  if(a=="kapak"){r.blink=0;r.jest=1;r.sq=-.25f;r.st=.25f;} // kapak pozu: açık ağız, kalkık pati, dik duruş
  if(r.sad)r.blink=.30f+.7f*darbe(k,.55f,.10f);
+ if(a=="korku"){r.korku=1;r.idle=0;r.blink=0;r.look=0;r.sq=-.20f;r.st=.20f;} // kapak yüzü: şaşkın/korkmuş (iri göz, kalkık kaş, yuvarlak ağız)
  r.bob=r.walk?.045f*fabsf(cosf(r.ph)):(r.sleep?.02f:.010f)*s1;return r;}
 // Kutupları kapalı küre ağı (stüdyodaki globe kutupta küçük delik bırakır; köşeli üslerde görünür olur)
 template<class F>void kure(Stage&d,int mat,int nu,int nv,F gen){d.grid(mat,nu,nv,[&](float u,float v){float a=tau*u,b=(v-.5f)*pi,r=(v<=0||v>=1)?0.f:cosf(b);V q{r*sinf(a),v<=0?-1.f:v>=1?1.f:sinf(b),r*cosf(a)};return gen(q,u,v);},true);}
@@ -59,17 +60,17 @@ inline float IRISK=1; // iris büyüklüğü (aile: 1,17)
 void goz(Stage&d,Space eye,float k,int j,Act a,V iris,bool kapali,float bak=0){
  if(FILM){float ac=kapali?.03f:1-.92f*a.blink,kp=kapali?1:.02f,y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,(kapali?.055f:-.05f)*k);},dark,.021f*k*kp);eye=eye.child({0,-.03f*(1-ac)*k,kapali?-.09f*k:0},M{X,Y*ac,Z});kapali=false;a.blink=0;}
  if(a.blink>.82f)kapali=true;else if(a.blink>0)eye=eye.child({0,-.05f*a.blink*k,0},M{X,Y*(1-.80f*a.blink),Z}); // kapak iniyor
- bak+=.026f*a.look;
+ bak+=.026f*a.look;if(a.korku){k*=1.20f;eye.p=eye(0,.012f,0);}
  if(kapali){float y=a.sleep?-1:1;d.tube(CLOTH,16,8,[&](float u){return eye((u-.5f)*.24f*k,(y*.07f*sinf(pi*u)-.02f*y)*k,.055f*k);},dark,.021f*k);return;}
- pat(d,eye,V{.128f,.158f,.06f}*k,wht,1,0,30,1,PANE);float ox=(-.012f*j+bak)*k,oy=(a.sad?-.03f:-.005f)*k;
+ pat(d,eye,V{.128f,.158f,.06f}*k,wht,1,0,30,1,PANE);const float IRISK=::IRISK*(a.korku?.74f:1);float ox=(-.012f*j+bak)*k,oy=(a.sad?-.03f:-.005f)*k;
  pat(d,eye.child({ox,oy,.032f*k}),V{.096f*IRISK,.120f*IRISK,.042f}*k,iris,1,0,28,1,PANE);
  pat(d,eye.child({ox,oy,.050f*k}),V{.066f*IRISK,.086f*IRISK,.032f}*k,dark,1,0,24,1,PANE);
  pat(d,eye.child({.022f*k,.045f*k,.076f*k}),V{.028f,.032f,.012f}*k,wht,1,0,14,1,PANE);
  pat(d,eye.child({-.04f*k,-.045f*k,.072f*k}),V{.014f,.016f,.01f}*k,wht,1,0,10,1,PANE);}
-void kas(Stage&d,Space e,int j,Act a,V c,float k=1){float ic=a.sad?.06f:0; // üzgünken iç uçlar kalkar
+void kas(Stage&d,Space e,int j,Act a,V c,float k=1){float ic=a.sad||a.korku?.06f:0;if(a.korku)e=e.child({0,.075f*k,0}); // üzgünken iç uçlar kalkar
  d.tube(CLOTH,12,8,[&](float u){float x=(u-.5f)*.17f;return e(x*k,(.03f*sinf(pi*u)-ic*(j*x)/.085f*.6f+(a.joy?.04f*a.hop:0))*k,.01f);},c,.020f*k);}
 bool gozKapali(const Act&a,int,int){return a.sleep||(a.joy&&a.hop>.30f);}
-float agizAcik(const Act&a){return a.ad=="kapak"?.17f:a.talk?.015f+.145f*fabsf(sinf(a.ph*2.5f))*(.70f+.30f*cosf(a.ph*2)):a.joy?.09f+.09f*a.hop:a.run?.12f:a.sad||a.sleep?0:.07f;}
+float agizAcik(const Act&a){return a.ad=="kapak"?.17f:a.korku?.21f:a.talk?.015f+.145f*fabsf(sinf(a.ph*2.5f))*(.70f+.30f*cosf(a.ph*2)):a.joy?.09f+.09f*a.hop:a.run?.12f:a.sad||a.sleep?0:.07f;}
 // Alev, ışık gibi kendinden parlak yüzeyler: GLOW_
 V Stage::material(int m,V p,V n,V v,V c,V uv,int x,int y,float z){
  if(m==GLOW_)return c*(.86f+.14f*sat(dot(n,v)));

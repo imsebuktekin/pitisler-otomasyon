@@ -70,7 +70,7 @@ function draw3(k, size, o) {
   const s = S[k], t = o.t || 0, act = o.act || 'idle', h = sec(s, act, o.talk), taban = size * 0.45;
   const sc = size / Math.max(s.w, s.h); let govde, hop = 0;
   if (KAPAK && s.tur !== 'esya') {
-    let b = ['happy', 'cheer', 'excited'].includes(act) ? (o.goz === 'kapali' ? 'joy' : 'kapak') : KAPAK_ESLE[h] || h; if (!s.kapak[b]) b = Object.keys(s.kapak)[0];
+    let b = ['happy', 'cheer', 'excited'].includes(act) ? (o.goz === 'kapali' ? 'joy' : 'kapak') : KAPAK_ESLE[h] || h; if (['korku', 'surprise'].includes(act)) b = 'korku'; if (!s.kapak[b]) b = Object.keys(s.kapak)[0];
     const v = s.kapak[b]; if (b === 'joy') hop = .8;
     govde = `<use href="#s3b_${k}_${b}" transform="translate(${(-v.ox * sc / v.k).toFixed(2)},${(taban - v.oy * sc / v.k).toFixed(2)}) scale(${(sc / v.k).toFixed(5)})"/>`;
   } else {

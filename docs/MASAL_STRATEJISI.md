@@ -1,6 +1,6 @@
 # Masal stratejisi: @AdisebabaMasal incelemesi (2026-12-23)
 
-> **DURUM: ÖNERİ. Kullanıcı onaylamadan UYGULANMAZ**; geçerli kurallar CLAUDE.md ve GUNLUK_GOREV.md'dedir.
+> **DURUM: ONAYLANDI (kullanıcı, 2026-12-23), 24 Aralık 2026'dan itibaren geçerli.** Tek değişiklik: başlıkta "3D Çizgi Film Masal" yerine **"Çizgi Film Masal"**.
 Kaynak: YouTube'un herkese açık verileri (yt-dlp, kredisiz): 553 uzun video, 28 arama. Yıllar YouTube'un yuvarlak tarihlerinden gelir. Tıklanma ve izlenme süresi verileri herkese açık değildir.
 
 ## Kanal
@@ -29,10 +29,10 @@ Uzun video medyanı 496, Shorts medyanı 34. Eski masal kapaklarında kahramanla
 | Zor: Kurabiye Adam | 101,9M | 5,6M |
 | Zor: Üç Domuzcuk | 34,2M | 1,8M |
 
-## Öneri
+## Strateji
 1. Masal seçimi: çok bilinen ama ilk 10'u zayıf masallar önce. 29 Aralık Kurabiye Adam (zor ama mevsimi), 30 Aralık Ağustos Böceği; sonra Altın Yumurtlayan Tavuk, Karga ile Tilki, Çizmeli Kedi, Fasulye.
-2. Kapak: tek "olay anı", 1-3 büyük yüz, karşıt duygular; başlık yalnız masalın adı. Eski 7 masalın kapağı yeni 3B tarzla yenilenir (ücretsiz).
-3. Başlık masalın aranan adıyla başlar, "3D Çizgi Film Masal" eklenir.
+2. Kapak: tek "olay anı", 1-3 büyük yüz, karşıt duygular; başlık yalnız masalın adı. Eski 7 masalın kapağı yeni 3B tarzla yenilendi (2026-12-23).
+3. Başlık masalın aranan adıyla başlar, "Çizgi Film Masal" eklenir ("3D" yazılmaz).
 4. Kendi kahraman serimiz: tutan masalın kahramanları 3-4 haftada bir yeni özgün macerada (ör. Üç Domuzcuk Kardan Ev Yapıyor).
 5. Cumartesi: haftanın 2 masalı + arşivden 2 uyumlu masal, 15-20 dakika (yeni seslendirme yok).
 6. Her masalın açıklamasında benzer masallara ve cumartesi videosuna bağlantı; masal listesinde en iyi olan başta.
@@ -40,3 +40,6 @@ Uzun video medyanı 496, Shorts medyanı 34. Eski masal kapaklarında kahramanla
 8. Dört hafta sonra ölç: masal medyanı (şimdi ~500), arama sırası, kapağı yenilenenlerin artışı. Tutmayanı bırak.
 
 Yapılmayacak: Adisebaba'nın çizimi, metni, kahraman tasarımı kopyalanmaz; süreyi uzatmak için dolgu yok; Shorts'a ek emek yok.
+
+## Ölçüm (20 Ocak 2027, kredisiz)
+Başlangıç (2026-12-23): masal ortancası ~500; Tavşan 687, Aslan 428, Tilki 101, Karga 435, Havuç 521, Tavuk 566, Domuzcuk 551. Kapaklar 23 Aralık akşamı yenilendi. Hedef: yeni masalların ortancası 1.000.
