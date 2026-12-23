@@ -11,8 +11,8 @@ FPS = 25
 # hareket olacak; video kısalırsa önemli değil"): ses 1,2 kat; cümleler neredeyse peş peşe; boşlukta müzik yükselir.
 SPEECH_TEMPO = 1.03   # kullanıcı, 2026-12-23: 1,2 → 1,14 → %10 daha sakin: 1,03 ("çok iyi, hiç oynama")
 HARF_SINIR = 14.4      # saniyede en çok harf: kaydı zaten hızlı olan replik ayrıca hızlandırılmaz ("jet gibi" cümle olmaz)
-ARA = 0.40            # iki replik arası nefes payı (kullanıcının verdiği değer, 2026-12-23)
-ARA_EN_COK = 0.56     # "pause" yazılmış olsa da sıradan replikte en uzun ara
+ARA = 0.60            # iki replik arası nefes payı (kullanıcının verdiği değer, 2026-12-23)
+ARA_EN_COK = 0.76     # "pause" yazılmış olsa da sıradan replikte en uzun ara
 SORU_BEKLE = 1.29      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
 YAPIM_SAHNESI = 4.0   # bundan uzun "pause" bilerek konuşmasız hareket sahnesidir (cuma yapımı): kısalmaz
 GAP = ARA
