@@ -53,7 +53,7 @@ def sec(ep, yeni_sn):
         e = oku(os.path.join(EPS, d, "episode.json"))
         if not e or not re.match(r"\d{4}-", d): continue
         gun = (bugun - dt.date.fromisoformat(d[:10])).days
-        if 0 <= gun <= 7: kull |= set(e.get("arka") or [])
+        if 0 <= gun <= 7 and e.get("title") != ep.get("title"): kull |= set(e.get("arka") or [])
         if gun < 5 or d < BASLA or e.get("type") == "compilation" or not os.path.exists(os.path.join(EPS, d, "published.json")): continue
         if not any((s.get("show") or {}).get("type") == "story" for c in e["chapters"] for s in c["scenes"]): continue
         aday.append((d, e))
