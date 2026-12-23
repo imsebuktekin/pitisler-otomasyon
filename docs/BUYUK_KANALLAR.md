@@ -18,5 +18,5 @@ Her kanalın son 13 ayındaki videolar kendi ortancasıyla karşılaştırıldı
 Uygun olmayanlar: Beter Böcük ve Koray Zeynep'te öne çıkanlar canavar, korku, hırsız, hapishane skeçleri ve Shorts; 2-5 yaş için kullanılmaz. Şarkı kanallarından yalnız konu alınır (şarkı yok kuralı).
 Marka, karakter, söz, müzik kopyalanmaz.
 
-Karar (kullanıcı, 2026-12-23): karton, sebze, balon ve yürüyen merdiven güvenliği öne alındı; takvim docs/KONU_HAVUZU.md "YAYIN TAKVİMİ".
-Balon tek başına zayıf (ortanca 0,86x) ama büyük patlamaları var (%17'si 5 kat ve üstü); yürüyen merdiven tek bir videoya dayanıyor (342M).
+Karar (kullanıcı, 2026-12-23): karton, sebze, balon ve **eğitici dikkat videoları** (yürüyen merdiven bunun bir örneği; docs/DIKKAT_VIDEOLARI.md) öne alındı; takvim docs/KONU_HAVUZU.md "YAYIN TAKVİMİ".
+Balon tek başına zayıf (ortanca 0,86x) ama büyük patlamaları var (%17'si 5 kat ve üstü); düzeltme: yürüyen merdiven tek videoya dayanmıyor, bu 10 kanalın dışında da 245M, 33M, 26M ve 21M'lik videolar var.

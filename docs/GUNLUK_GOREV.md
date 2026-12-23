@@ -5,13 +5,13 @@
 > **HAFTALIK PROGRAM (kullanıcı, 2026-12-23 gecesi; 25 Aralık 2026'dan itibaren GEÇERLİ TEK PROGRAM, eski programların yerine geçer):**
 > | Gün | Video | Saat |
 > |---|---|---|
-> | Pazartesi, salı, cumartesi | Öncelikli konular: karton yapımları, sebze, balon, yürüyen merdiven/güvenlik (YENİ bölüm, cumartesi dahil) | 11:00 |
+> | Pazartesi, salı, cumartesi | Öncelikli konular: pazartesi karton, salı sebze ya da balon, cumartesi **eğitici dikkat videosu** (hepsi YENİ bölüm) | 11:00 |
 > | Çarşamba | Gezegenler sırayla → hepsi tek videoda → dinozorlar | 11:00 |
-> | Perşembe | **2 video:** masal + öncelikli konulardan bir video | 11:00 + 13:00 |
+> | Perşembe | **2 video:** masal + **eğitici dikkat videosu** | 11:00 + 13:00 |
 > | Cuma | Yaratıcılık (10 dakikadan uzun) | 11:00 |
 > | Pazar | Derleme: pazartesi + salı + perşembe 13:00 + cumartesi (4 video) | 11:00 |
 >
-> **Her video için Shorts, 17:00.** Tarih tarih konular: docs/KONU_HAVUZU.md "YAYIN TAKVİMİ". 24 Aralık'ta yalnız araba güvenliği bölümü yayınlanır (Shorts 18:00): hazır ve onaylı ilk üç bölüme DOKUNMA, devamını ve 4 soruyu `episodes/2026-12-24/source.py` başındaki talimata göre ekle, 95 saniyelik örneği tek başına yayınlama. Bu program ondan sonra başlar.
+> **Her video için Shorts, 17:00.** **Eğitici dikkat videosu** = araba, yürüyen merdiven, okul, asansör gibi yerlerde çocuğun dikkat edeceği şeyler (docs/DIKKAT_VIDEOLARI.md). Tarih tarih konular: docs/KONU_HAVUZU.md "YAYIN TAKVİMİ". 24 Aralık'ta yalnız araba güvenliği bölümü yayınlanır (Shorts 18:00): hazır ve onaylı ilk üç bölüme DOKUNMA, devamını ve 4 soruyu `episodes/2026-12-24/source.py` başındaki talimata göre ekle, 95 saniyelik örneği tek başına yayınlama. Bu program ondan sonra başlar.
 >
 > **BAŞLIK VE ZAMAN DAMGASI = ARAMA SORGUSU (kullanıcı, 2026-12-23):** Başlık konuyla birlikte seçilir ve velinin arama kutusuna yazma ihtimali en yüksek cümleyle başlar (`python3 tools/arama.py "konu"`; seçilen cümle `EP["arama"]`). Açıklamadaki bütün zaman damgaları da arama sorusu gibidir: "Arabada çocuklar nereye oturur?" (her bölümde `ara="...?"`).
 

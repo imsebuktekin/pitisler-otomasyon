@@ -42,7 +42,7 @@ Eski öğretici sıra (yayın takvimi bitince):
    Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
-**YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi: karton, sebze, balon, yürüyen merdiven/güvenlik.
+**YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi. Pazartesi karton, salı sebze ya da balon, **perşembe 13:00 ve cumartesi EĞİTİCİ DİKKAT VİDEOSU** (kuralları ve tam liste: docs/DIKKAT_VIDEOLARI.md).
    Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Çizgi Film | Pitişler" gelir.
    | Tarih | Konu | Başlık |
    |---|---|---|
@@ -50,19 +50,23 @@ Eski öğretici sıra (yayın takvimi bitince):
    | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) | **Sebzeleri Öğreniyorum** 🥦 Uras Brokoli Yemek İstemiyor! |
    | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) | **Renkli Balonlar** 🎈 Balonlar Uçtu! Kim Yakalayacak? |
    | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Yıldız Nereye Gitti? |
-   | 2 Ocak cmt | Yürüyen merdivende güvenlik: el tutma, sarı çizgi, ayakkabı bağı (`@yuruyen_merdiven`) | **Yürüyen Merdiven** Çocuklar İçin 🛗 Nasıl Binilir? |
+   | 2 Ocak cmt | DİKKAT: yürüyen merdiven (`@yuruyen_merdiven`) | **Yürüyen Merdiven** Çizgi Film 🛗 Dikkat, Ayağına Bak! |
    | 4 Ocak pzt | Kartondan araba yapıp yarışıyoruz (`@karton_araba`) | **Kartondan Araba Yapımı** 🏎️ Büyük Yarış Başlıyor! |
    | 5 Ocak sal | Sebzeler saklandı: hangi sebze nerede? (yer sözcükleri) | **Sebzeler** Saklandı! 🥕 Havuç Nerede? |
-   | 7 Ocak per 13:00 | Hangi balon patladı? (büyük-küçük) | **Balon Patlatma** 🎈 Büyük mü, Küçük mü? |
-   | 9 Ocak cmt | Mağazada kaybolunca ne yapılır? (yerinde dur, görevliye söyle) | **Kaybolan Çocuk** Ne Yapmalı? 🛍️ Ada Mağazada Kaldı |
+   | 7 Ocak per 13:00 | DİKKAT: mağazada kaybolma | **Kaybolan Çocuk** 🛍️ Ada Mağazada Kayboldu, Ne Yaptı? |
+   | 9 Ocak cmt | DİKKAT: okul servisi (`@otobus`) | **Okul Servisi** Çizgi Film 🚌 Dikkat, Servis Geliyor! |
    | 11 Ocak pzt | Kartondan kale | **Kartondan Kale** Yapımı 🏰 Kapıyı Kim Açacak? |
    | 12 Ocak sal | Sebze çorbası (`@tencere`) | **Sebze Çorbası** Nasıl Yapılır? 🍲 Tencerede Kim Var? |
-   | 14 Ocak per 13:00 | Balonla şişirme ve uçurma: hangisi uçar, hangisi düşer? | **Uçan Balonlar** Çocuklar İçin 🎈 Hangisi Uçar? |
-   | 16 Ocak cmt | Asansörde ne yapılır? (asansör modeli eklenecek) | **Asansör** Çocuklar İçin 🛗 Düğmeye Kim Basacak? |
+   | 14 Ocak per 13:00 | DİKKAT: karşıdan karşıya geçme (trafik ışığı modeli eklenecek) | **Karşıdan Karşıya Geçme Kuralları** 🚦 Dur, Bak, Geç! |
+   | 16 Ocak cmt | DİKKAT: asansör (asansör modeli eklenecek) | **Asansör** Çizgi Film 🛗 Dikkat, Kapı Kapanıyor! |
    | 18 Ocak pzt | Kartondan roket | **Kartondan Roket Yapımı** 🚀 Üç, İki, Bir! |
-   | 19 Ocak sal | Sebzeler ve renkleri | **Sebzeler Okul Öncesi** 🍅 Kırmızı, Yeşil, Turuncu |
-   | 21 Ocak per 13:00 | Balonları sayıyoruz: 1'den 10'a | **Renkli Balonları** Sayıyoruz 🎈 1'den 10'a |
-   | 23 Ocak cmt | Parkta güvenlik: kaydırakta sıra bekleme | **Parkta** Oyun Kuralları 🛝 Sıra Kimde? |
+   | 19 Ocak sal | Balonları sayıyoruz, hangisi uçar? | **Uçan Balonlar** Çocuklar İçin 🎈 Kaç Balon Var? |
+   | 21 Ocak per 13:00 | DİKKAT: tanımadığın biri hediye verirse (yumuşak anlatım) | **Yabancılarla Konuşmamalıyız** 🎁 Önce Anne'ye Sor! |
+   | 23 Ocak cmt | DİKKAT: okul kuralları (okul modeli eklenecek) | **Okul Kuralları** Çizgi Film 🎒 Koridorda Koşan Kim? |
+   | 28 Ocak per 13:00 | DİKKAT: oyun parkı (kaydırak, salıncak modeli eklenecek) | **Oyun Parkı** Çizgi Film 🛝 Dikkat, Salıncak! |
+   | 30 Ocak cmt | DİKKAT: mutfakta sıcak ve bıçak (ocak modeli eklenecek) | **Dikkat Et, Sıcak!** 🍲 Mutfakta Ne Yapmalıyız? |
+   Şubat dikkat sırası: metro ve tren, deprem, yemek yerken, priz ve ilaç, yangın, bisiklet, araba 2, döner kapı. Haziran: havuz ve deniz, havaalanı. 25-26 Ocak pazartesi-salı: karton ve sebzeden yeni olay.
+   Yedek: hangi balon patladı, sebzeler ve renkleri.
    Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
 
    **ÇARŞAMBA (sırası değişmez):**
@@ -193,7 +197,7 @@ Ortak özellik: tek akılda kalan söz + vücutla yapılan hareket + temizlik/ru
 
 ## Kullanıcının örneği (2026-12-04): Lion Family Türkçe "Yürüyen merdivende oynamayın" ve benzerleri
 Ortak özellik: gündelik bir yerde bir karakter kuralı bozar, komik ama zararsız bir "eyvah" yaşanır, Anne doğrusunu gösterir,
-sonunda herkes kuralı birlikte uygular. Kapak: DOĞRU ✓ / YANLIŞ ✗ bölünmüş ekran. Haftada 1 bölüm bu türden olabilir.
+sonunda herkes kuralı birlikte uygular. Kapak: DOĞRU ✓ / YANLIŞ ✗ bölünmüş ekran. Haftada 2 bölüm bu türdendir (kullanıcı, 2026-12-23); güncel liste docs/DIKKAT_VIDEOLARI.md, aşağıdaki eski liste yalnız fikir içindir.
 Kaynak izlenmeler: "Yürüyen Merdivende Dikkatli Olun" 14M, "Kısa bacaklar ve uzun bacaklar" 17M, "Parkta Kaza!" 4,6M,
 "Bir otobüste dört bebek" 5,5M, "Bir yavru köpeği kurtarmak" 5,3M, "Asansördeki dört unsur" 1,2M, "Okuldaki ilk gün" 3M.
 - [ ] Yürüyen Merdivende Oynamayız! Tutunur, Sırayla Bineriz (@yuruyen_merdiven çizimi gerekir)

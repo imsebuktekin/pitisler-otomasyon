@@ -37,6 +37,7 @@ KEYWORDS = {
     "duygular": ["duygu", "mutlu", "üzgün", "kızgın"],
     "kis": ["kış", "kar yağ", "kardan", "kartopu"],
     "masallar": ["masal"],
+    "dikkat": ["dikkat", "güvenli", "emniyet", "yürüyen merdiven", "asansör", "karşıdan karşıya"],
 }
 
 
