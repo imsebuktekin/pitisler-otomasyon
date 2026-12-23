@@ -2,7 +2,7 @@
  "_aciklama": "Konu oynatma listeleri. 'id' boşsa liste ilk video eklendiğinde otomatik oluşturulur. Bölümler episode.json içindeki 'playlists' anahtarlarıyla listelere girer; Shorts ayrıca 'shorts' listesine, hafta sonu derlemeleri 'derlemeler' listesine eklenir.",
  "hayvanlar": {
   "title": "Hayvanları Tanıyalım 🐶 Hayvan Sesleri ve Yemekleri | Pitişler",
-  "description": "Ada, Uras, Anne ve İbrahim (Baba) ile hayvanları tanıyoruz: inek, kedi, köpek, tavşan, tavuk, at ve daha fazlası. Hayvan sesleri, hayvanlar ne yer, çiftlik ve kış hayvanları. 2-5 yaş için eğitici çizgi film ve Shorts bilmeceleri.",
+  "description": "Ada, Uras, Anne ve Baba ile hayvanları tanıyoruz: inek, kedi, köpek, tavşan, tavuk, at ve daha fazlası. Hayvan sesleri, hayvanlar ne yer, çiftlik ve kış hayvanları. 2-5 yaş için eğitici çizgi film ve Shorts bilmeceleri.",
   "id": "PLTEcT4Q0zQ0A"
  },
  "tasitlar": {
@@ -72,7 +72,7 @@
  },
  "tum_bolumler": {
   "title": "Tüm Pitişler Bölümleri 📚 Uzun Eğitici Çizgi Filmler (2-5 Yaş)",
-  "description": "Pitişler'in bütün uzun bölümleri ve hafta sonu derlemeleri tek listede: hayvanlar, taşıtlar, sayılar, renkler, şarkılar ve daha fazlası. Ada, Uras, Anne ve İbrahim (Baba) ile saatlerce eğlenerek öğren!",
+  "description": "Pitişler'in bütün uzun bölümleri ve hafta sonu derlemeleri tek listede: hayvanlar, taşıtlar, sayılar, renkler, şarkılar ve daha fazlası. Ada, Uras, Anne ve Baba ile saatlerce eğlenerek öğren!",
   "id": "PLWJnQnHlghdU"
  },
  "super_kahraman": {

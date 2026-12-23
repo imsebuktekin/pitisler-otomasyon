@@ -35,6 +35,9 @@ if any(_re.search(r"\bben (İbrahim|Ada|Uras|Anne|Baba)\b", _temiz(ln[1])) for l
     print("UYARI: 'Merhaba, ben …' tanıtma repliği var; giriş kuralına aykırı (kullanıcı, 2026-12-19)")
 if _ilk and not (_ilk[0][0] == "anne" and _temiz(_ilk[0][1]).startswith("Merhaba çocuklar! Bugün")):
     print("UYARI: İlk replik Anne'nin 'Merhaba çocuklar! Bugün … öğreneceğiz/yapacağız.' cümlesi olmalı (kullanıcı, 2026-12-19)")
+_ad = [_temiz(ln[1]) for ln in _tum if _re.search(r"İbrahim|IBRAHIM|Anne Demet|Demet Anne", _temiz(ln[1]))]
+if _ad or _re.search(r"İbrahim|Demet", str(EP.get("title", "")) + str(EP.get("intro", ""))):   # kullanıcı, 2026-12-23: kısaca Anne / Baba
+    raise SystemExit("AD KURALI: 'İbrahim' / 'Demet' yazma, kısaca 'Baba' / 'Anne' de: " + " | ".join(_ad))
 eksik_ara = [ch["title"] for ch in EP["chapters"] if not ch.get("ara")]
 if eksik_ara:  # kullanıcı kuralı 2026-12-19: açıklamadaki zaman damgaları Google aramasına benzer
     print("UYARI: 'ara' alanı eksik bölümler (açıklama zaman damgası Google aramasına benzemeli):", ", ".join(eksik_ara))

@@ -130,11 +130,11 @@
       {
        "id": "c0s0l1",
        "who": "anne",
-       "text": "Uras ile Ada parka gidiyor! İşte, Baba İbrahim'in kırmızı arabası geldi.",
-       "say": "[happy] Uras ile Ada parka gidiyor! İşte, Baba İbrahim'in kırmızı arabası geldi.",
+       "text": "Uras ile Ada parka gidiyor! İşte, Baba'nın kırmızı arabası geldi.",
+       "say": "[happy] Uras ile Ada parka gidiyor! İşte, Baba'nın kırmızı arabası geldi.",
        "model": "eleven_v4",
        "cam": "genis",
-       "gorsel_yok": "Baba İbrahim arabanın içinde",
+       "gorsel_yok": "Baba arabanın içinde",
        "do": {
         "2": {
          "act": "drive",
@@ -251,8 +251,8 @@
       {
        "id": "c1s0l1",
        "who": "anne",
-       "text": "Dur Uras! dedi Baba İbrahim. Çocuklar arabada arkaya biner.",
-       "say": "[gasps] Dur Uras! [warmly] dedi Baba İbrahim. [slowly] Çocuklar arabada ARKAYA biner.",
+       "text": "Dur Uras! dedi Baba. Çocuklar arabada arkaya biner.",
+       "say": "[gasps] Dur Uras! [warmly] dedi Baba. [slowly] Çocuklar arabada ARKAYA biner.",
        "model": "eleven_v4",
        "cam": "yakin",
        "do": {
@@ -349,8 +349,8 @@
       {
        "id": "c1s1l0",
        "who": "anne",
-       "text": "Önde kim oturur? Baba İbrahim! Arkada kim oturur? Çocuklar!",
-       "say": "[curious] Önde kim oturur? Baba İbrahim! [playful] Arkada kim oturur? ÇOCUKLAR!",
+       "text": "Önde kim oturur? Baba! Arkada kim oturur? Çocuklar!",
+       "say": "[curious] Önde kim oturur? Baba! [playful] Arkada kim oturur? ÇOCUKLAR!",
        "model": "eleven_v4",
        "cam": "genis",
        "zoom": 1.7,
@@ -515,8 +515,8 @@
       {
        "id": "c2s0l4",
        "who": "anne",
-       "text": "Kemerler takılmadan araba gitmez! dedi Baba İbrahim.",
-       "say": "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba İbrahim.",
+       "text": "Kemerler takılmadan araba gitmez! dedi Baba.",
+       "say": "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba.",
        "model": "eleven_v4",
        "do": {
         "2": {

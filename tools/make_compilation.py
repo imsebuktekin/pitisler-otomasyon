@@ -202,7 +202,7 @@ def main():
             "description": {
                 "greeting_emoji": "".join(dict.fromkeys(h for h in heroes if not h.startswith("@")))[:6] or "🌟",
                 "hook": ", ".join(t.split(":")[0].rstrip("!?") for t in short) + ": " + "{DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
-                "intro": "Ada, Uras, Anne ve İbrahim (Baba) ile " + ", ".join(t.split(":")[0].rstrip("!?") for t in short) + " konularını öğreniyor ve bilmeceleri çözüyoruz.",
+                "intro": "Ada, Uras, Anne ve Baba ile " + ", ".join(t.split(":")[0].rstrip("!?") for t in short) + " konularını öğreniyor ve bilmeceleri çözüyoruz.",
                 "bullets": [f"🎬 {t}" for t in topics],
                 "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
                 "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor.",

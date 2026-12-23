@@ -65,7 +65,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   "Merhaba çocuklar! Bugün otobüsle sayı saymayı öğreneceğiz.", "Merhaba çocuklar! Bugün renkleri karıştırıp yeni renkler yapacağız."
   Ardından doğrudan olaya geçilir (Baba, Ada, Uras ilk repliklerinde konuya katılır: "Bakın, bir korna sesi!"). Shorts girişte selam
   vermez, doğrudan soru/olayla başlar. `make_episode.py` kurala uymayan girişte uyarır.
-- **Baba'nın adı İbrahim.** Kendini tanıtmaz (yukarıdaki giriş kuralı); gerekirse başkaları ona seslenir. Ada ve Uras ona "Baba/Babacığım", Anne "İbrahim" diye seslenebilir. Ekrandaki konuşmacı etiketi "Baba" kalabilir.
+- **Videoda ad yok, kısaca "Anne" ve "Baba" (kullanıcı, 2026-12-23: "baba İbrahim veya anne Demet diye tanıtması gereksiz olmuş").** Replikte, ekranda, başlıkta ve açıklamada "İbrahim" ya da "Demet" YAZMA; Anne de ona "Baba" der. `make_episode.py` bunu denetler.
 - **Anlatıcı ve öğretmen ANNE'dir.** Olayı ve akışı çoğunlukla Anne anlatır: sahneyi açar, konuyu öğretir, izleyen çocuğa soruları sorar,
   özetler ve vedalaşır. Repliklerin yaklaşık %40-45'i Anne'nin olsun; Baba (İbrahim) en fazla %15-20, kısa ve destekleyici
   (şaka yapar, yardım eder, oyuna katılır). Kalanı Ada ve Uras.
