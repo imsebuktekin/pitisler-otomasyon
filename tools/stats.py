@@ -39,6 +39,13 @@ def main():
     views = fetch(ids)
     data = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "videos": {v: {"date": ids[v][0], "kind": ids[v][1], "views": n[0], "likes": n[1]} for v, n in sorted(views.items(), key=lambda x: ids[x[0]])}}
+    # Ölçüm geçmişi: videolar aynı yaşta karşılaştırılsın (tools/seri_karsilastir.py); her video için ilk 45 gün tutulur
+    eski = json.load(open(OUT)).get("videos", {}) if os.path.exists(OUT) else {}
+    bugun = dt.date.today()
+    for v, x in data["videos"].items():
+        x["gecmis"] = dict(eski.get(v, {}).get("gecmis", {}))
+        if (bugun - dt.date.fromisoformat(x["date"])).days <= 45:
+            x["gecmis"][bugun.isoformat()] = x["views"]
     json.dump(data, open(OUT, "w"), ensure_ascii=False, indent=1)
     import kadro; kadro.main()   # aile / hayvan dengesi
     print(f"{len(views)} video yazıldı → {OUT}")

@@ -10,6 +10,7 @@ const FPS = 25, PX = 175, BIRIM = 3.7 / 640;             // PX: sahnede 1 birim 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, yum = k => { k = clamp(k); return k * k * k * (k * (6 * k - 15) + 10); };
 const SAHNE = new Set(['park', 'farm', 'road', 'sehir', 'orman', 'winter', 'night', 'sea', 'space', 'home', 'mutfak', 'insaat']), IC = new Set(['home', 'mutfak']);
 const ISIK = { deniz: 'gunduz' };
+const GEZEGEN = new Set(['gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn']);   // yüzü olan, konuşan gök cisimleri
 const SN = { walk: .85, run: .52, idle: 2.6, talk: 1.25, joy: 1.05, sad: 2.2, sleep: 3, drive: 1.6, dig: 2.8 };
 const ADIM = { walk: 1.05, run: 1.9, drive: 2.9 };        // bir döngüde gidilen yol (ölçek 1 için)
 const INSAN = new Set(['anne3', 'baba3', 'ada3', 'uras3']), MERKEZ = { trompet: 1.0, davul: .62 };   // tutulan nesnenin orta yüksekliği (model birimi)
@@ -65,6 +66,7 @@ function oyna(seg, n, T0, W, H) {
       let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle') act1 = 'walk'; if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
       if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
       let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
+      if (GEZEGEN.has(o.k)) yh = act1 === 'talk' || konusan ? 'talk' : ['happy', 'cheer', 'jump'].includes(act1) ? 'joy' : act1 === 'sad' ? 'sad' : 'idle';   // Konuşan Gezegenler (pazartesi serisi)
       if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && (t < jt || (t > Math.max(l.start, jt) + js && !konusan))) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
       if (a0.surus && act === 'drive') yh = 'drive';   // kesit araba (@araba_ici): tekerler döner, dünya arkadan akar
       if (kt) kem = lerp(kt[1], kt[2], yum((t - kt[0]) / kt[3]));

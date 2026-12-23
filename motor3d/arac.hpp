@@ -7,7 +7,7 @@ void teker(Stage&d,Space r,V p,float R,float w,float don){Space a=r.child(p,rx(d
  for(int i=0;i<5;i++){float t=tau*i/5;pat(d,a.child({(w+.035f)*j,R*.40f*cosf(t),R*.40f*sinf(t)}),{.02f,R*.09f,R*.09f},GRI*.7f,1,0,12,1,PANE);}}
 void yuz(Stage&d,Space on,float w,float gy,float ay,const Act&a,int kare,int n,float k=1,float derin=.13f){ // on: ön yüzün merkezi (z = yüzey)
  bool kap=a.joy&&a.hop>.30f;for(int j:{-1,1})goz(d,on.child({w*j,gy,.0f}),1.15f*k,j,a,rgb(0x3a78c8),kap);
- if(derin<0)return;float ac=min(derin,a.joy||a.ad=="kapak"?.13f:.05f);d.grid(CLOTH,24,8,[&](float u,float v){float x=2*u-1,X_=.22f*k*x;return Vertex{on(X_,ay+k*(.06f*x*x-ac*(1-x*x)*v),.035f),mouthc,{X_,v,0}};});
+ if(derin<0)return;float ac=min(derin,a.talk?.03f+agizAcik(a)*1.5f:a.joy||a.ad=="kapak"||a.korku?.13f:.05f);d.grid(CLOTH,24,8,[&](float u,float v){float x=2*u-1,X_=.22f*k*x;return Vertex{on(X_,ay+k*(.06f*x*x-ac*(1-x*x)*v),.035f),mouthc,{X_,v,0}};});
  d.tube(CLOTH,22,8,[&](float u){float x=2*u-1;return on(.23f*k*x,ay+k*.065f*x*x,.04f);},dark,.016f*k);}
 void far(Stage&d,Space on,float w,float y){for(int j:{-1,1}){pat(d,on.child({w*j,y,.0f}),{.105f,.105f,.06f},rgb(0xfff3b0),1,0,24,1,PANE);d.ring(PANE,on({w*j,y,.01f}),on.B,.105f,.022f,JANT,28,8);}}
 void tepeLamba(Stage&d,Space a,V c,const Act&A){silindir(d,a.child({0,0,0},rz(pi/2)),.10f,.05f,GRI,PANE,20);pat(d,a.child({0,.09f,0}),{.085f,.10f,.085f},c*(1.f+.25f*sinf(A.ph*2)),1,0,20,1,PANE);}
@@ -126,6 +126,6 @@ bool aracCiz(Stage&d,const string&ad,const Act&a,int kare,int n){
   if(g.tip==2)for(int i=0;i<9;i++){float q=i*2.399f,z=1-(i+.5f)/7;V m=norm(V{cosf(q)*sqrtf(max(0.f,1-z*z)),sinf(q)*sqrtf(max(0.f,1-z*z))*.95f,z});float w=.10f+.07f*frac(i*.37f);if(fabsf(m.x)<.45f&&fabsf(m.y+.05f)<.42f&&m.z>0)continue;pat(d,{t(m*R*.985f),up(m)},{w,.035f,w},l,i,.02f,22,1);}
   if(g.tip==4)for(float q:{1.45f,1.72f})d.grid(PANE,90,4,[&](float u,float v){float k=q+.20f*v;V p={k*cosf(u*tau),0,k*sinf(u*tau)};return Vertex{(rx(.38f)*rz(-.22f))*p+t.p,mix(C(0xe9b86a),KREM,v),p};},true);
   if(g.tip==5)for(int i=0;i<14;i++){float q=tau*i/14+.12f*sinf(ph);Space k={t.p,rz(q)};d.loft(GLOW_,10,14,[&](float u){return Vertex{k(0,1.05f+.36f*u*(i&1?1:.75f),0),SARI,gray(max(.004f,.155f*(1-u)))};});}
-  yuz(d,{t.p+Z*R*1.0f,rx(.0f)},.25f,.10f,-.20f,a,kare,n,1.25f);return true;}
+  yuz(d,{t.p+Z*R*1.0f,rx(.0f)},.25f,.10f,-.20f,a,kare,n,1.25f,.17f);return true;}
  {int v0=d.verts.size();if(cadCiz(d,ad)){M R=ry(-.42f);for(size_t i=v0;i<d.verts.size();i++){d.verts[i].p=R*d.verts[i].p;d.verts[i].n=R*d.verts[i].n;}return true;}}
  return false;}

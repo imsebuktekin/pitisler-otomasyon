@@ -41,16 +41,17 @@ function defs(metin = '', { kapak = false, W = 1920, H = 1080, arka = null } = {
     const gecer = act || m.includes(`"@${k}"`) || (s.emoji || []).some(e => m.includes(sade(e))) || k === 'bulut' || k === 'ay';
     if (!gecer) continue; KULLAN.add(k);
     for (const [h, v] of Object.entries(s.hareket)) {
-      if (kapak && s.tur !== 'esya') continue;
+      if (kapak && kapakli(s)) continue;
       if (!act && !['idle', 'drive', 'joy'].includes(h)) continue;
       o += `<image id="s3_${k}_${h}" width="${v.cw * v.c}" height="${v.ch * Math.ceil(v.n / v.c)}" href="data:image/webp;base64,${b64(path.join(D3, `${k}_${h}.webp`))}"/>`;
     }
-    if (kapak) for (const [h, v] of Object.entries(s.kapak)) o += `<image id="s3b_${k}_${h}" width="${v.w}" height="${v.h}" href="data:image/webp;base64,${b64(path.join(D3, `${k}_buyuk_${h}.webp`))}"/>`;
+    if (kapak) for (const [h, v] of Object.entries(s.kapak || {})) o += `<image id="s3b_${k}_${h}" width="${v.w}" height="${v.h}" href="data:image/webp;base64,${b64(path.join(D3, `${k}_buyuk_${h}.webp`))}"/>`;
   }
   KAPAK = kapak;
   return `<svg width="0" height="0" style="position:absolute"><defs>${o}<radialGradient id="s3g"><stop offset="0" stop-color="#1B1030" stop-opacity=".46"/><stop offset=".55" stop-color="#1B1030" stop-opacity=".26"/><stop offset="1" stop-color="#1B1030" stop-opacity="0"/></radialGradient>${arka ? arka(W, H) : ''}</defs></svg>`;
 }
 let KAPAK = false;
+const kapakli = s => s.tur !== 'esya' || !!(s.kapak && s.kapak.kapak);   // yüzlü gök cisimleri de kapakta büyük ifadeli kareyle durur
 // Şeritten tek kare: kesme kutusu iç içe <svg> ile
 const kare = (id, v, i, sc, x, y) => `<svg x="${(x - v.ox * sc).toFixed(2)}" y="${(y - v.oy * sc).toFixed(2)}" width="${(v.cw * sc).toFixed(2)}" height="${(v.ch * sc).toFixed(2)}" viewBox="${(i % v.c) * v.cw} ${Math.floor(i / v.c) * v.ch} ${v.cw} ${v.ch}" preserveAspectRatio="none"><use href="#${id}"/></svg>`;
 
@@ -69,7 +70,7 @@ const KAPAK_ESLE = { talk: 'kapak', idle: 'kapak', walk: 'run', dig: 'drive' };
 function draw3(k, size, o) {
   const s = S[k], t = o.t || 0, act = o.act || 'idle', h = sec(s, act, o.talk), taban = size * 0.45;
   const sc = size / Math.max(s.w, s.h); let govde, hop = 0;
-  if (KAPAK && s.tur !== 'esya') {
+  if (KAPAK && kapakli(s)) {
     let b = ['happy', 'cheer', 'excited'].includes(act) ? (o.goz === 'kapali' ? 'joy' : 'kapak') : KAPAK_ESLE[h] || h; if (['korku', 'surprise'].includes(act)) b = 'korku'; if (!s.kapak[b]) b = Object.keys(s.kapak)[0];
     const v = s.kapak[b]; if (b === 'joy') hop = .8;
     govde = `<use href="#s3b_${k}_${b}" transform="translate(${(-v.ox * sc / v.k).toFixed(2)},${(taban - v.oy * sc / v.k).toFixed(2)}) scale(${(sc / v.k).toFixed(5)})"/>`;

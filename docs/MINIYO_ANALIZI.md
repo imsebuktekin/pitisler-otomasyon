@@ -1,6 +1,6 @@
 # MiniYo analizi (2026-12-23, kredisiz veri)
 
-> **DURUM: ÖNERİ. Kullanıcı onaylamadan UYGULANMAZ**; geçerli kurallar CLAUDE.md ve GUNLUK_GOREV.md'dedir.
+> **DURUM: Pazartesi gezegen serisi ONAYLANDI (kullanıcı, 2026-12-23)**, ardından dinozor serisi ve karşılaştırma. Tarihler: docs/KONU_HAVUZU.md.
 
 ## Bulgular
 - 1,59M abone, 546 uzun video, 1,57 milyar izlenme. Tek video ("Gezegenler", 2019) %36; ilk 5 video %55; ilk 25 video %75.
@@ -18,5 +18,5 @@ Güneş sistemi okul öncesi 111K (ilk 10'da 11K altı 6 video var), mevsimler 7
 2. Kapak: koyu uzay, tek dev gezegen yüzü, en fazla 2 kelime.
 3. Ay sonunda mevcut kurallarla "Tüm Gezegenler" uzun videosu.
 4. Tutan konuyu seriye çevir: iki hafta sonunda kendi ortancamızın 2 katını geçen konunun 2 hafta içinde devamı yapılır.
-5. Ölçüm 1 Şubat. Tutmazsa ikinci aday: dinozorlar (model eklemek gerekir).
+5. Kullanıcı kararı: şubatta dinozorlar da yapılır, 8 Mart'ta karşılaştırılıp tutan konudan devam edilir.
 Alınmayacak: şarkı sözleri, melodi, çizimler, karakterler. Şarkı yasağı sürer.

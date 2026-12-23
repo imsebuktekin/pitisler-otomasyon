@@ -56,6 +56,22 @@ Pazartesi/perşembe öğretici sırası:
    Denenen yerleşim: ağaç `x=.62,y=.74,size=640,z=-1.2`; elde süs `size=70,tut=<oyuncu no>`; kutu `size=170`; hediye `size=130`.
    Kapak: süslü ağaç + sevinçli Ada ve Uras, başlık "AĞACI|SÜSLÜYORUZ!", `outfit="party"`, "{DK} DAKİKA • 4 SORU". Aranan sözler: yılbaşı ağacı süsleme, yılbaşı hazırlığı, yeni yıl çocuk videosu.
    Listeler: aliskanliklar. Noel Baba ve dinî içerik yok; konu ailece yeni yılı karşılama.
+**PAZARTESİ SERİLERİ (kullanıcı onayı, 2026-12-23; tarihler SABİT, sırayı beklemez).** İki konu yarışır, tutandan devam edilir.
+   | Pazartesi | Bölüm | Olay (ders olayın içinde) |
+   |---|---|---|
+   | 4 Ocak | Konuşan Satürn | Halkasını merak eder: halka tek parça değil, milyonlarca buz ve kaya parçası |
+   | 11 Ocak | Konuşan Jüpiter | En büyük gezegen; dev kırmızı lekesi Dünya'dan büyük bir fırtına |
+   | 18 Ocak | Konuşan Mars | Neden kırmızı? Paslı toz; keşif aracı onu ziyaret eder |
+   | 25 Ocak | Güneş ile Ay | Saklambaç oynarlar: gündüz ve gece nasıl olur? |
+   | 1 Şubat | T-Rex | Kısa kollarıyla ne yapar? Arkadaşları yardım eder |
+   | 8 Şubat | Triceratops | Üç boynuz saymaca |
+   | 15 Şubat | Uzun Boyunlu Dinozor | Yüksek yapraklara yetişir; uzun / kısa |
+   | 22 Şubat | Dinozor yumurtası | Yumurtadan kim çıkacak? |
+   - Anne açar ("Merhaba çocuklar! Bugün Satürn'ü tanıyacağız."), sonra gezegen kendini "Ben Satürn'üm!" diye anlatır (tanıtma yasağı yalnızca aile içindir). Sonda 4 soru. Şarkı yok, kredi sınırı aynı.
+   - `bg="space"`; `@gunes @ay @dunya @mars @jupiter @saturn` artık konuşur (`act="talk"`), sevinir (`happy`), üzülür (`sad`). Kapak: koyu uzay, TEK dev gezegen yüzü, en çok 2 kelime, `act="happy"` ya da `act="korku"`.
+   - Bilgiler gerçek olmalı; emin olmadığın sayıyı yazma. MiniYo'nun sözü, melodisi, çizimi kullanılmaz (docs/MINIYO_ANALIZI.md).
+   - Dinozor modelleri henüz YOK; 1 Şubat'tan önce `motor3d/`'ye eklenir.
+   - Karar: 8 Mart, `python3 tools/seri_karsilastir.py` (her bölümün 14. gün izlenmesi). %20'den az fark beraberliktir. 1 ve 8 Mart aşağıdaki normal sıradan.
 3. Kırmızı balığın renkli taşları / 5 kabarcık — 838M
 4. Kayıp oyuncak araba: altında, üstünde, arkasında — 152M/298M
 5. Çiftlikte saklambaç: sesinden bil — 523M/197M

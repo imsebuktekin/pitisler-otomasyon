@@ -17,6 +17,7 @@ KARE = 12
 KARELER = {'idle': (24, 2.6), 'talk': (24, 1.25), 'walk': (20, .85), 'run': (14, .52), 'joy': (24, 1.05), 'sad': (12, 2.2), 'sleep': (12, 3.0),
            'drive': (30, 1.6), 'dig': (30, 2.8), 'collect_mavi': (30, 3.0), 'collect_sari': (30, 3.0), 'collect_yesil': (30, 3.0)}
 HAREKETLER = {'hayvan': ['idle', 'talk', 'walk', 'run', 'joy', 'sad', 'sleep'], 'arac': ['drive', 'idle', 'joy'], 'esya': ['idle']}
+GEZEGEN = ('gunes', 'ay', 'dunya', 'mars', 'jupiter', 'saturn')   # konuşan kahramanlar: python3 motor3d/uret.py kapak gunes,ay,... kapak | korku
 KAPAK = {'hayvan': ['kapak', 'joy', 'run', 'sad', 'sleep', 'korku'], 'arac': ['drive'], 'esya': ['idle']}   # kapak ve yakın plan için büyük tek kareler
 KAZAN = 'damperli cop mikser vinc itfaiye kepce ekskavator cekici saplanan'.split()
 MODELLER = {

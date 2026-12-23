@@ -126,6 +126,8 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Seçtiğin konuyu ve dayandığın videoları (izlenme sayısıyla) raporda ve `docs/KONU_HAVUZU.md`'de yaz.
    **Öncelik taşıtlar ve hayvanlar** (kanalda en iyi çalışanlar); aynı **yorum** 14 gün içinde tekrar etmez (bkz. 0a).
 
+0. **DERS OLAYIN İÇİNDE (kullanıcı, 2026-12-23):** pazartesi/perşembe bölümü ilk 10-15 saniyede bir sorun ya da merakla açılır ("Eyvah, otobüsün tekeri patladı!"),
+   ders bu sorunu çözerken geçer, sonunda sorun çözülür; 4 soru olaydan sorulur. Başlık olayla başlar, "… Öğreniyoruz" ikinci bölümde kalır. Pazartesi serileri ve tarihleri: docs/KONU_HAVUZU.md.
 0a. **ÇOK İZLENEN TEMALAR + FARKLI YORUM (kullanıcı kuralı, 2026-12-18):** Her yeni bölümün (öğretici gün, masal günü, Shorts)
    konusu, YouTube'daki çocuk kanallarında **çok izlenme alan videoların temalarına yakın** olmalı. Önce `docs/KONU_HAVUZU.md`
    "Çok izlenen temalar" bölümündeki **ÖNCELİK SIRASI**'nı izle (kullanıcı, 2026-12-18: bu taramadaki konuların hepsi eski
