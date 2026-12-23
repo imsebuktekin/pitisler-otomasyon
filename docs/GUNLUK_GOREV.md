@@ -19,10 +19,13 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **KONUŞMA HIZI (kullanıcı, 2026-12-21 ve 2026-12-23):** Bütün replikler **1,4 kat** hızlı çalınır (`tools/build.py` `SPEECH_TEMPO`);
-  olay/masal sahnelerinde `pause` da kendiliğinden kısalır (x0,45, en çok 1,5 sn). Çocuğa soru ("?" ile biten) ve "sen de …" daveti
-  kısalmaz; başka bir replikte tam bekleme gerekiyorsa `wait=True` yaz. Öğretici ve masal bölümleri **4-6 dakika** (bu, belgedeki
-  eski 7-8 / 6-7 dakika hedeflerinin yerine geçer). Süreyi beklemeyle doldurma: kredi sınırı içinde daha çok olay ve cümle yaz.
+- **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,2 kat (`SPEECH_TEMPO`; artırma: kullanıcı 1,4'ü beğenmedi).
+  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,22-0,35 sn, "?" ile biten
+  ya da "sen de …" repliğinden sonra en çok 1,2 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
+  4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
+  sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
+  Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video 3-6 dk olabilir, kalite önce gelir.
+  Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
   sesiyle söylüyorsa (Ada, Uras, Baba repliği) gerekmez. `make_episode.py` atlanan yerlerde uyarır.
@@ -444,7 +447,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
    `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 4:00-7:00 arasında olmalı (cuma 10+ dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Süre 3:00-7:00 arasında olmalı (cuma 10+ dk). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Gönder:** `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.

@@ -7,25 +7,36 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
-# Konuşma hızı (kullanıcı, 2026-12-21: %20 hızlandır; 2026-12-23: "anlatım hâlâ çok yavaş, %15-20 daha hızlandır"): bütün replikler
-# 1,4 kat hızlı çalınır (atempo, ses tonu korunur); replik araları da kısalır.
-SPEECH_TEMPO = 1.4
-# Olay/masal sahnesinde cümleler arası bekleme (pause) da kısalır: yavaşlık hissinin çoğu buradan geliyordu.
-# Çocuğa soru ya da "sen de yap" daveti (soru işareti, [to the viewer], wait=True) kısalmaz.
-STORY_PAUSE, STORY_PAUSE_MAX = 0.45, 1.5
-GAP = round(0.38 / SPEECH_TEMPO, 3)  # replikler arası doğal boşluk
-CHAPTER_CARD = 2.8  # bölüm başlık kartı
+# RİTİM (kullanıcı, 2026-12-23: "anlatıcı hızı eskisi gibi kalsın, anlatımlar arasında sessiz boşluk olmasın; ya anlatım ya müzik ya
+# hareket olacak; video kısalırsa önemli değil"): ses 1,2 kat; cümleler neredeyse peş peşe; boşlukta müzik yükselir.
+SPEECH_TEMPO = 1.2
+ARA = 0.22            # iki replik arası nefes payı
+ARA_EN_COK = 0.35     # "pause" yazılmış olsa da sıradan replikte en uzun ara
+SORU_BEKLE = 1.2      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
+YAPIM_SAHNESI = 4.0   # bundan uzun "pause" bilerek konuşmasız hareket sahnesidir (cuma yapımı): kısalmaz
+GAP = ARA
+CHAPTER_CARD = 1.5  # bölüm başlık kartı
+MASAL_KART = 1.2
 
 
 def dur(f):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
 
 
+def kisa_muzik(src, ep_dir, sn):
+    """Açılış/kapanış müziğinin ilk `sn` saniyesi, yumuşak bitişle."""
+    out = os.path.join(ep_dir, "build", f"jingle_{sn}.wav")
+    subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", f"atrim=0:{sn},afade=t=out:st={sn - 0.8:.2f}:d=0.8", "-ar", "44100", out])
+    return out
+
+
 def trim(src, dst):
     if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
         subprocess.check_call(["ffmpeg", "-v", "error", "-y", "-i", src, "-af",
                                "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,"
-                               "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse",
+                               "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,"
+                               # replik içindeki uzun susmalar 0,2 sn'ye iner
+                               "silenceremove=stop_periods=-1:stop_duration=0.2:stop_threshold=-40dB:stop_silence=0.2",
                                "-ar", "44100", "-ac", "1", dst])
     return dst
 
@@ -183,11 +194,15 @@ def mix(clips, sfx, total, out, music_off=(), bg=True, amb=()):
     if bg and os.path.exists(bgf):
         bgi = inputs.count("-i")
         inputs += ["-stream_loop", "-1", "-i", bgf]
-        vol = "volume=0.11"
+        vol = "volume=0.28"
         for a, b in music_off:
             vol += f",volume=enable='between(t,{a:.2f},{b:.2f})':volume=0"
-        filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg]")
-        labels.append("[bg]")
+        filt.append(f"[{bgi}]aformat=channel_layouts=stereo,atrim=0:{total},{vol},afade=t=out:st={max(0, total - 2)}:d=2[bg0]")
+        # Konuşma varken müzik kendiliğinden kısılır (yan zincir), cümle bitince yükselir
+        vl = [l for l in labels if l.startswith("[c")]
+        filt.append(f"{''.join(vl)}amix=inputs={len(vl)}:normalize=0,asplit=2[vbus][vkey]")
+        filt.append("[bg0][vkey]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=260:makeup=1[bg]")
+        labels = [l for l in labels if not l.startswith("[c")] + ["[vbus]", "[bg]"]
     # Efektler ayrı veri yolunda: yumuşak sıkıştırma + tiz yumuşatma (kullanıcı, 2026-12-20: toplu sevinçte tırmalayan ses)
     sl = [l for l in labels if l.startswith("[s")]
     if len(sl) > 1:
@@ -316,16 +331,17 @@ def song_timing(ep_dir, scene, t0):
     return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
 
 
-def bekleme(ln, story):
+def bekleme(ln):
     p = float(ln.get("pause", 0))
-    x = ln.get("text", "").strip().lower()  # tasarruf modunda duygu etiketleri silindiği için metinden anlaşılır
-    davet = x.endswith("?") or ("sen de" in x and not re.search(r"demiş|dedi", x))
-    if not story or ln.get("wait") or davet:
+    if p >= YAPIM_SAHNESI or ln.get("wait"):
         return p
-    return min(p * STORY_PAUSE, STORY_PAUSE_MAX)
+    x = ln.get("text", "").strip().lower()  # tasarruf modunda duygu etiketleri silindiği için metinden anlaşılır
+    if x.endswith("?") or ("sen de" in x and not re.search(r"demiş|dedi", x)):
+        return min(p, SORU_BEKLE)
+    return min(p * .15, ARA_EN_COK - ARA)
 
 
-def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.5):
+def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.15):
     """Sahnedeki replikleri t anından itibaren yerleştirir."""
     lines, clips = [], []
     if scene.get("audio"):  # şarkı
@@ -339,7 +355,7 @@ def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.5):
         d = dur(f) / tempo
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
         clips.append((f, t, tempo))
-        t += d + (GAP if gap is None else gap) + bekleme(ln, (scene.get("show") or {}).get("type") == "story")
+        t += d + (GAP if gap is None else gap) + bekleme(ln)
     return lines, clips, t + tail, []
 
 
@@ -347,10 +363,10 @@ def build_long(ep_dir, ep):
     os.makedirs(os.path.join(ep_dir, "build", "trim"), exist_ok=True)
     segs, clips, sfx, off, amb = [], [], [], [], []
     jingle = os.path.join(ROOT, "assets/music/jingle.mp3")
-    jd = min(dur(jingle), 9.0) if os.path.exists(jingle) else 5.0
+    jd = 4.5
     segs.append({"type": "intro", "start": 0, "end": jd, "title": ep.get("intro_title", ep["title"])})
     if os.path.exists(jingle):
-        clips.append((jingle, 0, 1.0))
+        clips.append((kisa_muzik(jingle, ep_dir, 4.5), 0, 1.0))
     off.append((0, jd))
     t = jd
     chapters = []
@@ -359,7 +375,7 @@ def build_long(ep_dir, ep):
     for ci, ch in enumerate(ep["chapters"]):
         chapters.append({"title": ch["title"], "ara": ch.get("ara"), "start": round(t, 2)})  # ara: açıklamadaki Google aramasına benzeyen zaman damgası
         # Masal: kısa bölüm geçişi, sahnenin arka planında (akıcı anlatım, kullanıcı 2026-12-06)
-        card = 2.0 if masal else CHAPTER_CARD
+        card = MASAL_KART if masal else CHAPTER_CARD
         bg0 = next((sc.get("bg") for sc in ch["scenes"] if sc.get("bg")), "park")
         segs.append({"type": "chapter", "start": t, "end": t + card, "title": ch["title"], "emoji": ch.get("emoji"), "style": "story" if masal else None, "bg": bg0})
         sfx.append(("whoosh", t + 0.05))
@@ -367,7 +383,7 @@ def build_long(ep_dir, ep):
         for sc in ch["scenes"]:
             st = t
             story = masal and (sc.get("show") or {}).get("type") == "story"
-            lines, cl, t, o = scene_lines(ep_dir, sc, t, gap=round(0.3 / SPEECH_TEMPO, 3) if story else None, tail=0.3 if story else 0.5)
+            lines, cl, t, o = scene_lines(ep_dir, sc, t, tail=0.15)
             clips += cl
             off += o
             seg = {"type": "scene", "start": st, "end": t, "scene": sc, "lines": lines, "chapter": ci}
@@ -393,10 +409,10 @@ def build_long(ep_dir, ep):
     af, ast, ad, oseg = ada_outro(t)
     clips.append((af, ast, 1.0))
     sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
-    jd2 = min(dur(jingle), 8.0) if os.path.exists(jingle) else 0
+    jd2 = 4.0 if os.path.exists(jingle) else 0
     if jd2:
-        clips.append((jingle, ast + ad + 0.3, 1.0))
-    outro_len = 0.5 + ad + 0.3 + jd2 + 0.5
+        clips.append((kisa_muzik(jingle, ep_dir, 4.0), ast + ad + 0.1, 1.0))
+    outro_len = 0.5 + ad + 0.1 + jd2
     segs.append({"type": "outro", "start": t, "end": t + outro_len, **oseg})
     off.append((t, t + outro_len))
     total = round(t + outro_len, 2)
