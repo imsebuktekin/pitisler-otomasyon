@@ -245,13 +245,13 @@
        "model": "eleven_v4",
        "cam": "yakin",
        "sfx": "klik",
-       "sfx_at": 2.45,
+       "sfx_at": 2.72,
        "do": {
         "0": {
          "act": "idle",
          "kemer": 1,
-         "bekle": 0.5,
-         "kemer_sn": 2.0
+         "bekle": 0.55,
+         "kemer_sn": 2.2
         }
        }
       },
@@ -293,15 +293,15 @@
        "do": {
         "0": {
          "act": "happy",
-         "bekle": 1.2
+         "bekle": 1.35
         },
         "1": {
          "act": "happy",
-         "bekle": 1.2
+         "bekle": 1.35
         },
         "2": {
          "act": "happy",
-         "bekle": 1.2
+         "bekle": 1.35
         }
        }
       },

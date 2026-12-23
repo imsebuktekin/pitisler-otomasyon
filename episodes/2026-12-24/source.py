@@ -31,10 +31,10 @@ CH.append(dict(title="Klik! Kemer Takıldı", emoji="💺", ara="Emniyet kemeri 
   dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
     ("anne", "[warmly] Tavşan ile Kedi *arka* tarafa, kendi koltuklarına oturdu.", {"cam": "genis", "zoom": 1.7, "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
     ("anne", "[gasps] Dur bakalım! Tavşan'ın kemeri *açık* kalmış!", {"cam": "yakin", "do": {0: dict(act="sad"), 1: dict(act="idle")}}),
-    ("anne", "[whispers] Kemerini çek... [curious] yuvasına tak... [excited] *klik!*", {"cam": "yakin", "sfx": "klik", "sfx_at": 2.45, "do": {0: dict(act="idle", kemer=1, bekle=.5, kemer_sn=2.0)}}),
+    ("anne", "[whispers] Kemerini çek... [curious] yuvasına tak... [excited] *klik!*", {"cam": "yakin", "sfx": "klik", "sfx_at": 2.72, "do": {0: dict(act="idle", kemer=1, bekle=.55, kemer_sn=2.2)}}),
     ("anne", "[playful] Klik! Kemerimi taktım! [warmly] dedi Tavşan.", {"cam": "yakin", "do": {0: dict(act="happy", say="Klik!")}}),
     ("anne", "[deep voice] Kemerler takılmadan araba gitmez! [warmly] dedi Baba Ayı.", {"do": {2: dict(act="talk", say="Kemerler tamam mı?")}}),
-    ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Haydi, yola çıkıyoruz!", {"cam": "genis", "zoom": 1.75, "do": {i: dict(act="happy", bekle=1.2) for i in range(3)}}),
+    ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Haydi, yola çıkıyoruz!", {"cam": "genis", "zoom": 1.75, "do": {i: dict(act="happy", bekle=1.35) for i in range(3)}}),
     ("anne", "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 0: dict(act="happy"), 1: dict(act="happy", say="Yaşasın!")}}),
   ]),
 ]))

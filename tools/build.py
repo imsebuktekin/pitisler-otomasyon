@@ -9,11 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FPS = 25
 # RİTİM (kullanıcı, 2026-12-23: "anlatıcı hızı eskisi gibi kalsın, anlatımlar arasında sessiz boşluk olmasın; ya anlatım ya müzik ya
 # hareket olacak; video kısalırsa önemli değil"): ses 1,2 kat; cümleler neredeyse peş peşe; boşlukta müzik yükselir.
-SPEECH_TEMPO = 1.14   # kullanıcı, 2026-12-23: 1,2 fazla hızlı geldi, %5 azaltıldı
-HARF_SINIR = 16.0      # saniyede en çok harf: kaydı zaten hızlı olan replik ayrıca hızlandırılmaz ("jet gibi" cümle olmaz)
-ARA = 0.24            # iki replik arası nefes payı
-ARA_EN_COK = 0.40     # "pause" yazılmış olsa da sıradan replikte en uzun ara
-SORU_BEKLE = 1.2      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
+SPEECH_TEMPO = 1.03   # kullanıcı, 2026-12-23: 1,2 → 1,14 → %10 daha sakin: 1,03
+HARF_SINIR = 14.4      # saniyede en çok harf: kaydı zaten hızlı olan replik ayrıca hızlandırılmaz ("jet gibi" cümle olmaz)
+ARA = 0.27            # iki replik arası nefes payı
+ARA_EN_COK = 0.44     # "pause" yazılmış olsa da sıradan replikte en uzun ara
+SORU_BEKLE = 1.3      # çocuğa soru / "sen de yap" sonrası en uzun bekleme (müzik ve hareket sürer)
 YAPIM_SAHNESI = 4.0   # bundan uzun "pause" bilerek konuşmasız hareket sahnesidir (cuma yapımı): kısalmaz
 GAP = ARA
 CHAPTER_CARD = 1.5  # bölüm başlık kartı
@@ -354,7 +354,7 @@ def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.15):
         src = os.path.join(ep_dir, "audio", ln["id"] + ".mp3")
         f = trim(src, os.path.join(ep_dir, "build", "trim", ln["id"] + ".wav"))
         ham = dur(f)
-        hiz = round(max(1.0, min(tempo, HARF_SINIR * ham / max(1, len(ln.get("text", ""))))), 3)
+        hiz = round(max(0.9, min(tempo, HARF_SINIR * ham / max(1, len(ln.get("text", ""))))), 3)
         d = ham / hiz
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
         clips.append((f, t, hiz))
@@ -433,7 +433,7 @@ def build_short(ep_dir, ep):
     ch = ep["chapters"][sh["chapter"]]
     scs = [ch["scenes"][i] for i in sh.get("scenes", range(len(ch["scenes"])))]
     t, segs, clips, sfx, off, amb = 0.3, [], [], [], [], []
-    tempo = max(SPEECH_TEMPO, sh.get("tempo", 1.05))
+    tempo = max(SPEECH_TEMPO, sh.get("tempo", SPEECH_TEMPO))
     for sc in scs:
         st = t
         lines, cl, t, o = scene_lines(ep_dir, sc, t, tempo)

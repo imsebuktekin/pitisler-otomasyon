@@ -19,15 +19,15 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   Hafta sonu yeni senaryo, seslendirme, şarkı ve Shorts YOK. Aşağıdaki "Hafta sonu: Derlemeler" bölümünü uygula.
 
 ## Kanal kimliği (değiştirme)
-- **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,14 kat (`SPEECH_TEMPO`; artırma: kullanıcı 1,2 ve 1,4'ü fazla hızlı buldu).
-  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,24-0,40 sn, "?" ile biten
-  ya da "sen de …" repliğinden sonra en çok 1,2 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
+- **RİTİM: SESSİZ BOŞLUK YOK (kullanıcı, 2026-12-23):** Anlatıcı hızı 1,03 kat (`SPEECH_TEMPO`; ARTIRMA: kullanıcı 1,4 ve 1,2'yi fazla hızlı buldu, 1,14'ü de %10 yavaşlattı).
+  Her an ya anlatım ya müzik ya görsel hareket olur. `tools/build.py` kendiliğinden uygular: replik arası 0,27-0,44 sn, "?" ile biten
+  ya da "sen de …" repliğinden sonra en çok 1,3 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
   4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
   Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video 3-6 dk olabilir, kalite önce gelir.
   Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
 - **ANLATICI VURGUSU (kullanıcı, 2026-12-23; onaylandı, TÜM KARAKTER SESLERİ için kalıcı):** Kimse düz okumaz, oynar: Anne, Baba, Ada, Uras, hayvanlar.
-  Hız (1,14 kat, en çok 16 harf/sn), cümle araları ve vurgu düzeni her seste aynıdır. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
+  Hız (1,03 kat, en çok 14,4 harf/sn), cümle araları ve vurgu düzeni her seste aynıdır. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
   - **Duygu etiketi** duygunun değiştiği yere yazılır, cümle içinde değişebilir: `[warmly]` sıcak anlatım, `[excited]` coşku, `[curious]`
     merak, `[whispers]` sır/gerilim, `[sad]` üzüntü, `[gasps]` şaşkınlık, `[playful]` oyun ve hayvan sesi, `[mischievously]` muzip fikir,
     `[shouting]` tek doruk kelime, `[deep voice]` kurt/ayı/aslan. Replikler hep aynı etiketle başlamasın.
@@ -44,7 +44,7 @@ Shorts'u 18:00'de** (Türkiye saati) yayına alır. Depoya en geç **08:00**'da 
   (`{i: dict(act="happy") for i in range(4)}`). Üst üste duran kule kendiliğinden tek beden gibi zıplar. `bekle=1.6` hareketi sözdeki ana
   denk getirir ("üç!"), `sure=12` sevinci uzatır.
 - **Araba içi ve emniyet kemeri:** `@araba_ici` (yandan kesit araba, sağa gider; `surus=True`, yolda giderken `act="drive"`) ve oturan hayvan:
-  oyuncuya `otur=True` (başta takılıysa `kemer=1`), sözde `do={0: dict(kemer=1, bekle=.5, kemer_sn=2.0)}` kemeri çeker, toka yeşile döner. Ses: `"sfx": "klik", "sfx_at": 2.45`
+  oyuncuya `otur=True` (başta takılıysa `kemer=1`), sözde `do={0: dict(kemer=1, bekle=.5, kemer_sn=2.0)}` kemeri çeker, toka yeşile döner. Ses: `"sfx": "klik", "sfx_at": 2.72`
   (`sfx_at`: replik başından kaç saniye sonra). Koltuk yerleri hazır: `episodes/2026-12-24/source.py` içindeki `ici()`; sayıları değiştirme. Dört ayaklı her hayvan oturabilir.
 - **"DEDİ / DEMİŞ" (kullanıcı, 2026-12-23):** Aktarılan her söz "demiş" (masal) ya da "dedi" (öğretici) ile bağlanır ve söyleyeni
   belli eder: "Üst üste dizilelim! demiş eşek.", "Kemerimi taktım! dedi Uras." İki noktayla bırakılmaz. Sözü kahraman kendi
