@@ -2,7 +2,7 @@
 
 > **KANAL PAKETİ (kullanıcı onayladı, 2026-12-24 itibarıyla GEÇERLİ; eski süre, etiket ve kapak yazısı kurallarının yerine geçer; dayanağı docs/KANAL_PAKET_ANALIZI.md):**
 > 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, Uras önde, altlarında oval logo; tasarım kalıbı; `engine/thumb.js` kendisi çizer). O alana (x > .72, y < .38) kahraman ya da eşya koyma.
-> 2. **Kapak yazısı:** en çok **3 kelime** ve velinin yazacağı bir **arama sorgusu** ("KEMER NASIL|TAKILIR?"). Süre etiketi BÜYÜK (kullanıcı, 2026-12-24: %80 büyütüldü; motor kendisi çizer) ve iki satırdır: "11 DAKİKA" + "4 KONU" (masalda "3 MASAL"). Sen yalnız `badge="{DK} DAKİKA"` yaz; konu sayısını motor videodan hesaplar (öykü sayısı; tek öyküde öğretilen bölüm sayısı, açılış/soru/özet hariç; videoda gerçekten olandan fazla çıkarsa `konu=<sayı>` ile düzelt). Soru sayısı kapakta yazmaz. Sol altta dursun (`badge_yer="sol"`; sağ altı YouTube'un süre yazısı kapatır), köşede genişliğin %35'i, yüksekliğin %25'i kadar yer boş kalsın.
+> 2. **Kapak yazısı:** en çok **3 kelime** ve velinin yazacağı bir **arama sorgusu** ("KEMER NASIL|TAKILIR?"). Süre etiketi BÜYÜK (kullanıcı, 2026-12-24: %80 büyütüldü; motor kendisi çizer) ve **yalnız dakikayı** yazar ("11 DAKİKA"); konu ya da soru sayısı YAZMAZ (kullanıcı, 2026-12-24). Sen yalnız `badge="{DK} DAKİKA"` yaz. Sol altta dursun (`badge_yer="sol"`; sağ altı YouTube'un süre yazısı kapatır), köşede genişliğin %35'i, yüksekliğin %25'i kadar yer boş kalsın.
 > 3. **Kapak rengi canlı** (doygunluk en az ~0,54, kendiliğinden). Kapakta gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` filmden kare alır.
 > 4. **Başlık en çok 62 karakter** (Shorts dahil): aranan cümle + olay + "| Pitişler". Uzunsa `make_episode.py` durur. Masal adı uzunsa sondaki "| Pitişler" düşer.
 > 5. **Süre en az 6 dakika**, konuya göre uzar. Yeni öykünün uzunluğunu ElevenLabs kredisi belirler (dakikası ~400-550 kredi; bölüm sınırı aynı: 3.000, cuma 4.500).
@@ -539,7 +539,7 @@ Onaysız bölüm yayınlanmaz: `publish.yml`, `episodes/<bölüm>/DENETIM.json` 
 - **Mantık (kullanıcı, 2026-12-24):** `make_compilation.py` sonunda HATA yazarsa (27 Aralık'ta 22 ve 24 Aralık sahneleri için yazacak) sahneyi yalnız pazar videosunun `episode.json`'ında düzelt; ses aynı kalır. `tools/denetci.py onay` hata varken onay yazmaz.
 - **KURAL (kullanıcı, 2026-12-05):** Hafta sonu videolarının başlığında, kapağında, açıklamasında ve etiketlerinde "derleme",
   "tekrar", "bir arada" gibi ifadeler YAZILMAZ; yalnızca içerik yazılır (ör. "Kar Yağdı! • Hayvanlar Ne Yer? • Taşıtlar ve Sesleri |
-  20 Dakika Eğitici Çizgi Film | Pitişler", kapakta "KAR YAĞDI! / HAYVANLAR!", etiket "20 DAKİKA • 3 KONU"). `make_compilation.py` bunu
+  20 Dakika Eğitici Çizgi Film | Pitişler", kapakta "KAR YAĞDI! / HAYVANLAR!", etiket "20 DAKİKA"). `make_compilation.py` bunu
   kendisi yapar; elle başlık yazarsan da bu kurala uy.
 PAZAR yeni bölüm ÜRETME (cumartesi yeni bölüm günüdür). Pazar sadece şunları yap:
 1. `D=$(TZ=Europe/Istanbul date +%F)`; `episodes/$D` zaten `READY` ise dur.

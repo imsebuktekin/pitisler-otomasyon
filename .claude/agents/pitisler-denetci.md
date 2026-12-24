@@ -29,7 +29,7 @@ Sana bölüm klasörü (`episodes/<tarih>`) ve denetim klasörü verilir (`git f
    - Güvenlik doğru mu (çocuk arkada, kemer takılı, elini tutuyor…)?
    - Türkçe, sayı ve renk doğru mu? "Baba İbrahim / Anne Demet", tanıtma, veda, şarkı var mı? Olmamalı.
 3. `shorts-*.jpg`: ilk karede olay belli mi, dikey kadrajda yüzler görünüyor mu?
-4. `kapak.jpg`: sağ üstte Uras ile Ada'nın kafaları (Uras önde, altlarında oval Pitişler logosu) tam ve izleyiciye dönük mü; yazı en çok 3 kelime, okunuyor, yüzü örtmüyor mu; tek ve büyük olay anı var mı; hiçbir şey çakışmıyor mu; kapaktaki olay videoda gerçekten var mı; etikette süre ve konu sayısı ("11 DAKİKA / 4 KONU") videoyla aynı mı, etiket bir yüzü örtüyor mu?
+4. `kapak.jpg`: sağ üstte Uras ile Ada'nın kafaları (Uras önde, altlarında oval Pitişler logosu) tam ve izleyiciye dönük mü; yazı en çok 3 kelime, okunuyor, yüzü örtmüyor mu; tek ve büyük olay anı var mı; hiçbir şey çakışmıyor mu; kapaktaki olay videoda gerçekten var mı; etikette yalnız süre ("11 DAKİKA") yazıyor ve videoyla aynı mı (konu sayısı yazmamalı), etiket bir yüzü örtüyor mu?
 5. `episode.json`: başlık, açıklama ve zaman damgası soruları videoda olanla aynı mı?
 
 ## Çıktı (yalnız bu)
