@@ -574,7 +574,8 @@
         "z": -2.6,
         "yuk": 1.09,
         "size": 307,
-        "otur": true
+        "otur": true,
+        "kemer": 1
        },
        {
         "e": "@ada3_bahar",
@@ -631,7 +632,8 @@
        "text": "Ada elini dışarı uzatmak istedi. Dur Ada! dedi Baba.",
        "say": "[curious] Ada elini dışarı uzatmak istedi. [gasps] Dur Ada! [warmly] dedi Baba.",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
+       "zoom": 1.6,
        "do": {
         "3": {
          "act": "drive"
@@ -640,7 +642,7 @@
          "act": "idle"
         },
         "2": {
-         "act": "talk",
+         "act": "idle",
          "say": "Dur Ada!"
         }
        }
@@ -667,8 +669,7 @@
        "text": "Ada ellerini dizine koydu. Dışarıya sadece bakarız! dedi Ada.",
        "say": "[playful] Ada ellerini dizine koydu. Dışarıya SADECE bakarız! [warmly] dedi Ada.",
        "model": "eleven_v4",
-       "cam": "genis",
-       "zoom": 1.6,
+       "cam": "yakin",
        "do": {
         "3": {
          "act": "drive"
@@ -700,7 +701,8 @@
         "z": -2.6,
         "yuk": 1.09,
         "size": 307,
-        "otur": true
+        "otur": true,
+        "kemer": 1
        },
        {
         "e": "@ada3_bahar",
@@ -757,7 +759,8 @@
        "text": "Ama Baba arabayı sürüyordu... Sürücünün yola bakması gerekir.",
        "say": "[whispers] Ama Baba arabayı sürüyordu... [slowly] Sürücünün YOLA bakması gerekir.",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
+       "zoom": 1.6,
        "do": {
         "3": {
          "act": "drive"
@@ -793,8 +796,7 @@
        "text": "Uras sesini kıstı. Kardeşiyle sessizce el çırptı.",
        "say": "[whispers] Uras sesini kıstı. [happy] Kardeşiyle SESSİZCE el çırptı.",
        "model": "eleven_v4",
-       "cam": "genis",
-       "zoom": 1.6,
+       "cam": "yakin",
        "do": {
         "3": {
          "act": "drive"
@@ -817,27 +819,27 @@
    "ara": "Çocuklar arabadan nasıl güvenle iner?",
    "scenes": [
     {
-     "bg": "park@kis",
+     "bg": "winter",
      "show": {
       "type": "story",
       "actors": [
        {
         "e": "@uras3_kis",
-        "x": 0.42,
+        "x": 0.47,
         "y": 0.8,
         "size": 520,
         "hidden": true
        },
        {
         "e": "@ada3_kis",
-        "x": 0.44,
+        "x": 0.47,
         "y": 0.8,
         "size": 433,
         "hidden": true
        },
        {
         "e": "@baba3_kis",
-        "x": 0.56,
+        "x": 0.47,
         "y": 0.8,
         "size": 700,
         "hidden": true
@@ -845,8 +847,8 @@
        {
         "e": "@araba",
         "x": -0.3,
-        "y": 0.75,
-        "size": 640
+        "y": 0.76,
+        "size": 980
        }
       ]
      },
@@ -890,6 +892,8 @@
         "2": {
          "enter": 1,
          "act": "talk",
+         "to": 0.57,
+         "dur": 1.2,
          "say": "Tamam!"
         }
        }
@@ -905,19 +909,17 @@
         "0": {
          "enter": 1,
          "act": "walk",
-         "to": 0.66,
-         "dur": 2.4
+         "to": 0.67,
+         "dur": 2.0
         },
         "1": {
          "enter": 1,
          "act": "walk",
-         "to": 0.8,
-         "dur": 2.6
+         "to": 0.76,
+         "dur": 2.4
         },
         "2": {
-         "act": "walk",
-         "to": 0.52,
-         "dur": 2.0
+         "act": "idle"
         }
        }
       },
@@ -950,10 +952,11 @@
   {
    "title": "Hadi Bakalım: 4 Soru!",
    "emoji": "🧠",
-   "ara": "Arabada güvenlik kuralları çocuklara nasıl sorulur?",
+   "ara": "Arabada güvenlik kuralları nelerdir?",
    "scenes": [
     {
      "bg": "sehir",
+     "winter": true,
      "cast": [
       "anne",
       "ada",
@@ -963,11 +966,11 @@
       "type": "choice",
       "options": [
        {
-        "emoji": "🚘",
+        "emoji": "👨",
         "label": "Önde"
        },
        {
-        "emoji": "💺",
+        "emoji": "🧒",
         "label": "Arkada"
        }
       ],
@@ -1016,6 +1019,7 @@
     },
     {
      "bg": "sehir",
+     "winter": true,
      "cast": [
       "anne",
       "ada",
@@ -1071,6 +1075,7 @@
     },
     {
      "bg": "sehir",
+     "winter": true,
      "cast": [
       "anne",
       "ada",
@@ -1126,6 +1131,7 @@
     },
     {
      "bg": "sehir",
+     "winter": true,
      "cast": [
       "anne",
       "ada",
@@ -1198,7 +1204,8 @@
         "z": -2.6,
         "yuk": 1.09,
         "size": 307,
-        "otur": true
+        "otur": true,
+        "kemer": 1
        },
        {
         "e": "@ada3_bahar",
@@ -1282,7 +1289,7 @@
   "scenes": [
    0
   ],
-  "hook": "KLİK!|KEMER TAKILDI",
+  "hook": "EYVAH!|KEMER AÇIK",
   "cover": {
    "who": "uras",
    "word": "KLİK!",
