@@ -272,6 +272,12 @@ function storyActs(seg, t) {
   const sh = seg.scene.show; if (!sh || sh.type !== 'story') return [];
   return (sh.actors || []).map((a, i) => { let act = a.act || 'idle', moving = false; for (const l of seg.lines) { if (l.start > t) break; const d = l.do && (l.do[i] || l.do[String(i)]); if (!d) continue; if (d.act) act = d.act; moving = (d.to !== undefined || d.toy !== undefined) && t < l.start + (d.dur || (l.end - l.start)); } return { v: VEH.has(a.e), act, moving }; });
 }
+// Yağmur (kullanıcı, 2026-12-24 sonrası): show.yagmur=True baştan yağar; replikte yagmur=True o cümlede başlatır, yagmur=False dindirir (1,2 sn geçiş)
+function yagmurG(seg, t) {
+  let g = seg.scene.show && seg.scene.show.yagmur ? 1 : 0;
+  for (const l of seg.lines) { if (l.start > t) break; if (l.yagmur === undefined) continue; const k = Math.min(1, (t - l.start) / 1.2), h = l.yagmur ? 1 : 0; g += (h - g) * k; }
+  return g;
+}
 function drawScene(seg, t) {
   const sc = seg.scene;
   const cur = seg.lines.find(l => t >= l.start && t < l.end);
@@ -279,7 +285,8 @@ function drawScene(seg, t) {
   const fk = filmOf(t);
   // Araç yerinde sürüyorsa yolun çizgileri kayar (yol akıyor hissi)
   const suruyor = storyActs(seg, t).some(a => a.v && a.act === 'drive' && !a.moving); ARKA.setKay(suruyor ? t * W * .42 : 0);
-  let s = fk ? drawFilm(fk, t) : P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
+  const yg = yagmurG(seg, t);
+  let s = fk ? P.rainfall(W, H, t, yg) + drawFilm(fk, t) : P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
   if (sc.snow && !fk) s += P.snowfall(W, H, t, 40, 1);
   const storyS = sc.show && sc.show.type === 'story';
   // family=True: OLAY ARKA PLANDA CANLANIR, aile ön planda izler/konuşur (kullanıcı, 2026-12-07: "arka planı daha proaktif kullan")

@@ -38,3 +38,7 @@ Sorun çıkarsa tek sahne için `show=dict(..., film=False)` eski katmanlı sahn
 - **Yolcu:** içinde biri olan araçta o kişi görünür (yukarıda "Araba sahnesi").
 - **Yön ve temas:** `act="dig"` olan kepçe kuma bakar (`face="left"` ya da `"right"`, HER sahnede yeniden yaz: sahne değişince yön sıfırlanır) ve kepçesi kuma değecek kadar yakındır. Taşıma, itme, açma, dökme de nesnesine doğru yapılır.
 - Bilerek yapılan istisna (oyuncak araba, masalda dev) için sahneye `mantik_gec="sebep"`; hatayı susturmak için kullanma.
+
+## Yağmur
+
+`show=dict(type="story", yagmur=True, ...)` baştan yağdırır; replikte `dict(yagmur=True)` o cümlede başlatır, `dict(yagmur=False)` dindirir (yumuşak geçiş). Yağmur söylenmeden önce yağmasın. İç mekânda (ev, araba içi) kullanma. Kapakta `thumbnail` içine `yagmur=True`.

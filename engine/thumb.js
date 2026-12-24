@@ -123,7 +123,8 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
   s = P.background(bg, W, H, 2.5, C.sunburst);
   s += `<defs><radialGradient id="g3" cx="${th.glow_x || 0.62}" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFF7C2" stop-opacity="${ARKA.has(ARKA.coz(bg)[0]) ? .28 : .6}"/><stop offset="1" stop-color="#FFE27A" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#g3)"/>`;
   if (KARE) s = KARE;
-  else for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
+  else if (!th.yagmur) for (let i = 0; i < 26; i++) { const x = 480 + ((i * 97) % 1400), y = 60 + ((i * 53) % 560); s += `<path transform="translate(${x},${y}) scale(${0.8 + (i % 3) * 0.5})" d="M 0 -10 L 3 -3 L 10 -3 L 4 2 L 6 10 L 0 5 L -6 10 L -4 2 L -10 -3 L -3 -3 Z" fill="#FFF3B0" opacity=".9"/>`; }
+  if (th.yagmur) s += P.rainfall(W, H, 2.4, .8, 0, 'arka');
   const MARK = { run: '💨', sleep: '💤', happy: '✨', cheer: '🎉', sad: '💧', tired: '💦', think: '❓', surprise: '❗', love: '💖' };
   let items = th.scene || (KARE ? [] : null);
   if (!items) {
@@ -149,6 +150,7 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
     s += kontur(`<g transform="translate(${x},${y}) scale(${it.flip ? -1 : 1},1)">${body}</g>`);
     if (MARK[a] && (!SP.ucBe(it.e) || it.isaret)) s += emoji(x + sz * 0.42 * (a === 'run' ? (it.flip ? 1.2 : -1.2) : 1), y - sz * 0.42, MARK[a], sz * 0.34);
   });
+  if (th.yagmur) s += P.rainfall(W, H, 2.4, 1, 120, 'on', 1.7);   // başlık, maskot ve etiket yağmurun önünde kalır
   if (th.anne === true) s += kontur(`<g transform="translate(250,${H + 470}) scale(1.55)">${C.anne({ mood: 'happy', armL: 150, armR: 60 })}</g>`);
   // Masalın adı: ZEMİNSİZ kabartma başlık (kullanıcı, 2026-12-22: kahverengi tabela kalktı). Harfler tarayıcıda gerçek ölçüyle dizilir (baslikDiz)
   s += `<g id="baslik" transform="translate(54,40) rotate(-3)"></g>`;

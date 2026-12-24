@@ -22,6 +22,18 @@ function tree(x, y, s) {
     <path d="M 0 -300 L 110 -10 L -110 -10 Z" fill="#2FA36B"/><path d="M 0 -300 L 70 -130 Q 0 -110 -70 -130 Z" fill="#fff"/>
     <path d="M 0 -200 L 95 -60 Q 0 -40 -95 -60 Z" fill="#fff" opacity=".85"/></g>`;
 }
+// Yağmur: eğik damlalar, hafif gri-mavi hava. g: 0-1 şiddet (başlarken ve dinerken yumuşak geçer)
+// kat: 'arka' = hava ve yerdeki halkalar (kahramanların arkasına), 'on' = yalnız damlalar, '' = hava + damla (film karesinin üstüne; halka kıyafete düşmesin)
+function rainfall(w, h, t, g = 1, n = 130, kat = '', kal = 1) {
+  if (g <= 0) return '';
+  let s = kat === 'on' ? '' : `<rect width="${w}" height="${h}" fill="#4A6796" opacity="${(.24 * g).toFixed(3)}"/>`;
+  if (kat !== 'arka') for (let i = 0; i < n * g; i++) {
+    const z = .5 + rnd(i + 11) * .8, sp = (1050 + rnd(i + 99) * 450) * z, uz = 54 * z * kal, y = ((rnd(i + 7) * h + t * sp) % (h + 160)) - 80, x = ((rnd(i + 3) * (w + 300) - y * .18) % (w + 300) + w + 300) % (w + 300) - 40;
+    s += `<path d="M ${x.toFixed(1)} ${y.toFixed(1)} l ${(-uz * .18).toFixed(1)} ${uz.toFixed(1)}" stroke="#DDF1FF" stroke-width="${(5.5 * z * kal).toFixed(1)}" stroke-linecap="round" opacity="${(.42 + .4 * z * rnd(i + 5)).toFixed(2)}"/>`;
+  }
+  if (kat === 'arka') for (let i = 0; i < 26 * g; i++) { const k = (t * 1.7 + rnd(i + 21)) % 1, c = Math.floor(t * 1.7 + rnd(i + 21)), x = rnd(i * 3 + c * 7) * w, y = h * (.72 + .27 * rnd(i * 5 + c)); s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(6 + 30 * k).toFixed(1)}" ry="${(2 + 9 * k).toFixed(1)}" fill="none" stroke="#EAF7FF" stroke-width="3" opacity="${(.8 * (1 - k)).toFixed(2)}"/>`; }
+  return s;
+}
 function snowfall(w, h, t, n = 70, speed = 1) {
   let s = '';
   for (let i = 0; i < n; i++) {
@@ -206,4 +218,4 @@ function headwear(type, cx, hy, r) {
   }
 }
 
-if (typeof module !== 'undefined') module.exports = { headwear, background, cloud, winterBg, snowfall, snowman, carrot, bigCarrot, banana, apple, beanie, scarfNeck, sparkle, confetti, pop, clamp, lerp, rnd };
+if (typeof module !== 'undefined') module.exports = { headwear, background, cloud, winterBg, snowfall, rainfall, snowman, carrot, bigCarrot, banana, apple, beanie, scarfNeck, sparkle, confetti, pop, clamp, lerp, rnd };

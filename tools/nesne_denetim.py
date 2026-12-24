@@ -30,7 +30,7 @@ def denetle(EP):
     for ci, ch in enumerate(EP["chapters"]):
         for si, sc in enumerate(ch["scenes"]):
             sh = sc.get("show") or {}; A = sh.get("actors") or []; film = sh.get("type") == "story"
-            gor = {i for i, a in enumerate(A) if not a.get("hidden")}
+            gor = {i for i, a in enumerate(A) if not a.get("hidden")}; yag = bool(sh.get("yagmur"))
             sabit = json.dumps({k: v for k, v in sh.items() if k != "actors"}, ensure_ascii=False).replace("\uFE0F", "") + " " + str(sc.get("bg", "")) + json.dumps(sc.get("cast", ""), ensure_ascii=False)
             if A and not film: sabit += json.dumps(A, ensure_ascii=False)
             for li, ln in enumerate(sc.get("lines", [])):
@@ -42,6 +42,8 @@ def denetle(EP):
                 adlar = {str(A[i]["e"]).lstrip("@").replace("\uFE0F", "") for i in gor if i < len(A)}
                 yaz = sabit + " " + json.dumps([v for k, v in ek.items() if k != "gorsel_yok"], ensure_ascii=False).replace("\uFE0F", "")
                 var = lambda ist: any(x in adlar or (x in yaz if not x.isascii() else re.search(rf'(?<![\w])@?{x}(?![\w])', yaz)) for x in ist)
+                yag = bool(ek.get("yagmur", yag)) if film else True
+                if not ek.get("gorsel_yok") and not yag and "?" not in metin and re.search(r"yağmur\w* (yağıyor|yağdı|yağmaya|başladı|geldi|hızlan)", metin): eksik.append((f"c{ci}s{si}l{li}", "yağmur", ["yagmur=True (bu replikte)"], metin))
                 if not ek.get("gorsel_yok"):
                     for d, ad, ist in DESEN:
                         m = d.search(metin)
