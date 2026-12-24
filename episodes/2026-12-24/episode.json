@@ -23,26 +23,41 @@
  ],
  "description": {
   "greeting_emoji": "🚗",
-  "hook": "Uras ile Ada arabayla parka gidiyor. Ama Uras kemerini takmayı unutmuş!",
-  "intro": "Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
+  "hook": "Uras ile Ada arabayla parka gidiyor. Ama Uras önce ön koltuğa geçiyor, sonra kemerini takmayı unutuyor! Arabada güvenli yolculuğun kurallarını birlikte öğreniyoruz.",
+  "intro": "Anne anlatıyor; Uras, Ada ve Baba arabada güvenli yolculuğu gösteriyor: kaldırım tarafından bin, arkada otur, kemerini tak, elini içeride tut, sürücüyü rahatsız etme, araba durunca in.",
   "bullets": [
    "🚗 Arabaya kaldırım tarafından bineriz",
    "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner",
-   "🔒 Klik! Emniyet kemeri"
+   "🔒 Klik! Emniyet kemeri her yolculukta takılır",
+   "🪟 Elimizi ve başımızı dışarı çıkarmayız",
+   "🛣️ Sürücüyü rahatsız etmeyiz, o yola bakar",
+   "🚸 Araba tam durunca, kaldırım tarafından ineriz",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
   ],
   "question": "❓ Kemer takınca hangi ses gelir?",
-  "method": "",
-  "parent_note": "Video 2-5 yaş için hazırlandı."
+  "method": "Her kural önce bir hatayla başlar (Uras önde oturmak ister, kemerini unutur, yüksek sesle bağırır), Baba nazikçe doğrusunu gösterir, Anne kuralı yavaş ve tek vurguyla söyler. Sonda dört soruyla tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Bir sonraki araba yolculuğunda çocuğunuza 'Klik sesi geldi mi?' diye sorun ve kemerini kendisinin takmasına izin verin; çocuk koltuğunu ve kemer ayarını her zaman bir büyük kontrol etmeli. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
  },
  "hashtags": [
   "pitişler",
   "emniyetkemeri",
-  "okulöncesi"
+  "arabadagüvenlik",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
  ],
  "tags": [
   "emniyet kemeri",
+  "emniyet kemeri nasıl takılır",
   "arabada güvenlik",
-  "çocuk koltuğu"
+  "çocuk koltuğu",
+  "çocuklar arabada nerede oturur",
+  "arabada güvenli yolculuk",
+  "trafik kuralları çocuklar için",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
  ],
  "chapters": [
   {
@@ -535,6 +550,725 @@
         "1": {
          "act": "happy",
          "say": "Yaşasın!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Elimizi Camdan Çıkarmayız",
+   "emoji": "🪟",
+   "ara": "Çocuklar arabada elini camdan çıkarır mı?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 307,
+        "otur": true
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 256,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.607,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.035,
+        "size": 460,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Vın vın! Araba yolda gidiyor. Ada pencereden dışarı baktı.",
+       "say": "[happy] Vın vın! Araba yolda gidiyor. Ada PENCEREDEN dışarı baktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Ada elini dışarı uzatmak istedi. Dur Ada! dedi Baba.",
+       "say": "[curious] Ada elini dışarı uzatmak istedi. [gasps] Dur Ada! [warmly] dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "talk",
+         "say": "Dur Ada!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Araba giderken elimizi ve başımızı dışarı çıkarmayız.",
+       "say": "[slowly] Araba giderken elimizi ve başımızı DIŞARI çıkarmayız.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "1": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Ada ellerini dizine koydu. Dışarıya sadece bakarız! dedi Ada.",
+       "say": "[playful] Ada ellerini dizine koydu. Dışarıya SADECE bakarız! [warmly] dedi Ada.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "1": {
+         "act": "happy",
+         "say": "Sadece bakarız!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Baba Yola Bakıyor",
+   "emoji": "🛣️",
+   "ara": "Arabada çocuklar sürücüyü neden rahatsız etmemeli?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 307,
+        "otur": true
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 256,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.607,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.035,
+        "size": 460,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Uras birden çok yüksek sesle bağırdı. Hey! Hey!",
+       "say": "[mischievously] Uras birden ÇOK yüksek sesle bağırdı. Hey! Hey!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "0": {
+         "act": "happy",
+         "say": "Hey! Hey!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Ama Baba arabayı sürüyordu... Sürücünün yola bakması gerekir.",
+       "say": "[whispers] Ama Baba arabayı sürüyordu... [slowly] Sürücünün YOLA bakması gerekir.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "2": {
+         "act": "idle"
+        },
+        "0": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Araba giderken bağırmayız, sürücüyü rahatsız etmeyiz.",
+       "say": "[warmly] Araba giderken bağırmayız, sürücüyü rahatsız etmeyiz.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "0": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Uras sesini kıstı. Kardeşiyle sessizce el çırptı.",
+       "say": "[whispers] Uras sesini kıstı. [happy] Kardeşiyle SESSİZCE el çırptı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "3": {
+         "act": "drive"
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Güvenle İneriz",
+   "emoji": "🚸",
+   "ara": "Çocuklar arabadan nasıl güvenle iner?",
+   "scenes": [
+    {
+     "bg": "park@kis",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 520,
+        "hidden": true
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.44,
+        "y": 0.8,
+        "size": 433,
+        "hidden": true
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.56,
+        "y": 0.8,
+        "size": 700,
+        "hidden": true
+       },
+       {
+        "e": "@araba",
+        "x": -0.3,
+        "y": 0.75,
+        "size": 640
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Ve işte park! Araba yavaşladı ve durdu.",
+       "say": "[excited] Ve işte park! Araba yavaşladı ve DURDU.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "drive",
+         "to": 0.26,
+         "dur": 3.0
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Hemen inelim mi? Önce araba tam durur, büyüğümüz tamam der.",
+       "say": "[curious] Hemen inelim mi? [slowly] Önce araba TAM durur, büyüğümüz tamam der.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Tamam çocuklar, inebilirsiniz! dedi Baba.",
+       "say": "[deep voice] Tamam çocuklar, inebilirsiniz! [warmly] dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "talk",
+         "say": "Tamam!"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Uras ile Ada kaldırım tarafından, Baba'nın elini tutarak indi.",
+       "say": "[warmly] Uras ile Ada KALDIRIM tarafından, Baba'nın elini tutarak indi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.66,
+         "dur": 2.4
+        },
+        "1": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.8,
+         "dur": 2.6
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 2.0
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Bir... iki... üç! Hep birlikte parka!",
+       "say": "[whispers] Bir... [excited] iki... [shouting] ÜÇ! [happy] Hep birlikte parka!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 1.4
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 1.4
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Arabada güvenlik kuralları çocuklara nasıl sorulur?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚘",
+        "label": "Önde"
+       },
+       {
+        "emoji": "💺",
+        "label": "Arkada"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana DÖRT soru soracağım. Hazır mısın?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Çocuklar nerede oturur? Önde mi, arkada mı?",
+       "say": "[curious] Çocuklar nerede oturur? Önde mi, arkada mı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s0l3",
+       "who": "ada",
+       "text": "Arkada!",
+       "say": "[excited] Arkada!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s0l4",
+       "who": "anne",
+       "text": "Bravo! Çocuklar arkada oturur.",
+       "say": "[happy] Bravo! Çocuklar ARKADA oturur.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🥁",
+        "label": "Bum!"
+       },
+       {
+        "emoji": "@koltuk",
+        "label": "Klik!"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s1l0",
+       "who": "anne",
+       "text": "Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
+       "say": "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s1l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s1l2",
+       "who": "uras",
+       "text": "Klik!",
+       "say": "[playful] Klik!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s1l3",
+       "who": "anne",
+       "text": "Aferin! Klik! Kemer takıldı.",
+       "say": "[excited] Aferin! Klik! Kemer TAKILDI.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "👋",
+        "label": "Çıkarırız"
+       },
+       {
+        "emoji": "🙅",
+        "label": "Çıkarmayız"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s2l0",
+       "who": "anne",
+       "text": "Yolculukta elimizi pencereden çıkarır mıyız?",
+       "say": "[curious] Yolculukta elimizi pencereden çıkarır mıyız?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s2l2",
+       "who": "ada",
+       "text": "Çıkarmayız!",
+       "say": "[warmly] Çıkarmayız!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s2l3",
+       "who": "anne",
+       "text": "Doğru! Elimizi içeride tutarız.",
+       "say": "[slowly] Doğru! Elimizi İÇERİDE tutarız.",
+       "model": "eleven_v4"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "cast": [
+      "anne",
+      "ada",
+      "uras"
+     ],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚶",
+        "label": "Kaldırım"
+       },
+       {
+        "emoji": "🛣️",
+        "label": "Yol"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c6s3l0",
+       "who": "anne",
+       "text": "İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
+       "say": "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s3l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      },
+      {
+       "id": "c6s3l2",
+       "who": "uras",
+       "text": "Kaldırım!",
+       "say": "[excited] Kaldırım!",
+       "model": "eleven_v4",
+       "answer": true
+      },
+      {
+       "id": "c6s3l3",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[excited] DÖRT soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Arabada güvenli yolculuk için neler yapılır?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.325,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 307,
+        "otur": true
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.468,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.09,
+        "size": 256,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.607,
+        "y": 0.3,
+        "z": -2.6,
+        "yuk": 1.035,
+        "size": 460,
+        "otur": true,
+        "kemer": 1
+       },
+       {
+        "e": "@araba_ici",
+        "x": 0.5,
+        "y": 0.8,
+        "z": -2.6,
+        "yuk": 0.085,
+        "size": 1347,
+        "surus": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.",
+       "say": "[warmly] Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.6,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. Güvenli yolculuk!",
+       "say": "[slowly] Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. [happy] GÜVENLİ yolculuk!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "zoom": 1.7,
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 2.0
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 2.0
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 2.0
         }
        }
       }

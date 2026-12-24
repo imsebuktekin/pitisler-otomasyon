@@ -14,9 +14,18 @@ EP = dict(
   # Kapak (yeni kurallar, 2026-12-24): gerçek film karesi (kemer takılma anı), 3 kelimelik arama sorgusu; Ada-Uras amblemi, süre etiketi ve canlı renk kendiliğinden
   thumbnail=dict(style="masal", title="KEMER NASIL|TAKILIR?", bg="sehir", badge="{DK} DAKİKA", badge_yer="sol", kare=dict(replik="c2s0l3", ek=.6)),
   playlists=["dikkat", "aliskanliklar", "tasitlar"],
-  description=dict(greeting_emoji="🚗", hook="Uras ile Ada arabayla parka gidiyor. Ama Uras kemerini takmayı unutmuş!", intro="Arabada güvenli yolculuğun kurallarını öğreniyoruz.",
-    bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner", "🔒 Klik! Emniyet kemeri"], question="❓ Kemer takınca hangi ses gelir?", method="", parent_note="Video 2-5 yaş için hazırlandı."),
-  hashtags=["pitişler", "emniyetkemeri", "okulöncesi"], tags=["emniyet kemeri", "arabada güvenlik", "çocuk koltuğu"],
+  description=dict(greeting_emoji="🚗",
+    hook="Uras ile Ada arabayla parka gidiyor. Ama Uras önce ön koltuğa geçiyor, sonra kemerini takmayı unutuyor! Arabada güvenli yolculuğun kurallarını birlikte öğreniyoruz.",
+    intro="Anne anlatıyor; Uras, Ada ve Baba arabada güvenli yolculuğu gösteriyor: kaldırım tarafından bin, arkada otur, kemerini tak, elini içeride tut, sürücüyü rahatsız etme, araba durunca in.",
+    bullets=["🚗 Arabaya kaldırım tarafından bineriz", "💺 Çocuklar arkaya, kendi çocuk koltuğuna biner", "🔒 Klik! Emniyet kemeri her yolculukta takılır",
+             "🪟 Elimizi ve başımızı dışarı çıkarmayız", "🛣️ Sürücüyü rahatsız etmeyiz, o yola bakar", "🚸 Araba tam durunca, kaldırım tarafından ineriz",
+             "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"],
+    question="❓ Kemer takınca hangi ses gelir?",
+    method="Her kural önce bir hatayla başlar (Uras önde oturmak ister, kemerini unutur, yüksek sesle bağırır), Baba nazikçe doğrusunu gösterir, Anne kuralı yavaş ve tek vurguyla söyler. Sonda dört soruyla tekrar edilir.",
+    parent_note="Video 2-5 yaş için hazırlandı. Bir sonraki araba yolculuğunda çocuğunuza 'Klik sesi geldi mi?' diye sorun ve kemerini kendisinin takmasına izin verin; çocuk koltuğunu ve kemer ayarını her zaman bir büyük kontrol etmeli. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."),
+  hashtags=["pitişler", "emniyetkemeri", "arabadagüvenlik", "okulöncesi", "eğiticivideo", "çocukvideoları"],
+  tags=["emniyet kemeri", "emniyet kemeri nasıl takılır", "arabada güvenlik", "çocuk koltuğu", "çocuklar arabada nerede oturur",
+        "arabada güvenli yolculuk", "trafik kuralları çocuklar için", "eğitici çizgi film", "2-5 yaş eğitici video", "pitişler", "ada ve uras"],
 )
 CH = []
 CH.append(dict(title="Parka Gidiyoruz", emoji="🚗", ara="Çocuklar arabaya hangi taraftan binmeli?", scenes=[
@@ -55,6 +64,69 @@ CH.append(dict(title="Klik! Kemer Takıldı", emoji="💺", ara="Emniyet kemeri 
     ("anne", "[excited] Kemerler takılı, yolculuk güvenli! Parka gidiyoruz!", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 2: dict(act="idle"), 0: dict(act="happy"), 1: dict(act="happy", say="Yaşasın!")}}),
   ]),
 ]))
+
+# ---- Devam (sabah görevi, 2026-12-24): cam, sürücü, güvenle inme, 4 soru, kısa özet (veda yok; arkaya eski öyküler eklenir) ----
+CH.append(dict(title="Elimizi Camdan Çıkarmayız", emoji="🪟", ara="Çocuklar arabada elini camdan çıkarır mı?", scenes=[
+  dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
+    ("anne", "[happy] Vın vın! Araba yolda gidiyor. Ada *pencereden* dışarı baktı.", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 1: dict(act="happy")}}),
+    ("anne", "[curious] Ada elini dışarı uzatmak istedi. [gasps] Dur Ada! [warmly] dedi Baba.", {"cam": "yakin", "do": {3: dict(act="drive"), 1: dict(act="idle"), 2: dict(act="talk", say="Dur Ada!")}}),
+    ("anne", "[slowly] Araba giderken elimizi ve başımızı *dışarı* çıkarmayız.", {"cam": "yakin", "do": {3: dict(act="drive"), 1: dict(act="sad")}}),
+    ("anne", "[playful] Ada ellerini dizine koydu. Dışarıya *sadece* bakarız! [warmly] dedi Ada.", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 1: dict(act="happy", say="Sadece bakarız!")}}),
+  ]),
+]))
+CH.append(dict(title="Baba Yola Bakıyor", emoji="🛣️", ara="Arabada çocuklar sürücüyü neden rahatsız etmemeli?", scenes=[
+  dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
+    ("anne", "[mischievously] Uras birden *çok* yüksek sesle bağırdı. Hey! Hey!", {"cam": "yakin", "do": {3: dict(act="drive"), 0: dict(act="happy", say="Hey! Hey!")}}),
+    ("anne", "[whispers] Ama Baba arabayı sürüyordu... [slowly] Sürücünün *yola* bakması gerekir.", {"cam": "yakin", "do": {3: dict(act="drive"), 2: dict(act="idle"), 0: dict(act="idle")}}),
+    ("anne", "[warmly] Araba giderken bağırmayız, sürücüyü rahatsız etmeyiz.", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 0: dict(act="sad")}}),
+    ("anne", "[whispers] Uras sesini kıstı. [happy] Kardeşiyle *sessizce* el çırptı.", {"cam": "genis", "zoom": 1.6, "do": {3: dict(act="drive"), 0: dict(act="happy"), 1: dict(act="happy")}}),
+  ]),
+]))
+CH.append(dict(title="Güvenle İneriz", emoji="🚸", ara="Çocuklar arabadan nasıl güvenle iner?", scenes=[
+  dict(bg="park@kis", show=dict(type="story", actors=[dict(e="@uras3", x=.42, y=.80, size=520, hidden=True), dict(e="@ada3", x=.44, y=.80, size=433, hidden=True),
+       dict(e="@baba3", x=.56, y=.80, size=700, hidden=True), dict(e="@araba", x=-.3, y=.75, size=640)]), lines=[
+    ("anne", "[excited] Ve işte park! Araba yavaşladı ve *durdu*.", {"cam": "genis", "do": {3: dict(act="drive", to=.26, dur=3.0)}}),
+    ("anne", "[curious] Hemen inelim mi? [slowly] Önce araba *tam* durur, büyüğümüz tamam der.", {"cam": "genis", "do": {3: dict(act="idle")}}),
+    ("anne", "[deep voice] Tamam çocuklar, inebilirsiniz! [warmly] dedi Baba.", {"cam": "genis", "do": {2: dict(enter=1, act="talk", say="Tamam!")}}),
+    ("anne", "[warmly] Uras ile Ada *kaldırım* tarafından, Baba'nın elini tutarak indi.", {"cam": "genis", "do": {0: dict(enter=1, act="walk", to=.66, dur=2.4), 1: dict(enter=1, act="walk", to=.8, dur=2.6), 2: dict(act="walk", to=.52, dur=2.0)}}),
+    ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Hep birlikte parka!", {"cam": "genis", "do": {i: dict(act="happy", bekle=1.4) for i in range(3)}}),
+  ]),
+]))
+CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6})
+CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", ara="Arabada güvenlik kuralları çocuklara nasıl sorulur?", scenes=[
+  dict(bg="sehir", cast=["anne", "ada", "uras"], show=dict(type="choice", options=[dict(emoji="🚘", label="Önde"), dict(emoji="💺", label="Arkada")], answer=1), lines=[
+    ("anne", "[excited] Şimdi sıra sende! Sana *dört* soru soracağım. Hazır mısın?", {}),
+    ("anne", "[curious] Çocuklar nerede oturur? Önde mi, arkada mı?", {"pause": 3.0}),
+    CD,
+    ("ada", "[excited] Arkada!", {"answer": True}),
+    ("anne", "[happy] Bravo! Çocuklar *arkada* oturur.", {}),
+  ]),
+  dict(bg="sehir", cast=["anne", "ada", "uras"], show=dict(type="choice", options=[dict(emoji="🥁", label="Bum!"), dict(emoji="@koltuk", label="Klik!")], answer=1), lines=[
+    ("anne", "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?", {"pause": 3.0}),
+    CD,
+    ("uras", "[playful] Klik!", {"answer": True}),
+    ("anne", "[excited] Aferin! Klik! Kemer *takıldı*.", {}),
+  ]),
+  dict(bg="sehir", cast=["anne", "ada", "uras"], show=dict(type="choice", options=[dict(emoji="👋", label="Çıkarırız"), dict(emoji="🙅", label="Çıkarmayız")], answer=1), lines=[
+    ("anne", "[curious] Yolculukta elimizi pencereden çıkarır mıyız?", {"pause": 3.0}),
+    CD,
+    ("ada", "[warmly] Çıkarmayız!", {"answer": True}),
+    ("anne", "[slowly] Doğru! Elimizi *içeride* tutarız.", {}),
+  ]),
+  dict(bg="sehir", cast=["anne", "ada", "uras"], show=dict(type="choice", options=[dict(emoji="🚶", label="Kaldırım"), dict(emoji="🛣️", label="Yol")], answer=0), lines=[
+    ("anne", "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?", {"pause": 3.0}),
+    CD,
+    ("uras", "[excited] Kaldırım!", {"answer": True}),
+    ("anne", "[excited] *Dört* soruyu da bildin. Aferin sana!", {}),
+  ]),
+]))
+CH.append(dict(title="Bugün Neler Öğrendik?", emoji="⭐", ara="Arabada güvenli yolculuk için neler yapılır?", scenes=[
+  dict(bg="sehir", show=dict(type="story", actors=ici()), lines=[
+    ("anne", "[warmly] Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.", {"cam": "genis", "zoom": 1.6, "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
+    ("anne", "[slowly] Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. [happy] *Güvenli* yolculuk!", {"cam": "genis", "zoom": 1.7, "do": {i: dict(act="happy", bekle=2.0) for i in range(3)}}),
+  ]),
+]))
+
 EP["chapters"] = CH
 EP["short"] = dict(chapter=2, scenes=[0], hook="KLİK!|KEMER TAKILDI", cover=dict(who="uras", word="KLİK!", color="#F7941D", hero="@araba"), title="Klik! Kemer Takıldı 🚗 #shorts",
   description=dict(greeting_emoji="🚗", hook="Uras kemerini unuttu!", intro="", bullets=[], question="", parent_note="Video 2-5 yaş için hazırlandı."), hashtags=["shorts", "pitişler"])
