@@ -16,9 +16,14 @@ const esc = TS.esc;
 const tlf = path.join(path.dirname(process.argv[2]), 'build', 'timeline_long.json');
 let badge = th.badge || '';
 if (badge.includes('{DK}') && fs.existsSync(tlf)) badge = badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
-// Süre etiketi: yalnız süre yazar (soru sayısı açıklamadadır). %80 büyütüldü (kullanıcı, 2026-12-24): 50 -> 90
+// Etiket iki satırdır: süre + konu sayısı (kullanıcı, 2026-12-24: "boy iyi, süre ve x konu ekle"). Sayı videodan hesaplanır, elle yazılmaz:
+// birden çok öykü varsa öykü sayısı (yeni öykü + arkadakiler; pazar: kaynak bölümler), tek öyküyse öğretilen bölüm sayısı (açılış, soru ve özet sayılmaz; yanlış çıkarsa thumbnail.konu=<sayı>). Masal videosunda "MASAL".
 badge = badge.split('•')[0].trim();
-const ET = { fs: 90 }; ET.w = [...badge].length * ET.fs * .66 + 84; ET.h = ET.fs * 1.5;
+const oyku = ep.type === 'compilation' ? (ep.sources || []).length : 1 + (ep.arka || []).length;
+const ders = (ep.chapters || []).filter((c, i) => i > 0 && !c.arka && !/^(Bugün Neler Öğrendik|Hadi Bakalım|Hangisi|Eve Dönüş|Hep Birlikte|Şarkı)/.test(c.title || '')).length;
+const konu = th.konu != null ? th.konu : oyku > 1 ? oyku : ep.masal ? 0 : ders;
+const etiket = badge ? [badge, ...(konu > 1 ? [`${konu} ${ep.masal ? 'MASAL' : 'KONU'}`] : [])] : [];
+const ET = { fs: 90 }; ET.w = Math.max(0, ...etiket.map(t => [...t].length)) * ET.fs * .66 + 84; ET.h = ET.fs * (etiket.length > 1 ? 2.5 : 1.5);
 // Geriye dönük uyum: eski alanlar (line1/line2/emoji)
 const titleLines = (th.title ? th.title.split('|') : [th.line1, th.line2]).filter(Boolean).slice(0, 2);
 const hero = th.hero || (th.emoji || [])[0] || '⭐';
@@ -174,7 +179,7 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
 (['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const iki = th.style === 'dev' && titleLines.length > 1, sz = fit(ln, iki ? 160 : 215, 1150); s += TS.title(55, (iki ? 180 : 215) + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
   const fs_ = ET.fs, bw = ET.w, bh = ET.h;
-  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
+  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${Math.min(bh / 2, 68)}" fill="#E8457B" stroke="#fff" stroke-width="9"/>${etiket.map((t, i) => `<text y="${fs_ * (0.36 + (i - (etiket.length - 1) / 2) * 1.04)}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(t)}</text>`).join('')}</g>`;
 }
 // KÖŞE MASKOTU (kullanıcı, 2026-12-24): Uras ile Ada'nın yalnız kafaları, yüzleri izleyiciye dönük, çevrelerinde 5 px beyaz kontur (1280'lik kapakta).
 { const M = {}; for (const k of ['uras3', 'ada3']) { const f = path.join(__dirname, '../assets/maskot', k + (MEV === 'kis' ? '_kis' : '') + '.webp'), b = fs.readFileSync(f), [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim().split(',').map(Number); M[k] = { u: 'data:image/webp;base64,' + b.toString('base64'), w, h }; }
