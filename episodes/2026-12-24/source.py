@@ -92,40 +92,43 @@ CH.append(dict(title="Güvenle İneriz", emoji="🚸", ara="Çocuklar arabadan n
     ("anne", "[whispers] Bir... [excited] iki... [shouting] *üç!* [happy] Hep birlikte parka!", {"cam": "genis", "do": {i: dict(act="happy", bekle=1.4) for i in range(3)}}),
   ]),
 ]))
-CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6, "do": {2: dict(act="idle", face="right")}})
-def soru(lines):   # soru sahnesi araba içinde: cevap veren çocuk ekranda (kullanıcı kuralı: konuşan görünür; 2B ailenin kışlığı yok)
-    return dict(bg="sehir", show=dict(type="story", actors=ici(_0=dict(kemer=1))), lines=lines)
+CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6})
+def kart(opts, ans, lines):   # soru kartı: karlı arka plan, şıklar (aile karda, inişten sonra)
+    return dict(bg="winter", cast=[], show=dict(type="choice", options=opts, answer=ans), lines=lines)
+def karda(lines):   # cevap: aile parkta, arabanın yanında ayakta (kışlık)
+    return dict(bg="winter", show=dict(type="story", actors=[dict(e="@uras3", x=.66, y=.80, size=520), dict(e="@ada3", x=.79, y=.80, size=433),
+        dict(e="@baba3", x=.55, y=.80, size=700), dict(e="@araba", x=.26, y=.76, size=980)]), lines=lines)
 CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", ara="Arabada güvenlik kuralları nelerdir?", scenes=[
-  soru([
-    ("anne", "[excited] Şimdi sıra sende! Sana *dört* soru soracağım. Hazır mısın?", {"cam": "genis", "zoom": 1.6, "do": {0: dict(act="happy"), 1: dict(act="happy"), 2: dict(act="idle", face="right")}}),
-    ("anne", "[curious] Çocuklar nerede oturur? Önde mi, arkada mı?", {"pause": 3.0, "cam": "genis", "zoom": 1.6, "do": {0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle", face="right")}}),
-    CD,
+  kart([dict(emoji="👨", label="Önde"), dict(emoji="🧒", label="Arkada")], 1, [
+    ("anne", "[excited] Şimdi sıra sende! Sana *dört* soru soracağım. Hazır mısın?", {}),
+    ("anne", "[curious] Çocuklar nerede oturur? Önde mi, arkada mı?", {"pause": 3.0}),
+    CD]),
+  karda([
     ("ada", "[excited] Arkada!", {"answer": True, "cam": "yakin", "do": {1: dict(act="happy", say="Arkada!")}}),
-    ("anne", "[happy] Bravo! Çocuklar *arkada* oturur.", {"cam": "genis", "zoom": 1.6, "do": {0: dict(act="happy"), 1: dict(act="happy"), 2: dict(act="idle", face="right")}}),
-  ]),
-  soru([
-    ("anne", "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?", {"pause": 3.0, "cam": "genis", "zoom": 1.6, "do": {0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle", face="right")}}),
-    CD,
+    ("anne", "[happy] Bravo! Çocuklar *arkada* oturur.", {"cam": "genis", "do": {0: dict(act="happy"), 1: dict(act="happy")}})]),
+  kart([dict(emoji="🥁", label="Bum!"), dict(emoji="@koltuk", label="Klik!")], 1, [
+    ("anne", "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?", {"pause": 3.0}),
+    CD]),
+  karda([
     ("uras", "[playful] Klik!", {"answer": True, "cam": "yakin", "do": {0: dict(act="happy", say="Klik!")}}),
-    ("anne", "[excited] Aferin! Klik! Kemer *takıldı*.", {"cam": "genis", "zoom": 1.6, "do": {0: dict(act="happy"), 2: dict(act="idle", face="right")}}),
-  ]),
-  soru([
-    ("anne", "[curious] Yolculukta elimizi pencereden çıkarır mıyız?", {"pause": 3.0, "cam": "genis", "zoom": 1.6, "do": {0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle", face="right")}}),
-    CD,
+    ("anne", "[excited] Aferin! Klik! Kemer *takıldı*.", {"cam": "genis", "gorsel_yok": "kemer önceki sahnede gösterildi", "do": {0: dict(act="happy"), 2: dict(act="happy")}})]),
+  kart([dict(emoji="👋", label="Çıkarırız"), dict(emoji="🙅", label="Çıkarmayız")], 1, [
+    ("anne", "[curious] Yolculukta elimizi pencereden çıkarır mıyız?", {"pause": 3.0}),
+    CD]),
+  karda([
     ("ada", "[warmly] Çıkarmayız!", {"answer": True, "cam": "yakin", "do": {1: dict(act="happy", say="Çıkarmayız!")}}),
-    ("anne", "[slowly] Doğru! Elimizi *içeride* tutarız.", {"cam": "genis", "zoom": 1.6, "do": {1: dict(act="happy"), 2: dict(act="idle", face="right")}}),
-  ]),
-  soru([
-    ("anne", "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?", {"pause": 3.0, "cam": "genis", "zoom": 1.6, "do": {0: dict(act="idle"), 1: dict(act="idle"), 2: dict(act="idle", face="right")}}),
-    CD,
+    ("anne", "[slowly] Doğru! Elimizi *içeride* tutarız.", {"cam": "genis", "do": {1: dict(act="happy")}})]),
+  kart([dict(emoji="🚶", label="Kaldırım"), dict(emoji="🛣️", label="Yol")], 0, [
+    ("anne", "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?", {"pause": 3.0}),
+    CD]),
+  karda([
     ("uras", "[excited] Kaldırım!", {"answer": True, "cam": "yakin", "do": {0: dict(act="happy", say="Kaldırım!")}}),
-    ("anne", "[excited] *Dört* soruyu da bildin. Aferin sana!", {"cam": "genis", "zoom": 1.6, "do": {0: dict(act="happy", bekle=1.0), 1: dict(act="happy", bekle=1.0), 2: dict(act="idle", face="right")}}),
-  ]),
+    ("anne", "[excited] *Dört* soruyu da bildin. Aferin sana!", {"cam": "genis", "do": {0: dict(act="happy", bekle=1.0), 1: dict(act="happy", bekle=1.0), 2: dict(act="happy", bekle=1.0)}})]),
 ]))
 CH.append(dict(title="Bugün Neler Öğrendik?", emoji="⭐", ara="Arabada güvenli yolculuk için neler yapılır?", scenes=[
-  dict(bg="sehir", show=dict(type="story", actors=ici(_0=dict(kemer=1))), lines=[
-    ("anne", "[warmly] Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.", {"cam": "genis", "zoom": 1.6, "do": {2: dict(act="idle", face="right"), 0: dict(act="happy"), 1: dict(act="happy")}}),
-    ("anne", "[slowly] Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. [happy] *Güvenli* yolculuk!", {"cam": "genis", "zoom": 1.7, "do": {0: dict(act="happy", bekle=2.0), 1: dict(act="happy", bekle=2.0), 2: dict(act="idle", face="right")}}),
+  karda([
+    ("anne", "[warmly] Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.", {"cam": "genis", "gorsel_yok": "kemer ve koltuk önceki sahnelerde gösterildi", "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
+    ("anne", "[slowly] Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. [happy] *Güvenli* yolculuk!", {"cam": "genis", "do": {i: dict(act="happy", bekle=2.0) for i in range(3)}}),
   ]),
 ]))
 

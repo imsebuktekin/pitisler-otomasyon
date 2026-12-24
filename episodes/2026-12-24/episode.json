@@ -979,50 +979,21 @@
    "ara": "Arabada güvenlik kuralları nelerdir?",
    "scenes": [
     {
-     "bg": "sehir",
+     "bg": "winter",
+     "cast": [],
      "show": {
-      "type": "story",
-      "actors": [
+      "type": "choice",
+      "options": [
        {
-        "e": "@uras3_bahar",
-        "x": 0.325,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 307,
-        "otur": true,
-        "kemer": 1
+        "emoji": "👨",
+        "label": "Önde"
        },
        {
-        "e": "@ada3_bahar",
-        "x": 0.468,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 256,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@baba3_bahar",
-        "x": 0.607,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.035,
-        "size": 460,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@araba_ici",
-        "x": 0.5,
-        "y": 0.8,
-        "z": -2.6,
-        "yuk": 0.085,
-        "size": 1347,
-        "surus": true
+        "emoji": "🧒",
+        "label": "Arkada"
        }
-      ]
+      ],
+      "answer": 1
      },
      "lines": [
       {
@@ -1030,21 +1001,7 @@
        "who": "anne",
        "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
        "say": "[excited] Şimdi sıra sende! Sana DÖRT soru soracağım. Hazır mısın?",
-       "model": "eleven_v4",
-       "cam": "genis",
-       "zoom": 1.6,
-       "do": {
-        "0": {
-         "act": "happy"
-        },
-        "1": {
-         "act": "happy"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
+       "model": "eleven_v4"
       },
       {
        "id": "c6s0l1",
@@ -1052,21 +1009,7 @@
        "text": "Çocuklar nerede oturur? Önde mi, arkada mı?",
        "say": "[curious] Çocuklar nerede oturur? Önde mi, arkada mı?",
        "model": "eleven_v4",
-       "pause": 3.0,
-       "cam": "genis",
-       "zoom": 1.6,
-       "do": {
-        "0": {
-         "act": "idle"
-        },
-        "1": {
-         "act": "idle"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
+       "pause": 3.0
       },
       {
        "id": "c6s0l2",
@@ -1074,16 +1017,44 @@
        "text": "Üç... iki... bir...",
        "say": "[whispers] Üç... iki... bir...",
        "model": "eleven_v4",
-       "pause": 0.6,
-       "do": {
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.66,
+        "y": 0.8,
+        "size": 520
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.79,
+        "y": 0.8,
+        "size": 433
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.55,
+        "y": 0.8,
+        "size": 700
+       },
+       {
+        "e": "@araba",
+        "x": 0.26,
+        "y": 0.76,
+        "size": 980
        }
-      },
+      ]
+     },
+     "lines": [
       {
-       "id": "c6s0l3",
+       "id": "c6s1l0",
        "who": "ada",
        "text": "Arkada!",
        "say": "[excited] Arkada!",
@@ -1098,113 +1069,93 @@
        }
       },
       {
-       "id": "c6s0l4",
+       "id": "c6s1l1",
        "who": "anne",
        "text": "Bravo! Çocuklar arkada oturur.",
        "say": "[happy] Bravo! Çocuklar ARKADA oturur.",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.6,
        "do": {
         "0": {
          "act": "happy"
         },
         "1": {
          "act": "happy"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
         }
        }
       }
      ]
     },
     {
-     "bg": "sehir",
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🥁",
+        "label": "Bum!"
+       },
+       {
+        "emoji": "@koltuk",
+        "label": "Klik!"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s2l0",
+       "who": "anne",
+       "text": "Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
+       "say": "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "winter",
      "show": {
       "type": "story",
       "actors": [
        {
-        "e": "@uras3_bahar",
-        "x": 0.325,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 307,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@ada3_bahar",
-        "x": 0.468,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 256,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@baba3_bahar",
-        "x": 0.607,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.035,
-        "size": 460,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@araba_ici",
-        "x": 0.5,
+        "e": "@uras3_kis",
+        "x": 0.66,
         "y": 0.8,
-        "z": -2.6,
-        "yuk": 0.085,
-        "size": 1347,
-        "surus": true
+        "size": 520
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.79,
+        "y": 0.8,
+        "size": 433
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.55,
+        "y": 0.8,
+        "size": 700
+       },
+       {
+        "e": "@araba",
+        "x": 0.26,
+        "y": 0.76,
+        "size": 980
        }
       ]
      },
      "lines": [
       {
-       "id": "c6s1l0",
-       "who": "anne",
-       "text": "Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
-       "say": "[curious] Kemerimizi takınca hangi ses gelir? Bum mu, klik mi?",
-       "model": "eleven_v4",
-       "pause": 3.0,
-       "cam": "genis",
-       "zoom": 1.6,
-       "do": {
-        "0": {
-         "act": "idle"
-        },
-        "1": {
-         "act": "idle"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s1l1",
-       "who": "anne",
-       "text": "Üç... iki... bir...",
-       "say": "[whispers] Üç... iki... bir...",
-       "model": "eleven_v4",
-       "pause": 0.6,
-       "do": {
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s1l2",
+       "id": "c6s3l0",
        "who": "uras",
        "text": "Klik!",
        "say": "[playful] Klik!",
@@ -1219,110 +1170,94 @@
        }
       },
       {
-       "id": "c6s1l3",
+       "id": "c6s3l1",
        "who": "anne",
        "text": "Aferin! Klik! Kemer takıldı.",
        "say": "[excited] Aferin! Klik! Kemer TAKILDI.",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.6,
+       "gorsel_yok": "kemer önceki sahnede gösterildi",
        "do": {
         "0": {
          "act": "happy"
         },
         "2": {
-         "act": "idle",
-         "face": "right"
+         "act": "happy"
         }
        }
       }
      ]
     },
     {
-     "bg": "sehir",
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "👋",
+        "label": "Çıkarırız"
+       },
+       {
+        "emoji": "🙅",
+        "label": "Çıkarmayız"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c6s4l0",
+       "who": "anne",
+       "text": "Yolculukta elimizi pencereden çıkarır mıyız?",
+       "say": "[curious] Yolculukta elimizi pencereden çıkarır mıyız?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s4l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "winter",
      "show": {
       "type": "story",
       "actors": [
        {
-        "e": "@uras3_bahar",
-        "x": 0.325,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 307,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@ada3_bahar",
-        "x": 0.468,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 256,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@baba3_bahar",
-        "x": 0.607,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.035,
-        "size": 460,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@araba_ici",
-        "x": 0.5,
+        "e": "@uras3_kis",
+        "x": 0.66,
         "y": 0.8,
-        "z": -2.6,
-        "yuk": 0.085,
-        "size": 1347,
-        "surus": true
+        "size": 520
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.79,
+        "y": 0.8,
+        "size": 433
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.55,
+        "y": 0.8,
+        "size": 700
+       },
+       {
+        "e": "@araba",
+        "x": 0.26,
+        "y": 0.76,
+        "size": 980
        }
       ]
      },
      "lines": [
       {
-       "id": "c6s2l0",
-       "who": "anne",
-       "text": "Yolculukta elimizi pencereden çıkarır mıyız?",
-       "say": "[curious] Yolculukta elimizi pencereden çıkarır mıyız?",
-       "model": "eleven_v4",
-       "pause": 3.0,
-       "cam": "genis",
-       "zoom": 1.6,
-       "do": {
-        "0": {
-         "act": "idle"
-        },
-        "1": {
-         "act": "idle"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s2l1",
-       "who": "anne",
-       "text": "Üç... iki... bir...",
-       "say": "[whispers] Üç... iki... bir...",
-       "model": "eleven_v4",
-       "pause": 0.6,
-       "do": {
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s2l2",
+       "id": "c6s5l0",
        "who": "ada",
        "text": "Çıkarmayız!",
        "say": "[warmly] Çıkarmayız!",
@@ -1337,110 +1272,90 @@
        }
       },
       {
-       "id": "c6s2l3",
+       "id": "c6s5l1",
        "who": "anne",
        "text": "Doğru! Elimizi içeride tutarız.",
        "say": "[slowly] Doğru! Elimizi İÇERİDE tutarız.",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.6,
        "do": {
         "1": {
          "act": "happy"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
         }
        }
       }
      ]
     },
     {
-     "bg": "sehir",
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🚶",
+        "label": "Kaldırım"
+       },
+       {
+        "emoji": "🛣️",
+        "label": "Yol"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c6s6l0",
+       "who": "anne",
+       "text": "İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
+       "say": "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c6s6l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "winter",
      "show": {
       "type": "story",
       "actors": [
        {
-        "e": "@uras3_bahar",
-        "x": 0.325,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 307,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@ada3_bahar",
-        "x": 0.468,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 256,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@baba3_bahar",
-        "x": 0.607,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.035,
-        "size": 460,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@araba_ici",
-        "x": 0.5,
+        "e": "@uras3_kis",
+        "x": 0.66,
         "y": 0.8,
-        "z": -2.6,
-        "yuk": 0.085,
-        "size": 1347,
-        "surus": true
+        "size": 520
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.79,
+        "y": 0.8,
+        "size": 433
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.55,
+        "y": 0.8,
+        "size": 700
+       },
+       {
+        "e": "@araba",
+        "x": 0.26,
+        "y": 0.76,
+        "size": 980
        }
       ]
      },
      "lines": [
       {
-       "id": "c6s3l0",
-       "who": "anne",
-       "text": "İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
-       "say": "[curious] İnerken hangi taraftan ineriz? Kaldırım mı, yol mu?",
-       "model": "eleven_v4",
-       "pause": 3.0,
-       "cam": "genis",
-       "zoom": 1.6,
-       "do": {
-        "0": {
-         "act": "idle"
-        },
-        "1": {
-         "act": "idle"
-        },
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s3l1",
-       "who": "anne",
-       "text": "Üç... iki... bir...",
-       "say": "[whispers] Üç... iki... bir...",
-       "model": "eleven_v4",
-       "pause": 0.6,
-       "do": {
-        "2": {
-         "act": "idle",
-         "face": "right"
-        }
-       }
-      },
-      {
-       "id": "c6s3l2",
+       "id": "c6s7l0",
        "who": "uras",
        "text": "Kaldırım!",
        "say": "[excited] Kaldırım!",
@@ -1455,13 +1370,12 @@
        }
       },
       {
-       "id": "c6s3l3",
+       "id": "c6s7l1",
        "who": "anne",
        "text": "Dört soruyu da bildin. Aferin sana!",
        "say": "[excited] DÖRT soruyu da bildin. Aferin sana!",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.6,
        "do": {
         "0": {
          "act": "happy",
@@ -1472,8 +1386,8 @@
          "bekle": 1.0
         },
         "2": {
-         "act": "idle",
-         "face": "right"
+         "act": "happy",
+         "bekle": 1.0
         }
        }
       }
@@ -1487,48 +1401,33 @@
    "ara": "Arabada güvenli yolculuk için neler yapılır?",
    "scenes": [
     {
-     "bg": "sehir",
+     "bg": "winter",
      "show": {
       "type": "story",
       "actors": [
        {
-        "e": "@uras3_bahar",
-        "x": 0.325,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 307,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@ada3_bahar",
-        "x": 0.468,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.09,
-        "size": 256,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@baba3_bahar",
-        "x": 0.607,
-        "y": 0.3,
-        "z": -2.6,
-        "yuk": 1.035,
-        "size": 460,
-        "otur": true,
-        "kemer": 1
-       },
-       {
-        "e": "@araba_ici",
-        "x": 0.5,
+        "e": "@uras3_kis",
+        "x": 0.66,
         "y": 0.8,
-        "z": -2.6,
-        "yuk": 0.085,
-        "size": 1347,
-        "surus": true
+        "size": 520
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.79,
+        "y": 0.8,
+        "size": 433
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.55,
+        "y": 0.8,
+        "size": 700
+       },
+       {
+        "e": "@araba",
+        "x": 0.26,
+        "y": 0.76,
+        "size": 980
        }
       ]
      },
@@ -1540,12 +1439,8 @@
        "say": "[warmly] Kaldırımdan bineriz, çocuklar arkada oturur, kemer klik diye takılır.",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.6,
+       "gorsel_yok": "kemer ve koltuk önceki sahnelerde gösterildi",
        "do": {
-        "2": {
-         "act": "idle",
-         "face": "right"
-        },
         "0": {
          "act": "happy"
         },
@@ -1561,7 +1456,6 @@
        "say": "[slowly] Elimizi içeride tutarız, sürücüyü rahatsız etmeyiz. [happy] GÜVENLİ yolculuk!",
        "model": "eleven_v4",
        "cam": "genis",
-       "zoom": 1.7,
        "do": {
         "0": {
          "act": "happy",
@@ -1572,8 +1466,8 @@
          "bekle": 2.0
         },
         "2": {
-         "act": "idle",
-         "face": "right"
+         "act": "happy",
+         "bekle": 2.0
         }
        }
       }
