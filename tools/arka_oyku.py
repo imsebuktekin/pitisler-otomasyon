@@ -4,7 +4,9 @@ make_episode.py seçimi yapar ve EP["arka"] = ["2026-12-10", ...] yazar (elle de
 sesler yalnız o an kopyalanır (audio/ark_*, depoya girmez), episode.json değişmez; böylece pazar derlemesi yalnız yeni öyküyü alır.
 Açıklamada her eski öyküye TEK zaman damgası düşer.
 """
-import datetime as dt, json, os, re, shutil
+import datetime as dt, json, os, re, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import mantik_denetim
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EPS = os.path.join(ROOT, "episodes")
 HEDEF, EN_COK, EN_FAZLA, BASLA = 14 * 60, 20 * 60, 3, "2026-12-07"   # toplam en az ~14 dk, en çok 20 dk, en fazla 3 eski öykü
 ATLA = ("Bugün Neler Öğrendik", "Masaldan Ne Öğrendik", "Hadi Bakalım", "Hep Birlikte Söyle")
@@ -56,6 +58,9 @@ def sec(ep, yeni_sn):
         if 0 <= gun <= 7 and e.get("title") != ep.get("title"): kull |= set(e.get("arka") or [])
         if gun < 5 or d < BASLA or e.get("type") == "compilation" or not os.path.exists(os.path.join(EPS, d, "published.json")): continue
         if not any((s.get("show") or {}).get("type") == "story" for c in e["chapters"] for s in c["scenes"]): continue
+        if bool(e.get("masal")) != bool(ep.get("masal")): continue   # aynı tema: öğretici videonun arkasına masal gelmez
+        h = mantik_denetim.denetle(bolumler(d)[1])
+        if h: print(f"Arkaya alınmadı: {d} (mantık hatası: {', '.join(sorted({t for _, t, _ in h}))})"); continue   # kullanıcı, 2026-12-24
         aday.append((d, e))
     L = set(ep.get("playlists") or [])
     def puan(x):
@@ -64,7 +69,6 @@ def sec(ep, yeni_sn):
     secili, top = [], yeni_sn
     for d, e in sorted(aday, key=puan, reverse=True):
         if top >= HEDEF or len(secili) >= EN_FAZLA: break
-        if bool(e.get("masal")) != bool(ep.get("masal")) and secili: break
         s = sure(d, bolumler(d)[1])
         if top + s <= EN_COK: secili.append(d); top += s
     return secili

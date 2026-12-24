@@ -73,6 +73,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import nesne_denetim
 if nesne_denetim.yazdir(EP) and "--nesne-gec" not in sys.argv:
     sys.exit("DURDU: anlatılan nesne sahnede yok. Oyuncu ekle (elde tutulacaksa tut=<oyuncu no>) ya da sözü değiştir; gösterilmesi gerekmiyorsa replikte gorsel_yok=\"sebep\" yaz.")
+# Mantık: gerçek boy oranı, araçta görünen yolcu, işin yapıldığı yön (kullanıcı, 2026-12-24); hata varsa bölüm yazılmaz
+import mantik_denetim
+if mantik_denetim.yazdir(EP):
+    sys.exit("DURDU: mantık hatası. Sahneyi düzelt; yalnız bilerek yapılmışsa (oyuncak araba, masalda dev) sahneye mantik_gec=\"sebep\" yaz.")
 jobs = []
 for ci, ch in enumerate(EP["chapters"]):
     for si, sc in enumerate(ch["scenes"]):

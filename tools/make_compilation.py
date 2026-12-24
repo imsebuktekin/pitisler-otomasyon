@@ -300,3 +300,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # Eski bölümdeki mantık hatası yeni videoya taşınmaz (kullanıcı, 2026-12-24)
+    import mantik_denetim
+    _p = next(x for x in sys.argv[1:] if x[:2] == "20")
+    if mantik_denetim.yazdir(json.load(open(os.path.join(EP, _p, "episode.json")))):
+        print("DÜZELT: yalnız YENİ videonun episode.json'ında sahneyi düzelt (boy, yön, araçta görünen yolcu; ses aynı kalır, 0 kredi), kaynak bölümlere dokunma. Düzelmeden denetçi onayı yazılmaz.")

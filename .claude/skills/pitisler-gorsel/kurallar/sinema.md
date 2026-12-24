@@ -30,4 +30,11 @@ Sorun çıkarsa tek sahne için `show=dict(..., film=False)` eski katmanlı sahn
 ## Araba sahnesi (denetçi bulguları, 2026-12-24)
 - Araba giderken (`act="drive"`) sürücüye `act="idle"` ver: elleri direksiyonda durur. Sevinen çocuklardır.
 - Arabaya binmemiş büyükte `otur=True` olmaz; kışın kışlığını `tools/mevsim.py` kendisi giydirir.
+- Yolculuğun HER anında (yol, varış, duruş) yolcular görünür: `@araba_ici` + `otur=True, kemer=1`. `@araba` dışarıdan kapalıdır, içi görünmez; yalnız boş ya da park etmiş araba için kullan. İnme: önce içi görünen araba durur, sonra kişiler iner.
 - Shorts ve uzun video 25 kare/sn'dir (film motoruyla aynı); değiştirme, yoksa görüntü sesten kayar.
+
+## Mantık (kullanıcı, 2026-12-24; `tools/mantik_denetim.py` hata bulursa make_episode.py DURUR)
+- **Boy:** hayvan ve insan araçtan küçüktür. Gerçek boylar (cm) `mantik_denetim.py` `CM` tablosundadır; yeni modeli oraya ekle. Araçla yan yana en büyük oran: kedi/çöp kamyonu 0,35, köpek/otobüs 0,48, Uras/araba 1,03. Kahraman küçük kalırsa boyu bozma, `shot` ile yaklaş.
+- **Yolcu:** içinde biri olan araçta o kişi görünür (yukarıda "Araba sahnesi").
+- **Yön ve temas:** `act="dig"` olan kepçe kuma bakar (`face="left"` ya da `"right"`, HER sahnede yeniden yaz: sahne değişince yön sıfırlanır) ve kepçesi kuma değecek kadar yakındır. Taşıma, itme, açma, dökme de nesnesine doğru yapılır.
+- Bilerek yapılan istisna (oyuncak araba, masalda dev) için sahneye `mantik_gec="sebep"`; hatayı susturmak için kullanma.

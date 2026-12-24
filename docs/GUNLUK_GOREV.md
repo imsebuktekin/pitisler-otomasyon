@@ -378,6 +378,8 @@ taşıtlarla: hızlı yarış arabası ile sabırlı traktör), aynı yorum 14 g
 - Elde tutulan, çalınan, taşınan nesne ayrı oyuncudur ve kahramana bağlanır: `dict(e="@trompet", size=150, hidden=True, tut=0)` → 0 numaralı oyuncunun önünde durur,
   onunla yürür ve zıplar. `do` içinde `tut=2` başkasına verir, `tut=-1` bırakır. Aile iki eliyle tutar. Yer ayarı (kahramanın boyuna oranla): `tut_ileri` (hayvan .42, aile .21), `tut_yuk` (nesnenin ortası; hayvan .48, aile .55), `tut_yan=1` (yan çevirir).
 - Nesne tanıtıldığı sahnede bir görünüp kaybolmaz: sonraki sahnelerde hâlâ kullanılıyorsa hepsinde vardır (Bremen'in sonunda dört dost çalarken çalgılar da ellerinde olmalıydı).
+- **Mantık denetimi (kullanıcı, 2026-12-24):** `make_episode.py` boy oranı, boş gelen araçtan inen yolcu ve ters yöne kazan kepçede de DURUR (`tools/mantik_denetim.py`; sinema.md "Mantık"). `gorsel_yok="Baba arabanın içinde"` geçerli gerekçe değildir.
+- Eski öyküde mantık hatası varsa arkaya alınmaz (`Arkaya alınmadı` satırı); uygun öykü kalmazsa video yalnız yeni öyküyle (en az 6 dk) yayınlanır, hatalı öyküyü elle `arka`'ya YAZMA.
 - `make_episode.py` eksik nesnede DURUR. Yanlış alarmsa (benzetme, soru) replikte `"gorsel_yok": "sebep"` yaz. Denetim yalnız `tools/nesne_denetim.py` `SOZLUK`'teki
   sözcükleri tanır: yeni bir nesne anlatıyorsan sözlüğe de ekle ve film şeridine bakarak gözünle doğrula.
 
@@ -531,6 +533,7 @@ Onaysız bölüm yayınlanmaz: `publish.yml`, `episodes/<bölüm>/DENETIM.json` 
 7. **Sonra** `READY` (en geç **09:15**; perşembenin ikincisi 10:30). Çizilen sahneler önbellekten gelir, kısa sürer. Son videoda ölçüm HATA bulursa yükleme yapılmaz: iş akışını izle, düzelt, yeniden gönder.
 
 ## Pazar: Derleme (0 kredi)
+- **Mantık (kullanıcı, 2026-12-24):** `make_compilation.py` sonunda HATA yazarsa (27 Aralık'ta 22 ve 24 Aralık sahneleri için yazacak) sahneyi yalnız pazar videosunun `episode.json`'ında düzelt; ses aynı kalır. `tools/denetci.py onay` hata varken onay yazmaz.
 - **KURAL (kullanıcı, 2026-12-05):** Hafta sonu videolarının başlığında, kapağında, açıklamasında ve etiketlerinde "derleme",
   "tekrar", "bir arada" gibi ifadeler YAZILMAZ; yalnızca içerik yazılır (ör. "Kar Yağdı! • Hayvanlar Ne Yer? • Taşıtlar ve Sesleri |
   20 Dakika Eğitici Çizgi Film | Pitişler", kapakta "KAR YAĞDI! / HAYVANLAR!", etiket "20 DAKİKA • 3 KONU"). `make_compilation.py` bunu

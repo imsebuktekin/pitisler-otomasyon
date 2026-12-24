@@ -87,6 +87,10 @@ def olc(D):
 def onay(D, puan, duz):
     p = {k: float(v) for k, v in (x.split("=") for x in puan.split(","))}; eks = [k for k in KONU if p.get(k, 0) < 8]
     if eks: print("ONAY YOK, 8'in altında ya da eksik:", ", ".join(eks), "-> düzelt, yeniden denetle"); return 1
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arka_oyku, mantik_denetim   # kullanıcı, 2026-12-24
+    ep = oku(os.path.join(D, "episode.json")); h = mantik_denetim.yazdir(ep)
+    for d in ep.get("arka") or []: x = mantik_denetim.yazdir({"chapters": arka_oyku.bolumler(d)[1]}); h += x; x and print(f"^ eski öykü {d}: arka listesinden çıkar")
+    if h: print("ONAY YOK: mantık hatası var. Sahneyi düzelt, yeniden çizdir"); return 1
     json.dump({"karar": "onay", "imza": imza(D), "puan": p, "duzeltilen": duz}, open(os.path.join(D, "DENETIM.json"), "w"), ensure_ascii=False, indent=1); print("Denetçi onayı yazıldı"); return 0
 
 def kapi(D):

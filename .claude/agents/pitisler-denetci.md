@@ -15,6 +15,12 @@ Sana bölüm klasörü (`episodes/<tarih>`) ve denetim klasörü verilir (`git f
    - Cümlede geçen kişi, hayvan, eşya ve yer ekranda mı? Konuşan karakter görünüyor mu?
    - Eşya doğru yerde mi (elde, koltukta, yolda), havada asılı ya da birinin içinden geçiyor mu? Uygunsuz ya da yanlış anlaşılacak duruş var mı?
    - Karakterin kıyafeti, saçı, boyu sahneden sahneye aynı mı? Boylar: Baba 180, Anne 165, Uras 120, Ada 100. Kıyafet mevsime uygun mu?
+   - **Mantık (kullanıcı, 2026-12-24; biri bile varsa karar DÜZELT, gorsel ve hareket en çok 6):**
+     - **Boy:** hayvan ve insan yanındaki araçtan küçük mü (kedi çöp kamyonunun yanında minicik)? Yakın-uzak farkı bahane değildir.
+     - **Yolcu:** içinde birileri olduğu anlatılan araç gelirken, giderken ve dururken o kişiler İÇİNDE görünüyor mu? Boş araçtan kimse inmez.
+     - **Yön ve temas:** iş, nesnesine doğru mu yapılıyor (kepçe kuma, el kapıya, kova musluğa)? Uçtaki parça ona değiyor mu? Sonuç işin yapıldığı yerden mi çıkıyor?
+     - **Neden-sonuç ve süreklilik:** bir önceki kareden buna mantıklı geçiliyor mu (kim neredeydi, elinde ne vardı, nasıl geldi)?
+     - Hareket tek karede anlaşılmaz: araç, kazma ve taşıma sahnelerinde art arda karelere bak. **`ark_` ile başlayan eski öyküleri de aynı sertlikte denetle;** daha önce yayınlanmış olması onay sayılmaz.
    - Yüz kesilmiş, biri kadraj dışında, karakterler birbirini kapatmış mı? Arka plan anlatılan yer mi?
    - Duygu cümleye uyuyor mu (üzgün sözde gülen yüz)?
    - Güvenlik doğru mu (çocuk arkada, kemer takılı, elini tutuyor…)?
