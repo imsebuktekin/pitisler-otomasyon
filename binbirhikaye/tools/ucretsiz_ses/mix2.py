@@ -1,7 +1,7 @@
 import json,sys,numpy as np,soundfile as sf,subprocess
 from metin import S
 from f0 import canli
-b=int(sys.argv[1]);out=sys.argv[2];HIZ=float(sys.argv[3]) if len(sys.argv)>3 else 1.07  # 0.93 x 1.15
+b=int(sys.argv[1]);out=sys.argv[2];HIZ=float(sys.argv[3]) if len(sys.argv)>3 else 0.99  # kanal temposu (~18 harf/sn konuşma), kullanıcı onayı bekliyor
 o=[];sr=24000;tut=[];cl=[]
 import parselmouth;from parselmouth.praat import call
 def canlandir(y,sr,k=1.15):
