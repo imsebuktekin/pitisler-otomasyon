@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><style>/*FONT*/
+body{margin:0;background:#03060f;overflow:hidden}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script>
+// Kanal jeneriği: yıldızlı gece, altın sekiz köşeli yıldız, lamba, BİNBİR / HİKAYE.
+const g=c.getContext('2d'),W=1920,H=1080,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),e=(t,a,b)=>{const x=cl((t-a)/(b-a));return x*x*(3-2*x)};
+let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+const st=[...Array(95)].map(()=>({x:R()*W,y:R()*H,r:.8+R()*R()*3.4,p:R()*6.28,v:.6+R()*1.6,d:4+R()*12}));
+const CX=960,CY=274,Q=149; // ekran görüntüsündeki ölçü (1206 -> 1920)
+function gold(y0,y1,x0=0,x1=0){const k=g.createLinearGradient(x0,y0,x1,y1);k.addColorStop(0,'#fff0bd');k.addColorStop(.35,'#e9c777');k.addColorStop(1,'#a8742a');return k}
+function trace(P,p){const n=P.length;let L=[],T=0;for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n];L.push(Math.hypot(b[0]-a[0],b[1]-a[1]));T+=L[i]}let r=T*p;g.beginPath();g.moveTo(...P[0]);
+ for(let i=0;i<n&&r>0;i++){const a=P[i],b=P[(i+1)%n],f=Math.min(1,r/L[i]);g.lineTo(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);r-=L[i]}if(p>=1)g.closePath();g.stroke()}
+function txt(t,y,size,font,sp,a,ca,cb){if(a<=0)return;g.save();g.globalAlpha=a;g.font=`${size}px ${font}`;g.letterSpacing=sp+'px';g.textAlign='center';const k=g.createLinearGradient(0,y-size*.75,0,y);k.addColorStop(0,ca);k.addColorStop(1,cb);g.fillStyle=k;g.shadowColor='rgba(230,180,90,.45)';g.shadowBlur=22;g.fillText(t,CX+sp/2,y);g.restore()}
+function arch(k){const w=56*k,top=CY-84*k,sh=CY+5*k-10,bt=CY+121*k-(k<1?0:0);g.beginPath();g.moveTo(CX,top);g.bezierCurveTo(CX+6*k,top+38*k,CX+w,top+52*k,CX+w,sh+22);g.lineTo(CX+w,bt);g.lineTo(CX-w,bt);g.lineTo(CX-w,sh+22);g.bezierCurveTo(CX-w,top+52*k,CX-6*k,top+38*k,CX,top);g.closePath()}
+function kare(t,D,kap){g.globalAlpha=1;let k=g.createRadialGradient(960,540,80,960,540,1050);k.addColorStop(0,'#141c4c');k.addColorStop(.45,'#0c1236');k.addColorStop(1,'#020510');g.fillStyle=k;g.fillRect(0,0,W,H);
+ for(const o of st){const y=((o.y-t*o.d)%H+H)%H,a=.25+.6*Math.pow(.5+.5*Math.sin(t*o.v*2+o.p),2),r=o.r;k=g.createRadialGradient(o.x,y,0,o.x,y,r*4);k.addColorStop(0,`rgba(235,240,255,${a})`);k.addColorStop(.25,`rgba(170,190,240,${a*.5})`);k.addColorStop(1,'rgba(120,150,230,0)');g.fillStyle=k;g.fillRect(o.x-r*4,y-r*4,r*8,r*8)}
+ const h=kap?.5:1; // kapanışta her şey daha çabuk belirir
+ const zoom=1+.025*t/D;g.save();g.translate(CX,540);g.scale(zoom,zoom);g.translate(-CX,-540);
+ g.lineJoin='miter';g.shadowColor='rgba(240,190,95,.75)';g.shadowBlur=16;g.lineWidth=6.5;
+ const p1=e(t,.3*h,1.7*h),p2=e(t,.6*h,2*h),q=Q*1.414;
+ g.strokeStyle=gold(CY-Q,CY+Q);if(p1)trace([[CX-Q,CY-Q],[CX+Q,CY-Q],[CX+Q,CY+Q],[CX-Q,CY+Q]],p1);
+ g.strokeStyle=gold(CY-q,CY+q,CX+60,CX-60);if(p2)trace([[CX,CY-q],[CX+q,CY],[CX,CY+q],[CX-q,CY]],p2);
+ const pc=e(t,1*h,2.1*h);g.shadowBlur=4;g.lineWidth=2;g.globalAlpha=.6;g.strokeStyle='#cfae6b';if(pc){g.beginPath();g.arc(CX,CY,155,-1.57,-1.57+6.284*pc);g.stroke()}
+ const a=e(t,1.3*h,2.2*h);if(a){g.save();g.globalAlpha=a;g.translate(CX,CY);g.scale(.94+.06*a,.94+.06*a);g.translate(-CX,-CY);
+  const fl=.85+.1*Math.sin(t*9)+.05*Math.sin(t*23),lit=e(t,1.9*h,2.6*h);
+  g.save();arch(1);g.clip();k=g.createRadialGradient(CX,CY+28,4,CX,CY+28,92);k.addColorStop(0,`rgba(214,184,104,${.35+.45*lit*fl})`);k.addColorStop(1,'rgba(40,40,60,.25)');g.fillStyle=k;g.shadowBlur=0;g.fillRect(CX-80,CY-100,160,240);
+  for(let i=0;i<7;i++){const u=(t*.18+i*.143)%1;g.fillStyle=`rgba(255,236,180,${.75*Math.sin(u*3.14)*lit})`;g.beginPath();g.arc(CX+Math.sin(i*2.4+t*.7)*30,CY+58-u*110,1.8,0,7);g.fill()}g.restore();
+  g.shadowColor='rgba(240,190,95,.7)';g.shadowBlur=12;g.strokeStyle=gold(CY-84,CY+121);g.lineWidth=6;arch(1);g.stroke();
+  g.shadowBlur=0;g.lineWidth=1.8;g.strokeStyle='rgba(220,210,180,.55)';g.save();g.translate(CX,CY+18);g.scale(.78,.86);g.translate(-CX,-CY-6);arch(1);g.stroke();g.restore();
+  // duman
+  g.strokeStyle='#cdb98a';g.lineWidth=2.6;g.lineCap='round';g.globalAlpha=a*lit*.9;const w=Math.sin(t*1.5)*3;g.beginPath();g.moveTo(CX+70,CY+36);g.bezierCurveTo(CX+60+w,CY+14,CX+90-w,CY-2,CX+64,CY-14);g.stroke();g.beginPath();g.moveTo(CX+44,CY-34);g.bezierCurveTo(CX+40,CY-46+w,CX+62+w,CY-50,CX+50+w,CY-66);g.stroke();g.globalAlpha=a;
+  // lamba
+  g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=6;k=g.createLinearGradient(0,CY+66,0,CY+112);k.addColorStop(0,'#f7da92');k.addColorStop(.6,'#e0b152');k.addColorStop(1,'#b07b2c');g.fillStyle=k;
+  g.beginPath();g.moveTo(CX-37,CY+96);g.bezierCurveTo(CX-36,CY+72,CX-14,CY+66,CX+4,CY+67);g.bezierCurveTo(CX+26,CY+69,CX+34,CY+80,CX+46,CY+81);g.bezierCurveTo(CX+58,CY+81,CX+64,CY+77,CX+71,CY+73);g.bezierCurveTo(CX+66,CY+86,CX+52,CY+94,CX+42,CY+96);g.bezierCurveTo(CX+30,CY+108,CX-28,CY+108,CX-37,CY+96);g.fill();
+  g.beginPath();g.ellipse(CX,CY+65,9,4,0,0,7);g.fill();g.fillRect(CX-10,CY+103,20,7);g.beginPath();g.roundRect(CX-20,CY+109,40,6,3);g.fill();
+  g.strokeStyle='#e9cf96';g.lineWidth=4;g.beginPath();g.moveTo(CX-36,CY+88);g.bezierCurveTo(CX-56,CY+88,CX-54,CY+66,CX-42,CY+70);g.bezierCurveTo(CX-36,CY+73,CX-40,CY+80,CX-44,CY+77);g.stroke();
+  // alev
+  if(lit){const fh=36*lit*fl,X=CX+71,Y=CY+73;g.shadowColor='rgba(255,170,60,.95)';g.shadowBlur=30*fl;k=g.createLinearGradient(0,Y-fh,0,Y);k.addColorStop(0,'#ff9d3c');k.addColorStop(.6,'#ffd68a');k.addColorStop(1,'#fff4cf');g.fillStyle=k;g.beginPath();g.moveTo(X,Y);g.bezierCurveTo(X-12,Y-8,X-8,Y-fh*.6,X+Math.sin(t*7)*2,Y-fh);g.bezierCurveTo(X+9,Y-fh*.55,X+11,Y-7,X,Y);g.fill()}
+  g.restore()}
+ g.restore();g.globalAlpha=1;
+ txt('BİNBİR',627,56,'CZ',29,e(t,2.1*h,3*h),'#f0d595','#a8803f');
+ txt('HİKAYE',799,155,'CD',2,e(t,2.6*h,3.7*h),'#fff0bd','#c08a38');
+ // ışık süpürmesi: yalnızca harflerin üzerinde
+ const u=(t-3.6*h)/1.1;if(u>0&&u<1){g.save();const X=560+u*900;k=g.createLinearGradient(X-110,0,X+110,60);k.addColorStop(0,'rgba(255,255,255,0)');k.addColorStop(.5,'rgba(255,253,235,.75)');k.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=k;g.textAlign='center';
+  g.font='56px CZ';g.letterSpacing='29px';g.fillText('BİNBİR',CX+14.5,627);g.font='155px CD';g.letterSpacing='2px';g.fillText('HİKAYE',CX+1,799);g.restore()}
+ const f=Math.max(1-e(t,0,.5),e(t,D-.8,D-.03));g.fillStyle=`rgba(0,0,0,${f})`;g.fillRect(0,0,W,H)}
+</script>

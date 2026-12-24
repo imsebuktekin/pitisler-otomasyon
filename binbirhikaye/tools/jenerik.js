@@ -1,11 +1,12 @@
-// Jenerik yazıları (saydam PNG). Kullanım: node jenerik.js
-const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const A=path.resolve(__dirname,'../assets'),f=n=>'data:font/woff2;base64,'+fs.readFileSync(A+'/fonts/'+n).toString('base64');
-const css=`@font-face{font-family:M;src:url(${f('montserrat-latin-900-normal.woff2')});unicode-range:U+0000-00FF,U+0131,U+2000-206F}
-@font-face{font-family:M;src:url(${f('montserrat-latin-ext-900-normal.woff2')});unicode-range:U+0100-02AF,U+1E00-1EFF}
-body{margin:0;width:1920px;height:1080px;font-family:M;font-weight:900}.k{position:absolute;left:110px;top:270px}
-.b{color:#f2c057;font-size:190px;line-height:.98;letter-spacing:-3px;text-shadow:0 0 45px #d9a44188,0 9px 0 #5a3a0c,0 15px 45px #000}
-.s{color:#fff;font-size:58px;margin-top:40px;text-shadow:0 6px 20px #000,0 0 6px #000}.r{display:inline-block;background:#b3262d;color:#fff;font-size:76px;padding:16px 44px;margin-top:44px;box-shadow:0 9px 30px #000a}`;
-(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});
-for(const [n,h] of [['acilis','<div class=b>BİNBİR<br>HİKAYE</div><div class=s>Efsaneler · Tarih · Gizem</div>'],['kapanis','<div class=b>BİNBİR<br>HİKAYE</div><div class=r>ABONE OLUN</div><div class=s>Yeni hikâyeleri kaçırmayın</div>']]){
-await p.setContent(`<style>${css}</style><div class=k>${h}</div>`);await p.waitForTimeout(300);await p.screenshot({path:`${A}/jenerik/${n}.png`,omitBackground:true})}await b.close()})();
+// Kanal jeneriğini kare kare çizer. Kullanım: node jenerik.js <süre> <çıktı.mp4> [kapanis] | node jenerik.js kare <sn> <çıktı.png> [kapanis]
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const F=path.resolve(__dirname,'../assets/fonts'),b=n=>'data:font/woff2;base64,'+fs.readFileSync(F+'/'+n).toString('base64');
+const ff=(n,f)=>`@font-face{font-family:${n};src:url(${b(f+'.woff2')});unicode-range:U+0000-00FF}@font-face{font-family:${n};src:url(${b(f.replace('latin','latin-ext')+'.woff2')});unicode-range:U+0100-02AF}`;
+(async()=>{const A=process.argv.slice(2),br=await chromium.launch(),p=await br.newPage({viewport:{width:1920,height:1080}});
+await p.setContent(fs.readFileSync(__dirname+'/jenerik.html','utf8').replace('/*FONT*/',ff('CZ','cinzel-latin-600-normal')+ff('CD','cinzel-decorative-latin-700-normal')));
+await p.evaluate(()=>Promise.all(['CZ','CD'].map(f=>document.fonts.load('50px '+f,'BİNBİR HİKAYE'))));
+const al=(t,D,k)=>p.evaluate(([t,D,k])=>{kare(t,D,k);return c.toDataURL('image/jpeg',.95)},[t,D,k]).then(u=>Buffer.from(u.split(',')[1],'base64'));
+if(A[0]=='kare')fs.writeFileSync(A[2],await al(+A[1],6.5,A[3]=='kapanis'));
+else{const D=+A[0],v=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','fast','-crf','15','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-colorspace','bt709',A[1]],{stdio:['pipe','inherit','inherit']});
+for(let i=0;i<Math.round(D*30);i++)if(!v.stdin.write(await al(i/30,D,A[2]=='kapanis')))await new Promise(r=>v.stdin.once('drain',r));
+v.stdin.end();await new Promise(r=>v.on('close',r))}await br.close()})();
