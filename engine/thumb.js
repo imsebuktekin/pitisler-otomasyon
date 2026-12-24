@@ -17,10 +17,9 @@ const tlf = path.join(path.dirname(process.argv[2]), 'build', 'timeline_long.jso
 let badge = th.badge || '';
 if (badge.includes('{DK}') && fs.existsSync(tlf)) badge = badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
 // Etikette YALNIZ süre yazar (kullanıcı, 2026-12-24: "konu sayısını sil, sadece dakika olsun, etiketin boyunu koru").
-// Kutu iki satırlı etiketin boyundadır; sayı büyük, DAKİKA yanında.
-badge = badge.split('•')[0].trim();
+// Aynı gün: "%30 küçült ya da yazının etrafındaki boşluğu azalt, başlıktan çok dikkat çekiyor" -> kutu yazıya göre dar, sayı büyük, DAKİKA yanında.
 const etiket = !badge ? [] : /^\d+ \S+$/.test(badge) ? badge.split(' ') : [badge];
-const ET = { fs: 90 }; ET.w = badge ? Math.max(9, [...badge].length) * ET.fs * .66 + 84 : 0; ET.h = ET.fs * 2.5;
+const ET = { fs: 62 }; ET.w = !badge ? 0 : etiket.length > 1 ? etiket[0].length * 66 + 14 + [...etiket[1]].length * 44 + 56 : [...badge].length * ET.fs * .66 + 56; ET.h = 136;
 // Geriye dönük uyum: eski alanlar (line1/line2/emoji)
 const titleLines = (th.title ? th.title.split('|') : [th.line1, th.line2]).filter(Boolean).slice(0, 2);
 const hero = th.hero || (th.emoji || [])[0] || '⭐';
@@ -178,7 +177,7 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
 (['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const iki = th.style === 'dev' && titleLines.length > 1, sz = fit(ln, iki ? 160 : 215, 1150); s += TS.title(55, (iki ? 180 : 215) + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
   const fs_ = ET.fs, bw = ET.w, bh = ET.h;
-  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${Math.min(bh / 2, 68)}" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${etiket.length > 1 ? 52 : fs_ * .36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${etiket.length > 1 ? 82 : Math.min(fs_, bw / [...badge].length / .7)}" fill="#fff">${etiket.length > 1 ? `<tspan font-size="150">${esc(etiket[0])}</tspan><tspan dx="20">${esc(etiket[1])}</tspan>` : esc(badge)}</text></g>`;
+  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${Math.min(bh / 2, 68)}" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${etiket.length > 1 ? 38 : fs_ * .36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${etiket.length > 1 ? 62 : fs_}" fill="#fff">${etiket.length > 1 ? `<tspan font-size="110">${esc(etiket[0])}</tspan><tspan dx="14">${esc(etiket[1])}</tspan>` : esc(badge)}</text></g>`;
 }
 // KÖŞE MASKOTU (kullanıcı, 2026-12-24): Uras ile Ada'nın yalnız kafaları, yüzleri izleyiciye dönük, çevrelerinde 5 px beyaz kontur (1280'lik kapakta).
 { const M = {}; for (const k of ['uras3', 'ada3']) { const f = path.join(__dirname, '../assets/maskot', k + (MEV === 'kis' ? '_kis' : '') + '.webp'), b = fs.readFileSync(f), [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim().split(',').map(Number); M[k] = { u: 'data:image/webp;base64,' + b.toString('base64'), w, h }; }
