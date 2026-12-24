@@ -17,6 +17,13 @@ Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): keçi, eşek, kuğu (dom
 Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-12-18):
 1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M · listeler: yaratici, renkler
    **25 Aralık cuma için hazır (0 kredi):** kapak `.claude/skills/pitisler-gorsel/ornekler/renk_karistirma.json` (kullanıcıya örnek gösterildi, 2026-12-24; değiştirme isterse onu uygula), modeller `@boya_<renk>` dolu kova, `@dokuk_<renk>` devrilmiş kova, `@golet_<renk>` sıçrayan boya (kirmizi sari mavi yesil turuncu mor). Arama cümlesi: "renk karıştırma" (öneride 1.), ayrıca "renkler karışınca hangi renk olur". Etiketteki konu sayısı videodaki gerçek karışım sayısı olsun (`konu=`).
+   **Kullanıcı (2026-12-24): "biraz komplike görünüyor; yayınlamadan önce tutarsızlıkları mutlaka denetle, anlatım ile görsel animasyon çakışmasın, en boy oranlarını da denetle." Bu yüzden SADE kur:**
+   - Tek olay, tek mekân, üç karışım: sarı + mavi = yeşil, kırmızı + sarı = turuncu, kırmızı + mavi = mor. Her karışım aynı dört adımda: (1) iki dolu kova görünür, renkleri söylenir; (2) kovalar devrilir, boya akar; (3) boyalar birleşir, "Sence hangi renk olacak?" sorulur, **sonuç rengi daha görünmez**; (4) `@golet_<renk>` tam rengin adı söylenirken gelir (`enter` o replikte).
+   - Bir cümle = bir hareket. İki kova art arda devrilecekse iki ayrı cümle yaz. Konuşmasız bölümde yeni bir şey öğretme, yalnız söylenmiş olayı sürdür.
+   - Devrilme: `@boya_x` aynı replikte `exit`, `@dokuk_x` aynı `x`/`y`de `enter`; kova bir an bile iki tane görünmez ya da kaybolmaz. İki kovanın ağzı birbirine bakar (`@dokuk_` sağa akar; sağdakine `flip=True`).
+   - Boy: kova yaklaşık 50 cm (kulpuyla), Uras 120, Ada 100. Uras `size` 520 iken `@boya_` en çok ~240, `@dokuk_` ~300. Kova küçük kalırsa kovayı büyütme, `shot` ile yaklaş. Kapaktaki büyük kova yalnız kapaktadır.
+   - Çocuklar boyayı ağzına, yüzüne sürmez; döküleni birlikte temizlerler.
+   - Denetçi en az İKİ tur bakar: ilk çizimde bütün sayfalara, düzeltmelerden sonra yeniden çizilen bütün sayfalara.
 2. ★ Şekillerden araba ve ev yapalım: daire tekerlek, kare kabin, üçgen çatı — şekiller 169M · yaratici, sekiller, tasitlar
 3. ★ Atıktan oyuncak: çöp kamyonu ayırıyor, kutulardan robot/araba yapıyoruz — geri dönüşüm 314M · yaratici, tasitlar
 4. ★ Kepçe ile hayalimizdeki parkı kuralım: çocuklar çizer, makineler yapar — iş makineleri 688M · yaratici, tasitlar

@@ -532,6 +532,9 @@ Onaysız bölüm yayınlanmaz: `publish.yml`, `episodes/<bölüm>/DENETIM.json` 
 6. **Onay:** hepsi en az 8 ve `KARAR: ONAY` olunca `python3 tools/denetci.py onay episodes/$B --puan hikaye=..,gorsel=..,hareket=..,kapak=..,ses=.. --duzeltilen "..."`. Puanı ajan verir, sen uydurma.
 7. **Sonra** `READY` (en geç **09:15**; perşembenin ikincisi 10:30). Çizilen sahneler önbellekten gelir, kısa sürer. Son videoda ölçüm HATA bulursa yükleme yapılmaz: iş akışını izle, düzelt, yeniden gönder.
 
+- **Yetişmezse geç yayınla, denetimsiz yayınlama (kullanıcı, 2026-12-24: "mutlaka denetle ondan sonra yayınla").** Onay 09:15'e yetişmezse video o gün daha geç bir saate kalır; puan yükseltilerek ya da adım atlanarak saat kurtarılmaz. Raporda yaz.
+- `mantik_denetim.py` ayrıca eşya boyunu, renk karışımını ve söylenen rengin ekranda olduğunu denetler (HATA); cümledeki hareketi yapan yoksa UYARI yazar: her uyarıyı sahnede düzelt ya da neden doğru olduğunu denetçiye söyle.
+
 ## Pazar: Derleme (0 kredi)
 - **Mantık (kullanıcı, 2026-12-24):** `make_compilation.py` sonunda HATA yazarsa (27 Aralık'ta 22 ve 24 Aralık sahneleri için yazacak) sahneyi yalnız pazar videosunun `episode.json`'ında düzelt; ses aynı kalır. `tools/denetci.py onay` hata varken onay yazmaz.
 - **KURAL (kullanıcı, 2026-12-05):** Hafta sonu videolarının başlığında, kapağında, açıklamasında ve etiketlerinde "derleme",

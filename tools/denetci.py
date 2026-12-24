@@ -40,22 +40,29 @@ def sessiz(v):
     return [(round(float(b) - float(d), 1), float(d)) for b, d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)", e)]
 
 def sayfalar(v, tl, cik, ad, sut):
-    """Her repliğin ortasından bir kare + altında metni: denetçi, söylenenle görüneni karşılaştırır. Arkadaki eski öykülerden bölüm başına 2 kare."""
+    """Her yeni repliğin BAŞINDAN (B) ve SONUNDAN (S) birer kare + konuşmasız hareketten 2 sn'de bir kare (H); eski öykülerde her replikten bir kare.
+    Denetçi böylece söylenenle görünenin aynı anda olup olmadığını ve hareketin yönünü görür (kullanıcı, 2026-12-24)."""
     from concurrent.futures import ThreadPoolExecutor
     from io import BytesIO
     from PIL import Image, ImageDraw, ImageFont
     L, bl = [l for s in tl["segments"] for l in s.get("lines") or []], next((c["start"] for c in tl.get("chapters") or [] if c.get("arka")), 1e9)
-    eski = [l for l in L if l["start"] >= bl]; L = [l for l in L if l["start"] < bl] + eski[::max(1, len(eski) // 20)]
+    P0 = []
+    for i, l in enumerate(L):
+        u = l["end"] - l["start"]; yeni = l["start"] < bl
+        P0 += [{**l, "t": l["start"] + min(.35, u * .2), "k": "B"}, {**l, "t": l["end"] - min(.15, u * .1), "k": "S"}] if yeni else [{**l, "t": (l["start"] + l["end"]) / 2, "k": "eski"}]
+        g = L[i + 1]["start"] if i + 1 < len(L) else l["end"]; x = l["end"] + 1.5
+        while yeni and g - l["end"] > 3 and x < g - .5: P0.append({**l, "t": x, "k": "H", "text": "(konuşma yok, hareket)"}); x += 2
+    L = P0
     dik = tl.get("mode") == "short"; W, H = (270, 480) if dik else (480, 270); font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 15)
     def kare(l):
-        t = (l["start"] + l["end"]) / 2
+        t = l["t"]
         return t, Image.open(BytesIO(subprocess.check_output(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", v, "-frames:v", "1", "-vf", f"scale={W}:{H}", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "4", "-"])))
     with ThreadPoolExecutor(4) as p: K = list(p.map(kare, L))
     n = sut * (3 if dik else 6)
     for s in range(0, len(L), n):
         P = L[s:s + n]; S = Image.new("RGB", (sut * (W + 6), -(-len(P) // sut) * (H + 50)), "white"); d = ImageDraw.Draw(S)
         for i, l in enumerate(P):
-            t, im = K[s + i]; x, y = i % sut * (W + 6), i // sut * (H + 50); S.paste(im, (x, y)); m = f"{int(t // 60)}:{t % 60:04.1f} {l.get('id', '')} {l.get('who', '')}: {l.get('text', '')}"; k = W // 8
+            t, im = K[s + i]; x, y = i % sut * (W + 6), i // sut * (H + 50); S.paste(im, (x, y)); m = f"{int(t // 60)}:{t % 60:04.1f} {l['k']} {l.get('id', '')} {l.get('who', '')}: {l.get('text', '')}"; k = W // 8
             d.text((x + 2, y + H + 2), m[:k] + "\n" + m[k:2 * k], fill="black", font=font)
         S.save(os.path.join(cik, f"{ad}-{s // n + 1}.jpg"), quality=82)
 

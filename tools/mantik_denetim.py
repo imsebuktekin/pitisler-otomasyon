@@ -13,7 +13,11 @@ AILE = {"baba3": 180, "anne3": 165, "uras3": 120, "ada3": 100}
 HAYVAN = {"karinca": 1, "ari": 2, "agustos": 4, "fare": 8, "kurbaga": 10, "civciv": 10, "balik": 15, "sincap": 20, "kaplumbaga": 25, "karga": 35, "baykus": 35, "tavsan": 30, "kedi": 30, "ordek": 40, "tavuk": 40, "horoz": 50,
           "tilki": 45, "kopek": 55, "kurt": 80, "kuzu": 60, "keci": 75, "domuz": 80, "aslan": 120, "esek": 130, "inek": 145, "ayi": 150, "at": 165, "fil": 300}
 ARAC = {"araba": 150, "araba_ici": 170, "taksi": 150, "polis": 150, "saplanan": 260, "ambulans": 250, "cekici": 270, "traktor": 270, "kepce": 280, "damperli": 300, "ekskavator": 300, "otobus": 310, "itfaiye": 320, "cop": 320, "mikser": 350, "vinc": 400}
-CM = {**AILE, **HAYVAN, **ARAC}
+RENK = {"sarı": "sari", "mavi": "mavi", "kırmızı": "kirmizi", "yeşil": "yesil", "turuncu": "turuncu", "mor": "mor"}
+KARISIM = {"yesil": {"sari", "mavi"}, "turuncu": {"sari", "kirmizi"}, "mor": {"kirmizi", "mavi"}}
+# Eşya, aile ve araçla karşılaştırılır (yalnız "fazla büyük" hatası): gerçek boyun en çok 1,3 katı
+ESYA = {**{f"boya_{r}": 50 for r in RENK.values()}, **{f"dokuk_{r}": 36 for r in RENK.values()}, "karton_kutu": 60, "tencere": 30, "davul": 45, "trompet": 25, "hediye": 40, "sandalye": 80, "masa": 75, "sandik": 60, "gitar": 95}
+CM = {**AILE, **HAYVAN, **ARAC, **ESYA}
 KAPALI = {"araba", "taksi", "otobus"}                    # içi görünmeyen araçlar; içi görünen kesit: araba_ici
 KAZAN, HEDEF = {"kepce", "ekskavator"}, {"kum", "camur", "camur_on"}
 sade = lambda e: re.sub(r"(_kis|_bahar)$", "", str(e)[1:]) if str(e).startswith("@") else ""
@@ -32,7 +36,7 @@ def sahne(sc, yer, H):
     for a in A:
         k = str(a.get("e"))[1:]; m = KAT.get(k) or {}; o = m.get("h", 1) / max(m.get("w", 1), m.get("h", 1))
         sag = a["face"] == "right" if a.get("face") else not a.get("flip")
-        D.append(dict(ad=sade(a.get("e")), x=a.get("x", .5), size=a.get("size", 260), o=o, w=m.get("w", 1) / max(m.get("w", 1), m.get("h", 1)), vis=not a.get("hidden"), yon=1 if sag else -1, act=a.get("act", "idle"), otur=a.get("otur"), gizliydi=bool(a.get("hidden"))))
+        D.append(dict(ad=sade(a.get("e")), x=a.get("x", .5), size=a.get("size", 260), o=o, w=m.get("w", 1) / max(m.get("w", 1), m.get("h", 1)), vis=not a.get("hidden"), yon=1 if sag else -1, act=a.get("act", "idle"), otur=a.get("otur"), tut=a.get("tut") is not None, gizliydi=bool(a.get("hidden"))))
     gordu, geldi = set(), {}
     # aile boyları motorda kendiliğinden doğru orana gelir (engine/sprites.js boyla): en büyüğe göre hesapla
     F = [d for d in D if d["ad"] in AILE]
@@ -46,9 +50,11 @@ def sahne(sc, yer, H):
                 k, u = (a, b) if CM[a["ad"]] <= CM[b["ad"]] else (b, a); t = (k["ad"], u["ad"])
                 if t in gordu or (k["ad"] in AILE and u["ad"] in AILE) or k["otur"] or u["otur"] or "araba_ici" in t: continue   # araba_ici ölçüleri sabit kalıptan gelir
                 r, g = k["size"] * k["o"] / (u["size"] * u["o"]), CM[k["ad"]] / CM[u["ad"]]
+                esya = k["ad"] in ESYA or u["ad"] in ESYA
+                if esya and (k["ad"] not in ESYA or u["ad"] not in {**AILE, **ARAC} or k.get("tut")): continue
                 arac = k["ad"] in ARAC or u["ad"] in ARAC
-                s = en_cok(CM[k["ad"]], CM[u["ad"]]) if arac else 1.10          # hayvanlar arasında yalnız sıra bozulmasın (masalda küçük kahraman büyütülebilir)
-                if (arac and r > s) or (not arac and g < .7 and r > s):
+                s = en_cok(CM[k["ad"]], CM[u["ad"]]) if arac and not esya else min(1.05, max(.22, g * 1.3)) if esya else 1.10          # hayvanlar arasında yalnız sıra bozulmasın (masalda küçük kahraman büyütülebilir)
+                if ((arac or esya) and r > s) or (not arac and not esya and g < .7 and r > s):
                     gordu.add(t); H.append((lid, "BOY", f"{k['ad']} / {u['ad']} boy oranı {r:.2f}, en çok {s:.2f} olmalı (gerçekte {CM[k['ad']]} / {CM[u['ad']]} cm): {u['ad']} büyüsün ya da {k['ad']} küçülsün"))
     boylar(f"{yer}l0")
     for li, ln in enumerate(sc.get("lines", [])):
@@ -91,12 +97,62 @@ def denetle(bolumler):
     H = []
     for ci, ch in enumerate(bolumler):
         for si, sc in enumerate(ch["scenes"]): sahne(sc, f"c{ci}s{si}", H)
+        renk(ch, ci, H)
     return H
+
+
+def renk(ch, ci, H):
+    """RENK KARIŞTIRMA: doğru karışım, doğru sıra, söylenen renk o anda ekranda (kullanıcı, 2026-12-24: anlatımla görüntü çelişmesin)."""
+    gorulen = set()
+    for si, sc in enumerate(ch["scenes"]):
+        sh = sc.get("show") or {}; A = [sade(a.get("e")) for a in sh.get("actors") or []]
+        P = {i: a.split("_") for i, a in enumerate(A) if a.startswith(("boya_", "dokuk_", "golet_"))}
+        if sh.get("type") != "story" or sc.get("mantik_gec") or not P: continue
+        gor = {i for i, a in enumerate(sh["actors"]) if not a.get("hidden")}
+        for li, ln in enumerate(sc.get("lines", [])):
+            ek = ln if isinstance(ln, dict) else ln[2] if len(ln) > 2 else {}; lid = f"c{ci}s{si}l{li}"; cik = set()
+            for i, d in (ek.get("do") or {}).items():
+                if d.get("enter"): gor.add(int(i))
+                if d.get("exit"): cik.add(int(i))
+            V = [P[i] for i in gor if i in P]; gorulen |= {r for t, r in V if t != "golet"}
+            for t, r in V:
+                if t == "golet" and r in KARISIM and not KARISIM[r] <= gorulen: H.append((lid, "RENK", f"{r} boya görünüyor ama {' + '.join(sorted(KARISIM[r]))} daha gösterilmedi"))
+            m = re.sub(r"\[[^\]]*\]|\*", "", ln["text"] if isinstance(ln, dict) else ln[1]).replace("I", "ı").replace("İ", "i").lower()
+            if "?" not in m and not ek.get("gorsel_yok"):
+                S = {k for a, k in RENK.items() if re.search(rf"(?<!\w){a}", m) and not (k == "mor" and re.search(r"(?<!\w)mor(al|uk)", m))}; sah = {r for _, r in V}
+                for k in S - sah: H.append((lid, "RENK", f"'{k}' söyleniyor ama o renk boya ekranda değil; başka bir şeyin rengiyse gorsel_yok=\"sebep\""))
+                ana, son = S & {"sari", "mavi", "kirmizi"}, S & set(KARISIM)
+                if len(ana) == 2 and len(son) == 1 and KARISIM[next(iter(son))] != ana: H.append((lid, "RENK", f"yanlış karışım: {' + '.join(sorted(ana))} = {next(iter(son))} olmaz"))
+                if re.search(r"devril|dökül|döktü|aktı", m) and not any(t in ("dokuk", "golet") for t, _ in V): H.append((lid, "EŞZAMAN", "boya döküldü deniyor ama ekranda dökülen boya yok (@dokuk_<renk>)"))
+            gor -= cik
+
+
+EYLEM = [(r"(?<!\w)koş(tu|uyor|muş|arak|maya)", "run", {"run"}), (r"(?<!\w)uyu(du|yor|muş)", "sleep", {"sleep"}), (r"(?<!\w)yürü(dü|yor|müş)", "walk", {"walk", "run"}),
+         (r"(?<!\w)zıpla(dı|yor|mış)|(?<!\w)zıplıyor", "happy", {"happy", "cheer", "joy"}), (r"(?<!\w)(ağla(dı|mış)|ağlıyor|üzül(dü|müş|üyor))", "sad", {"sad"})]
+
+def eszaman(bolumler):
+    """UYARI (durdurmaz): cümledeki hareketi o anda yapan kimse yok. Denetçi karede bakar."""
+    U = []
+    for ci, ch in enumerate(bolumler):
+        for si, sc in enumerate(ch["scenes"]):
+            sh = sc.get("show") or {}
+            if sh.get("type") != "story": continue
+            act = {i: a.get("act", "idle") for i, a in enumerate(sh.get("actors") or [])}
+            for li, ln in enumerate(sc.get("lines", [])):
+                ek = ln if isinstance(ln, dict) else ln[2] if len(ln) > 2 else {}; m = (ln["text"] if isinstance(ln, dict) else ln[1]).lower(); hop = False
+                for i, d in (ek.get("do") or {}).items():
+                    if d.get("act"): act[int(i)] = d["act"]
+                    hop |= bool(d.get("hop"))
+                if "?" in m: continue
+                for des, ad, kabul in EYLEM:
+                    if re.search(des, m) and not kabul & set(act.values()) and not (ad == "happy" and hop): U.append((f"c{ci}s{si}l{li}", f"cümlede hareket var, sahnede act=\"{ad}\" yok | {m[:70]}"))
+    return U
 
 def yazdir(EP):
     H = denetle(EP["chapters"])
     for yer, tur, m in H: print(f"HATA {yer} [{tur}] {m}")
-    print("Mantık denetimi: " + (f"{len(H)} hata" if H else "tamam (boy oranı, yolcu, çalışma yönü)"))
+    for yer, m in eszaman(EP["chapters"]): print(f"UYARI {yer} [EŞZAMAN] {m}")
+    print("Mantık denetimi: " + (f"{len(H)} hata" if H else "tamam (boy oranı, yolcu, çalışma yönü, renk)"))
     return H
 
 if __name__ == "__main__":
