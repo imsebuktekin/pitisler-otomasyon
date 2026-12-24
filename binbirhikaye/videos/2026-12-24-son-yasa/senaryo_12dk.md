@@ -2,6 +2,11 @@
 Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 
 **Ana karakter:** Kerem, kırklı yaşlarında, sakallı, koyu paltolu, evlilik yüzüğü var (introdaki sürücü). **Kızı:** Elif, 7 yaşında; sonra 12, sonra yetişkin.
+**Elif'in simgeleri (her yaşta aynı):**
+1. *Beyaz tutam:* Koyu kahverengi saçının önünde, sol alnından inen doğuştan bembeyaz tek bir tutam. Asıl simge budur; yüzü görünmese de tanınır.
+2. *Üç vuruş:* Korktuğunda gözlerini kapatır, parmağıyla üç kez hafifçe vurur. Babası, kırmızı ışıkta beklerken öğretmiştir.
+3. *Yüzük:* 9. bölümden sonra babasının yüzüğü, kırmızı bir iple boynundadır.
+
 **Görsel ipi:** Kırmızı ışık. İlk sahnede lambada, ortada Kerem'in elinde, sonda yeniden lambada.
 **Ayrım:** Gerçek olaylar ekranda yer ve yıl yazısıyla açılır. Geri kalan her şey kurgudur.
 
@@ -17,9 +22,11 @@ Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 > Bu, henüz yaşanmamış bir hikâye. Son yasanın da silindiği dünyanın hikâyesi.
 
 ## 2. Birinci gün: Kutlama
-*Görsel: Dev ekrana bakan meydan. Havada uçuşan kâğıtlar. Kerem, omzunda Elif'le kalabalığın içinde gülüyor. Gece, evin kapısı; bir an duran el, çevrilen anahtar.*
+*Görsel: Dev ekrana bakan meydan. Havada uçuşan kâğıtlar. Yakın plan: Elif'in koyu saçındaki beyaz tutam, güneşte parlıyor. Kerem, omzunda Elif'le kalabalığın içinde gülüyor. Elif'in üç kez vuran parmağı. Gece, evin kapısı; bir an duran el, çevrilen anahtar.*
 
-> O arabadaki adamın adı Kerem. Bir kızı var: Elif, yedi yaşında.
+> O arabadaki adamın adı Kerem. Bir kızı var: Elif, yedi yaşında. Koyu saçlarının önünde, doğduğu günden beri bembeyaz tek bir tutam var. Annesi ona "ay ışığı" derdi.
+>
+> Elif korktuğunda gözlerini kapatır, parmağıyla üç kez vurur. Bir... iki... üç. Bunu ona babası öğretmişti. Kırmızı ışıkta beklerken.
 >
 > Hayal edin. Bir sabah dünyanın bütün devletleri aynı kararı açıklıyor: Yasalar, aşama aşama kaldırılacak.
 >
@@ -62,13 +69,13 @@ Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 > [whispering] Bizim hikâyemizde... kimse dönmüyor.
 
 ## 5. Dördüncü ay: Siz artık siz değilsiniz
-*Görsel: Kararan nüfus arşivi, tek tek kapanan ekranlar. Kerem'in evinin kapısında temiz giyimli bir yabancı çift, ellerinde bir fotoğraf. Merdivende duran Elif.*
+*Görsel: Kararan nüfus arşivi, tek tek kapanan ekranlar. Kerem'in evinin kapısında temiz giyimli bir yabancı çift, ellerinde bir fotoğraf. Merdivende duran Elif, tırabzana üç kez vuruyor.*
 
 > Dördüncü ay. Nüfus kayıtları kapanıyor. Küçük bir ayrıntı gibi, değil mi?
 >
 > Şimdi düşünün. Adınızın size ait olduğunu kim söylüyor? Evinizin sizin olduğunu? Öldüğünüzde, yaşamış olduğunuzu?
 >
-> Bir akşam Kerem'in kapısı çalıyor. Kapıda, iyi giyimli bir kadın ve bir adam. Ellerinde bir fotoğraf var. Fotoğrafta, Elif.
+> Bir akşam Kerem'in kapısı çalıyor. Kapıda, iyi giyimli bir kadın ve bir adam. Ellerinde bir fotoğraf var. Fotoğrafta, Elif. Saçındaki beyaz tutamla.
 >
 > Kadın, gülümseyerek konuşuyor: "Kızımızı almaya geldik."
 >
@@ -134,7 +141,7 @@ Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 > [whispering] O giderse, bir şehir gider.
 
 ## 9. Birinci yıl: Kerem'in imzası
-*Görsel: Duvarla çevrili mahalleler. Kulenin önünde uzun, sessiz kuyruk. Masada tek bir kâğıt; dolmakalem. Vadiye giden kafilenin arabasına bindirilen Elif, avucuna bırakılan yüzük. Uzaklaşan arabaya bakan Kerem.*
+*Görsel: Duvarla çevrili mahalleler. Kulenin önünde uzun, sessiz kuyruk. Masada tek bir kâğıt; dolmakalem. Vadiye giden kafilenin arabasına bindirilen Elif, avucuna bırakılan yüzük. Arabanın buğulu camı: içeriden üç kez vuran küçük parmak, camın ardında beyaz tutam. Uzaklaşan arabaya bakan Kerem.*
 
 > Birinci yıl. Son yasa da silindi.
 >
@@ -151,6 +158,8 @@ Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 > Kerem kalemi eline alıyor. Sonra küçük satırı okuyor. Ve kalemi bırakıyor.
 >
 > O sabah, dağlara giden bir kafileye kızını emanet ediyor. Parmağındaki yüzüğü çıkarıp avucuna koyuyor. "Vadiye git," diyor. "Ben geleceğim."
+>
+> Araba hareket ediyor. Buğulu camın ardında küçük bir parmak, üç kez vuruyor. Bir... iki... üç.
 >
 > Sonra tek başına kuyruğa dönüyor. Ve küçük satırın üstünü çizip imzalıyor.
 >
@@ -182,26 +191,30 @@ Belgesel film, hedef süre 12 dakika · Anlatıcı: İbrahim
 > O geceden sonra Kerem'i gören olmadı.
 
 ## 11. Bir kuşak sonra: İlk yasa
-*Görsel: Gün doğumu, yeşil bir vadi, taş kuyu. Ateş başında konuşan insanlar. Yetişkin Elif, boynunda ipe takılı yüzük, taşa oyma kalemiyle vuruyor. Çevresinde sessizce izleyen çocuklar.*
+*Görsel: Gün doğumu, yeşil bir vadi, taş kuyu. Ateş başında konuşan insanlar. Arkadan bir kadın: koyu saçında rüzgârla savrulan beyaz tutam. Kısa eşleme: 7 yaşındaki Elif'in aynı tutamı, aynı kadraj. Kadın döner; yetişkin Elif, boynunda kırmızı ipte yüzük. Taşa parmağıyla üç kez vuruyor, sonra oymaya başlıyor. Çevresinde sessizce izleyen çocuklar.*
 
 > Aradan yıllar geçiyor. Uzak bir vadide, kırk aile tek bir kuyuyu paylaşıyor. İlk yıl kavga ettiler. İkinci yıl kuyu kurudu. Üçüncü yıl, bir ateşin etrafına oturup konuştular.
 >
 > Bu da gerçek dünyadan bir ders. Alanya'da balıkçılar yıllarca av yerleri için çekişti. Sonra kendi kurallarını, kendileri koydu. Bu tür toplulukları inceleyen Elinor Ostrom, 2009'da Nobel aldı.
 >
-> Vadide genç bir kadın var. Boynunda, ipe takılmış bir yüzük taşıyor. Herkes ondan ilk yasayı yazmasını istiyor.
+> Vadide bir kadın var. Koyu saçlarının önünde, bembeyaz tek bir tutam. Boynunda, kırmızı ipe takılmış bir erkek yüzüğü. Herkes ondan ilk yasayı yazmasını istiyor.
 >
 > Babil Kralı Hammurabi, yaklaşık üç bin yedi yüz elli yıl önce yasalarını taşa kazıtmıştı. İnsanlık, terk ettiği yola en baştan başlıyor.
 >
-> Elif, taşın önünde diz çöküyor. Eski dünyada binlerce yasa vardı. O yalnızca bir tane yazıyor:
+> Kadın, taşın önünde diz çöküyor. Gözlerini kapatıyor. Parmağıyla taşa üç kez vuruyor. Bir... iki... üç.
+>
+> [whispering] Elif, hiç unutmamıştı.
+>
+> Eski dünyada binlerce yasa vardı. O yalnızca bir tane yazıyor:
 >
 > "Hiç kimsenin adına, fiyat biçilemez."
 
 ## 12. Yeşil ışık
-*Görsel: Ekran kararır. Bugün, ilk sahnedeki kavşak, aynı araba. Bu kez kamera yavaşça arka koltuğa döner: Uyuyan küçük Elif. Kerem dikiz aynasından bakıp gülümser. Işık yeşile döner, araba uzaklaşır. Son kare: boş kavşak, yeniden kırmızı.*
+*Görsel: Ekran kararır. Bugün, ilk sahnedeki kavşak, aynı araba. Bu kez kamera yavaşça arka koltuğa döner: Uyuyan küçük Elif; saçındaki beyaz tutam önce ışığın kırmızısına, sonra yeşiline boyanır. Kerem dikiz aynasından bakıp gülümser. Işık yeşile döner, araba uzaklaşır. Son kare: boş kavşak, yeniden kırmızı.*
 
 > Şimdi, en başa dönelim. Gece yarısı. Bomboş bir kavşak. Kırmızı ışıkta bekleyen bir araba.
 >
-> Size bir şeyi söylememiştim. Arka koltukta, bir çocuk uyuyor.
+> Size bir şeyi söylememiştim. Arka koltukta, bir çocuk uyuyor. Saçında, bembeyaz tek bir tutam.
 >
 > Kerem o ışıkta cezadan korktuğu için beklemiyor. Bir gün başka bir arabanın da, kendi kızı için bekleyeceğine inandığı için bekliyor.
 >
