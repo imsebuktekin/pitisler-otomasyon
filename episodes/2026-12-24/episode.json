@@ -618,6 +618,10 @@
        "cam": "genis",
        "zoom": 1.6,
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
@@ -643,7 +647,7 @@
         },
         "2": {
          "act": "idle",
-         "say": "Dur Ada!"
+         "face": "right"
         }
        }
       },
@@ -655,6 +659,10 @@
        "model": "eleven_v4",
        "cam": "yakin",
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
@@ -671,12 +679,15 @@
        "model": "eleven_v4",
        "cam": "yakin",
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
         "1": {
-         "act": "happy",
-         "say": "Sadece bakarız!"
+         "act": "happy"
         }
        }
       }
@@ -744,6 +755,10 @@
        "model": "eleven_v4",
        "cam": "yakin",
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
@@ -766,7 +781,8 @@
          "act": "drive"
         },
         "2": {
-         "act": "idle"
+         "act": "idle",
+         "face": "right"
         },
         "0": {
          "act": "idle"
@@ -782,6 +798,10 @@
        "cam": "genis",
        "zoom": 1.6,
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
@@ -798,6 +818,10 @@
        "model": "eleven_v4",
        "cam": "yakin",
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "3": {
          "act": "drive"
         },
@@ -892,7 +916,7 @@
         "2": {
          "enter": 1,
          "act": "talk",
-         "to": 0.57,
+         "to": 0.55,
          "dur": 1.2,
          "say": "Tamam!"
         }
@@ -909,14 +933,14 @@
         "0": {
          "enter": 1,
          "act": "walk",
-         "to": 0.67,
-         "dur": 2.0
+         "to": 0.66,
+         "dur": 1.4
         },
         "1": {
          "enter": 1,
          "act": "walk",
-         "to": 0.76,
-         "dur": 2.4
+         "to": 0.79,
+         "dur": 1.8
         },
         "2": {
          "act": "idle"
@@ -955,13 +979,8 @@
    "ara": "Arabada güvenlik kuralları nelerdir?",
    "scenes": [
     {
-     "bg": "sehir",
-     "winter": true,
-     "cast": [
-      "anne",
-      "ada",
-      "uras"
-     ],
+     "bg": "winter",
+     "cast": [],
      "show": {
       "type": "choice",
       "options": [
@@ -1018,13 +1037,8 @@
      ]
     },
     {
-     "bg": "sehir",
-     "winter": true,
-     "cast": [
-      "anne",
-      "ada",
-      "uras"
-     ],
+     "bg": "winter",
+     "cast": [],
      "show": {
       "type": "choice",
       "options": [
@@ -1074,13 +1088,8 @@
      ]
     },
     {
-     "bg": "sehir",
-     "winter": true,
-     "cast": [
-      "anne",
-      "ada",
-      "uras"
-     ],
+     "bg": "winter",
+     "cast": [],
      "show": {
       "type": "choice",
       "options": [
@@ -1130,13 +1139,8 @@
      ]
     },
     {
-     "bg": "sehir",
-     "winter": true,
-     "cast": [
-      "anne",
-      "ada",
-      "uras"
-     ],
+     "bg": "winter",
+     "cast": [],
      "show": {
       "type": "choice",
       "options": [
@@ -1248,6 +1252,10 @@
        "cam": "genis",
        "zoom": 1.6,
        "do": {
+        "2": {
+         "act": "idle",
+         "face": "right"
+        },
         "0": {
          "act": "happy"
         },
@@ -1274,8 +1282,8 @@
          "bekle": 2.0
         },
         "2": {
-         "act": "happy",
-         "bekle": 2.0
+         "act": "idle",
+         "face": "right"
         }
        }
       }
