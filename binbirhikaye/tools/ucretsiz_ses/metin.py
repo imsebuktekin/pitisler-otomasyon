@@ -32,18 +32,18 @@ L="""1|g|Yıl bin sekiz yüz otuz üç. Tırnova'da güneş batıyor, ve insanla
 4|b|Yürekleri kaynar suyla haşlanıyor.|.7
 4|v|Ama hiçbiri işe yaramıyor!|.9
 4|g|Nikola son sözünü söylüyor: Bunları yakmak gerek!|.7
-4|b|Dinen bir sakınca var mı diye bakılıyor. Eski bir şeyhülislamın görüşüne dayanılarak izin veriliyor.|.6
+4|b|Dinen bir sakınca var mı diye bakılıyor. Eski bir şeyh-ül islamın görüşüne dayanılarak izin veriliyor.|.6
 4|v|Mezarlıkta odunlar yığılıyor. Alevler Tırnova'nın mezarlığını aydınlatıyor!|.7
 4|b|Ve kasabanın naibi Ahmed Şükrü Efendi, İstanbul'a haber veriyor: Kasabamız cadı şerrinden kurtuldu!|0
 5|b|Bu yazı, altı Ekim bin sekiz yüz otuz üçte, devletin gazetesi Takvimi Vekayi'nin altmış sekizinci sayısında yayımlandı.|.6
 5|m|Peki koskoca devlet, bir hortlak hikâyesini neden bassın?|1.0
 5|b|Yedi yıl geriye gidelim. Bin sekiz yüz yirmi altıda Sultan İkinci Mahmud, Yeniçeri Ocağı'nı topa tutarak ortadan kaldırmıştı!|.6
 5|g|Binlerce yeniçeri öldürüldü, ya da sürüldü. Halkın içinde onlara acıyanlar vardı.|.7
-5|b|Reşad Ekrem Koçu ve İlber Ortaylı gibi tarihçiler, bu yüzden habere kuşkuyla bakıyor.|.5
+5|b|Reşat Ekrem Koçu, ve İlber Ortaylı gibi tarihçiler, bu yüzden habere kuşkuyla bakıyor.|.5
 5|m|Yeniçeriler ölünce bile rahat vermiyor demenin, bundan daha etkili bir yolu var mıydı?|.9
-5|b|Tarihçi Zeynep Aycibin ise daha temkinli. Propaganda olabilir, diyor.|.4
+5|b|Tarihçi Zeynep Ay-cibin ise daha temkinli. Propaganda olabilir, diyor.|.4
 5|b|Ama her şeyin uydurma olduğunu baştan kabul etmek de doğru değil.|.6
-5|v|Çünkü Tırnova ilk değildi!|.5
+5|v|Çünkü Tırnova, tek örnek değildi!|.5
 5|g|Edirne'de, Terkos'ta, yüz yıl öncesinin resmî kayıtlarında da, mezarından kalktığı söylenen ölüler var.|.9
 5|b|Bugün bilim, mezardaki manzaranın bir kısmını açıklayabiliyor. Bedende biriken gazlar cesedi şişirir.|.4
 5|b|Deri çekilince, saç ve tırnaklar uzamış gibi görünür.|.7
@@ -54,11 +54,11 @@ L="""1|g|Yıl bin sekiz yüz otuz üç. Tırnova'da güneş batıyor, ve insanla
 6|g|Elimizde kalan tek şey, sararmış bir gazete sayfası. Ve iki isim.|.9
 6|m|Peki sizce o gece yakılan bir cadı mıydı, yoksa bir hatıra mı?|1.2
 6|b|Bir sonraki hikâyemizde, Evliya Çelebi'nin cadının ta kendisi dediği bir yaratığın peşine düşeceğiz!|.6
-6|g|Zemheri gecelerinde gelir, ve sizi adınızla çağırır. Karakoncolos!|.9
+6|g|Zemheri gecelerinde gelir, ve sizi adınızla çağırır. Karakon-colos!|.9
 6|g|Bu gece adınızı duyarsanız, sakın cevap vermeyin.|0
 7|v|Yıl bin sekiz yüz otuz üç. Osmanlı'nın resmî gazetesi bir haber yayımladı: Tırnova'da cadı türedi!|.4
 7|b|Kasaba, sekiz yüz kuruşa bir cadı avcısı tuttu!|.4
 7|g|Avcı mezarlıkta bir tahtayı parmağında çevirdi. Ve tahta, iki yeniçerinin mezarına bakarak durdu!|.5
 7|v|Mezarlar açıldı. Gözleri açıktı!|.6
-7|m|Peki devlet bu haberi neden bastı? Cevabı, Binbir Hikaye'de.|0"""
+7|m|Peki devlet bu haberi neden bastı? Cevabı ise, Binbir Hikaye kanalında!|0"""
 S=[(int(a),b,c,float(d)) for a,b,c,d in (x.split("|") for x in L.split("\n"))]

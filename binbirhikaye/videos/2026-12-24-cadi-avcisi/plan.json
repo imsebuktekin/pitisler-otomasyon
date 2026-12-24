@@ -1,0 +1,343 @@
+{
+ "sections": [
+  {
+   "id": "s1",
+   "chapter": "Osmanlı'da cadı ne demek? Tırnova cadısı olayı nedir?",
+   "images": [
+    [
+     "c01_kasaba",
+     0
+    ],
+    [
+     "c02_kapi",
+     5.55
+    ],
+    [
+     "c03_kiler",
+     11.56
+    ],
+    [
+     "c04_yorgan",
+     16.2
+    ],
+    [
+     "c05_comlek",
+     20.59
+    ],
+    [
+     "c06_agirlik",
+     25.33
+    ],
+    [
+     "kapak2",
+     35.02
+    ],
+    [
+     "c07_gazete",
+     40.55
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "chapter": "Cadıcı Nikola kimdir, cadı avcısı ne yapardı?",
+   "images": [
+    [
+     "c01_kasaba",
+     0
+    ],
+    [
+     "c08_kacis",
+     5.74
+    ],
+    [
+     "c09_meclis",
+     10.6
+    ],
+    [
+     "c10_hortlak",
+     17.03
+    ],
+    [
+     "c11_nikola",
+     23.08
+    ],
+    [
+     "c12_pazarlik",
+     29.28
+    ],
+    [
+     "c13_tahta",
+     32.57
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "chapter": "Osmanlı'da cadı nasıl bulunurdu?",
+   "images": [
+    [
+     "c14_yuruyus",
+     0
+    ],
+    [
+     "c15_cevirme",
+     4.0
+    ],
+    [
+     "c16_iki_mezar",
+     13.79
+    ],
+    [
+     "c17_yeniceri",
+     20.07
+    ],
+    [
+     "c25_kisla",
+     31.33
+    ],
+    [
+     "c18_kazma",
+     37.92
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "chapter": "Tırnova'da yeniçeri mezarları neden açıldı?",
+   "images": [
+    [
+     "c19_acilan",
+     0
+    ],
+    [
+     "c20_gozler",
+     7.42
+    ],
+    [
+     "c11_nikola",
+     11.01
+    ],
+    [
+     "c21_kazan",
+     15.59
+    ],
+    [
+     "kapak1",
+     20.48
+    ],
+    [
+     "c09_meclis",
+     24.74
+    ],
+    [
+     "c22_ates",
+     30.74
+    ],
+    [
+     "c23_naip",
+     35.54
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "chapter": "Takvim-i Vekayi cadı haberini neden yayımladı?",
+   "images": [
+    [
+     "c24_matbaa",
+     0
+    ],
+    [
+     "c07_gazete",
+     7.83
+    ],
+    [
+     "c26_padisah",
+     12.31
+    ],
+    [
+     "c25_kisla",
+     20.0
+    ],
+    [
+     "c27_tarihci",
+     25.75
+    ],
+    [
+     "kapak3",
+     31.62
+    ],
+    [
+     "c27_tarihci",
+     37.13
+    ],
+    [
+     "c01_kasaba",
+     46.41
+    ],
+    [
+     "c28_edirne",
+     49.04
+    ],
+    [
+     "c29_bilim",
+     56.38
+    ],
+    [
+     "c30_bos_sokak",
+     65.96
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "chapter": "Karakoncolos nedir, Evliya Çelebi ne diyor?",
+   "images": [
+    [
+     "c30_bos_sokak",
+     0
+    ],
+    [
+     "c31_kulkedi",
+     5.29
+    ],
+    [
+     "c07_gazete",
+     8.97
+    ],
+    [
+     "c22_ates",
+     14.03
+    ],
+    [
+     "c32_karakoncolos",
+     19.09
+    ],
+    [
+     "c02_kapi",
+     31.41
+    ]
+   ]
+  }
+ ],
+ "short": {
+  "images": [
+   [
+    "c07_gazete",
+    0
+   ],
+   [
+    "c11_nikola",
+    6.32
+   ],
+   [
+    "c15_cevirme",
+    9.63
+   ],
+   [
+    "c19_acilan",
+    16.07
+   ],
+   [
+    "c22_ates",
+    18.89
+   ]
+  ],
+  "captions": [
+   [
+    0.0,
+    1.62,
+    "Yıl 1833. Osmanlı'nın"
+   ],
+   [
+    1.65,
+    2.86,
+    "RESMÎ GAZETESİ",
+    "Gold"
+   ],
+   [
+    2.89,
+    4.44,
+    "bir haber yayımladı:"
+   ],
+   [
+    4.47,
+    6.29,
+    "TIRNOVA'DA CADI TÜREDİ!",
+    "Gold"
+   ],
+   [
+    6.67,
+    7.97,
+    "Kasaba, 800 kuruşa"
+   ],
+   [
+    8.0,
+    9.61,
+    "bir CADI AVCISI tuttu!",
+    "Gold"
+   ],
+   [
+    9.98,
+    11.64,
+    "Avcı mezarlıkta bir tahtayı"
+   ],
+   [
+    11.67,
+    12.87,
+    "parmağında çevirdi."
+   ],
+   [
+    12.9,
+    14.5,
+    "Ve tahta, İKİ YENİÇERİNİN",
+    "Gold"
+   ],
+   [
+    14.53,
+    15.95,
+    "mezarına bakarak durdu!"
+   ],
+   [
+    16.42,
+    17.54,
+    "Mezarlar açıldı."
+   ],
+   [
+    17.57,
+    18.68,
+    "GÖZLERİ AÇIKTI!",
+    "Gold"
+   ],
+   [
+    19.24,
+    20.73,
+    "Peki devlet bu haberi"
+   ],
+   [
+    20.76,
+    21.68,
+    "neden bastı?"
+   ],
+   [
+    21.71,
+    23.89,
+    "Cevabı BİNBİR HİKAYE kanalında!",
+    "Gold"
+   ]
+  ]
+ },
+ "ambience": {
+  "bed": "sfx/ambiyans.mp3",
+  "bed_volume": 0.6,
+  "hits": [
+   [
+    "sfx/kapi.mp3",
+    "s1",
+    10.31,
+    0.7
+   ]
+  ]
+ }
+}
