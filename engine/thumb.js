@@ -1,6 +1,6 @@
 // Kapak üretici (v2, tıklanma odaklı): node engine/thumb.js <episode.json> <out.jpg>
 // İlkeler (en çok izlenen çocuk kanallarının kapaklarından): büyük, yakın planda ve ifadeli karakterler;
-// tek büyük ana nesne; en fazla 2 kısa satır yazı; dolu ve canlı sahne arka planı; tek küçük süre/içerik etiketi.
+// tek büyük ana nesne; en fazla 2 kısa satır yazı; dolu ve canlı sahne arka planı; tek süre etiketi.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -16,6 +16,9 @@ const esc = TS.esc;
 const tlf = path.join(path.dirname(process.argv[2]), 'build', 'timeline_long.json');
 let badge = th.badge || '';
 if (badge.includes('{DK}') && fs.existsSync(tlf)) badge = badge.replace('{DK}', Math.round(JSON.parse(fs.readFileSync(tlf, 'utf8')).duration / 60));
+// Süre etiketi: yalnız süre yazar (soru sayısı açıklamadadır). %80 büyütüldü (kullanıcı, 2026-12-24): 50 -> 90
+badge = badge.split('•')[0].trim();
+const ET = { fs: 90 }; ET.w = [...badge].length * ET.fs * .66 + 84; ET.h = ET.fs * 1.5;
 // Geriye dönük uyum: eski alanlar (line1/line2/emoji)
 const titleLines = (th.title ? th.title.split('|') : [th.line1, th.line2]).filter(Boolean).slice(0, 2);
 const hero = th.hero || (th.emoji || [])[0] || '⭐';
@@ -129,7 +132,7 @@ if (th.style === 'masal') {  // Masal kapağı (kullanıcı, 2026-12-06): masal�
     const taban = it.ayak !== undefined ? it.ayak * H : it.y * H + sz * .45, sol = it.flip ? x - (b.w - b.ox) * q : x - b.ox * q; return { it, x0: sol, x1: sol + b.w * q, y0: taban - b.oy * q, y1: taban + (b.h - b.oy) * q }; });
   kut.forEach((a, i) => { if (a.x0 < 0 || a.x1 > W || a.y0 < 0 || a.y1 > H) console.log(`UYARI kapak: ${a.it.e} kadrajdan taşıyor`);
     if (Math.min(a.x1, KOSE.x1) - Math.max(a.x0, KOSE.x0) > 6 && a.y0 < KOSE.y1 - 6) console.log(`UYARI kapak: ${a.it.e} sağ üst köşedeki Ada-Uras ambleminin alanına giriyor`);
-    if (th.style === 'masal') { const cak = (x0, x1, y0, y1) => Math.min(a.x1, x1) - Math.max(a.x0, x0) > 6 && Math.min(a.y1, y1) - Math.max(a.y0, y0) > 6; if (cak(60, W * .582, 0, H * (titleLines.length > 1 ? .405 : .28))) console.log(`UYARI kapak: ${a.it.e} başlığın arkasında kalıyor`); if (badge && (th.badge_yer === 'sol' ? cak(30, 480, H * .89, H) : cak(W - 480, W - 30, H * .89, H))) console.log(`UYARI kapak: ${a.it.e} etiketin arkasında kalıyor`); }
+    if (th.style === 'masal') { const cak = (x0, x1, y0, y1) => Math.min(a.x1, x1) - Math.max(a.x0, x0) > 6 && Math.min(a.y1, y1) - Math.max(a.y0, y0) > 6; if (cak(60, W * .582, 0, H * (titleLines.length > 1 ? .405 : .28))) console.log(`UYARI kapak: ${a.it.e} başlığın arkasında kalıyor`); if (badge && (th.badge_yer === 'sol' ? cak(24, 24 + ET.w, H - ET.h - 28, H) : cak(W - 24 - ET.w, W - 24, H - ET.h - 28, H))) console.log(`UYARI kapak: ${a.it.e} etiketin arkasında kalıyor`); }
     kut.slice(i + 1).forEach(b => { const ox = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), oy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0); if (ox > 6 && oy > 6) console.log(`UYARI kapak: ${a.it.e} ile ${b.it.e} ${Math.round(ox)} px çakışıyor (aç ya da küçült; bilerek üst üsteyse ust=True)`); }); });
   if (process.env.KUTU) kut.forEach(k => console.log(k.it.e, Math.round(k.x0), Math.round(k.x1), Math.round(k.y0), Math.round(k.y1)));
   [...items].sort((p, q) => (p.z ?? p.y) - (q.z ?? q.y)).forEach(it => {
@@ -169,11 +172,9 @@ if (th.style === 'tek') {  // "tek karakter + tek kelime" düzeni (engine/cover.
 }
 // Başlık: en fazla 2 kısa satır, sol üstte büyük
 (['tek', 'dogru_yanlis', 'masal'].includes(th.style) ? [] : titleLines).forEach((ln, i) => { const iki = th.style === 'dev' && titleLines.length > 1, sz = fit(ln, iki ? 160 : 215, 1150); s += TS.title(55, (iki ? 180 : 215) + i * (sz * 1.02), ln, sz, i * 3, 'start'); });
-// Küçük süre etiketi (kullanıcı, 2026-12-24: kapak yazısı kısaldı; soru sayısı açıklamadadır)
-badge = badge.split('•')[0].trim();
 if (badge && !['tek', 'dogru_yanlis'].includes(th.style)) {
-  const fs_ = 50, bw = [...badge].length * fs_ * 0.66 + 70, bh = fs_ * 1.7; // %30 büyütüldü (2026-12-03)
-  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="7"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
+  const fs_ = ET.fs, bw = ET.w, bh = ET.h;
+  s += `<g transform="translate(${th.badge_yer === 'sol' ? 30 + bw / 2 : W - 30 - bw / 2},${H - bh / 2 - 28}) rotate(-2)"><rect x="${-bw / 2}" y="${-bh / 2}" width="${bw}" height="${bh}" rx="${bh / 2}" fill="#E8457B" stroke="#fff" stroke-width="9"/><text y="${fs_ * 0.36}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fs_}" fill="#fff">${esc(badge)}</text></g>`;
 }
 // KÖŞE MASKOTU (kullanıcı, 2026-12-24): Uras ile Ada'nın yalnız kafaları, yüzleri izleyiciye dönük, çevrelerinde 5 px beyaz kontur (1280'lik kapakta).
 { const M = {}; for (const k of ['uras3', 'ada3']) { const f = path.join(__dirname, '../assets/maskot', k + (MEV === 'kis' ? '_kis' : '') + '.webp'), b = fs.readFileSync(f), [w, h] = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', f]).toString().trim().split(',').map(Number); M[k] = { u: 'data:image/webp;base64,' + b.toString('base64'), w, h }; }

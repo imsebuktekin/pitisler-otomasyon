@@ -24,7 +24,7 @@ Videolar izlenmedi. Bunlar ortak alışkanlıklardır, büyümenin kanıtlanmı�
 6. **Tek tık abone + ilgili liste bağlantısı** açıklamanın başında.
 
 ## Öneri
-- Kapak: Uras ya da Ada hep var, yüzü kadrajın en az üçte biri; tek dev nesne; olay anı; en fazla 3 kelime; süre etiketi küçük ya da yok; canlı düz renk.
+- Kapak: Uras ya da Ada hep var, yüzü kadrajın en az üçte biri; tek dev nesne; olay anı; en fazla 3 kelime; süre etiketi (24 Aralık: kullanıcı büyük istedi); canlı düz renk.
 - Başlık: en çok 60 karakter, aranan söz + kahramanın olayı, sonunda "| Pitişler": "Yürüyen Merdivende Uras'ın Bağcığı Çözüldü! | Pitişler".
 - Açıklama: ilk satır olay, ikinci satır tek tık abone, üçüncü satır ilgili liste; gerisi aynı.
 - Deneme: perşembe 13:00 videosunun arkasına aynı temadan 2 eski bölüm (yeni ses yok, 15-20 dk). 4 hafta sonra cumartesiyle karşılaştır.
