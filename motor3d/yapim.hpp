@@ -31,6 +31,22 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
  if(ad.find("balon_")==0){V c=ad=="balon_kirmizi"?kirmizi:ad=="balon_mavi"?mavi:ad=="balon_yesil"?yesil:sari;Space t={{.05f*sinf(ph),.10f+.05f*sinf(ph*1.0f+1)+hop,0},rz(.05f*sinf(ph))};
   d.grid(PANE,60,60,[&](float u,float v){float q=pi*v,r=.74f*sinf(q)*(1-.18f*v),y=1.95f+.86f*cosf(q)-(v>.85f?.10f*(v-.85f)/.15f:0);r=max(r,.0008f);V p={r*sinf(u*tau),y,r*cosf(u*tau)};return Vertex{t(p),c,p};},true);
   pat(d,t.child({0,.96f,0}),{.10f,.07f,.10f},c*.85f,1,0,18,1);pat(d,t.child({-.28f,2.36f,.52f},ry(-.45f)*rx(-.4f)),{.10f,.17f,.03f},C(0xffffff),1,0,20,1,PANE);d.tube(CLOTH,40,8,[&](float u){return t(.09f*sinf(u*7+ph)*u,.92f-.95f*u,0);},C(0xfdf6e6),.018f,.018f);return true;}
+ // Renk karıştırma (cuma yaratıcılık, 2026-12-24): boya_<renk> dolu kova, dokuk_<renk> devrilmiş ve boyası akan kova, golet_<renk> sıçrayan boya gölü
+ if(ad.find("boya_")==0||ad.find("dokuk_")==0||ad.find("golet_")==0){string r=ad.substr(ad.find('_')+1);V c=r=="kirmizi"?kirmizi:r=="mavi"?mavi:r=="yesil"?C(0x3fbf4a):r=="turuncu"?C(0xff8a24):r=="mor"?C(0x8a4fd0):sari,M=C(0xf2f5fa),M2=C(0xa9b6cc);
+  auto leke=[&](Space t,float rx_,float rz_,float dal){d.grid(PANE,72,14,[&](float u,float v){float q=u*tau,b=1+dal*sinf(q*5+.7f)+dal*.6f*sinf(q*3+2);V p={rx_*b*v*sinf(q),.02f+.13f*sqrtf(max(0.f,1-v*v)),rz_*b*v*cosf(q)};return Vertex{t(p),c,p};},true);};
+  auto kova=[&](Space t,bool dolu){auto yc=[](float y){return .56f+.20f*y/1.3f;};
+   d.grid(CLOTH,64,20,[&](float u,float v){float q=u*tau,y=1.30f*v;V p={yc(y)*sinf(q),y,yc(y)*cosf(q)};bool bant=y>.34f&&y<.96f;return Vertex{t(p),bant?c:M,p};},false);
+   if(!dolu)d.grid(CLOTH,64,8,[&](float u,float v){float q=u*tau,y=1.28f-.9f*v;V p={(yc(y)-.03f)*sinf(q),y,(yc(y)-.03f)*cosf(q)};return Vertex{t(p),c*.92f,p};},false);
+   d.ring(CLOTH,t(0,1.30f,0),t.child({0,0,0},rx(-pi/2)).B,yc(1.3f),.05f,M2,56,12);d.ring(CLOTH,t(0,.03f,0),t.child({0,0,0},rx(-pi/2)).B,.56f,.04f,M2,56,10);
+   if(dolu){pat(d,t.child({0,1.27f,0}),{.74f,.13f,.74f},c,1,0,48,1,PANE);
+    float ac[6]={-.75f,-.35f,.02f,.42f,.80f,1.15f},uz[6]={.34f,.62f,.40f,.78f,.36f,.55f};for(int i=0;i<6;i++){float q=ac[i],y1=1.32f-uz[i];boru(d,t,{.78f*sinf(q),1.31f,.78f*cosf(q)},{(yc(y1)+.03f)*sinf(q),y1,(yc(y1)+.03f)*cosf(q)},.072f,c,.05f);pat(d,t.child({(yc(y1)+.04f)*sinf(q),y1,(yc(y1)+.04f)*cosf(q)}),{.095f,.12f,.08f},c,1,0,18,1,PANE);}}
+   for(int j:{-1,1})pat(d,t.child({.76f*j,1.12f,0}),gray(.075f),M2,1,0,18,1);d.tube(CLOTH,40,8,[&](float u){float q=pi*u;return t(-.78f*cosf(q),1.12f+(dolu?.92f:-.70f)*sinf(q)*(dolu?1:.3f),dolu?-.35f*sinf(q):.78f*sinf(q));},M2,.028f,.028f);};
+  if(ad[0]=='b'){kova({{0,0,0},ry(.2f)},true);return true;}
+  if(ad[0]=='d'){kova({{-.55f,.74f,0},ry(-.28f)*rz(-1.50f)},false);leke({{1.25f,0,.22f},rx(0)},.95f,.62f,.09f);d.grid(PANE,24,24,[&](float u,float v){float w=(v-.5f)*2;V p={.62f+.55f*u,.44f*(1-u)*(1-u)*(1-.55f*(1-w*w))+.10f,.20f+w*(.50f+.10f*u)};return Vertex{p,c,p};},true);return true;}
+  leke({{0,0,0},rx(0)},1.45f,.95f,.09f);   // gölet: ortada taç gibi sıçrama
+  d.grid(PANE,120,26,[&](float u,float v){float q=u*tau,dis=powf(.5f+.5f*cosf(q*9),2.2f),h=.16f+(.62f+.16f*sinf(q*2+1))*dis,r=.52f+.10f*v+.34f*v*v*(.55f+.45f*dis);V p={r*sinf(q),.06f+h*v,r*.72f*cosf(q)};return Vertex{p,c*(1.f+.06f*v),p};},false);   // taç: dalgalı perde
+  for(int i=0;i<9;i++){float q=tau*i/9,h=.78f+.16f*sinf(q*2+1),x=.96f;pat(d,{{x*sinf(q),.06f+h,x*.72f*cosf(q)},rx(0)},gray(.12f),c,1,0,22,1,PANE);float x2=1.10f+.12f*(i%3),y2=.95f+.28f*((i*4)%3)/2.f;pat(d,{{x2*sinf(q+.3f),y2,x2*.72f*cosf(q+.3f)},rx(0)},gray(.055f+.03f*(i%3)),c,1,0,20,1,PANE);}
+  return true;}
  if(ad=="yuruyen_merdiven"){Space t={{0,0,0},ry(-.30f)};float k=frac(ph/tau);V gri=C(0x8f9ab5),koyu=C(0x4a5472),ray=C(0x39415c);int N=8;auto yol=[&](float s){return V{-1.75f+3.5f*s,.10f+2.25f*clamp((s-.12f)/.76f,0.f,1.f),0};};
   for(int i=0;i<=N;i++){float s=(i+k)/(N+1);V p=yol(s);kutu(d,t.child({p.x,p.y*.5f+.02f,0}),{.215f,p.y*.5f+.03f,.52f},gri,.06f,CLOTH);kutu(d,t.child({p.x,p.y+.055f,0}),{.215f,.018f,.52f},koyu,.1f,CLOTH);kutu(d,t.child({p.x-.19f,p.y+.065f,0}),{.025f,.016f,.52f},sari,.2f,CLOTH);}
   for(int j:{-1,1}){for(int i=0;i<24;i++){float s=(i+.5f)/24;V p=yol(s);kutu(d,t.child({p.x,p.y+.30f,.60f*j}),{.085f,.42f,.03f},C(0x9fdcf0),.05f,CLOTH);}d.tube(CLOTH,60,12,[&](float u){V p=yol(u);return t(p.x,p.y+.76f,.60f*j);},ray,.065f,.065f);for(int e:{0,1}){V p=yol(e);pat(d,t.child({p.x,p.y+.60f,.60f*j}),{.14f,.17f,.06f},ray,1,0,20,1);}

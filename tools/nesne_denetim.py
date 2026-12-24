@@ -8,7 +8,7 @@ import json, re, runpy, sys
 CALGI = "trompet davul tencere gitar"
 # kök (Türkçe ek alabilir) -> sahnede kabul edilen modeller/emojiler. Boş liste: katalogda YOK, önce motor3d/'ye model eklenmeli ya da söz değişmeli.
 SOZLUK = {
-    "trompet": "trompet 🎺", "trampet": "davul trompet 🥁", "davul": "davul 🥁", "tencere": "tencere 🍲", "çorba": "tencere 🍲", "kaşık": "🥄", "kova": "🪣", "çuval": "", "gitar": "gitar 🎸", "zil": "🔔",
+    "trompet": "trompet 🎺", "trampet": "davul trompet 🥁", "davul": "davul 🥁", "tencere": "tencere 🍲", "çorba": "tencere 🍲", "kaşık": "🥄", "kova": "🪣 boya_kirmizi boya_sari boya_mavi boya_yesil boya_turuncu boya_mor dokuk_kirmizi dokuk_sari dokuk_mavi dokuk_yesil dokuk_turuncu dokuk_mor", "boya": "boya_kirmizi boya_sari boya_mavi boya_yesil boya_turuncu boya_mor dokuk_kirmizi dokuk_sari dokuk_mavi dokuk_yesil dokuk_turuncu dokuk_mor golet_kirmizi golet_sari golet_mavi golet_yesil golet_turuncu golet_mor 🎨", "çuval": "", "gitar": "gitar 🎸", "zil": "🔔",
     "araba": "araba araba_ici 🚗", "otobüs": "otobus 🚌", "kamyon": "damperli cop saplanan 🚚", "traktör": "traktor 🚜", "ambulans": "ambulans 🚑", "itfaiye": "itfaiye 🚒", "taksi": "taksi 🚕", "vinç": "vinc", "kepçe": "kepce ekskavator", "roket": "roket 🚀", "bisiklet": "🚲", "tren": "🚂", "uçak": "✈", "gemi": "🚢 ⛵",
     "masa": "masa mutfak", "sandalye": "sandalye", "sandık": "sandik", "kuyu": "kuyu", "köprü": "kopru", "değirmen": "degirmen", "fener": "fener 🏮", "koltuk|koltuğ": "koltuk araba_ici", "kemer": "koltuk araba_ici", "direksiyon": "araba_ici",
     "karton": "karton_kutu karton_ev karton_araba", "balon": "balon_kirmizi balon_sari balon_mavi balon_yesil 🎈", "yürüyen merdiven": "yuruyen_merdiven", "brokoli": "brokoli 🥦", "domates": "domates 🍅", "patlıcan": "patlican 🍆",

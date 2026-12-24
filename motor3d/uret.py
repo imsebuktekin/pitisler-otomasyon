@@ -29,6 +29,7 @@ MODELLER = {
  'arac': dict(araba='🚗', polis='🚓', taksi='🚕', otobus='🚌', ambulans='🚑', itfaiye='🚒', traktor='🚜', damperli='', saplanan='', cop='', mikser='', cekici='', vinc='', kepce='', ekskavator='', roket='🚀'),
  'esya': dict(kutu_mavi='', kutu_sari='', kutu_yesil='', ev_saman='', ev_tahta='', ev_tugla='', ev='🏠', agac='🌳', cam_agaci='🌲', bulut='☁', kum='', camur='', camur_on='', davul='🥁', trompet='🎺',
    koltuk='', masa='', sandalye='', sandik='', kuyu='', fener='🏮', tencere='🍲', kopru='', degirmen='', araba_ici='', dunya='🌍', ay='', mars='', jupiter='', karton_kutu='📦', karton_ev='', karton_araba='', brokoli='🥦', domates='🍅', patlican='🍆', sebze_havuc='', balon_kirmizi='🎈', balon_sari='', balon_mavi='', balon_yesil='', yuruyen_merdiven='',
+   boya_kirmizi='', boya_sari='', boya_mavi='', boya_yesil='', boya_turuncu='', boya_mor='', dokuk_kirmizi='', dokuk_sari='', dokuk_mavi='', dokuk_yesil='', dokuk_turuncu='', dokuk_mor='', golet_kirmizi='', golet_sari='', golet_mavi='', golet_yesil='', golet_turuncu='', golet_mor='',
    saturn='🪐', merkur='', venus='', uranus='', neptun='', gunes='☀',
    yilbasi_agaci='🎄', yilbasi_agaci1='', yilbasi_agaci2='', sus_kirmizi='', sus_sari='', sus_mavi='', yildiz='', hediye='🎁', isik_dizisi='', sus_kutusu='', kurabiye='', kardan_adam='⛄', saat='',
    testi='🏺', havuc='🥕', uzum='🍇', ekmek='🍞', ag='', gitar='🎸')}

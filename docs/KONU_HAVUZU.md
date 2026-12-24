@@ -16,6 +16,7 @@ Eksik çizimler (önce `engine/heroes.js`'e eklenmeli): keçi, eşek, kuğu (dom
 
 Cuma yaratıcılık sırası (10 dakikayı geçen uzun video; kullanıcı, 2026-12-18):
 1. ★ Renkleri karıştıralım: boya kovaları devrilen kamyonlar yeni renkler buluyor (sarı+mavi=yeşil…) — renkler 1189M · listeler: yaratici, renkler
+   **25 Aralık cuma için hazır (0 kredi):** kapak `.claude/skills/pitisler-gorsel/ornekler/renk_karistirma.json` (kullanıcıya örnek gösterildi, 2026-12-24; değiştirme isterse onu uygula), modeller `@boya_<renk>` dolu kova, `@dokuk_<renk>` devrilmiş kova, `@golet_<renk>` sıçrayan boya (kirmizi sari mavi yesil turuncu mor). Arama cümlesi: "renk karıştırma" (öneride 1.), ayrıca "renkler karışınca hangi renk olur". Etiketteki konu sayısı videodaki gerçek karışım sayısı olsun (`konu=`).
 2. ★ Şekillerden araba ve ev yapalım: daire tekerlek, kare kabin, üçgen çatı — şekiller 169M · yaratici, sekiller, tasitlar
 3. ★ Atıktan oyuncak: çöp kamyonu ayırıyor, kutulardan robot/araba yapıyoruz — geri dönüşüm 314M · yaratici, tasitlar
 4. ★ Kepçe ile hayalimizdeki parkı kuralım: çocuklar çizer, makineler yapar — iş makineleri 688M · yaratici, tasitlar

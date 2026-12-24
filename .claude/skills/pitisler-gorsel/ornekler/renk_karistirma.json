@@ -1,0 +1,41 @@
+{
+ "style": "masal",
+ "title": "RENK|KARIŞTIRMA",
+ "bg": "winter",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.72,
+ "scene": [
+  {
+   "e": "@dokuk_sari",
+   "x": 0.36,
+   "ayak": 0.72,
+   "size": 350,
+   "z": 2
+  },
+  {
+   "e": "@dokuk_mavi",
+   "x": 0.6,
+   "ayak": 0.72,
+   "size": 350,
+   "z": 1,
+   "flip": true
+  },
+  {
+   "e": "@golet_yesil",
+   "x": 0.51,
+   "ayak": 0.955,
+   "size": 440,
+   "z": 5
+  },
+  {
+   "e": "@uras3_kis",
+   "x": 0.845,
+   "ayak": 0.985,
+   "size": 625,
+   "act": "happy",
+   "z": 4,
+   "flip": true
+  }
+ ]
+}
