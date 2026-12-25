@@ -1,4 +1,5 @@
 """KAPAK MASKOTU (kullanıcı, 2026-12-24): Ada ile Uras'ın yalnız kafaları, yüzleri izleyiciye dönük. Her kapağın sağ üst köşesinde durur (engine/thumb.js).
+Kapakta yalnız şapkasız hâlleri kullanılır, her mevsim aynı (kullanıcı, 2026-12-25); _kis dosyaları kullanılmaz.
 Bir kez üretilir: python3 tools/maskot.py  ->  assets/maskot/{ada3,uras3}{,_kis}.webp"""
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "motor3d"))

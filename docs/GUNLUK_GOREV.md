@@ -1,7 +1,7 @@
 # Pitişler — Günlük Bölüm Görevi
 
 > **KANAL PAKETİ (kullanıcı onayladı, 2026-12-24 itibarıyla GEÇERLİ; eski süre, etiket ve kapak yazısı kurallarının yerine geçer; dayanağı docs/KANAL_PAKET_ANALIZI.md):**
-> 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, Uras önde, altlarında oval logo; tasarım kalıbı; `engine/thumb.js` kendisi çizer). O alana (x > .72, y < .38) kahraman ya da eşya koyma.
+> 1. **Kapak köşesi:** sağ üstte Uras ile Ada'nın **yalnız kafaları** (maskot, Uras önde, her mevsim AYNI ve şapkasız (kullanıcı, 2026-12-25; mevsim yalnız kapak sahnesinde ve videoda), altlarında oval logo; tasarım kalıbı; `engine/thumb.js` kendisi çizer). O alana (x > .72, y < .38) kahraman ya da eşya koyma.
 > 2. **Kapak yazısı:** en çok **3 kelime** ve velinin yazacağı bir **arama sorgusu** ("KEMER NASIL|TAKILIR?"). Süre etiketi başlıktan küçük kalır, kenar boşluğu dardır (kullanıcı, 2026-12-24: "%30 küçült, başlıktan çok dikkat çekiyor"; motor kendisi çizer, boyunu değiştirme) ve **yalnız dakikayı** yazar ("11 DAKİKA"); konu ya da soru sayısı YAZMAZ (kullanıcı, 2026-12-24). Sen yalnız `badge="{DK} DAKİKA"` yaz. Sol altta dursun (`badge_yer="sol"`; sağ altı YouTube'un süre yazısı kapatır), köşede genişliğin %28'i, yüksekliğin %18'i kadar yer boş kalsın.
 > 3. **Kapak rengi canlı** (doygunluk en az ~0,54, kendiliğinden). Kapakta gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` filmden kare alır.
 > 4. **Başlık en çok 62 karakter** (Shorts dahil): aranan cümle + olay + "| Pitişler". Uzunsa `make_episode.py` durur. Masal adı uzunsa sondaki "| Pitişler" düşer.
