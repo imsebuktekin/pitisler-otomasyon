@@ -52,9 +52,9 @@ mix.astype(np.float32).tofile('build/mix.f32'); print('tepe', np.abs(mix).max())
 fc, gir = [], []
 for i, (k, a, b, ic, y, _) in enumerate(P):
     gir += ['-i', f'klip/{k}.mp4']; n = round((b - a) * FPS)
-    fc.append(f'[{i}:v]trim=start={ic},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n},scale=1920:1080:flags=lanczos,unsharp=5:5:0.5:5:5:0,crop=1920:804:0:{y},noise=alls=2:allf=t,pad=1920:1080:0:138:black,format=yuv420p,setsar=1[v{i}]')
+    fc.append(f'[{i}:v]trim=start={ic},setpts=PTS-STARTPTS,fps={FPS},trim=end_frame={n},scale=1920:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv,unsharp=5:5:0.5:5:5:0,crop=1920:804:0:{y},noise=alls=2:allf=t,pad=1920:1080:0:138:black,format=yuv420p,setsar=1[v{i}]')
 fc.append(''.join(f'[v{i}]' for i in range(len(P))) + f'concat=n={len(P)}:v=1[v]')
-fc.append(f'[{len(P)}:v]format=rgba,fade=in:st=25.9:d=1.0:alpha=1[t];[v][t]overlay=0:0:shortest=1,fade=in:st=0:d=0.7,fade=out:st=29.2:d=0.8,format=yuv420p[o]')
+fc.append(f'[{len(P)}:v]scale=out_color_matrix=bt709:out_range=tv,format=yuva420p,fade=in:st=25.9:d=1.0:alpha=1[t];[v][t]overlay=0:0:shortest=1,fade=in:st=0:d=0.7,fade=out:st=29.2:d=0.8,format=yuv420p,setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709[o]')
 ff(*gir, '-loop', '1', '-framerate', str(FPS), '-t', str(T), '-i', 'build/baslik.png', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', 'build/mix.f32',
    '-filter_complex', ';'.join(fc), '-map', '[o]', '-map', f'{len(P) + 1}:a', '-af', 'loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000', '-t', str(T),
-   '-c:v', 'libx264', '-crf', '19', '-maxrate', '16M', '-bufsize', '32M', '-preset', 'fast', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', 'son_yasa_intro.mp4')
+   '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-crf', '19', '-maxrate', '16M', '-bufsize', '32M', '-preset', 'fast', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', 'son_yasa_intro.mp4')
