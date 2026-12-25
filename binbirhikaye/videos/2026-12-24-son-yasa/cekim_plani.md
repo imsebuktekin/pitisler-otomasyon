@@ -24,7 +24,34 @@ Anlatım metni değişmedi. Bu dosya yalnızca nasıl çekileceğini ve kurgulan
 | 9 İmza | Kuyrukta çok genel plan, imzada ayrıntı planı, giden arabadan geri çekilme | Kalan sesle geçiş: üç vuruş sürer | Üç vuruş dışında sessizlik |
 | 10 Fener | 1. bölümle **aynı kadraj**, fener lambanın durduğu yerde | Fener söner, siyaha kesme | Müzik, ekran aydınlanınca geri döner |
 | 11 İlk yasa | Altın ışık, 7 yaş → yetişkin Elif eşlemesi (beyaz tutam aynı yerde) | Taşa vuran parmağın sesi önden | Müziğin karakteri değişir, ilk sıcak ezgi |
-| 12 Yeşil ışık | Kamera arka koltuktaki Elif'e döner; araba gidince 1. bölümün kadrajı, ters yönde vinç | Son kare: lamba yeniden kırmızı | Son saniyeler sessiz |
+| 12 Yeşil ışık | Kamera arka koltuktaki Elif'e döner; araba gidince 1. bölümün kadrajı, ters yönde vinç | Lamba yeniden kırmızı, sonra ışık kadrajı doldurur | Son saniyeler sessiz |
+
+## Vurucu anlar: yazı, çizgi, toz ve kırmızı ışık
+Kullanıcı isteği (26 Aralık 2026): ikinci introdaki efektler uzun filmde de anlatımın vurucu yerlerinde kullanılacak. Araç: `intro2.py`.
+
+**Kurallar**
+- Bölüm başına en çok bir büyük an (6. bölümde iki). Vuruş azaldıkça güçlenir.
+- Yazı, sözcük söylenirken ya da hemen ardından gelir. Vuruştan önce müzik 0,25-0,75 sn kesilir, sonra en az 1 sn konuşulmaz.
+- Anlamlar sabit: **krem yazı** = yürürlükteki kural, **kırmızı çizgi** = silinme, **toz** = kaybolan güvence, **kırmızı ışık** = kuralın kendisi.
+- Toz 11. bölüme kadar hep dağılır, orada ilk kez **birleşir**. Bütün filmin karşılığı bu andır.
+
+| Bölüm | Cümle | Ekranda | Tam ekran |
+|---|---|---|---|
+| 1 | bütün bölüm | İkinci intro olduğu gibi | hazır |
+| 2 | "Cezalar, izinler, yasaklar" | Üç sözcük meydanın üstünde sırayla çizilir, tozu uçuşan kâğıtlara karışır | - |
+| 3 | "İçinde ne olduğunu söylemek, artık kimsenin görevi değil" | Şişenin etiketindeki yazı çizilip toza dönüşür, etiket boş kalır | - |
+| 4 | "Kimse dönmüyor" | Siyahta tek kırmızı ışık, titrer ve söner | 3 sn |
+| 5 | "Biz de öyle" | Nüfus kaydı: ADI ELİF, BABASI KEREM. Yalnızca KEREM çizilir ve dağılır | 5 sn |
+| 6a | "Öldürmeyeceksin" | ÖLDÜRME. geri gelir; bu kez **tamamen sessiz** çizilir | 5 sn |
+| 6b | "Ve kendi adını görüyor" | İntrodaki yasa sayfasının aynısı, bu kez satırlarda kural yerine isim ve fiyat; ortada KEREM kalır | 10 sn |
+| 7 | "Yalnızca... on altı saat" | 16 SAAT, siyahta, arkasında cılız siren | 4 sn |
+| 8 | "Işık saçan hiçbir şeye dokunma" | DOKUNMA. karanlıkta; harfleri mavi parıltı aydınlatır | - |
+| 9 | "küçük satırın üstünü çizip imzalıyor" | Sözleşmenin küçük satırı; kırmızı çizgiyi bu kez **Kerem** çeker | 8 sn |
+| 10 | "Listeye yeni bir isim ekleniyor" | Fener söner. Listede KEREM, bu kez yanında fiyat sütunu boş | 4 sn |
+| 11 | "Hiç kimsenin adına, fiyat biçilemez" | Filmde silinen bütün kuralların tozu geri gelir ve taşın üstünde bu cümleyi yazar | 8 sn |
+| 12 | "Komşunuz... ne yapardı?" | İntronun açılışı tersine: lamba büyür, kadrajı doldurur, sönmeden siyaha kesilir | 6 sn |
+
+Tam ekran anların toplamı 53 sn. Bu saniyeler kodla üretildiği için video kredisi istemez.
 
 ## Senaryonun yapı ölçümü
 Oranlar anlatımın karakter sayısına göredir.
