@@ -99,7 +99,7 @@ function oyna(seg, n, T0, W, H) {
     S.forEach((r, i) => { const b = kb[i], q = r[f]; if (uye.has(i)) { b.son = true; b.bit = null; return; } if (b.son) { b.son = false; b.bit = f; b.sic = r[f - 1].sic || 0; }
       if (b.bit != null && f - b.bit < 7 && q.h !== 'joy') { q.h2 = 'joy'; q.f2 = b.faz + (f - b.bit) / BP; q.kar = (f - b.bit) / 6.5; q.sic = b.sic * (1 - q.kar); } }); }
   // Bakışlar: dinleyen konuşana/hareket edene bakar; konuşan kameraya biraz döner. Dönüş yumuşaktır.
-  O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = 0); return; }
+  O.forEach((o, i) => { if (o.tur === 'esya' || o.tur === 'duz') { S[i].forEach(q => q.yaw = String(o.k).startsWith('dokuk_') && q.yon < 0 ? Math.PI : 0); return; }   // dökük kova flip: ağzı sola (2026-12-25 denetçi)
     let y1 = 1.02 * S[i][0].yon, y2 = y1;
     for (let f = 0; f < n; f++) { const q = S[i][f]; let hed = 1.02 * q.yon;
       if (o.a0.otur) hed = q.yon * (q.konusan ? .42 : .58); else if (o.tur === 'hayvan') { if (q.giden) hed = 1.32 * q.yon; else {

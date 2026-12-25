@@ -242,7 +242,7 @@
        },
        {
         "e": "@boya_mavi",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 230,
         "flip": true
@@ -256,7 +256,7 @@
        },
        {
         "e": "@dokuk_mavi",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 290,
         "flip": true,
@@ -288,14 +288,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        },
         "2": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "4": {
-         "enter": 1
-        },
-        "0": {
-         "act": "happy"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -307,14 +311,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.7,
+         "dur": 1.0
+        },
         "3": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "5": {
-         "enter": 1
-        },
-        "1": {
-         "act": "happy"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -406,7 +414,7 @@
        },
        {
         "e": "@boya_sari",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 230,
         "flip": true
@@ -420,7 +428,7 @@
        },
        {
         "e": "@dokuk_sari",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 290,
         "flip": true,
@@ -452,14 +460,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        },
         "2": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "4": {
-         "enter": 1
-        },
-        "0": {
-         "act": "happy"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -471,14 +483,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.7,
+         "dur": 1.0
+        },
         "3": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "5": {
-         "enter": 1
-        },
-        "1": {
-         "act": "happy"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -570,7 +586,7 @@
        },
        {
         "e": "@boya_mavi",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 230,
         "flip": true
@@ -584,7 +600,7 @@
        },
        {
         "e": "@dokuk_mavi",
-        "x": 0.61,
+        "x": 0.6,
         "y": 0.8,
         "size": 290,
         "flip": true,
@@ -622,17 +638,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        },
         "2": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "4": {
-         "enter": 1
-        },
-        "0": {
-         "act": "happy"
-        },
-        "1": {
-         "act": "idle"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -644,14 +661,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.7,
+         "dur": 1.0
+        },
         "3": {
-         "exit": 1
+         "exit": 1,
+         "bekle": 1.1
         },
         "5": {
-         "enter": 1
-        },
-        "1": {
-         "act": "happy"
+         "enter": 1,
+         "bekle": 1.1
         }
        }
       },
@@ -722,40 +743,67 @@
         "face": "left"
        },
        {
-        "e": "@boya_kirmizi",
-        "x": 0.4,
-        "y": 0.64,
-        "size": 170
-       },
-       {
         "e": "@boya_sari",
-        "x": 0.5,
-        "y": 0.64,
-        "size": 170
+        "x": 0.44,
+        "y": 0.8,
+        "size": 120,
+        "hidden": true
        },
        {
         "e": "@boya_mavi",
-        "x": 0.6,
-        "y": 0.64,
-        "size": 170
+        "x": 0.56,
+        "y": 0.8,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 120,
+        "hidden": true
+       },
+       {
+        "e": "@golet_sari",
+        "x": 0.36,
+        "y": 0.93,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@golet_mavi",
+        "x": 0.44,
+        "y": 0.93,
+        "size": 170,
+        "hidden": true
        },
        {
         "e": "@golet_yesil",
-        "x": 0.35,
-        "y": 0.97,
-        "size": 250
+        "x": 0.4,
+        "y": 0.93,
+        "size": 240,
+        "hidden": true
+       },
+       {
+        "e": "@golet_kirmizi",
+        "x": 0.56,
+        "y": 0.93,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@golet_sari",
+        "x": 0.64,
+        "y": 0.93,
+        "size": 170,
+        "hidden": true
        },
        {
         "e": "@golet_turuncu",
-        "x": 0.5,
-        "y": 0.97,
-        "size": 250
-       },
-       {
-        "e": "@golet_mor",
-        "x": 0.65,
-        "y": 0.97,
-        "size": 250
+        "x": 0.6,
+        "y": 0.93,
+        "size": 240,
+        "hidden": true
        }
       ]
      },
@@ -789,6 +837,13 @@
         },
         "1": {
          "act": "idle"
+        },
+        "2": {
+         "enter": 1
+        },
+        "3": {
+         "enter": 1,
+         "bekle": 0.5
         }
        }
       },
@@ -798,18 +853,19 @@
        "text": "Bir kâğıda biraz sarı koy... yanına da biraz mavi koy.",
        "say": "[slowly] Bir kâğıda biraz sarı koy... yanına da biraz mavi koy.",
        "model": "eleven_v4",
-       "cam": "yakin",
-       "zoom": 1.3,
-       "pause": 6.0,
+       "cam": "genis",
+       "pause": 3.0,
+       "gorsel_yok": "kâğıt izleyicinin evinde; ekranda lekeler karın üstünde",
        "do": {
-        "0": {
-         "act": "happy"
+        "5": {
+         "enter": 1,
+         "bekle": 0.9
         },
-        "1": {
-         "act": "happy"
+        "6": {
+         "enter": 1,
+         "bekle": 2.7
         }
-       },
-       "gorsel_yok": "kâğıt izleyicinin evinde; ekranda kovalar"
+       }
       },
       {
        "id": "c4s0l3",
@@ -818,11 +874,12 @@
        "say": "[playful] Şimdi parmağınla karıştır. Karıştır, karıştır, karıştır!",
        "model": "eleven_v4",
        "cam": "genis",
-       "pause": 12.0,
+       "pause": 3.0,
        "do": {
         "0": {
-         "act": "happy",
-         "hop": 1
+         "act": "walk",
+         "to": 0.33,
+         "dur": 1.2
         },
         "1": {
          "act": "happy",
@@ -838,6 +895,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "5": {
+         "exit": 1,
+         "bekle": 1.5
+        },
+        "6": {
+         "exit": 1,
+         "bekle": 1.5
+        },
+        "7": {
+         "enter": 1,
+         "bekle": 1.5
+        },
         "0": {
          "act": "happy"
         },
@@ -854,15 +923,23 @@
        "say": "[excited] Şimdi de KIRMIZI ile sarıyı dene! Karıştır, karıştır!",
        "model": "eleven_v4",
        "cam": "genis",
-       "pause": 12.0,
+       "pause": 3.0,
        "do": {
-        "0": {
-         "act": "happy",
-         "hop": 1
+        "4": {
+         "enter": 1
+        },
+        "8": {
+         "enter": 1,
+         "bekle": 0.6
+        },
+        "9": {
+         "enter": 1,
+         "bekle": 1.0
         },
         "1": {
-         "act": "happy",
-         "hop": 1
+         "act": "walk",
+         "to": 0.67,
+         "dur": 1.2
         }
        }
       },
@@ -874,6 +951,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "8": {
+         "exit": 1,
+         "bekle": 1.5
+        },
+        "9": {
+         "exit": 1,
+         "bekle": 1.5
+        },
+        "10": {
+         "enter": 1,
+         "bekle": 1.5
+        },
         "0": {
          "act": "happy",
          "say": "Turuncu!"
@@ -906,9 +995,8 @@
        "text": "Sen olsan hangi iki rengi karıştırırdın?",
        "say": "[curious] Sen olsan hangi iki rengi karıştırırdın?",
        "model": "eleven_v4",
-       "cam": "yakin",
-       "zoom": 1.3,
-       "pause": 6.0,
+       "cam": "genis",
+       "pause": 3.0,
        "do": {
         "0": {
          "act": "happy",
@@ -949,39 +1037,40 @@
         "face": "left"
        },
        {
-        "e": "@boya_kirmizi",
+        "e": "@dokuk_kirmizi",
         "x": 0.4,
-        "y": 0.64,
-        "size": 170
+        "y": 0.7,
+        "size": 210
        },
        {
-        "e": "@boya_sari",
+        "e": "@dokuk_sari",
         "x": 0.5,
-        "y": 0.64,
-        "size": 170
+        "y": 0.7,
+        "size": 210
        },
        {
-        "e": "@boya_mavi",
+        "e": "@dokuk_mavi",
         "x": 0.6,
-        "y": 0.64,
-        "size": 170
+        "y": 0.7,
+        "size": 210,
+        "flip": true
        },
        {
         "e": "@golet_yesil",
         "x": 0.35,
-        "y": 0.97,
+        "y": 0.96,
         "size": 250
        },
        {
         "e": "@golet_turuncu",
         "x": 0.5,
-        "y": 0.97,
+        "y": 0.96,
         "size": 250
        },
        {
         "e": "@golet_mor",
         "x": 0.65,
-        "y": 0.97,
+        "y": 0.96,
         "size": 250
        }
       ]
@@ -996,42 +1085,47 @@
        "cam": "genis",
        "do": {
         "0": {
-         "act": "happy"
+         "act": "walk",
+         "to": 0.33,
+         "dur": 1.6
         },
         "1": {
-         "act": "happy"
+         "act": "walk",
+         "to": 0.66,
+         "dur": 1.6,
+         "bekle": 0.4
         }
        }
       },
       {
        "id": "c5s0l1",
        "who": "anne",
-       "text": "Resim bitti! Uras ile Ada, kovaları birlikte topladı. Aferin size!",
-       "say": "[happy] Resim bitti! Uras ile Ada, kovaları BİRLİKTE topladı. Aferin size!",
+       "text": "Karıştırma bitti! Uras ile Ada, kovaları birlikte topladı. Aferin size!",
+       "say": "[happy] Karıştırma bitti! Uras ile Ada, kovaları BİRLİKTE topladı. Aferin size!",
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "2": {
+         "tut": 0
+        },
+        "3": {
+         "tut": 0,
+         "tut_ileri": 0.3
+        },
+        "4": {
+         "tut": 1
+        },
         "0": {
          "act": "walk",
-         "to": 0.34,
-         "dur": 1.4
+         "to": -0.25,
+         "dur": 3.2,
+         "bekle": 1.2
         },
         "1": {
          "act": "walk",
-         "to": 0.66,
-         "dur": 1.4
-        },
-        "2": {
-         "exit": 1,
-         "bekle": 1.6
-        },
-        "3": {
-         "exit": 1,
-         "bekle": 2.0
-        },
-        "4": {
-         "exit": 1,
-         "bekle": 2.4
+         "to": 1.25,
+         "dur": 3.2,
+         "bekle": 1.2
         }
        }
       }
@@ -1039,6 +1133,10 @@
     }
    ]
   }
+ ],
+ "arka": [
+  "2026-12-07",
+  "2026-12-14"
  ],
  "short": {
   "chapter": 1,
@@ -1048,9 +1146,9 @@
   "hook": "SENCE|HANGİ RENK?",
   "cover": {
    "who": "ada",
-   "word": "YEŞİL!",
+   "word": "SARI+MAVİ=?",
    "color": "#2EAD4B",
-   "hero": "@golet_yesil"
+   "hero": "@boya_mavi"
   },
   "title": "Sarı ile Mavi Karışınca Ne Olur? 🎨 #shorts",
   "description": {
@@ -1066,10 +1164,5 @@
    "pitişler",
    "renkkarıştırma"
   ]
- },
- "arka": [
-  "2026-12-07",
-  "2026-12-14",
-  "2026-12-10"
- ]
+ }
 }
