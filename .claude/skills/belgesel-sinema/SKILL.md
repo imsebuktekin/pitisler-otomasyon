@@ -110,3 +110,22 @@ python $A/study.py film.mp4 --out hareket.json                              # yi
 3. Her geçişin iki yanından üçer kareye bak: sıçrama, fazladan nesne, bozuk el ya da yazı var mı?
 4. Karakterin simgeleri her planda doğru mu?
 5. Renk etiketi bt709 olmalı. Denetimi bitmiş dosyada yap ve bulduğun sorunu düzeltip yeniden denetle. [C]
+
+## 10. Hazır efektler (kodla, kredisiz)
+Çalışan örnek: `binbirhikaye/videos/2026-12-24-son-yasa/intro2.py`. Kullanıcı bu efektleri beğendi ve uzun filmde de vurucu anlarda istedi (örnek yerleşim: aynı klasörde `cekim_plani.md`).
+
+| Efekt | İşlev | Ne zaman |
+|---|---|---|
+| Parlayan kırmızı mercek, titreyerek yanma ve sönme | `mercek`, `titre` | açılış, simge, film adındaki harf |
+| Çizimden gerçek görüntüye uzaklaşma | `kare` içinde 1. sahne, `iz` | simgeyi sahneye bağlama |
+| Derinlikte asılı yazılar, kamera çekilince sayfaya dönüşme | `kur`, `kurallar`, `kamz` | "sayısız", "herkes", listeler |
+| Üstü çizilip toza dönüşme | `toz`, `son_kural` | silinme, kayıp, ölüm |
+| Tozun birleşip yazı olması | `film_adi`, `noktalar` | film adı, sonuç cümlesi |
+| Kâğıtların kadrajı örtmesi | `kagit` | karanlıktan kalabalığa geçiş |
+| Kodla üretilen ses: röle, uğultu, kalem çizgisi, nabız, pes darbe | `ses` | lisans derdi olmayan geçici ya da kalıcı ses |
+
+- Kurulum: `apt-get update && apt-get install -y libegl1`, sonra `pip install numpy opencv-python-headless skia-python fonttools brotli`.
+- Akış: `hazirla` → `kare 3,12.5` (deneme kareleri) → `video` → `ses` → `birlestir` → 9. bölümdeki denetim. 33 sn film 4 çekirdekte yaklaşık 80 sn'de işlenir.
+- Skia katmanı düz alfa verir; renk bindirirken alfayla çarpılmazsa harfler tırtıklı olur (`ust`).
+- Ağır çekimde kare yinelenmesin diye önce `minterpolate` ile ara kare üret.
+- Klipler (`klip/*.mp4`) ve bitmiş videolar depoda **yoktur**, yalnızca kod ve metin saklanır.
