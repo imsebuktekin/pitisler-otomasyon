@@ -1075,22 +1075,28 @@
        },
        {
         "e": "@boya_kirmizi",
-        "size": 150,
+        "size": 120,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yan": 1,
+        "tut_yuk": 0.33
        },
        {
         "e": "@boya_sari",
-        "size": 150,
+        "size": 120,
         "hidden": true,
         "tut": 1,
-        "tut_ileri": 0.32
+        "tut_yan": 1,
+        "tut_yuk": 0.33,
+        "tut_ileri": 0.3
        },
        {
         "e": "@boya_mavi",
-        "size": 150,
+        "size": 120,
         "hidden": true,
-        "tut": 1
+        "tut": 1,
+        "tut_yan": 1,
+        "tut_yuk": 0.33
        }
       ]
      },
@@ -1105,12 +1111,12 @@
        "do": {
         "0": {
          "act": "walk",
-         "to": 0.33,
+         "to": 0.29,
          "dur": 1.6
         },
         "1": {
          "act": "walk",
-         "to": 0.66,
+         "to": 0.71,
          "dur": 1.6,
          "bekle": 0.4
         }

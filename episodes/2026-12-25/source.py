@@ -93,10 +93,10 @@ CH.append(dict(title="Sen de Yap!", emoji="🖐️", ara="Evde renk karıştırm
 def bitis():   # boşalan üç kova arkada, üç yeni renk önde
     return oyuncu() + [dict(e="@dokuk_kirmizi", x=.40, y=.70, size=210), dict(e="@dokuk_sari", x=.50, y=.70, size=210), dict(e="@dokuk_mavi", x=.60, y=.70, size=210, flip=True),
         dict(e="@golet_yesil", x=.35, y=.96, size=250), dict(e="@golet_turuncu", x=.50, y=.96, size=250), dict(e="@golet_mor", x=.65, y=.96, size=250),
-        dict(e="@boya_kirmizi", size=150, hidden=True, tut=0), dict(e="@boya_sari", size=150, hidden=True, tut=1, tut_ileri=.32), dict(e="@boya_mavi", size=150, hidden=True, tut=1)]   # 8-10: elde taşınan kovalar (dökük modelin gölü elde havada kalıyordu)
+        dict(e="@boya_kirmizi", size=120, hidden=True, tut=0, tut_yan=1, tut_yuk=.33), dict(e="@boya_sari", size=120, hidden=True, tut=1, tut_yan=1, tut_yuk=.33, tut_ileri=.30), dict(e="@boya_mavi", size=120, hidden=True, tut=1, tut_yan=1, tut_yuk=.33)]   # 8-10: elde taşınan kovalar (dökük modelin gölü elde havada kalıyordu)
 CH.append(dict(title="Hangi Renkler Ne Olur?", emoji="🌈", ara="Hangi renkler karışınca ne olur?", scenes=[
   dict(bg="winter", show=dict(type="story", actors=bitis()), lines=[
-    ("anne", "[slowly] Sarı ile mavi *yeşil*, kırmızı ile sarı *turuncu*, kırmızı ile mavi *mor* olur!", {"cam": "genis", "do": {0: dict(act="walk", to=.33, dur=1.6), 1: dict(act="walk", to=.66, dur=1.6, bekle=.4)}}),
+    ("anne", "[slowly] Sarı ile mavi *yeşil*, kırmızı ile sarı *turuncu*, kırmızı ile mavi *mor* olur!", {"cam": "genis", "do": {0: dict(act="walk", to=.29, dur=1.6), 1: dict(act="walk", to=.71, dur=1.6, bekle=.4)}}),
     ("anne", "[happy] Karıştırma bitti! Uras ile Ada, kovaları *birlikte* topladı. Aferin size!", {"cam": "genis", "do": {2: dict(exit=1), 3: dict(exit=1), 4: dict(exit=1), 8: dict(enter=1), 9: dict(enter=1), 10: dict(enter=1),
         0: dict(act="walk", to=-.25, dur=3.2, bekle=1.2), 1: dict(act="walk", to=1.25, dur=3.2, bekle=1.2)}}),
   ]),
