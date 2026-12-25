@@ -1,0 +1,1075 @@
+{
+ "date": "2026-12-25",
+ "kadro": "aile",
+ "yaratici": true,
+ "title": "Renk Karıştırma 🎨 Sarı ile Mavi Karışınca Ne Olur? | Pitişler",
+ "arama": "renk karıştırma",
+ "intro_title": "Renkleri Karıştırıyoruz",
+ "thumbnail": {
+  "style": "masal",
+  "title": "RENK|KARIŞTIRMA",
+  "bg": "winter",
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.72,
+  "scene": [
+   {
+    "e": "@dokuk_sari",
+    "x": 0.36,
+    "ayak": 0.72,
+    "size": 350,
+    "z": 2
+   },
+   {
+    "e": "@dokuk_mavi",
+    "x": 0.6,
+    "ayak": 0.72,
+    "size": 350,
+    "z": 1,
+    "flip": true
+   },
+   {
+    "e": "@golet_yesil",
+    "x": 0.51,
+    "ayak": 0.955,
+    "size": 440,
+    "z": 5
+   },
+   {
+    "e": "@uras3_kis",
+    "x": 0.845,
+    "ayak": 0.985,
+    "size": 625,
+    "act": "happy",
+    "z": 4,
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "yaratici",
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🎨",
+  "hook": "Ada'nın en sevdiği renk yeşil, ama yeşil boya yok! Uras ile Ada karların üstünde boya kovalarını devirip yeni renkler buluyor.",
+  "intro": "Anne anlatıyor; Uras ile Ada üç ana rengi ikişer ikişer karıştırıyor: sarı ile mavi, kırmızı ile sarı, kırmızı ile mavi. Her seferinde önce sen tahmin et!",
+  "bullets": [
+   "💛💙 Sarı ile mavi karışınca yeşil olur",
+   "❤️💛 Kırmızı ile sarı karışınca turuncu olur",
+   "❤️💙 Kırmızı ile mavi karışınca mor olur",
+   "🖐️ Sen de yap: iki parmak boyasını kâğıtta karıştır",
+   "🧹 Boyadan sonra birlikte toplarız"
+  ],
+  "question": "❓ Sen olsan hangi iki rengi karıştırırdın?",
+  "method": "Her karışım aynı dört adımla gösterilir: iki kova, devrilme, tahmin sorusu, yeni renk. Çocuk sonucu görmeden önce tahmin eder; Anne rengi yavaş ve tek vurguyla söyler.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Evde yıkanabilir parmak boyası ve bir kâğıtla aynı karışımları birlikte deneyin; boyayı ağza ve yüze sürmemeyi hatırlatın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "renkkarıştırma",
+  "renkler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "renk karıştırma",
+  "renkler karışınca hangi renk olur",
+  "sarı ile mavi karışınca",
+  "renkleri öğreniyorum",
+  "ana renkler",
+  "çocuklar için renkler",
+  "boya karıştırma",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Yeşil Boya Yok!",
+   "emoji": "🎨",
+   "ara": "Ana renkler hangileridir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.38,
+        "y": 0.8,
+        "size": 230
+       },
+       {
+        "e": "@boya_sari",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 230
+       },
+       {
+        "e": "@boya_mavi",
+        "x": 0.62,
+        "y": 0.8,
+        "size": 230
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün renkleri karıştırıp yeni renkler yapacağız!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün renkleri KARIŞTIRIP yeni renkler yapacağız!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Uras ile Ada, karların üstüne renkli bir resim yapmak istedi.",
+       "say": "[happy] Uras ile Ada, karların üstüne RENKLİ bir resim yapmak istedi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Bakalım hangi boyalar var? Kırmızı, sarı ve mavi.",
+       "say": "[curious] Bakalım hangi boyalar var? [slowly] KIRMIZI, sarı ve mavi.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.4
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Yeşil boya yok! dedi Ada. Onun en sevdiği renk yeşildi.",
+       "say": "[sad] Yeşil boya yok! [warmly] dedi Ada. [softly] Onun en sevdiği renk yeşildi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "yeşil boya yok; birazdan karıştırılıp bulunacak",
+       "do": {
+        "1": {
+         "act": "sad",
+         "say": "Yeşil yok!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Hiç üzülme Ada! İki rengi karıştırırsak, yeni bir renk buluruz!",
+       "say": "[warmly] Hiç üzülme Ada! [excited] İki rengi karıştırırsak, yeni bir renk BULURUZ!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı ile Mavi",
+   "emoji": "💚",
+   "ara": "Sarı ile mavi karışınca hangi renk olur?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_sari",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 230
+       },
+       {
+        "e": "@boya_mavi",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 230,
+        "flip": true
+       },
+       {
+        "e": "@dokuk_sari",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@dokuk_mavi",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 290,
+        "flip": true,
+        "hidden": true
+       },
+       {
+        "e": "@golet_yesil",
+        "x": 0.5,
+        "y": 0.87,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "İşte bir sarı kova, bir de mavi kova.",
+       "say": "[curious] İşte bir SARI kova, bir de MAVİ kova.",
+       "model": "eleven_v4",
+       "cam": "genis"
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Uras sarı kovayı yavaşça devirdi. Şırıl şırıl!",
+       "say": "[playful] Uras sarı kovayı yavaşça devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "exit": 1
+        },
+        "4": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Ada da mavi kovayı devirdi. Şırıl şırıl!",
+       "say": "[playful] Ada da mavi kovayı devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "5": {
+         "enter": 1
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Sarı ile mavi birbirine akıyor... Sence hangi renk olacak?",
+       "say": "[whispers] Sarı ile mavi birbirine akıyor... [curious] Sence hangi renk olacak?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.4,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Yeşil! Sarı ile mavi karışınca yeşil olur!",
+       "say": "[excited] YEŞİL! [slowly] Sarı ile mavi karışınca yeşil olur!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "6": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "ada",
+       "text": "Yaşasın! Yeşil boyam oldu!",
+       "say": "[happy] Yaşasın! Yeşil boyam oldu!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Yeşil!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı ile Sarı",
+   "emoji": "🧡",
+   "ara": "Kırmızı ile sarı karışınca hangi renk olur?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 230
+       },
+       {
+        "e": "@boya_sari",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 230,
+        "flip": true
+       },
+       {
+        "e": "@dokuk_kirmizi",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@dokuk_sari",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 290,
+        "flip": true,
+        "hidden": true
+       },
+       {
+        "e": "@golet_turuncu",
+        "x": 0.5,
+        "y": 0.87,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Şimdi iki yeni kova var: kırmızı ve sarı.",
+       "say": "[happy] Şimdi iki yeni kova var: KIRMIZI ve sarı.",
+       "model": "eleven_v4",
+       "cam": "genis"
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Uras kırmızı kovayı devirdi. Şırıl şırıl!",
+       "say": "[playful] Uras kırmızı kovayı devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "exit": 1
+        },
+        "4": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Ada sarı kovayı devirdi. Şırıl şırıl!",
+       "say": "[playful] Ada sarı kovayı devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "5": {
+         "enter": 1
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Kırmızı ile sarı karışıyor... Sence hangi renk olacak?",
+       "say": "[whispers] Kırmızı ile sarı karışıyor... [curious] Sence hangi renk olacak?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.4,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Turuncu! Kırmızı ile sarı karışınca turuncu olur!",
+       "say": "[excited] TURUNCU! [slowly] Kırmızı ile sarı karışınca turuncu olur!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "6": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "uras",
+       "text": "Turuncu, benim rengim!",
+       "say": "[playful] Turuncu, benim rengim!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Turuncu!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı ile Mavi",
+   "emoji": "💜",
+   "ara": "Kırmızı ile mavi karışınca hangi renk olur?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 230
+       },
+       {
+        "e": "@boya_mavi",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 230,
+        "flip": true
+       },
+       {
+        "e": "@dokuk_kirmizi",
+        "x": 0.39,
+        "y": 0.8,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@dokuk_mavi",
+        "x": 0.61,
+        "y": 0.8,
+        "size": 290,
+        "flip": true,
+        "hidden": true
+       },
+       {
+        "e": "@golet_mor",
+        "x": 0.5,
+        "y": 0.87,
+        "size": 330,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "ada",
+       "text": "Kırmızı ile maviyi karıştırsak ne olur?",
+       "say": "[curious] Kırmızı ile maviyi karıştırsak ne olur?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "talk",
+         "say": "Ne olur?"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Uras kırmızı kovayı devirdi. Şırıl şırıl!",
+       "say": "[playful] Uras kırmızı kovayı devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "exit": 1
+        },
+        "4": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Ada mavi kovayı devirdi. Şırıl şırıl!",
+       "say": "[playful] Ada mavi kovayı devirdi. [excited] Şırıl şırıl!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "5": {
+         "enter": 1
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Kırmızı ile mavi karışıyor... Sence hangi renk olacak?",
+       "say": "[whispers] Kırmızı ile mavi karışıyor... [curious] Sence hangi renk olacak?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.4,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Mor! Kırmızı ile mavi karışınca mor olur!",
+       "say": "[excited] MOR! [slowly] Kırmızı ile mavi karışınca mor olur!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "6": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sen de Yap!",
+   "emoji": "🖐️",
+   "ara": "Evde renk karıştırma nasıl yapılır?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.4,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@boya_sari",
+        "x": 0.5,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@boya_mavi",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@golet_yesil",
+        "x": 0.35,
+        "y": 0.97,
+        "size": 250
+       },
+       {
+        "e": "@golet_turuncu",
+        "x": 0.5,
+        "y": 0.97,
+        "size": 250
+       },
+       {
+        "e": "@golet_mor",
+        "x": 0.65,
+        "y": 0.97,
+        "size": 250
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Evde de renkleri karıştırabilirsin.",
+       "say": "[excited] Şimdi sıra SENDE! Evde de renkleri karıştırabilirsin.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Bir büyüğünden iki parmak boyası iste: sarı ile mavi.",
+       "say": "[warmly] Bir büyüğünden iki parmak boyası iste: SARI ile mavi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Bir kâğıda biraz sarı koy... yanına da biraz mavi koy.",
+       "say": "[slowly] Bir kâğıda biraz sarı koy... yanına da biraz mavi koy.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.3,
+       "pause": 6.0,
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       },
+       "gorsel_yok": "kâğıt izleyicinin evinde; ekranda kovalar"
+      },
+      {
+       "id": "c4s0l3",
+       "who": "anne",
+       "text": "Şimdi parmağınla karıştır. Karıştır, karıştır, karıştır!",
+       "say": "[playful] Şimdi parmağınla karıştır. Karıştır, karıştır, karıştır!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 12.0,
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Hangi renk oldu? Yeşil! Aferin sana!",
+       "say": "[curious] Hangi renk oldu? [excited] YEŞİL! Aferin sana!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy",
+         "say": "Yeşil!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l5",
+       "who": "anne",
+       "text": "Şimdi de kırmızı ile sarıyı dene! Karıştır, karıştır!",
+       "say": "[excited] Şimdi de KIRMIZI ile sarıyı dene! Karıştır, karıştır!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 12.0,
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c4s0l6",
+       "who": "anne",
+       "text": "Bu sefer ne oldu? Turuncu! Harika!",
+       "say": "[curious] Bu sefer ne oldu? [excited] TURUNCU! Harika!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Turuncu!"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l7",
+       "who": "anne",
+       "text": "Boyayı ağzımıza, yüzümüze sürmeyiz. Sadece kâğıda boyarız.",
+       "say": "[softly] Boyayı ağzımıza, yüzümüze sürmeyiz. [warmly] Sadece kâğıda boyarız.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "kâğıt izleyicinin evinde",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l8",
+       "who": "anne",
+       "text": "Sen olsan hangi iki rengi karıştırırdın?",
+       "say": "[curious] Sen olsan hangi iki rengi karıştırırdın?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "zoom": 1.3,
+       "pause": 6.0,
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hangi Renkler Ne Olur?",
+   "emoji": "🌈",
+   "ara": "Hangi renkler karışınca ne olur?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.235,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.765,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@boya_kirmizi",
+        "x": 0.4,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@boya_sari",
+        "x": 0.5,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@boya_mavi",
+        "x": 0.6,
+        "y": 0.64,
+        "size": 170
+       },
+       {
+        "e": "@golet_yesil",
+        "x": 0.35,
+        "y": 0.97,
+        "size": 250
+       },
+       {
+        "e": "@golet_turuncu",
+        "x": 0.5,
+        "y": 0.97,
+        "size": 250
+       },
+       {
+        "e": "@golet_mor",
+        "x": 0.65,
+        "y": 0.97,
+        "size": 250
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Sarı ile mavi yeşil, kırmızı ile sarı turuncu, kırmızı ile mavi mor olur!",
+       "say": "[slowly] Sarı ile mavi YEŞİL, kırmızı ile sarı TURUNCU, kırmızı ile mavi MOR olur!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Resim bitti! Uras ile Ada, kovaları birlikte topladı. Aferin size!",
+       "say": "[happy] Resim bitti! Uras ile Ada, kovaları BİRLİKTE topladı. Aferin size!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.34,
+         "dur": 1.4
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.66,
+         "dur": 1.4
+        },
+        "2": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "3": {
+         "exit": 1,
+         "bekle": 2.0
+        },
+        "4": {
+         "exit": 1,
+         "bekle": 2.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "SENCE|HANGİ RENK?",
+  "cover": {
+   "who": "ada",
+   "word": "YEŞİL!",
+   "color": "#2EAD4B",
+   "hero": "@golet_yesil"
+  },
+  "title": "Sarı ile Mavi Karışınca Ne Olur? 🎨 #shorts",
+  "description": {
+   "greeting_emoji": "🎨",
+   "hook": "Sarı ile mavi karışınca hangi renk olur? Önce sen tahmin et!",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "renkkarıştırma"
+  ]
+ },
+ "arka": [
+  "2026-12-07",
+  "2026-12-14",
+  "2026-12-10"
+ ]
+}
