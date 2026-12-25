@@ -1072,6 +1072,25 @@
         "x": 0.65,
         "y": 0.96,
         "size": 250
+       },
+       {
+        "e": "@boya_kirmizi",
+        "size": 150,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@boya_sari",
+        "size": 150,
+        "hidden": true,
+        "tut": 1,
+        "tut_ileri": 0.32
+       },
+       {
+        "e": "@boya_mavi",
+        "size": 150,
+        "hidden": true,
+        "tut": 1
        }
       ]
      },
@@ -1106,14 +1125,22 @@
        "cam": "genis",
        "do": {
         "2": {
-         "tut": 0
+         "exit": 1
         },
         "3": {
-         "tut": 0,
-         "tut_ileri": 0.3
+         "exit": 1
         },
         "4": {
-         "tut": 1
+         "exit": 1
+        },
+        "8": {
+         "enter": 1
+        },
+        "9": {
+         "enter": 1
+        },
+        "10": {
+         "enter": 1
         },
         "0": {
          "act": "walk",
@@ -1148,7 +1175,7 @@
    "who": "ada",
    "word": "SARI+MAVİ=?",
    "color": "#2EAD4B",
-   "hero": "@boya_mavi"
+   "hero": "@boya_sari"
   },
   "title": "Sarı ile Mavi Karışınca Ne Olur? 🎨 #shorts",
   "description": {
