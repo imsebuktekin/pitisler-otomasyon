@@ -1,0 +1,1299 @@
+{
+ "date": "2026-12-26",
+ "kadro": "aile",
+ "title": "Kartondan Ev Yapımı 🏠 Yağmur Yağınca Ne Oldu? | Pitişler",
+ "arama": "kartondan ev yapımı",
+ "intro_title": "Kartondan Ev",
+ "thumbnail": {
+  "style": "masal",
+  "title": "KARTONDAN|EV YAPIMI",
+  "bg": "park@kis",
+  "yagmur": true,
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.45,
+  "scene": [
+   {
+    "e": "@karton_ev",
+    "x": 0.405,
+    "ayak": 0.8,
+    "size": 385,
+    "z": 1
+   },
+   {
+    "e": "@ada3_kis",
+    "x": 0.665,
+    "ayak": 0.985,
+    "size": 520,
+    "act": "sad",
+    "z": 3
+   },
+   {
+    "e": "@uras3_kis",
+    "x": 0.885,
+    "ayak": 0.985,
+    "size": 520,
+    "act": "happy",
+    "z": 4,
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "yaratici",
+  "aliskanliklar"
+ ],
+ "description": {
+  "greeting_emoji": "🏠",
+  "hook": "Uras ile Ada kocaman bir karton kutudan ev yapıyor. Ama birden yağmur başlıyor! Karton ev ne olacak?",
+  "intro": "Anne anlatıyor; Baba kutuya kapı ve pencere açıyor, Uras ile Ada evlerinde saklambaç oynuyor. Yağmur gelince Uras'ın bir fikri var.",
+  "bullets": [
+   "📦 Kocaman bir kutudan ev yapılır",
+   "✂️ Kartonu kesme işini büyükler yapar",
+   "🌧️ Karton ıslanınca yumuşar",
+   "🏠 Karton evleri içeride kurarız",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Sen kartondan ne yapmak isterdin?",
+  "method": "Öykü bir sorunla başlar (kutudan ne yapsak?), yağmurla bir engel gelir, kahramanlar çözerken çocuk öğrenir. Anne kuralı yavaş ve tek vurguyla söyler; sonda dört soruyla tekrar edilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Evde büyük bir kutuyla birlikte ev yapabilirsiniz: kesme işini siz yapın, çocuğunuz boyasın ve süslesin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "kartondanev",
+  "kendinyap",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "kartondan ev yapımı",
+  "kartondan ev",
+  "karton kutudan ev",
+  "kendin yap çocuklar",
+  "karton oyuncak",
+  "yağmur",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Kocaman Bir Kutu",
+   "emoji": "📦",
+   "ara": "Kartondan ev nasıl yapılır?",
+   "scenes": [
+    {
+     "bg": "park@kis",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.22,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.36,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_kutu",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 300
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560,
+        "hidden": true
+       },
+       {
+        "e": "☂",
+        "size": 220,
+        "hidden": true,
+        "tut": 0,
+        "tut_yuk": 0.86,
+        "tut_ileri": 0.02
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün kartondan kocaman bir ev yapacağız!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün kartondan KOCAMAN bir ev yapacağız!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Bahçede kocaman bir karton kutu var. Bu kutudan ne yapsak?",
+       "say": "[curious] Bahçede kocaman bir karton kutu var. [playful] Bu kutudan ne yapsak?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "ada",
+       "text": "Bir ev yapalım!",
+       "say": "[excited] Bir EV yapalım!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Ev yapalım!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Ev mi? Harika fikir! dedi Baba.",
+       "say": "[happy] Ev mi? Harika fikir! [warmly] dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Harika fikir!"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kapıyı Büyükler Keser",
+   "emoji": "✂️",
+   "ara": "Kartondan ev yaparken kapıyı kim keser?",
+   "scenes": [
+    {
+     "bg": "park@kis",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.22,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.36,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_kutu",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 300
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560,
+        "hidden": true
+       },
+       {
+        "e": "☂",
+        "size": 220,
+        "hidden": true,
+        "tut": 0,
+        "tut_yuk": 0.86,
+        "tut_ileri": 0.02
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Önce bir kapı lazım. Kartonu kesme işini büyükler yapar.",
+       "say": "[slowly] Önce bir KAPI lazım. [warmly] Kartonu kesme işini büyükler yapar.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.74,
+         "dur": 1.4
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Baba kutuya bir kapı açtı, iki de pencere.",
+       "say": "[playful] Baba kutuya bir kapı açtı, iki de pencere.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "3": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "4": {
+         "enter": 1,
+         "bekle": 1.6
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Ve işte... kartondan bir ev!",
+       "say": "[excited] Ve işte... kartondan bir EV!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "uras",
+       "text": "Benim evim! Benim evim!",
+       "say": "[playful] Benim EVİM! Benim evim!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Benim evim!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Uras ile Ada, evin kapısından içeri girdi.",
+       "say": "[warmly] Uras ile Ada, evin kapısından İÇERİ girdi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.3
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.61,
+         "dur": 1.1
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "anne",
+       "text": "Tık tık! Kim var orada? dedi Baba.",
+       "say": "[whispers] Tık tık! Kim var orada? [warmly] dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "exit": 1
+        },
+        "1": {
+         "exit": 1
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.7,
+         "dur": 0.8,
+         "say": "Tık tık!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l6",
+       "who": "anne",
+       "text": "Biziz! diye güldü Uras ile Ada.",
+       "say": "[excited] Biziz! [playful] diye güldü Uras ile Ada.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "to": 0.28,
+         "dur": 1.0
+        },
+        "1": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "to": 0.41,
+         "dur": 0.9
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Eyvah, Yağmur!",
+   "emoji": "🌧️",
+   "ara": "Karton yağmurda ıslanırsa ne olur?",
+   "scenes": [
+    {
+     "bg": "park@kis",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.28,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.41,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.74,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_kutu",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560,
+        "hidden": false
+       },
+       {
+        "e": "☂",
+        "size": 220,
+        "hidden": true,
+        "tut": 0,
+        "tut_yuk": 0.86,
+        "tut_ileri": 0.02
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Birden gökyüzü karardı ve yağmur yağmaya başladı!",
+       "say": "[gasps] Birden gökyüzü karardı ve yağmur YAĞMAYA başladı!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "yagmur": true,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Evim ıslanacak! dedi Ada.",
+       "say": "[sad] Evim ıslanacak! [softly] dedi Ada.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "sad",
+         "say": "Evim ıslanacak!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Çünkü karton suyu sevmez. Islanınca yumuşar.",
+       "say": "[slowly] Çünkü karton suyu sevmez. Islanınca YUMUŞAR.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "genel bilgi; ev ıslanmadan kurtarılıyor",
+       "do": {
+        "1": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Uras'ın aklına bir fikir geldi. Şemsiye! dedi Uras.",
+       "say": "[excited] Uras'ın aklına bir fikir geldi. Şemsiye! [warmly] dedi Uras.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "5": {
+         "enter": 1
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Şemsiye!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Uras şemsiyeyi evin önüne tuttu.",
+       "say": "[playful] Uras şemsiyeyi evin önüne TUTTU.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.49,
+         "dur": 1.0
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "anne",
+       "text": "Ama yağmur hızlandı. Evi içeri taşıyalım! dedi Baba.",
+       "say": "[curious] Ama yağmur hızlandı. [deep voice] Evi içeri taşıyalım! dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "İçeri taşıyalım!"
+        }
+       }
+      },
+      {
+       "id": "c2s0l6",
+       "who": "anne",
+       "text": "Baba karton evi kucakladı. Hep birlikte içeri koştular!",
+       "say": "[happy] Baba karton evi kucakladı. [excited] Hep birlikte içeri koştular!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "4": {
+         "tut": 2
+        },
+        "2": {
+         "act": "walk",
+         "to": 1.3,
+         "dur": 3.0,
+         "bekle": 0.6
+        },
+        "0": {
+         "act": "run",
+         "to": 1.25,
+         "dur": 2.2,
+         "bekle": 1.2
+        },
+        "1": {
+         "act": "run",
+         "to": 1.2,
+         "dur": 2.4,
+         "bekle": 1.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ev İçinde Ev",
+   "emoji": "🏠",
+   "ara": "Karton ev nereye kurulur?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.26,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.38,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Karton ev şimdi salonun ortasında. Hiç ıslanmadı!",
+       "say": "[warmly] Karton ev şimdi salonun ortasında. [happy] Hiç ISLANMADI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Karton evleri içeride kurarız. Yağmurda dışarıda bırakmayız.",
+       "say": "[slowly] Karton evleri İÇERİDE kurarız. Yağmurda dışarıda bırakmayız.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "ada",
+       "text": "Evimiz kupkuru!",
+       "say": "[happy] Evimiz KUPKURU!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Kupkuru!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Uras ile Ada evin içine saklandı. Saklambaç!",
+       "say": "[playful] Uras ile Ada evin içine saklandı. [whispers] Saklambaç!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.5499999999999999,
+         "dur": 1.2
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.6,
+         "dur": 1.0
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Uras nerede? Ada nerede? Cee!",
+       "say": "[curious] Uras nerede? Ada nerede? [excited] CEE!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "exit": 1
+        },
+        "1": {
+         "exit": 1
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "İşte buradalar! Ev içinde ev ne güzel!",
+       "say": "[happy] İşte buradalar! [warmly] Ev içinde EV ne güzel!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "to": 0.4,
+         "dur": 0.9
+        },
+        "1": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "to": 0.76,
+         "dur": 0.9
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Kartondan ev yapmak için ne gerekir?",
+   "scenes": [
+    {
+     "bg": "home",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🏠",
+        "label": "Ev"
+       },
+       {
+        "emoji": "🚗",
+        "label": "Araba"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana DÖRT soru soracağım. Hazır mısın?",
+       "model": "eleven_v4"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Kocaman kutudan ne yaptık? Ev mi, araba mı?",
+       "say": "[curious] Kocaman kutudan ne yaptık? Ev mi, araba mı?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "ada",
+       "text": "Ev!",
+       "say": "[excited] EV!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Ev!"
+        }
+       }
+      },
+      {
+       "id": "c4s1l1",
+       "who": "anne",
+       "text": "Bravo! Kartondan bir ev yaptık.",
+       "say": "[happy] Bravo! Kartondan bir EV yaptık.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🧒",
+        "label": "Çocuklar"
+       },
+       {
+        "emoji": "👨",
+        "label": "Büyükler"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s2l0",
+       "who": "anne",
+       "text": "Kartonu kim keser? Çocuklar mı, büyükler mi?",
+       "say": "[curious] Kartonu kim keser? Çocuklar mı, büyükler mi?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s3l0",
+       "who": "uras",
+       "text": "Büyükler!",
+       "say": "[playful] BÜYÜKLER!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Büyükler!"
+        }
+       }
+      },
+      {
+       "id": "c4s3l1",
+       "who": "anne",
+       "text": "Aferin! Kesme işini büyükler yapar.",
+       "say": "[excited] Aferin! Kesme işini BÜYÜKLER yapar.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🧱",
+        "label": "Sertleşir"
+       },
+       {
+        "emoji": "💧",
+        "label": "Yumuşar"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s4l0",
+       "who": "anne",
+       "text": "Karton ıslanınca ne olur? Sertleşir mi, yumuşar mı?",
+       "say": "[curious] Karton ıslanınca ne olur? Sertleşir mi, yumuşar mı?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s4l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s5l0",
+       "who": "ada",
+       "text": "Yumuşar!",
+       "say": "[warmly] Yumuşar!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Yumuşar!"
+        }
+       }
+      },
+      {
+       "id": "c4s5l1",
+       "who": "anne",
+       "text": "Doğru! Karton ıslanınca yumuşar.",
+       "say": "[slowly] Doğru! Karton ıslanınca YUMUŞAR.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "yağmur bölümünde anlatıldı",
+       "do": {
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🌧️",
+        "label": "Dışarı"
+       },
+       {
+        "emoji": "🏠",
+        "label": "İçeri"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s6l0",
+       "who": "anne",
+       "text": "Yağmur yağınca karton evi nereye koyarız? Dışarı mı, içeri mi?",
+       "say": "[curious] Yağmur yağınca karton evi nereye koyarız? Dışarı mı, içeri mi?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s6l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s7l0",
+       "who": "uras",
+       "text": "İçeri!",
+       "say": "[excited] İÇERİ!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "İçeri!"
+        }
+       }
+      },
+      {
+       "id": "c4s7l1",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[excited] DÖRT soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 1.0
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 1.0
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.0
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Kartondan ev yaparken nelere dikkat edilir?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.85,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@karton_ev",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Kocaman bir kutudan ev yaptık. Kesme işini büyükler yapar.",
+       "say": "[warmly] Kocaman bir kutudan ev yaptık. Kesme işini BÜYÜKLER yapar.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Karton ıslanınca yumuşar, onu içeride tutarız. Ne güzel bir ev!",
+       "say": "[slowly] Karton ıslanınca yumuşar, onu İÇERİDE tutarız. [happy] Ne güzel bir ev!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "yağmur bölümünde gösterildi",
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 1.5
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 1.5
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.5
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "arka": [
+  "2026-12-21",
+  "2026-12-14",
+  "2026-12-07"
+ ],
+ "short": {
+  "chapter": 2,
+  "scenes": [
+   0
+  ],
+  "hook": "EYVAH!|YAĞMUR!",
+  "cover": {
+   "who": "ada",
+   "word": "YAĞMUR!",
+   "color": "#2F8FE0",
+   "hero": "@karton_ev"
+  },
+  "title": "Karton Ev Yağmurda Kaldı! 🌧️ #shorts",
+  "description": {
+   "greeting_emoji": "🏠",
+   "hook": "Yağmur başladı! Karton ev ne olacak?",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "kartondanev"
+  ]
+ }
+}

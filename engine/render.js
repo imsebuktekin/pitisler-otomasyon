@@ -286,7 +286,7 @@ function drawScene(seg, t) {
   // Araç yerinde sürüyorsa yolun çizgileri kayar (yol akıyor hissi)
   const suruyor = storyActs(seg, t).some(a => a.v && a.act === 'drive' && !a.moving); ARKA.setKay(suruyor ? t * W * .42 : 0);
   const yg = yagmurG(seg, t);
-  let s = fk ? P.rainfall(W, H, t, yg) + drawFilm(fk, t) : P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
+  let s = fk ? drawFilm(fk, t) + P.rainfall(W, H, t, yg) : P.background(sc.bg || 'sunburst', W, H, t, C.sunburst);
   if (sc.snow && !fk) s += P.snowfall(W, H, t, 40, 1);
   const storyS = sc.show && sc.show.type === 'story';
   // family=True: OLAY ARKA PLANDA CANLANIR, aile ön planda izler/konuşur (kullanıcı, 2026-12-07: "arka planı daha proaktif kullan")
