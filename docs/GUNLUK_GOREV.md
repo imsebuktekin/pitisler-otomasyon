@@ -6,7 +6,7 @@
 > 3. **Kapak rengi canlı** (doygunluk en az ~0,54, kendiliğinden). Kapakta gerçek olay anı: `kare=dict(replik="c2s0l3", ek=.6, zoom=1.2, x=.4, y=.5)` filmden kare alır.
 > 4. **Başlık en çok 62 karakter** (Shorts dahil): aranan cümle + olay + "| Pitişler". Uzunsa `make_episode.py` durur. Masal adı uzunsa sondaki "| Pitişler" düşer.
 > 5. **Süre en az 6 dakika**, konuya göre uzar. Yeni öykünün uzunluğunu ElevenLabs kredisi belirler (dakikası ~400-550 kredi; bölüm sınırı aynı: 3.000, cuma 4.500).
-> 6. **Yeni öykü başta, eskiler arkada:** `make_episode.py` aynı temadan 1-3 yayınlanmış öyküyü seçer (`EP["arka"]`), toplam ~14-20 dakika olur, yeni ses gerekmez. Yeni öyküde veda etme ("Hoşça kal" yok): arkadan öykü gelir. Pazar videosuna eklenmez.
+> 6. **TEKRAR YOK (kullanıcı, 2026-12-26: "son videoların hepsinde kepçe, damperli kamyon var, çok tekrarlıyorsun"):** yeni öykü başta gelir; arkaya eski öykü ancak son 30 günde HİÇBİR videoda (kendi günü, pazar derlemesi, başka videonun arkası) görünmediyse eklenir. Uygun öykü yoksa hiçbir şey eklenmez, video kısa kalır: **kısa video, tekrardan iyidir**. Seçimi `make_episode.py` yapar, `arka`'ya elle öykü YAZMA. Kepçe, damperli kamyon, vinç gibi iş makineleri 30 gün boyunca yeni öyküde de kullanılmaz (`make_episode.py` durur). Konu seçerken son 14 günün konularına ve kahramanlarına bak, aynısını seçme. Arkaya öykü eklenmiyorsa video kısa bir vedayla biter. Pazar videosuna eklenmez.
 > 7. **Tek tıkla abone** bağlantısı açıklamanın başındadır (kendiliğinden).
 > 8. **Mevsime uygun giyim ve tema:** senaryoda yine `@ada3 @uras3 @anne3 @baba3` yaz; kıyafeti `tools/mevsim.py` seçer (kış dışarısı: bere, atkı, bot; ev, okul ve araba içi: uzun kol). Kışın dış sahneye `bg="winter"` ya da `"park@kis"` ver; olayı da mevsimden seç (kar, yılbaşı, yağmur, plaj…).
 
@@ -47,7 +47,7 @@ Shorts'u 17:00'de** (Türkiye saati) yayına alır. Denetim çizimi en geç **07
   ya da "sen de …" repliğinden sonra en çok 1,71 sn, bölüm geçişi 1,2-1,5 sn, açılış 4,5 sn; konuşma yokken fon müziği yükselir.
   4 sn'den kısa `pause` değerleri kısaltılır. 4 sn ve üstü `pause` yalnız konuşmasız HAREKET sahnesi içindir (cuma yapımı) ve o sürede
   sahnede sürekli bir şey olmalıdır; `wait=True` beklemeyi aynen korur, çok nadir kullan.
-  Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video en az 6 dakikadır (eski öyküler arkada).
+  Bu belgedeki eski süre hedefleri (7-8, 6-7 dk) ve "pause ile süre doldur" önerileri GEÇERSİZ: video en az 6 dakikadır.
   Daha uzun olsun istiyorsan kredi sınırı içinde daha çok olay ve cümle yaz. Cuma yine 10 dakikayı geçer.
 - **ANLATICI VURGUSU (kullanıcı, 2026-12-23; onaylandı, TÜM KARAKTER SESLERİ için kalıcı):** Kimse düz okumaz, oynar: Anne, Baba, Ada, Uras, hayvanlar.
   Hız (1,03 kat, en çok 14,4 harf/sn), cümle araları ve vurgu düzeni her seste aynıdır. Her repliği yazarken "burada ne hissettiriyorum?" diye sor:
@@ -110,7 +110,7 @@ Shorts'u 17:00'de** (Türkiye saati) yayına alır. Denetim çizimi en geç **07
 Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 1. `account_get_usage` çağır. `kalan = character_limit - character_count`. Yenilemeye kalan günleri
    `next_character_count_reset_unix`'ten hesapla, pazarları çıkar, perşembeyi iki say → `gun` (haftada 7 yeni video, en çok 22.500 kredi).
-   **25-30 Aralık özel plan:** 23 Aralık gecesi 12.063 kredi kaldı, yenileme 30 Aralık 18:26. 24 Aralık ~1.900; 25 Aralık en çok 3.000; 26, 28, 29 ve 30 Aralık en çok 1.700'er.
+   **25-30 Aralık özel plan:** 23 Aralık gecesi 12.063 kredi kaldı, yenileme 30 Aralık 18:26. 24 Aralık ~1.900; 25 Aralık en çok 3.000; 26, 28, 29 ve 30 Aralık en çok 1.700'er. **26 Aralık öğlen 5.438 kredi kaldı:** 28, 29 ve 30 Aralık en çok 1.800'er (~3,5-4 dk konuşma). Bu üç gün video 6 dakikadan kısa kalabilir; eski öyküyle UZATMA. Kısa kalan süreyi konuşmasız ama sürekli hareketli olay sahneleriyle (kovalama, arama, yakalama) biraz uzatabilirsin. 31 Aralık'tan itibaren yeni öykü yine en az 6 dk.
    Bu dört bölüm daha kısa olur (4-5 dk, ses kalitesi ve model aynı kalır); yaratıcılık bölümünün süresini konuşmasız yapım sahneleri taşır.
    `gunluk = kalan / gun`.
 2. Moda karar ver ve raporda yaz:
@@ -125,7 +125,7 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
    Sınır aşılıyorsa replikleri kısalt; asla sınırı aşarak üretme.
    Süreyi ücretsiz kısımlarla doldur: ARKA PLANDA OLAY SAHNELERİ (araçlar/hayvanlar konuşmasız hareket ederken `pause` ile
    aksiyonu izlet), izleyiciye cevap beklemeleri (`pause`), sayma ve gösterim sahneleri.
-   Yeni öykü hedefi en az 6 dakika; kredi yetmezse kısa kalır, toplamı arkadaki eski öyküler tamamlar.
+   Yeni öykü hedefi en az 6 dakika; kredi yetmezse kısa kalır, eski öyküyle doldurulmaz (tekrar yok).
 4. **Günlük bölümlerde ŞARKI YOK (kullanıcı, 2026-12-07, ikinci ve kesin uyarı):** "Şarkıları sırf yapmak için yapmışsın, kesik kesik, sözler ve şarkı
    tutmuyor. Düzgün yapamıyorsan bir daha yapma." Bu yüzden **günlük bölümlere şarkı sahnesi, şarkı daveti,
    "Sen de söyle", kütüphane şarkısı ve `--yeni-sarki` KONMAZ**. Önceden yazılmış bir `source.py`'de şarkı varsa çıkar.
@@ -516,7 +516,7 @@ Senaryoya bir şey eklemen gerekmez; Anne açılışta "Abone olmayı unutma!" d
    **Şarkıyı yazıya dök** (karakterlerin ağız hareketi ve karaoke için zorunlu): şarkı URL'sini `creative_attach_reference_file`
    ile flow'a ekle → `creative_transcribe_audio` (`eleven_scribe_v1`) → `words_download_url`'yi
    `episodes/$D/audio/song.words.json` olarak indir (bu dosya depoya gönderilir).
-8. **Kontrol:** `python3 tools/build.py episodes/$D`. Toplam süre en az 6:00 (hedef ~14-20 dk, arkadaki öykülerle). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
+8. **Kontrol:** `python3 tools/build.py episodes/$D`. Toplam süre en az 6:00 (yalnız yeni öykü; eski öykü ancak tekrar olmuyorsa eklenir). Kredi bütçesini aşmadan sahne ekle ya da çıkar.
    İki kare kontrol et: `node engine/render.js episodes/$D/build/timeline_long.json x --frame 120 --png /tmp/k.jpg`.
 9. **Denetçi, sonra gönder:** aşağıdaki "Denetçi" adımlarını bitir, onay yazılınca `touch episodes/$D/READY`, `git add episodes/$D` (build klasörü hariç), commit ve push.
    Gönderim, GitHub Actions'taki "Bölümü üret ve yayınla" iş akışını başlatır.

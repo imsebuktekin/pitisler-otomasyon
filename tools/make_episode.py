@@ -99,6 +99,9 @@ import mevsim, arka_oyku
 print(mevsim.giydir(EP))
 _sn = sum(len(l["text"]) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"]) / 14 + sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"]) * .85 + 20
 EP["arka"] = arka_oyku.sec(EP, _sn)
+_t = arka_oyku.insaat_tekrari(EP)
+if _t and not EP.get("tekrar_gec"): sys.exit(f"DURDU: kepçe, damperli kamyon, vinç gibi iş makineleri son 30 günde {', '.join(_t)} öykülerinde vardı (kullanıcı, 2026-12-26: çok tekrarlıyorsun). Başka kahraman seç; kullanıcı istediyse EP'ye tekrar_gec=\"sebep\" yaz.")
+if not EP["arka"] and EP.get("type") != "compilation": print("Arkaya eklenecek tekrarsız eski öykü yok: video yalnız yeni öyküyle yayınlanır; sonunu kısa bir vedayla kapat.")
 print(f"Yeni öykü ~{_sn / 60:.1f} dk (hedef en az 6; kredi yetmiyorsa kısa kalabilir). Arkaya: {', '.join(EP['arka']) or 'yok'}")
 json.dump(EP, open(os.path.join(ep_dir, "episode.json"), "w"), ensure_ascii=False, indent=1)
 json.dump(jobs, open(os.path.join(ep_dir, "voice_jobs.json"), "w"), ensure_ascii=False, indent=1)

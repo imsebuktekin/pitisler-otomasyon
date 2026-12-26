@@ -9,6 +9,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import mantik_denetim
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); EPS = os.path.join(ROOT, "episodes")
 HEDEF, EN_COK, EN_FAZLA, BASLA = 14 * 60, 20 * 60, 3, "2026-12-07"   # toplam en az ~14 dk, en çok 20 dk, en fazla 3 eski öykü
+ARA_GUN = 30   # TEKRAR YOK (kullanıcı, 2026-12-26: "son videoların hepsinde kepçe, damperli kamyon var, çok tekrarlıyorsun"): 30 gün içinde herhangi bir videoda görünen öykü arkaya konmaz
+INSAAT = re.compile(r"^@(kepce|damperli|vinc|beton|dozer|silindir|ekskavator)")
 ATLA = ("Bugün Neler Öğrendik", "Masaldan Ne Öğrendik", "Hadi Bakalım", "Hep Birlikte Söyle")
 KOTU = re.compile(r"İbrahim|\bDemet\b(?! demet)|\bben (Ada|Uras|Anne|Baba)\b|^Merhaba|^Günaydın|abone")   # eski girişler ve yasak adlar
 oku = lambda p, y=None: json.load(open(p)) if os.path.exists(p) else y
@@ -46,17 +48,32 @@ def sure(d, chs):
     return sum(max(.3, x - .35) / 1.03 + .85 for x in s) + 1.3 * len(chs)
 
 
+def son_gorunen(ep):
+    """Son ARA_GUN günde yayınlanan ya da hazırlanan videolarda görünen bütün öyküler (derleme kaynakları ve arkaya eklenenler dahil)."""
+    bugun, k = dt.date.fromisoformat(ep["date"][:10]), set()
+    for d in sorted(os.listdir(EPS)):
+        e = oku(os.path.join(EPS, d, "episode.json")) if re.match(r"\d{4}-", d) else None
+        if e and e.get("title") != ep.get("title") and 0 <= (bugun - dt.date.fromisoformat(d[:10])).days < ARA_GUN: k |= {d, *(e.get("arka") or []), *(e.get("sources") or [])}
+    return k
+
+
+def insaat_tekrari(ep):
+    """Yeni öyküde iş makinesi varsa ve son 30 günde de vardıysa hangi günlerde olduğunu döndürür."""
+    var = lambda chs: any(INSAAT.match(str(a.get("e"))) for c in chs for s in c["scenes"] for a in ((s.get("show") or {}).get("actors") or []))
+    if ep.get("type") == "compilation" or not var(ep["chapters"]): return []
+    return [d for d in sorted(son_gorunen(ep)) if var((oku(os.path.join(EPS, d, "episode.json")) or {"chapters": []})["chapters"])]
+
+
 def sec(ep, yeni_sn):
-    """Aynı tür (masal/öğretici) ve ortak oynatma listesi önce; son 5 günün videoları ve son 7 günde arkaya eklenenler alınmaz; çok izlenen önde."""
+    """Aynı tür (masal/öğretici) ve ortak oynatma listesi önce; son 30 günde HERHANGİ bir videoda (kendi günü, pazar derlemesi, başka videonun arkası) görünen öykü alınmaz; uygun yoksa hiçbir şey eklenmez."""
     if ep.get("type") == "compilation" or "arka" in ep: return ep.get("arka") or []
     bugun = dt.date.fromisoformat(ep["date"][:10]); st = (oku(os.path.join(ROOT, "config", "video_stats.json"), {}) or {}).get("videos", {})
-    kull, aday = set(), []
+    kull, aday = son_gorunen(ep), []
     for d in sorted(os.listdir(EPS)):
         e = oku(os.path.join(EPS, d, "episode.json"))
         if not e or not re.match(r"\d{4}-", d): continue
         gun = (bugun - dt.date.fromisoformat(d[:10])).days
-        if 0 <= gun <= 7 and e.get("title") != ep.get("title"): kull |= set(e.get("arka") or [])
-        if gun < 5 or d < BASLA or e.get("type") == "compilation" or not os.path.exists(os.path.join(EPS, d, "published.json")): continue
+        if gun < ARA_GUN or d in kull or d < BASLA or e.get("type") == "compilation" or not os.path.exists(os.path.join(EPS, d, "published.json")): continue
         if not any((s.get("show") or {}).get("type") == "story" for c in e["chapters"] for s in c["scenes"]): continue
         if bool(e.get("masal")) != bool(ep.get("masal")): continue   # aynı tema: öğretici videonun arkasına masal gelmez
         h = mantik_denetim.denetle(bolumler(d)[1])
@@ -65,7 +82,7 @@ def sec(ep, yeni_sn):
     L = set(ep.get("playlists") or [])
     def puan(x):
         d, e = x; pub = oku(os.path.join(EPS, d, "published.json"), {})
-        return (bool(e.get("masal")) == bool(ep.get("masal")), d not in kull, len(L & set(e.get("playlists") or [])), st.get(pub.get("long"), {}).get("views", 0))
+        return (bool(e.get("masal")) == bool(ep.get("masal")), len(L & set(e.get("playlists") or [])), st.get(pub.get("long"), {}).get("views", 0))
     secili, top = [], yeni_sn
     for d, e in sorted(aday, key=puan, reverse=True):
         if top >= HEDEF or len(secili) >= EN_FAZLA: break

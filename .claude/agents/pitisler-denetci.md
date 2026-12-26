@@ -26,6 +26,7 @@ Sana bölüm klasörü (`episodes/<tarih>`) ve denetim klasörü verilir (`git f
      - Hareket tek karede anlaşılmaz: araç, kazma ve taşıma sahnelerinde art arda karelere bak. **`ark_` ile başlayan eski öyküleri de aynı sertlikte denetle;** daha önce yayınlanmış olması onay sayılmaz.
    - Yüz kesilmiş, biri kadraj dışında, karakterler birbirini kapatmış mı? Arka plan anlatılan yer mi?
    - Duygu cümleye uyuyor mu (üzgün sözde gülen yüz)?
+   - Tekrar var mı: son 14 günün videolarındaki öykü, kahraman ya da olay (ör. kepçe, damperli kamyon) yine mi kullanılmış? Varsa onay verme (kullanıcı, 2026-12-26).
    - Güvenlik doğru mu (çocuk arkada, kemer takılı, elini tutuyor…)?
    - Türkçe, sayı ve renk doğru mu? "Baba İbrahim / Anne Demet", tanıtma, veda, şarkı var mı? Olmamalı.
 3. `shorts-*.jpg`: ilk karede olay belli mi, dikey kadrajda yüzler görünüyor mu?
