@@ -129,8 +129,8 @@
         "size": 300,
         "hidden": true,
         "tut": 0,
-        "tut_yuk": 1.12,
-        "tut_ileri": 0.32
+        "tut_yuk": 0.88,
+        "tut_ileri": 0.24
        },
        {
         "e": "✂",
@@ -258,8 +258,8 @@
         "size": 300,
         "hidden": true,
         "tut": 0,
-        "tut_yuk": 1.12,
-        "tut_ileri": 0.32
+        "tut_yuk": 0.88,
+        "tut_ileri": 0.24
        },
        {
         "e": "✂",
@@ -467,8 +467,8 @@
         "size": 300,
         "hidden": true,
         "tut": 0,
-        "tut_yuk": 1.12,
-        "tut_ileri": 0.32
+        "tut_yuk": 0.88,
+        "tut_ileri": 0.24
        },
        {
         "e": "✂",
@@ -552,12 +552,12 @@
        "do": {
         "0": {
          "act": "walk",
-         "to": 0.49,
+         "to": 0.45999999999999996,
          "dur": 1.0
         },
         "1": {
          "act": "walk",
-         "to": 0.3,
+         "to": 0.28,
          "dur": 1.0
         }
        }

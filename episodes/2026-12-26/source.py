@@ -27,7 +27,7 @@ CH = []
 EVX = .58
 def bahce(**ek):
     A = [dict(e="@uras3", x=.22, y=.80, size=520, face="right"), dict(e="@ada3", x=.36, y=.80, size=433, face="right"), dict(e="@baba3", x=.84, y=.80, size=780, face="left"),
-         dict(e="@karton_kutu", x=EVX, y=.80, size=520), dict(e="@karton_ev", x=EVX, y=.80, size=560, hidden=True), dict(e="☂", size=300, hidden=True, tut=0, tut_yuk=1.12, tut_ileri=.32),
+         dict(e="@karton_kutu", x=EVX, y=.80, size=520), dict(e="@karton_ev", x=EVX, y=.80, size=560, hidden=True), dict(e="☂", size=300, hidden=True, tut=0, tut_yuk=.88, tut_ileri=.24),
          dict(e="✂", size=110, hidden=True, tut=2)]   # 6: makas (Baba)
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
@@ -56,7 +56,7 @@ CH.append(dict(title="Eyvah, Yağmur!", emoji="🌧️", ara="Karton yağmurda �
     ("anne", "[sad] Evim ıslanacak! [softly] dedi Ada.", {"cam": "yakin", "do": {1: dict(act="sad", say="Evim ıslanacak!")}}),
     ("anne", "[slowly] Çünkü karton suyu sevmez. Islanınca *yumuşar*.", {"cam": "genis", "gorsel_yok": "genel bilgi; ev ıslanmadan kurtarılıyor", "do": {1: dict(act="sad")}}),
     ("anne", "[excited] Uras'ın aklına bir fikir geldi. Şemsiye! [warmly] dedi Uras.", {"cam": "genis", "do": {5: dict(enter=1), 0: dict(act="happy", hop=1, say="Şemsiye!")}}),
-    ("anne", "[playful] Uras şemsiyeyi evin önüne *tuttu*.", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .09, dur=1.0), 1: dict(act="walk", to=.30, dur=1.0)}}),
+    ("anne", "[playful] Uras şemsiyeyi evin önüne *tuttu*.", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .12, dur=1.0), 1: dict(act="walk", to=.28, dur=1.0)}}),
     ("anne", "[curious] Ama yağmur hızlandı. [deep voice] Evi içeri taşıyalım! dedi Baba.", {"cam": "genis", "do": {2: dict(act="talk", say="İçeri taşıyalım!")}}),
     ("anne", "[happy] Baba karton evi kucakladı. [excited] Hep birlikte içeri koştular!", {"cam": "genis", "do": {4: dict(tut=2), 2: dict(act="walk", to=1.3, dur=3.0, bekle=.6),
         0: dict(act="run", to=1.25, dur=2.2, bekle=1.2), 1: dict(act="run", to=1.2, dur=2.4, bekle=1.0)}}),
