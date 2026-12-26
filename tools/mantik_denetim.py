@@ -16,7 +16,7 @@ ARAC = {"araba": 150, "araba_ici": 170, "taksi": 150, "polis": 150, "saplanan": 
 RENK = {"sarı": "sari", "mavi": "mavi", "kırmızı": "kirmizi", "yeşil": "yesil", "turuncu": "turuncu", "mor": "mor"}
 KARISIM = {"yesil": {"sari", "mavi"}, "turuncu": {"sari", "kirmizi"}, "mor": {"kirmizi", "mavi"}}
 # Eşya, aile ve araçla karşılaştırılır (yalnız "fazla büyük" hatası): gerçek boyun en çok 1,3 katı
-ESYA = {**{f"boya_{r}": 50 for r in RENK.values()}, **{f"dokuk_{r}": 36 for r in RENK.values()}, "karton_kutu": 60, "tencere": 30, "davul": 45, "trompet": 25, "hediye": 40, "sandalye": 80, "masa": 75, "sandik": 60, "gitar": 95}
+ESYA = {**{f"boya_{r}": 50 for r in RENK.values()}, **{f"dokuk_{r}": 36 for r in RENK.values()}, "karton_kutu": 130, "tencere": 30, "davul": 45, "trompet": 25, "hediye": 40, "sandalye": 80, "masa": 75, "sandik": 60, "gitar": 95}
 CM = {**AILE, **HAYVAN, **ARAC, **ESYA}
 KAPALI = {"araba", "taksi", "otobus"}                    # içi görünmeyen araçlar; içi görünen kesit: araba_ici
 KAZAN, HEDEF = {"kepce", "ekskavator"}, {"kum", "camur", "camur_on"}

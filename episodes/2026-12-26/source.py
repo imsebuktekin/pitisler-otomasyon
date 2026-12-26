@@ -27,7 +27,8 @@ CH = []
 EVX = .58
 def bahce(**ek):
     A = [dict(e="@uras3", x=.22, y=.80, size=520, face="right"), dict(e="@ada3", x=.36, y=.80, size=433, face="right"), dict(e="@baba3", x=.84, y=.80, size=780, face="left"),
-         dict(e="@karton_kutu", x=EVX, y=.80, size=300), dict(e="@karton_ev", x=EVX, y=.80, size=560, hidden=True), dict(e="☂", size=220, hidden=True, tut=0, tut_yuk=.86, tut_ileri=.02)]
+         dict(e="@karton_kutu", x=EVX, y=.80, size=520), dict(e="@karton_ev", x=EVX, y=.80, size=560, hidden=True), dict(e="☂", size=300, hidden=True, tut=0, tut_yuk=1.12, tut_ileri=.32),
+         dict(e="✂", size=110, hidden=True, tut=2)]   # 6: makas (Baba)
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
 CH.append(dict(title="Kocaman Bir Kutu", emoji="📦", ara="Kartondan ev nasıl yapılır?", scenes=[
@@ -40,17 +41,17 @@ CH.append(dict(title="Kocaman Bir Kutu", emoji="📦", ara="Kartondan ev nasıl 
 ]))
 CH.append(dict(title="Kapıyı Büyükler Keser", emoji="✂️", ara="Kartondan ev yaparken kapıyı kim keser?", scenes=[
   dict(bg="park@kis", show=dict(type="story", actors=bahce()), lines=[
-    ("anne", "[slowly] Önce bir *kapı* lazım. [warmly] Kartonu kesme işini büyükler yapar.", {"cam": "genis", "do": {2: dict(act="walk", to=.74, dur=1.4)}}),
-    ("anne", "[playful] Baba kutuya bir kapı açtı, iki de pencere.", {"cam": "genis", "do": {2: dict(act="idle"), 3: dict(exit=1, bekle=1.6), 4: dict(enter=1, bekle=1.6)}}),
+    ("anne", "[slowly] Önce bir *kapı* lazım. [warmly] Kartonu kesme işini büyükler yapar.", {"cam": "genis", "do": {2: dict(act="walk", to=EVX + .13, dur=1.4), 6: dict(enter=1, bekle=1.5)}}),
+    ("anne", "[playful] Baba kutuya bir kapı açtı, iki de pencere.", {"cam": "genis", "do": {2: dict(act="idle", face="left"), 3: dict(exit=1, bekle=2.2), 4: dict(enter=1, bekle=2.2), 6: dict(exit=1, bekle=2.6)}}),
     ("anne", "[excited] Ve işte... kartondan bir *ev!*", {"cam": "genis", "do": {0: dict(act="happy", hop=1), 1: dict(act="happy", hop=1)}}),
     ("uras", "[playful] Benim *evim!* Benim evim!", {"cam": "yakin", "do": {0: dict(act="happy", hop=1, say="Benim evim!")}}),
-    ("anne", "[warmly] Uras ile Ada, evin kapısından *içeri* girdi.", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .06, dur=1.3), 1: dict(act="walk", to=EVX + .03, dur=1.1)}}),
-    ("anne", "[whispers] Tık tık! Kim var orada? [warmly] dedi Baba.", {"cam": "genis", "do": {0: dict(exit=1), 1: dict(exit=1), 2: dict(act="walk", to=.70, dur=.8, say="Tık tık!")}}),
+    ("anne", "[warmly] Uras ile Ada, evin kapısından *içeri* girdi.", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .01, dur=1.3, exit=1, bekle=1.5), 1: dict(act="walk", to=EVX + .01, dur=1.0, exit=1, bekle=1.3)}}),
+    ("anne", "[whispers] Tık tık! Kim var orada? [warmly] dedi Baba.", {"cam": "genis", "do": {2: dict(act="talk", say="Tık tık!")}}),
     ("anne", "[excited] Biziz! [playful] diye güldü Uras ile Ada.", {"cam": "genis", "do": {0: dict(enter=1, act="happy", hop=1, to=.28, dur=1.0), 1: dict(enter=1, act="happy", hop=1, to=.41, dur=.9), 2: dict(act="happy")}}),
   ]),
 ]))
 CH.append(dict(title="Eyvah, Yağmur!", emoji="🌧️", ara="Karton yağmurda ıslanırsa ne olur?", scenes=[
-  dict(bg="park@kis", show=dict(type="story", actors=bahce(_0=dict(x=.28), _1=dict(x=.41, face="left"), _2=dict(x=.74), _3=dict(hidden=True), _4=dict(hidden=False))), lines=[
+  dict(bg="park@kis", show=dict(type="story", actors=bahce(_0=dict(x=.28), _1=dict(x=.41, face="right"), _2=dict(x=.74), _3=dict(hidden=True), _4=dict(hidden=False))), lines=[
     ("anne", "[gasps] Birden gökyüzü karardı ve yağmur *yağmaya* başladı!", {"cam": "genis", "yagmur": True, "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
     ("anne", "[sad] Evim ıslanacak! [softly] dedi Ada.", {"cam": "yakin", "do": {1: dict(act="sad", say="Evim ıslanacak!")}}),
     ("anne", "[slowly] Çünkü karton suyu sevmez. Islanınca *yumuşar*.", {"cam": "genis", "gorsel_yok": "genel bilgi; ev ıslanmadan kurtarılıyor", "do": {1: dict(act="sad")}}),
@@ -62,7 +63,7 @@ CH.append(dict(title="Eyvah, Yağmur!", emoji="🌧️", ara="Karton yağmurda �
   ]),
 ]))
 def salon(**ek):
-    A = [dict(e="@uras3", x=.26, y=.80, size=520, face="right"), dict(e="@ada3", x=.38, y=.80, size=433, face="right"), dict(e="@baba3", x=.85, y=.80, size=780, face="left"),
+    A = [dict(e="@uras3", x=.26, y=.80, size=520, face="right"), dict(e="@ada3", x=.38, y=.80, size=433, face="right"), dict(e="@baba3", x=.89, y=.80, size=780, face="left"),
          dict(e="@karton_ev", x=EVX, y=.80, size=560)]
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
@@ -71,17 +72,16 @@ CH.append(dict(title="Ev İçinde Ev", emoji="🏠", ara="Karton ev nereye kurul
     ("anne", "[warmly] Karton ev şimdi salonun ortasında. [happy] Hiç *ıslanmadı!*", {"cam": "genis", "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
     ("anne", "[slowly] Karton evleri *içeride* kurarız. Yağmurda dışarıda bırakmayız.", {"cam": "genis", "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
     ("ada", "[happy] Evimiz *kupkuru!*", {"cam": "yakin", "do": {1: dict(act="happy", hop=1, say="Kupkuru!")}}),
-    ("anne", "[playful] Uras ile Ada evin içine saklandı. [whispers] Saklambaç!", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .03, dur=1.2), 1: dict(act="walk", to=EVX + .02, dur=1.0),
-        }}),
-    ("anne", "[curious] Uras nerede? Ada nerede? [excited] *Cee!*", {"cam": "genis", "do": {0: dict(exit=1), 1: dict(exit=1)}}),
-    ("anne", "[happy] İşte buradalar! [warmly] Ev içinde *ev* ne güzel!", {"cam": "genis", "do": {0: dict(enter=1, act="happy", hop=1, to=.40, dur=.9), 1: dict(enter=1, act="happy", hop=1, to=.76, dur=.9), 2: dict(act="happy")}}),
+    ("anne", "[playful] Uras ile Ada evin içine saklandı. [whispers] Saklambaç!", {"cam": "genis", "do": {0: dict(act="walk", to=EVX - .01, dur=1.2, exit=1, bekle=1.4), 1: dict(act="walk", to=EVX + .01, dur=1.0, exit=1, bekle=1.2)}}),
+    ("anne", "[curious] Uras nerede? Ada nerede? [excited] *Cee!*", {"cam": "genis"}),
+    ("anne", "[happy] İşte buradalar! [warmly] Ev içinde *ev* ne güzel!", {"cam": "genis", "do": {0: dict(enter=1, act="happy", hop=1, to=.30, dur=.9), 1: dict(enter=1, act="happy", hop=1, to=.74, dur=.9), 2: dict(act="happy")}}),
   ]),
 ]))
 CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6})
 def kart(opts, ans, lines):
-    return dict(bg="home", cast=[], show=dict(type="choice", options=opts, answer=ans), lines=lines)
+    return dict(bg="winter", cast=[], show=dict(type="choice", options=opts, answer=ans), lines=lines)   # karlı arka plan: kar yağışı kartı canlı tutar (evde donuk kalıyordu)
 def evde(lines):
-    return dict(bg="home", show=dict(type="story", actors=salon(_0=dict(x=.40), _1=dict(x=.76, face="left"))), lines=lines)
+    return dict(bg="home", show=dict(type="story", actors=salon(_0=dict(x=.30), _1=dict(x=.74, face="left"))), lines=lines)
 CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", ara="Kartondan ev yapmak için ne gerekir?", scenes=[
   kart([dict(emoji="🏠", label="Ev"), dict(emoji="🚗", label="Araba")], 0, [
     ("anne", "[excited] Şimdi sıra sende! Sana *dört* soru soracağım. Hazır mısın?", {}),
@@ -117,7 +117,7 @@ CH.append(dict(title="Bugün Neler Öğrendik?", emoji="⭐", ara="Kartondan ev 
 ]))
 
 EP["chapters"] = CH
-EP["arka"] = ["2026-12-21", "2026-12-14", "2026-12-07"]   # 2026-12-10 dün denetçide kaldı (konuşan aile ekranda yok, gazete yanlış kutuda); 12-14 ve 12-07 dün düzeltilip onaylandı
+EP["arka"] = ["2026-12-14", "2026-12-07"]   # 2026-12-21 denetçide kaldı (roket boş, roket aileden küçük, kalkış Ay'da); 2026-12-10 dün denetçide kaldı (konuşan aile ekranda yok, gazete yanlış kutuda); 12-14 ve 12-07 dün düzeltilip onaylandı
 EP["short"] = dict(chapter=2, scenes=[0], hook="EYVAH!|YAĞMUR!", cover=dict(who="ada", word="YAĞMUR!", color="#2F8FE0", hero="@karton_ev"),
   title="Karton Ev Yağmurda Kaldı! 🌧️ #shorts",
   description=dict(greeting_emoji="🏠", hook="Yağmur başladı! Karton ev ne olacak?", intro="", bullets=[], question="", parent_note="Video 2-5 yaş için hazırlandı."),
