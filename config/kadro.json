@@ -1,12 +1,12 @@
 {
  "aile": 50,
  "hayvan": 50,
- "neden": "karşılaştırma için her taraftan en az 3 video gerekir (şimdi aile 0, hayvan 0); eşit gidilir",
+ "neden": "karşılaştırma için her taraftan en az 3 video gerekir (şimdi aile 2, hayvan 0); eşit gidilir",
  "tablo": {
   "aile": {
-   "video": 0,
-   "izlenme": 0,
-   "begeni": 0
+   "video": 2,
+   "izlenme": 1988,
+   "begeni": 5
   },
   "hayvan": {
    "video": 0,
