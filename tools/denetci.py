@@ -91,7 +91,23 @@ def olc(D):
     json.dump({"bolum": os.path.basename(D), "imza": imza(D), "hata": H, "uyari": U}, open(os.path.join(cik, "rapor.json"), "w"), ensure_ascii=False, indent=1)
     print("\n".join([f"HATA {x}" for x in H] + [f"UYARI {x}" for x in U]) or "Ölçüm temiz"); return 1 if H else 0
 
+def ayni_kapak(D):
+    """KAPAK HER GÜN FARKLI (kullanıcı, 2026-12-27: "dün ve bugünkü kapak aynı olmuş"): son 6 günde aynı kapak yazısı ya da son 14 günde aynı mekânda aynı kahramanlar varsa o günü döndürür."""
+    import datetime as dt
+    kok, ad = os.path.split(os.path.abspath(D)); oku = lambda d: json.load(open(os.path.join(kok, d, "episode.json"))).get("thumbnail") or {}
+    def iz(t): return str(t.get("title", "")).replace("|", " ").strip(), (str(t.get("bg")).split("@")[0], tuple(sorted(str(a.get("e")) for a in t.get("scene") or [] if str(a.get("e")) not in ("☂", "✨"))))
+    yazi, sahne = iz(oku(ad))
+    for d in sorted(os.listdir(kok), reverse=True):
+        if d == ad or not d[:4].isdigit() or not os.path.exists(os.path.join(kok, d, "episode.json")): continue
+        gun = (dt.date.fromisoformat(ad[:10]) - dt.date.fromisoformat(d[:10])).days
+        if not 0 <= gun <= 14: continue
+        y, s = iz(oku(d))
+        if (gun <= 6 and yazi and y == yazi) or (sahne[1] and s == sahne): return d
+    return None
+
 def onay(D, puan, duz):
+    e = ayni_kapak(D)
+    if e: print(f"DURDU: kapak {e} kapağıyla aynı (yazı ya da sahne). Videodaki BAŞKA bir bölümden yeni kapak sahnesi ve yeni yazı kur (kullanıcı, 2026-12-27)"); return 1
     p = {k: float(v) for k, v in (x.split("=") for x in puan.split(","))}; eks = [k for k in KONU if p.get(k, 0) < 8]
     if eks: print("ONAY YOK, 8'in altında ya da eksik:", ", ".join(eks), "-> düzelt, yeniden denetle"); return 1
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import arka_oyku, mantik_denetim   # kullanıcı, 2026-12-24

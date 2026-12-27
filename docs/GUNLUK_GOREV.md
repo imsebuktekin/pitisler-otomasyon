@@ -550,7 +550,7 @@ PAZAR yeni bölüm ÜRETME (cumartesi yeni bölüm günüdür). Pazar sadece şu
    Eksik gün varsa uyarı verir; o günü atlar. Hiç bölüm yoksa raporla ve dur.
 3. `python3 tools/build.py episodes/$D` → süreyi raporla (kaynak bölümlere göre değişir; kısaltmaya çalışma).
 4. `episode.json`'daki başlığı ve kapağı gözden geçir: başlıkta konular emojisiz ve kısa, `{DK}` yayında gerçek süreyle dolar. Başlığı arama sorgusu kuralına göre elle yaz. Shorts kendiliğinden kurulur (her videodan bir soru).
-   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et. Kapak hafta içi kapaklardan biriyle aynı kalmasın: bölümlerin kahramanlarını tek sahnede, çakışmadan yan yana koy.
+   Kapağı `node engine/thumb.js episodes/$D/episode.json /tmp/kapak.jpg` ile kontrol et. **Kapak hafta içi kapaklardan biriyle aynı kalmasın (kullanıcı, 2026-12-27: "dün ve bugünkü kapak aynı olmuş"; `denetci.py onay` aynıysa durur):** son günün konusunu değil haftanın başka bir konusunu öne al, yazıyı ve mekânı değiştir; bölümlerin kahramanlarını tek sahnede, çakışmadan yan yana koy.
 5. "Denetçi" adımları, sonra `touch episodes/$D/READY`, `git add episodes/$D` (build hariç), commit, push. Rapor: derlemeye giren bölümler ve süre.
 
 ## Ölçüm disiplini ve haftalık inceleme (youtube-data-skills paketinden uyarlandı)

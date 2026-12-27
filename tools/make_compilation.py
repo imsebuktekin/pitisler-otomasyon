@@ -232,6 +232,7 @@ def main():
         ts = src[-1][1].get("thumbnail") or {}   # pazar kapağı: en yeni bölümün sahnesi ve arama yazısı (yeni kapak kuralları, 2026-12-24)
         if not seri and day.weekday() == 6 and (ts.get("scene") or ts.get("kare")):
             ep["thumbnail"] = {**ts, "badge": "{DK} DAKİKA"}
+            print("KAPAK DEĞİŞMELİ: bu yalnız taslak, son bölümün kapağıyla aynı. Başka sahne ve başka yazı kur, yoksa denetçi onayı durur (kullanıcı, 2026-12-27).")
             if ts.get("kare"): ep["thumbnail"]["kare"] = {**ts["kare"], "replik": f"{src[-1][0].replace('-', '')}_{ts['kare']['replik']}"}
         if seri:
             ep.update(json.load(open(os.path.join(ROOT, "config", "seriler.json")))["_video"][seri])
