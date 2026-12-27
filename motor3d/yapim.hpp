@@ -14,9 +14,9 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
   for(int j:{-1,1}){Space w=t.child({.64f*j,.86f,.79f});kutu(d,w,{.20f,.20f,.025f},C(0xfff6dc),.12f,CLOTH);kutu(d,w.child({0,0,.025f}),{.022f,.20f,.012f},K2,.2f,CLOTH);kutu(d,w.child({0,0,.025f}),{.20f,.022f,.012f},K2,.2f,CLOTH);}
   pat(d,t.child({0,1.76f,.79f}),{.13f,.13f,.03f},kirmizi,1,0,24,1);for(int j:{-1,1})kutu(d,t.child({.97f*j,.72f,.785f}),{.045f,.70f,.012f},BANT,.15f,CLOTH);
   for(int i=0;i<4;i++){V r[4]={kirmizi,sari,mavi,yesil};kutu(d,t.child({1.015f,.30f+.26f*i,-.30f+.16f*(i%2)}),{.012f,.075f,.12f},r[i],.3f,CLOTH);}return true;}
- if(ad=="karton_araba"){float y=.10f+.03f*sinf(ph*2)*(a.walk||a.run||a.joy);Space t={{0,y,0},ry(.35f)};kutu(d,t.child({0,.62f,0}),{1.22f,.34f,.62f},K,.10f,CLOTH);
+ if(ad.find("karton_araba")==0){bool by=ad!="karton_araba";V kirmizi=ad=="karton_araba_mavi"?mavi:ad=="karton_araba_sari"?C(0xffc21f):ad=="karton_araba_yesil"?yesil:C(0xe5484d);float y=.10f+.03f*sinf(ph*2)*(a.walk||a.run||a.joy);Space t={{0,y,0},ry(.35f)};kutu(d,t.child({0,.62f,0}),{1.22f,.34f,.62f},by?kirmizi:K,.10f,CLOTH);
   for(int j:{-1,1})kutu(d,t.child({-.18f,1.22f,.57f*j}),{.60f,.30f,.03f},K*1.04f,.12f,CLOTH);kutu(d,t.child({-.80f,1.22f,0}),{.03f,.30f,.58f},K*.95f,.12f,CLOTH);kutu(d,t.child({-.18f,1.54f,0}),{.68f,.04f,.66f},kirmizi,.12f,CLOTH);
-  kutu(d,t.child({-.18f,1.22f,.60f}),{.40f,.17f,.015f},C(0xaee3f7),.2f,CLOTH);kutu(d,t.child({0,.62f,.63f}),{1.20f,.07f,.012f},kirmizi,.2f,CLOTH);
+  kutu(d,t.child({-.18f,1.22f,.60f}),{.40f,.17f,.015f},C(0xaee3f7),.2f,CLOTH);kutu(d,t.child({0,.62f,.63f}),{1.20f,.07f,.012f},by?C(0xfdf6e6):kirmizi,.2f,CLOTH);
   for(int i:{-1,1})for(int j:{-1,1}){Space w=t.child({.72f*i,.26f,.68f*j});d.grid(CLOTH,44,3,[&](float u,float v){float q=u*tau;V p={.36f*v*cosf(q),.36f*v*sinf(q),.05f*j};return Vertex{w(p),v>.7f?C(0x4b5a86):C(0xfdf6e6),p};},false);d.ring(CLOTH,w(0,0,0),w.B,.35f,.055f,C(0x4b5a86),40,12);pat(d,w.child({0,0,.05f*j}),{.09f,.09f,.05f},sari,1,0,18,1);}
   for(int j:{-1,1})pat(d,t.child({1.22f,.70f,.36f*j}),{.05f,.13f,.13f},C(0xfff0a8),1,0,22,1);kutu(d,t.child({1.23f,.44f,0}),{.03f,.05f,.34f},C(0xfdf6e6),.3f,CLOTH);return true;}
  if(ad=="brokoli"||ad=="domates"||ad=="patlican"||ad=="sebze_havuc"){bool b=ad=="brokoli",dm=ad=="domates",p=ad=="patlican";Space t={{0,hop,0},rz(.05f*sinf(ph)*(a.talk||a.joy))};V g=b?C(0x9fd06a):dm?C(0xe8453c):p?C(0x7a48b0):C(0xff8a24);
@@ -47,9 +47,14 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
   d.grid(PANE,120,26,[&](float u,float v){float q=u*tau,dis=powf(.5f+.5f*cosf(q*9),2.2f),h=.16f+(.62f+.16f*sinf(q*2+1))*dis,r=.52f+.10f*v+.34f*v*v*(.55f+.45f*dis);V p={r*sinf(q),.06f+h*v,r*.72f*cosf(q)};return Vertex{p,c*(1.f+.06f*v),p};},false);   // taç: dalgalı perde
   for(int i=0;i<9;i++){float q=tau*i/9,h=.78f+.16f*sinf(q*2+1),x=.96f;pat(d,{{x*sinf(q),.06f+h,x*.72f*cosf(q)},rx(0)},gray(.12f),c,1,0,22,1,PANE);float x2=1.10f+.12f*(i%3),y2=.95f+.28f*((i*4)%3)/2.f;pat(d,{{x2*sinf(q+.3f),y2,x2*.72f*cosf(q+.3f)},rx(0)},gray(.055f+.03f*(i%3)),c,1,0,20,1,PANE);}
   return true;}
+ // Gökkuşağı (renk serisi, 2026-12-27): gokkusagi0 renksiz, gokkusagi1..6 dıştan içe ilk 1..6 renk geri gelmiş, gokkusagi hepsi (kırmızı, turuncu, sarı, yeşil, mavi, lacivert, mor)
+ if(ad.find("gokkusagi")==0){int k=ad=="gokkusagi"?7:ad.back()-'0';V r[7]={C(0xf0383e),C(0xff8a24),C(0xffd23a),C(0x3fbf4a),C(0x35a8f0),C(0x2f4fc0),C(0x9a4fd8)};
+  for(int i=0;i<7;i++){float R=1.86f-.135f*i;V c=i<k?r[i]:i%2?C(0xe3e8f0):C(0xf3f6fb);d.tube(CLOTH,90,14,[&](float u){float q=pi*u;return V{-R*cosf(q),.30f+R*sinf(q),0};},c,.072f,.072f);}
+  for(int j:{-1,1})for(int i=0;i<6;i++){float a_=tau*i/6;pat(d,{{1.45f*j+.42f*cosf(a_),.36f+.10f*(i%2),.16f+.26f*sinf(a_)},rx(0)},gray(i%2?.34f:.30f),C(0xffffff),2,.01f,30,1);}
+  return true;}
  if(ad=="yuruyen_merdiven"){Space t={{0,0,0},ry(-.30f)};float k=frac(ph/tau);V gri=C(0x8f9ab5),koyu=C(0x4a5472),ray=C(0x39415c);int N=8;auto yol=[&](float s){return V{-1.75f+3.5f*s,.10f+2.25f*clamp((s-.12f)/.76f,0.f,1.f),0};};
   for(int i=0;i<=N;i++){float s=(i+k)/(N+1);V p=yol(s);kutu(d,t.child({p.x,p.y*.5f+.02f,0}),{.215f,p.y*.5f+.03f,.52f},gri,.06f,CLOTH);kutu(d,t.child({p.x,p.y+.055f,0}),{.215f,.018f,.52f},koyu,.1f,CLOTH);kutu(d,t.child({p.x-.19f,p.y+.065f,0}),{.025f,.016f,.52f},sari,.2f,CLOTH);}
   for(int j:{-1,1}){for(int i=0;i<24;i++){float s=(i+.5f)/24;V p=yol(s);kutu(d,t.child({p.x,p.y+.30f,.60f*j}),{.085f,.42f,.03f},C(0x9fdcf0),.05f,CLOTH);}d.tube(CLOTH,60,12,[&](float u){V p=yol(u);return t(p.x,p.y+.76f,.60f*j);},ray,.065f,.065f);for(int e:{0,1}){V p=yol(e);pat(d,t.child({p.x,p.y+.60f,.60f*j}),{.14f,.17f,.06f},ray,1,0,20,1);}
-   d.tube(CLOTH,60,10,[&](float u){V p=yol(u);return t(p.x,max(.05f,p.y-.10f),.60f*j);},C(0xff9a3a),.075f,.075f);}
+   d.tube(CLOTH,60,10,[&](float u){V p=yol(u);return t(p.x,max(.05f,p.y-.10f),.60f*j);},sari,.085f,.085f);}
   return true;}
  return false;}

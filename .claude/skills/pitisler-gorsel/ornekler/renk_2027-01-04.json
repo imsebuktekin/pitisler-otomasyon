@@ -1,0 +1,40 @@
+{
+ "style": "masal",
+ "title": "RENKLİ|ARABALAR",
+ "bg": "road",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@karton_araba_kirmizi",
+   "x": 0.36,
+   "ayak": 0.77,
+   "size": 250,
+   "z": 2
+  },
+  {
+   "e": "@karton_araba_sari",
+   "x": 0.6,
+   "ayak": 0.8,
+   "size": 270,
+   "z": 2
+  },
+  {
+   "e": "@karton_araba_mavi",
+   "x": 0.52,
+   "ayak": 0.985,
+   "size": 290,
+   "z": 4
+  },
+  {
+   "e": "@ada3",
+   "x": 0.88,
+   "ayak": 0.985,
+   "size": 470,
+   "z": 5,
+   "act": "happy",
+   "flip": true
+  }
+ ]
+}

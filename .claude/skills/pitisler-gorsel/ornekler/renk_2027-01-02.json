@@ -1,0 +1,26 @@
+{
+ "style": "masal",
+ "title": "SARI ÇİZGİYE|BASMA!",
+ "bg": "sehir",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@yuruyen_merdiven",
+   "x": 0.53,
+   "ayak": 0.94,
+   "size": 480,
+   "z": 1
+  },
+  {
+   "e": "@uras3",
+   "x": 0.885,
+   "ayak": 0.985,
+   "size": 500,
+   "z": 5,
+   "act": "korku",
+   "flip": true
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "style": "masal",
+ "title": "KURABİYE|ADAM",
+ "bg": "winter",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@civciv",
+   "x": 0.36,
+   "ayak": 0.8,
+   "size": 150,
+   "z": 2,
+   "act": "run"
+  },
+  {
+   "e": "@domuz",
+   "x": 0.465,
+   "ayak": 0.965,
+   "size": 265,
+   "z": 3,
+   "act": "run"
+  },
+  {
+   "e": "@tilki",
+   "x": 0.665,
+   "ayak": 0.96,
+   "size": 300,
+   "z": 4,
+   "act": "run"
+  },
+  {
+   "e": "@kurabiye_adam",
+   "x": 0.885,
+   "ayak": 0.965,
+   "size": 400,
+   "z": 5,
+   "act": "run"
+  }
+ ]
+}

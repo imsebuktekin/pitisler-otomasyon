@@ -1,0 +1,47 @@
+{
+ "style": "masal",
+ "title": "RENKLİ|BALONLAR",
+ "bg": "park@kis",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@balon_sari",
+   "x": 0.35,
+   "ayak": 0.8,
+   "size": 270,
+   "z": 2
+  },
+  {
+   "e": "@balon_mavi",
+   "x": 0.47,
+   "ayak": 0.86,
+   "size": 270,
+   "z": 2
+  },
+  {
+   "e": "@balon_yesil",
+   "x": 0.59,
+   "ayak": 0.8,
+   "size": 270,
+   "z": 2
+  },
+  {
+   "e": "@balon_kirmizi",
+   "x": 0.715,
+   "ayak": 0.79,
+   "size": 310,
+   "z": 3
+  },
+  {
+   "e": "@ada3",
+   "x": 0.88,
+   "ayak": 0.985,
+   "size": 500,
+   "z": 5,
+   "act": "korku",
+   "flip": true
+  }
+ ]
+}

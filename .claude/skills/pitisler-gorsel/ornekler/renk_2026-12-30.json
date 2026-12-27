@@ -1,0 +1,26 @@
+{
+ "style": "masal",
+ "title": "GEZEGENLERİN|RENKLERİ",
+ "bg": "space",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@merkur",
+   "x": 0.42,
+   "ayak": 0.94,
+   "size": 300,
+   "z": 3,
+   "act": "happy"
+  },
+  {
+   "e": "@venus",
+   "x": 0.7,
+   "ayak": 0.95,
+   "size": 400,
+   "z": 4,
+   "act": "happy"
+  }
+ ]
+}

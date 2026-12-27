@@ -50,35 +50,37 @@ Eski öğretici sıra (yayın takvimi bitince):
    Pekiştirme soruları (4): "Çocuklar nerede oturur?", "Kemer takınca hangi ses gelir?", "Elimizi camdan çıkarır mıyız?", "Hangi kapıdan ineriz?"
    Listeler: aliskanliklar, tasitlar. Kapak: kemer takan gülümseyen Uras, "KLİK! KEMER TAKILDI". Gerekirse araba içi arka planı ve
    kemer/çocuk koltuğu çizimleri `engine/`'e eklenir (ücretsiz). Korkutucu kaza sahnesi YOK; yalnızca doğru davranış gösterilir.
+**RENK SERİSİ (kullanıcı, 2026-12-27: "ağırlık renklerde olsun, hem kapak hem başlıklarda"):** takvimdeki konular renge bağlandı. Kurallar, 28 Aralık - 4 Ocak senaryoları ve hazır kapaklar: **docs/RENK_SERISI.md** (önce onu oku).
+   Cuma (yaratıcılık, 10 dk üstü; yukarıdaki cuma sırasından önce gelir): 1 Ocak **Gökkuşağı Renkleri** 🌈 Renkler Nereye Kayboldu? · 8 Ocak **Şekiller ve Renkler** 🔺 Renkli Şekillerden Ev Yapalım! · 15 Ocak **Renkli Hayvanlar** 🐘 Mavi Boyaya Kim Bastı? · 22 Ocak **Renkli Kurabiye** Süsleme 🍪 Hangi Renk Şeker? · 29 Ocak **Sebzeler ve Renkler** ile Yüz Yapalım 🥕
 **YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi. Pazartesi karton, salı sebze ya da balon, **perşembe 13:00 ve cumartesi EĞİTİCİ DİKKAT VİDEOSU** (kuralları ve tam liste: docs/DIKKAT_VIDEOLARI.md).
    Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Pitişler" gelir; toplam en çok 62 karakter (kullanıcı, 2026-12-24).
    | Tarih | Konu | Başlık |
    |---|---|---|
    | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) | **Kartondan Ev Yapımı** 🏠 Yağmur Yağınca Ne Oldu? |
-   | 28 Aralık pzt | Sebzeler yardıma koşuyor: Uras sebze yemek istemiyor (`@brokoli @domates @sebze_havuc @patlican`) | **Sebzeleri Öğreniyorum** 🥦 Uras Brokoli Yemiyor! |
-   | 29 Aralık sal | Balonlar uçtu: renkler ve sayma (`@balon_kirmizi @balon_sari @balon_mavi @balon_yesil`) | **Renkli Balonlar** 🎈 Balonlar Uçtu! Kim Yakalayacak? |
-   | 31 Aralık per 13:00 | **Yılbaşı hazırlığı ve ağaç süsleme** (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Yıldız Nereye Gitti? |
-   | 2 Ocak cmt | DİKKAT: yürüyen merdiven (`@yuruyen_merdiven`) | **Yürüyen Merdiven** Çizgi Film 🛗 Dikkat, Ayağına Bak! |
-   | 4 Ocak pzt | Kartondan araba yapıp yarışıyoruz (`@karton_araba`) | **Kartondan Araba Yapımı** 🏎️ Büyük Yarış Başlıyor! |
-   | 5 Ocak sal | Sebzeler saklandı: hangi sebze nerede? (yer sözcükleri) | **Sebzeler** Saklandı! 🥕 Havuç Nerede? |
-   | 7 Ocak per 13:00 | DİKKAT: mağazada kaybolma | **Kaybolan Çocuk** 🛍️ Ada Mağazada Kayboldu, Ne Yaptı? |
-   | 9 Ocak cmt | DİKKAT: okul servisi (`@otobus`) | **Okul Servisi** Çizgi Film 🚌 Dikkat, Servis Geliyor! |
-   | 11 Ocak pzt | Kartondan kale | **Kartondan Kale** Yapımı 🏰 Kapıyı Kim Açacak? |
-   | 12 Ocak sal | Sebze çorbası (`@tencere`) | **Sebze Çorbası** Nasıl Yapılır? 🍲 Tencerede Kim Var? |
-   | 14 Ocak per 13:00 | DİKKAT: karşıdan karşıya geçme (trafik ışığı modeli eklenecek) | **Karşıdan Karşıya Geçme Kuralları** 🚦 Dur, Bak, Geç! |
-   | 16 Ocak cmt | DİKKAT: asansör (asansör modeli eklenecek) | **Asansör** Çizgi Film 🛗 Dikkat, Kapı Kapanıyor! |
-   | 18 Ocak pzt | Kartondan roket | **Kartondan Roket Yapımı** 🚀 Üç, İki, Bir! |
-   | 19 Ocak sal | Balonları sayıyoruz, hangisi uçar? | **Uçan Balonlar** Çocuklar İçin 🎈 Kaç Balon Var? |
-   | 21 Ocak per 13:00 | DİKKAT: tanımadığın biri hediye verirse (yumuşak anlatım) | **Yabancılarla Konuşmamalıyız** 🎁 Önce Anne'ye Sor! |
-   | 23 Ocak cmt | DİKKAT: okul kuralları (okul modeli eklenecek) | **Okul Kuralları** Çizgi Film 🎒 Koridorda Koşan Kim? |
-   | 28 Ocak per 13:00 | DİKKAT: oyun parkı (kaydırak, salıncak modeli eklenecek) | **Oyun Parkı** Çizgi Film 🛝 Dikkat, Salıncak! |
-   | 30 Ocak cmt | DİKKAT: mutfakta sıcak ve bıçak (ocak modeli eklenecek) | **Dikkat Et, Sıcak!** 🍲 Mutfakta Ne Yapmalıyız? |
+   | 28 Aralık pzt | Sebzeler ve renkleri: Uras yeşili sevmiyor (senaryo hazır) | **Sebzeler ve Renkler** 🥦 Uras Yeşili Neden Sevmiyor? |
+   | 29 Aralık sal | Balonlar uçtu, rengiyle aranıyor (senaryo hazır) | **Renkli Balonlar** 🎈 Kırmızı Balon Nereye Uçtu? |
+   | 31 Aralık per 13:00 | Yılbaşı ağacı: süslerin renk sırası (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Sırada Hangi Renk Var? |
+   | 2 Ocak cmt | DİKKAT: yürüyen merdiven, kenardaki sarı çizgi | **Yürüyen Merdiven** 🛗 Sarı Çizgiye Basma! |
+   | 4 Ocak pzt | Karton arabaları boyayıp yarışıyoruz (`@karton_araba_<renk>`) | **Renkli Arabalar** 🏎️ Hangi Renk Kazanacak? |
+   | 5 Ocak sal | Evde kırmızı avı: ipuçlarıyla kırmızı eşyalar bulunur, sonuncusu Uras'ın beresi (sebze DEĞİL: 28 Aralık'ta vardı) | **Renkleri Öğreniyorum** 🔴 Evde Kırmızı Avı! |
+   | 7 Ocak per 13:00 | DİKKAT: mağazada kaybolma; görevliye kıyafetinin rengi söylenir (Ada'nın beresi mor) | **Kaybolan Çocuk** 🛍️ Mor Bereli Ada Nerede? |
+   | 9 Ocak cmt | DİKKAT: okul servisi (`@otobus` sarıdır) | **Okul Servisi** 🚌 Dikkat, Sarı Servis Geliyor! |
+   | 11 Ocak pzt | Kartondan kale: her kapı bir renk, doğru rengi söyleyene açılır | **Kartondan Kale Yapımı** 🏰 Hangi Renk Kapı Açılacak? |
+   | 12 Ocak sal | Sebze çorbası: her sebze girince tencerenin rengi değişir mi? (`@tencere`; 28 Aralık'taki olay tekrarlanmaz) | **Sebze Çorbası** 🍲 Çorba Hangi Renk Oldu? |
+   | 14 Ocak per 13:00 | DİKKAT: karşıdan karşıya geçme (trafik ışığı modeli eklenecek) | **Trafik Işıkları** 🚦 Kırmızıda Dur, Yeşilde Geç! |
+   | 16 Ocak cmt | DİKKAT: asansör, düğmelerin renkleri (asansör modeli eklenecek) | **Asansör** Çizgi Film 🛗 Kırmızı Düğmeye Basma! |
+   | 18 Ocak pzt | Kartondan roket: üç renkli roket, geri sayımı rengi bilinen kazanır | **Kartondan Roket Yapımı** 🚀 Hangi Renk Uçacak? |
+   | 19 Ocak sal | Balonları renklerine göre sayıyoruz | **Uçan Balonlar** 🎈 Kaç Kırmızı, Kaç Mavi? |
+   | 21 Ocak per 13:00 | DİKKAT: tanımadığın biri kırmızı kutuda hediye verirse (yumuşak anlatım) | **Yabancılarla Konuşmamalıyız** 🎁 Kırmızı Kutu Kimin? |
+   | 23 Ocak cmt | DİKKAT: okul kuralları, yeşil kart doğru, kırmızı kart yanlış (okul modeli eklenecek) | **Okul Kuralları** 🎒 Yeşil Kart mı, Kırmızı Kart mı? |
+   | 28 Ocak per 13:00 | DİKKAT: oyun parkı (kaydırak, salıncak modeli eklenecek) | **Oyun Parkı** 🛝 Renkli Kaydırakta Sıra Kimde? |
+   | 30 Ocak cmt | DİKKAT: mutfakta sıcak; ocağın kırmızı ışığı "sıcak" demektir (ocak modeli eklenecek) | **Dikkat Et, Sıcak!** 🍲 Kırmızı Işık Yanıyor! |
    Şubat dikkat sırası: metro ve tren, deprem, yemek yerken, priz ve ilaç, yangın, bisiklet, araba 2, döner kapı. Haziran: havuz ve deniz, havaalanı. 25-26 Ocak pazartesi-salı: karton ve sebzeden yeni olay.
    Yedek: hangi balon patladı, sebzeler ve renkleri.
    Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
 
    **ÇARŞAMBA (sırası değişmez):**
-   Başlık: tek gezegenin aranan adıyla başlar, ör. "**Merkür Gezegeni** ve Venüs 🪐 Konuşan Gezegenler | Pitişler"; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
+   Başlık (renk serisi, 2026-12-27): "**Gezegenlerin Renkleri** 🪐 Merkür Gri, Venüs Sarı! | Pitişler" · 6 Ocak "🌍 Dünya Mavi, Mars Kırmızı!" · 13 Ocak "🪐 Jüpiter ve Satürn Ne Renk?" · 20 Ocak "🔵 En Mavi Gezegen Hangisi?" (Uranüs mavi-yeşil, Neptün mavi). Her gezegen rengini de söyler; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
    | Tarih | Bölüm |
    |---|---|
    | 30 Aralık | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
@@ -121,11 +123,11 @@ Eski öğretici sıra (yayın takvimi bitince):
 **MASAL TAKVİMİ (kullanıcı onayladı, 2026-12-23; aşağıdaki eski sıradan ÖNCE gelir):** çok bilinen ama aramada ilk 10'u zayıf masallar önce.
 | Tarih | Masal | Not |
 |---|---|---|
-| 31 Aralık perşembe 11:00 | Zencefilli Kurabiye Adam | Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
-| 7 Ocak perşembe 11:00 | Ağustos Böceği ile Karınca | `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
-| 14 Ocak perşembe 11:00 | Üç Küçük Domuzcuk Kardan Ev Yapıyor (başlık: "Üç Küçük Domuzcuk Masalı ⛄ Kardan Ev | Çizgi Film Masal") | KENDİ SERİMİZ, 1. özgün macera (kış) |
-| 21 Ocak perşembe 11:00 | Altın Yumurtlayan Tavuk | `@tavuk`; altın yumurta modeli eklenecek |
-| 28 Ocak perşembe 11:00 | Karga ile Tilki | `@karga @tilki`; peynir modeli eklenecek |
+| 31 Aralık perşembe 11:00 | Zencefilli Kurabiye Adam | Renk: sarı civciv, pembe domuz, turuncu tilki (RENK_SERISI.md). Mevsimi. `@kurabiye_adam` HAZIR (koşar, zıplar, konuşur). Kaçar, kovalanır, sonunda arkadaş olur; yenmez |
+| 7 Ocak perşembe 11:00 | Ağustos Böceği ile Karınca | Renk: yeşil ağustos böceği. `@agustos` ve `@gitar` (`tut=`) HAZIR, `@karinca` var. Emek ve müzik birlikte |
+| 14 Ocak perşembe 11:00 | Üç Küçük Domuzcuk Kardan Ev Yapıyor (başlık: "Üç Küçük Domuzcuk Masalı ⛄ Kardan Ev | Renk: bembeyaz ev. Çizgi Film Masal") | KENDİ SERİMİZ, 1. özgün macera (kış) |
+| 21 Ocak perşembe 11:00 | Altın Yumurtlayan Tavuk | Renk: altın sarısı yumurta. `@tavuk`; altın yumurta modeli eklenecek |
+| 28 Ocak perşembe 11:00 | Karga ile Tilki | Renk: siyah karga, turuncu tilki. `@karga @tilki`; peynir modeli eklenecek |
 | 4 Şubat perşembe 11:00 | Çizmeli Kedi | `@kedi`; çizme ve şapka gerekir |
 | 11 Şubat perşembe 11:00 | Sihirli Fasulye | aşağıdaki 4. madde |
 | 18 Şubat perşembe 11:00 | İki İnatçı Keçi | `@keci @kopru` hazır |

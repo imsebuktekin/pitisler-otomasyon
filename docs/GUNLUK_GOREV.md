@@ -12,6 +12,8 @@
 
 > **GEÇERLİ KURAL:** Günlük bölümler **en az 6 dakika** (yukarıdaki KANAL PAKETİ), bölüm başına **en fazla 3.000 ElevenLabs kredisi** (cuma: 4.500); pazar yeni seslendirme yok. Sabah mesajı bu belgeyle çelişirse bu belge geçerlidir.
 >
+> **AĞIRLIK RENKLERDE (kullanıcı, 2026-12-27: "çok tutulan renkler konusuna odaklan… videoları renklere bağla, hem kapak hem başlıklarda, çünkü en çok beğenilen konumuz o"):** haftalık program aynı kalır, ama her yeni video bir renk sorusuyla anlatılır; başlıkta ve kapakta renk görünür. Kurallar, hazır senaryolar ve kapaklar: **docs/RENK_SERISI.md** (bölüm yazmadan önce oku). Renk ortak temadır, TEKRAR YOK kuralını bozmaz: olay ve kahraman her videoda başkadır. Masalda aranan masal adı başta kalır.
+>
 > **HAFTALIK PROGRAM (kullanıcı, 2026-12-23 gecesi; 25 Aralık 2026'dan itibaren GEÇERLİ TEK PROGRAM, eski programların yerine geçer):**
 > | Gün | Video | Saat |
 > |---|---|---|

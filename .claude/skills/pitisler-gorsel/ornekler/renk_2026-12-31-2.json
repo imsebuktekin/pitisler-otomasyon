@@ -1,0 +1,47 @@
+{
+ "style": "masal",
+ "title": "RENKLİ|YILBAŞI AĞACI",
+ "bg": "home",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@sus_kirmizi",
+   "x": 0.33,
+   "ayak": 0.76,
+   "size": 120,
+   "z": 2
+  },
+  {
+   "e": "@sus_sari",
+   "x": 0.42,
+   "ayak": 0.76,
+   "size": 120,
+   "z": 2
+  },
+  {
+   "e": "@sus_mavi",
+   "x": 0.51,
+   "ayak": 0.76,
+   "size": 120,
+   "z": 2
+  },
+  {
+   "e": "@yilbasi_agaci2",
+   "x": 0.655,
+   "ayak": 0.96,
+   "size": 460,
+   "z": 3
+  },
+  {
+   "e": "@uras3",
+   "x": 0.885,
+   "ayak": 0.985,
+   "size": 500,
+   "z": 5,
+   "act": "happy",
+   "flip": true
+  }
+ ]
+}

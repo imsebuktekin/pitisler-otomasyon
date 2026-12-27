@@ -1,0 +1,26 @@
+{
+ "style": "masal",
+ "title": "GÖKKUŞAĞI|RENKLERİ",
+ "bg": "park@kis",
+ "badge": "{DK} DAKİKA",
+ "badge_yer": "sol",
+ "glow_x": 0.5,
+ "scene": [
+  {
+   "e": "@gokkusagi3",
+   "x": 0.545,
+   "ayak": 0.955,
+   "size": 620,
+   "z": 1
+  },
+  {
+   "e": "@uras3",
+   "x": 0.89,
+   "ayak": 0.985,
+   "size": 500,
+   "z": 5,
+   "act": "korku",
+   "flip": true
+  }
+ ]
+}
