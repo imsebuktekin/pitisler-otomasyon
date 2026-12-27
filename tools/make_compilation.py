@@ -100,7 +100,10 @@ def main():
         per2 = gun(3) + "-2"
         want = [gun(6), gun(5), per2 if os.path.exists(os.path.join(EP, per2, "episode.json")) else gun(3), gun(1)]
         src = []
+        haric = set(sys.argv[sys.argv.index("--haric") + 1].split(",")) if "--haric" in sys.argv else set()   # denetçide kalmış bölüm: --haric 2026-12-21
         for d in want:
+            if d in haric:
+                print(f"UYARI: {d} --haric ile derlemeye alınmadı"); continue
             p = os.path.join(EP, d, "episode.json")
             if os.path.exists(p):
                 src.append((d, json.load(open(p))))
