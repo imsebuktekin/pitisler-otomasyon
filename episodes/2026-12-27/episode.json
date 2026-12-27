@@ -26,9 +26,9 @@
    },
    {
     "e": "☂",
-    "x": 0.33,
-    "ayak": 0.5,
-    "size": 330,
+    "x": 0.535,
+    "ayak": 0.69,
+    "size": 280,
     "z": 2
    },
    {
@@ -37,7 +37,8 @@
     "ayak": 0.985,
     "size": 540,
     "act": "happy",
-    "z": 4
+    "z": 4,
+    "flip": true
    },
    {
     "e": "@ada3_kis",
@@ -52,11 +53,11 @@
  },
  "description": {
   "greeting_emoji": "⭐",
-  "hook": "Emniyet Kemeri Nasıl Takılır, Kartondan Ev Yapımı: {DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
+  "hook": "Kartondan Ev Yapımı, Emniyet Kemeri Nasıl Takılır: {DK} dakika boyunca Ada ve Uras'la birlikte öğreniyoruz!",
   "intro": "Ada, Uras, Anne ve Baba ile Emniyet Kemeri Nasıl Takılır, Kartondan Ev Yapımı konularını öğreniyor ve bilmeceleri çözüyoruz.",
   "bullets": [
-   "🎬 Emniyet Kemeri Nasıl Takılır? 🚗 Klik! Uras Unuttu",
-   "🎬 Kartondan Ev Yapımı 🏠 Yağmur Yağınca Ne Oldu?"
+   "🎬 Kartondan Ev Yapımı 🏠 Yağmur Yağınca Ne Oldu?",
+   "🎬 Emniyet Kemeri Nasıl Takılır? 🚗 Klik! Uras Unuttu"
   ],
   "question": "❓ Her bölümün içinde minik sorular var, çocuğunuzla birlikte cevaplayın!",
   "parent_note": "Video 2-5 yaş için hazırlandı. Aynı konuları tekrar izlemek öğrenmeyi güçlendirir. Soru anlarında videoyu durdurup cevabı çocuğunuza söyletin. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor."
@@ -1917,6 +1918,30 @@
         "yuk": 0.085,
         "size": 1347,
         "surus": true
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.7,
+        "y": 0.84,
+        "size": 700,
+        "hidden": true,
+        "face": "left"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.4,
+        "y": 0.86,
+        "size": 520,
+        "hidden": true,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.86,
+        "size": 433,
+        "hidden": true,
+        "face": "right"
        }
       ]
      },
@@ -1950,7 +1975,15 @@
          "act": "idle"
         },
         "2": {
-         "act": "idle"
+         "exit": 1,
+         "bekle": 1.0
+        },
+        "4": {
+         "enter": 1,
+         "bekle": 1.0,
+         "act": "walk",
+         "to": 0.84,
+         "dur": 1.2
         }
        }
       },
@@ -1962,7 +1995,7 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "2": {
+        "4": {
          "act": "talk",
          "say": "Tamam!"
         }
@@ -1978,17 +2011,31 @@
        "do": {
         "0": {
          "kemer": 0,
-         "kemer_sn": 1.0,
+         "kemer_sn": 0.8,
          "exit": 1,
-         "bekle": 2.4
+         "bekle": 1.4
         },
         "1": {
          "kemer": 0,
-         "kemer_sn": 1.0,
+         "kemer_sn": 0.8,
          "exit": 1,
-         "bekle": 2.8
+         "bekle": 1.8
         },
-        "2": {
+        "5": {
+         "enter": 1,
+         "bekle": 1.4,
+         "act": "walk",
+         "to": 0.64,
+         "dur": 1.4
+        },
+        "6": {
+         "enter": 1,
+         "bekle": 1.8,
+         "act": "walk",
+         "to": 0.73,
+         "dur": 1.4
+        },
+        "4": {
          "act": "idle"
         }
        }
