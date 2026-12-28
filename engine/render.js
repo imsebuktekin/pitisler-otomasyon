@@ -494,7 +494,7 @@ function drawPromo(t) {
   if (p0 === undefined) return '';
   const u = t - p0, tSub = 1.5, tLike = 2.9;
   const inK = ease(u / 0.35) * (u > PROMO_LEN - 0.4 ? clamp((PROMO_LEN - u) / 0.4) : 1);
-  const sc = (VERT ? 1.05 : 0.9) * inK, x0 = VERT ? (W - 586 * sc) / 2 : 40, y0 = VERT ? 1470 : 130;
+  const sc = (VERT ? 1.05 : 0.9) * inK, x0 = VERT ? (W - 586 * sc) / 2 : 40, y0 = VERT ? 620 : 130;   // dikeyde üst boş bant: altta sahne ve konuşanlar var (2026-12-28 denetçi)
   const subDone = u >= tSub, likeDone = u >= tLike;
   const press = tc => (u >= tc && u < tc + 0.2) ? 0.88 : 1;
   const ring = subDone ? Math.sin((u - tSub) * 28) * 18 * Math.max(0, 1 - (u - tSub) / 1.2) : 0;

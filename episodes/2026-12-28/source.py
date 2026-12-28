@@ -38,10 +38,10 @@ CH.append(dict(title="Yeşil Olmaz!", emoji="🥦", ara="Çocuklar neden sebze y
     ("anne", "[softly] Uras hiç yeşil sebze *denememişti* ki...", {"cam": "genis", "do": {2: dict(act="sad"), 0: dict(act="idle")}}),
   ]),
 ]))
-CH.append(dict(title="Renkler Yardıma Koşuyor", emoji="🍅", ara="Hangi sebze hangi renktir?", scenes=[
-  dict(bg="mutfak", show=dict(type="story", actors=mutfak()), lines=[
+CH.append(dict(title="Renkler Yardıma Koşuyor", emoji="🍅", ara="Hangi sebze hangi renktir?", scenes=[   # Shorts bu sahneden: dikey kadrajda yüzler kesilmesin diye herkes biraz sağda
+  dict(bg="mutfak", show=dict(type="story", actors=mutfak(_0=dict(x=.33), _2=dict(x=.43), _3=dict(x=.51), _6=dict(x=.60), _4=dict(x=.70), _5=dict(x=.78), _1=dict(x=.95, hidden=True))), lines=[
     ("anne", "[playful] Arkadaşlar, bana yardım edin! dedi brokoli.", {"cam": "genis", "do": {2: dict(act="talk", say="Yardım edin!")}}),
-    ("anne", "[excited] Tıp tıp tıp! *Kırmızı* domates yuvarlana yuvarlana geldi.", {"cam": "genis", "do": {3: dict(enter=1, x=.40, act="walk", to=.45, dur=1.2, bekle=.9), 2: dict(act="idle")}}),
+    ("anne", "[excited] Tıp tıp tıp! *Kırmızı* domates yuvarlana yuvarlana geldi.", {"cam": "genis", "do": {3: dict(enter=1, x=.46, act="walk", to=.51, dur=1.2, bekle=.9), 2: dict(act="idle")}}),
     ("anne", "[happy] Hop hop hop! *Turuncu* havuç zıplaya zıplaya geldi.", {"cam": "genis", "do": {4: dict(enter=1, act="happy", hop=1, bekle=.8)}}),
     ("anne", "[whispers] Peki bu kim? [excited] *Mor* patlıcan!", {"cam": "genis", "do": {5: dict(enter=1, act="happy", bekle=1.2)}}),
     ("anne", "[curious] Kırmızı, turuncu, mor... Hangi renk *eksik*?", {"cam": "genis", "do": {3: dict(act="idle"), 4: dict(act="idle"), 5: dict(act="idle")}}),
@@ -111,7 +111,7 @@ CH.append(dict(title="Bugün Neler Öğrendik?", emoji="⭐", ara="Sebzelerin re
 ]))
 
 EP["chapters"] = CH
-EP["short"] = dict(chapter=1, scenes=[0], hook="HANGİ RENK|EKSİK?", cover=dict(who="uras", word="YEŞİL Mİ?", color="#2EAD4B", hero="@brokoli"),
+EP["short"] = dict(chapter=1, scenes=[0], hook="HANGİ RENK|EKSİK?",
   title="Hangi Renk Eksik? 🥦 Sebzeler ve Renkler #shorts",
   description=dict(greeting_emoji="🥦", hook="Kırmızı, turuncu, mor... Hangi renk eksik?", intro="", bullets=[], question="", parent_note="Video 2-5 yaş için hazırlandı."),
   hashtags=["shorts", "pitişler", "renkler", "sebzeler"])

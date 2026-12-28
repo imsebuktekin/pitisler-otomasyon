@@ -249,48 +249,49 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.33,
         "y": 0.8,
         "size": 520,
         "face": "right"
        },
        {
         "e": "@anne3_bahar",
-        "x": 0.83,
+        "x": 0.95,
         "y": 0.8,
         "size": 715,
-        "face": "left"
+        "face": "left",
+        "hidden": true
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.43,
         "y": 0.84,
         "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.45,
+        "x": 0.51,
         "y": 0.84,
         "size": 160,
         "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.64,
+        "x": 0.7,
         "y": 0.84,
         "size": 190,
         "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.72,
+        "x": 0.78,
         "y": 0.84,
         "size": 180,
         "hidden": true
        },
        {
         "e": "@tencere",
-        "x": 0.54,
+        "x": 0.6,
         "y": 0.86,
         "size": 295
        },
@@ -329,9 +330,9 @@
        "do": {
         "3": {
          "enter": 1,
-         "x": 0.4,
+         "x": 0.46,
          "act": "walk",
-         "to": 0.45,
+         "to": 0.51,
          "dur": 1.2,
          "bekle": 0.9
         },
@@ -1535,12 +1536,6 @@
    0
   ],
   "hook": "HANGİ RENK|EKSİK?",
-  "cover": {
-   "who": "uras",
-   "word": "YEŞİL Mİ?",
-   "color": "#2EAD4B",
-   "hero": "@brokoli"
-  },
   "title": "Hangi Renk Eksik? 🥦 Sebzeler ve Renkler #shorts",
   "description": {
    "greeting_emoji": "🥦",
