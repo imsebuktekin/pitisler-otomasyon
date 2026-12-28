@@ -1,0 +1,1547 @@
+{
+ "date": "2026-12-28",
+ "kadro": "aile",
+ "title": "Sebzeler ve Renkler 🥦 Uras Yeşili Neden Sevmiyor? | Pitişler",
+ "arama": "sebzeler ve renkler",
+ "intro_title": "Sebzeler ve Renkler",
+ "thumbnail": {
+  "style": "masal",
+  "title": "SEBZELER|VE RENKLER",
+  "bg": "mutfak",
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.5,
+  "scene": [
+   {
+    "e": "@domates",
+    "x": 0.37,
+    "ayak": 0.8,
+    "size": 215,
+    "z": 2
+   },
+   {
+    "e": "@sebze_havuc",
+    "x": 0.665,
+    "ayak": 0.8,
+    "size": 255,
+    "z": 2
+   },
+   {
+    "e": "@brokoli",
+    "x": 0.515,
+    "ayak": 0.95,
+    "size": 330,
+    "z": 4
+   },
+   {
+    "e": "@uras3_bahar",
+    "x": 0.875,
+    "ayak": 0.985,
+    "size": 530,
+    "z": 5,
+    "act": "sad",
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "renkler",
+  "meyve_sebze",
+  "aliskanliklar"
+ ],
+ "description": {
+  "greeting_emoji": "🥦",
+  "hook": "Uras yeşil yemiyor! Brokoli çok üzülüyor. Kırmızı domates, turuncu havuç ve mor patlıcan yardıma koşuyor.",
+  "intro": "Anne anlatıyor; sebzeler Uras'la renk saklambacı oynuyor, sonra rengârenk bir çorba için tencereye atlıyor. Uras yeşili ilk kez deniyor.",
+  "bullets": [
+   "🍅 Domates kırmızı",
+   "🥕 Havuç turuncu",
+   "🍆 Patlıcan mor",
+   "🥦 Brokoli yeşil",
+   "🥄 Yeni bir yemeğin önce tadına bakarız",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Senin en sevdiğin sebze hangi renk?",
+  "method": "Öykü bir sorunla başlar (Uras yeşil yemiyor); her sebze rengi söylenince sahneye gelir, renk saklambacıyla tekrar edilir. Sonda dört soru.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Sofrada sebzelerin rengini birlikte söyleyin ve çocuğunuzdan yalnız bir kaşık denemesini isteyin; zorlamayın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "sebzelervrenkler",
+  "renkleriöğreniyorum",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "sebzeler ve renkler",
+  "renkleri öğreniyorum",
+  "sebzeleri öğreniyorum",
+  "çocuklar için sebzeler",
+  "brokoli",
+  "çocuk sebze yemiyor",
+  "renkler",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Yeşil Olmaz!",
+   "emoji": "🥦",
+   "ara": "Çocuklar neden sebze yemek istemez?",
+   "scenes": [
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün sebzelerle renkleri öğreneceğiz!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün sebzelerle RENKLERİ öğreneceğiz!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Mutfakta çorba pişecek. Ama Uras kollarını kavuşturmuş.",
+       "say": "[curious] Mutfakta çorba pişecek. Ama Uras kollarını kavuşturmuş.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "sad"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "uras",
+       "text": "Ben yeşil yemem!",
+       "say": "[sad] Ben YEŞİL yemem!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "sad",
+         "say": "Yeşil yemem!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Bunu duyan brokoli zıpladı! Beni neden sevmiyorsun? dedi brokoli.",
+       "say": "[gasps] Bunu duyan brokoli zıpladı! [sad] Beni neden sevmiyorsun? dedi brokoli.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Beni sevmiyor musun?"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Uras hiç yeşil sebze denememişti ki...",
+       "say": "[softly] Uras hiç yeşil sebze DENEMEMİŞTİ ki...",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "sad"
+        },
+        "0": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Renkler Yardıma Koşuyor",
+   "emoji": "🍅",
+   "ara": "Hangi sebze hangi renktir?",
+   "scenes": [
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": true
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": true
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": true
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Arkadaşlar, bana yardım edin! dedi brokoli.",
+       "say": "[playful] Arkadaşlar, bana yardım edin! dedi brokoli.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Yardım edin!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Tıp tıp tıp! Kırmızı domates yuvarlana yuvarlana geldi.",
+       "say": "[excited] Tıp tıp tıp! KIRMIZI domates yuvarlana yuvarlana geldi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "enter": 1,
+         "x": 0.4,
+         "act": "walk",
+         "to": 0.46,
+         "dur": 1.2,
+         "bekle": 0.9
+        },
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Hop hop hop! Turuncu havuç zıplaya zıplaya geldi.",
+       "say": "[happy] Hop hop hop! TURUNCU havuç zıplaya zıplaya geldi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.8
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Peki bu kim? Mor patlıcan!",
+       "say": "[whispers] Peki bu kim? [excited] MOR patlıcan!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "5": {
+         "enter": 1,
+         "act": "happy",
+         "bekle": 1.2
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Kırmızı, turuncu, mor... Hangi renk eksik?",
+       "say": "[curious] Kırmızı, turuncu, mor... Hangi renk EKSİK?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "uras",
+       "text": "Yeşil mi?",
+       "say": "[curious] Yeşil mi?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "idle",
+         "say": "Yeşil mi?"
+        }
+       }
+      },
+      {
+       "id": "c1s0l6",
+       "who": "anne",
+       "text": "Evet! Yeşil olmazsa takım tamamlanmaz! dedi domates.",
+       "say": "[happy] Evet! Yeşil olmazsa takım tamamlanmaz! dedi domates.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "talk",
+         "say": "Yeşil de gel!"
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Renk Saklambacı",
+   "emoji": "🙈",
+   "ara": "Sebzelerle renkler nasıl öğrenilir?",
+   "scenes": [
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Sebzeler Uras'la bir oyun oynadı: saklambaç!",
+       "say": "[mischievously] Sebzeler Uras'la bir oyun oynadı: saklambaç!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "sebzeler saklanıyor",
+       "do": {
+        "3": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "4": {
+         "exit": 1,
+         "bekle": 1.9
+        },
+        "5": {
+         "exit": 1,
+         "bekle": 2.2
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Kırmızı sebze, neredesin? Domates hop diye çıktı!",
+       "say": "[curious] Kırmızı sebze, neredesin? [excited] Domates hop diye çıktı!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Turuncu sebze, neredesin? Havuç kıkırdayarak çıktı.",
+       "say": "[curious] Turuncu sebze, neredesin? [playful] Havuç kıkırdayarak çıktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "4": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.9
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Mor sebze, neredesin? İşte patlıcan!",
+       "say": "[whispers] Mor sebze, neredesin? [excited] İşte patlıcan!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "5": {
+         "enter": 1,
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.7
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Senin üstünde bu renklerden biri var mı? Göster!",
+       "say": "[warmly] Senin üstünde bu renklerden biri var mı? GÖSTER!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "3": {
+         "act": "idle"
+        },
+        "4": {
+         "act": "idle"
+        },
+        "5": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rengârenk Çorba",
+   "emoji": "🍲",
+   "ara": "Çocuğa brokoli nasıl sevdirilir?",
+   "scenes": [
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Şimdi çorba zamanı. Kırmızı domates tencereye atladı!",
+       "say": "[happy] Şimdi çorba zamanı. Kırmızı domates tencereye ATLADI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "happy",
+         "hop": 1,
+         "to": 0.54,
+         "dur": 1.2,
+         "bekle": 1.0
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Turuncu havuç da atladı. Mor patlıcan da!",
+       "say": "[playful] Turuncu havuç da atladı. Mor patlıcan da!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "exit": 1
+        },
+        "4": {
+         "act": "happy",
+         "hop": 1,
+         "to": 0.54,
+         "dur": 1.0
+        },
+        "5": {
+         "act": "happy",
+         "hop": 1,
+         "to": 0.54,
+         "dur": 1.0,
+         "bekle": 1.8
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Brokoli kenarda tek başına kaldı.",
+       "say": "[sad] Brokoli kenarda tek başına kaldı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "4": {
+         "exit": 1
+        },
+        "5": {
+         "exit": 1,
+         "bekle": 0.3
+        },
+        "2": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "uras",
+       "text": "Gel brokoli, sen de gel!",
+       "say": "[softly] Gel brokoli, sen de gel!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Sen de gel!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Brokoli sevinçle havalandı ve... hop! Tencereye girdi.",
+       "say": "[excited] Brokoli sevinçle havalandı ve... HOP! Tencereye girdi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "to": 0.54,
+         "dur": 1.3,
+         "exit": 1,
+         "bekle": 1.6
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "Uras bir kaşık aldı. Durdu, düşündü...",
+       "say": "[curious] Uras bir kaşık aldı. Durdu, düşündü...",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "7": {
+         "enter": 1
+        },
+        "0": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c3s0l6",
+       "who": "uras",
+       "text": "Mmm! Yeşil çok güzelmiş!",
+       "say": "[excited] Mmm! Yeşil ÇOK GÜZELMİŞ!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "gorsel_yok": "brokoli tencerede, çorbada",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Çok güzel!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l7",
+       "who": "anne",
+       "text": "Tadına bakmadan bilemeyiz. Bir kaşık denemek yeter.",
+       "say": "[warmly] Tadına bakmadan bilemeyiz. Bir kaşık DENEMEK yeter.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "0": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Sebzeler hangi renktir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🔴",
+        "label": "Kırmızı"
+       },
+       {
+        "emoji": "🔵",
+        "label": "Mavi"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana DÖRT soru soracağım. Hazır mısın?",
+       "model": "eleven_v4",
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Domates ne renk? Kırmızı mı, mavi mi?",
+       "say": "[curious] Domates ne renk? Kırmızı mı, mavi mi?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "uras",
+       "text": "Kırmızı!",
+       "say": "[excited] KIRMIZI!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Kırmızı!"
+        },
+        "3": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c4s1l1",
+       "who": "anne",
+       "text": "Bravo! Domates kırmızı.",
+       "say": "[happy] Bravo! Domates KIRMIZI.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🍆",
+        "label": "Patlıcan"
+       },
+       {
+        "emoji": "🥕",
+        "label": "Havuç"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s2l0",
+       "who": "anne",
+       "text": "Turuncu sebze hangisi? Patlıcan mı, havuç mu?",
+       "say": "[curious] Turuncu sebze hangisi? Patlıcan mı, havuç mu?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s3l0",
+       "who": "uras",
+       "text": "Havuç!",
+       "say": "[playful] HAVUÇ!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Havuç!"
+        },
+        "4": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c4s3l1",
+       "who": "anne",
+       "text": "Aferin! Havuç turuncu.",
+       "say": "[excited] Aferin! Havuç TURUNCU.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "4": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟢",
+        "label": "Yeşil"
+       },
+       {
+        "emoji": "🟣",
+        "label": "Mor"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s4l0",
+       "who": "anne",
+       "text": "Brokoli ne renk? Yeşil mi, mor mu?",
+       "say": "[curious] Brokoli ne renk? Yeşil mi, mor mu?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s4l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s5l0",
+       "who": "uras",
+       "text": "Yeşil!",
+       "say": "[happy] YEŞİL!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Yeşil!"
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      },
+      {
+       "id": "c4s5l1",
+       "who": "anne",
+       "text": "Doğru! Brokoli yeşil.",
+       "say": "[slowly] Doğru! Brokoli YEŞİL.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🏃",
+        "label": "Kaçarız"
+       },
+       {
+        "emoji": "🥄",
+        "label": "Tadına bakarız"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s6l0",
+       "who": "anne",
+       "text": "Yeni bir yemeği ne yaparız? Kaçar mıyız, tadına mı bakarız?",
+       "say": "[curious] Yeni bir yemeği ne yaparız? Kaçar mıyız, tadına mı bakarız?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s6l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s7l0",
+       "who": "uras",
+       "text": "Tadına bakarız!",
+       "say": "[excited] Tadına bakarız!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Tadına bakarız!"
+        },
+        "7": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c4s7l1",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[excited] DÖRT soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        },
+        "3": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        },
+        "4": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        },
+        "5": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Sebzelerin renkleri nelerdir?",
+   "scenes": [
+    {
+     "bg": "mutfak",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.25,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@anne3_bahar",
+        "x": 0.83,
+        "y": 0.8,
+        "size": 715,
+        "face": "left"
+       },
+       {
+        "e": "@brokoli",
+        "x": 0.37,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 250,
+        "hidden": false
+       },
+       {
+        "e": "@sebze_havuc",
+        "x": 0.62,
+        "y": 0.84,
+        "size": 300,
+        "hidden": false
+       },
+       {
+        "e": "@patlican",
+        "x": 0.71,
+        "y": 0.84,
+        "size": 290,
+        "hidden": false
+       },
+       {
+        "e": "@tencere",
+        "x": 0.54,
+        "y": 0.86,
+        "size": 200
+       },
+       {
+        "e": "🥄",
+        "size": 90,
+        "hidden": true,
+        "tut": 0
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Domates kırmızı, havuç turuncu, patlıcan mor, brokoli de yeşil!",
+       "say": "[warmly] Domates KIRMIZI, havuç turuncu, patlıcan mor, brokoli de yeşil!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "happy",
+         "hop": 1
+        },
+        "4": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.8
+        },
+        "5": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.6
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.4
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Hoşça kalın çocuklar! Bir kaşık denemeyi unutmayın!",
+       "say": "[happy] Hoşça kalın çocuklar! [warmly] Bir kaşık denemeyi unutmayın!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "3": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "4": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "5": {
+         "act": "happy",
+         "bekle": 0.4
+        },
+        "7": {
+         "enter": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "HANGİ RENK|EKSİK?",
+  "cover": {
+   "who": "uras",
+   "word": "YEŞİL Mİ?",
+   "color": "#2EAD4B",
+   "hero": "@brokoli"
+  },
+  "title": "Hangi Renk Eksik? 🥦 Sebzeler ve Renkler #shorts",
+  "description": {
+   "greeting_emoji": "🥦",
+   "hook": "Kırmızı, turuncu, mor... Hangi renk eksik?",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "renkler",
+   "sebzeler"
+  ]
+ },
+ "arka": []
+}
