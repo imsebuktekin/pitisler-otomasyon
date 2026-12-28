@@ -75,7 +75,8 @@ def olc(D):
         if not os.path.exists(v): H.append(f"{ad}: video yok"); continue
         tl = oku(t); w, h, sv, sa = bilgi(v); don, bos, tit = ritim(v, w, h)
         if abs(sv - tl["duration"]) > 1 or abs(sv - sa) > 1: H.append(f"{ad}: görüntü {sv:.1f} sn, ses {sa:.1f} sn, plan {tl['duration']:.1f} sn")
-        if ad == "uzun" and sv < 360: H.append(f"uzun video {sv / 60:.1f} dk: en az 6 dakika olmalı")
+        kisa_izin = ep.get("type") != "compilation" and not ep.get("arka")   # TEKRAR YOK (kullanıcı, 2026-12-26): tekrarsız eski öykü yoksa "kısa video, tekrardan iyidir"
+        if ad == "uzun" and sv < 360: (U if kisa_izin else H).append(f"uzun video {sv / 60:.1f} dk: en az 6 dakika olmalı" + (" (arkaya tekrarsız öykü yok: kısa video kabul, kullanıcı 2026-12-26)" if kisa_izin else ""))
         if ad == "shorts" and sv > 180: H.append(f"Shorts {sv:.0f} sn: en çok 180 sn")
         if len(bos) >= 5: H.append(f"{ad}: boş ya da siyah görüntü {bos[0]:.1f}. sn civarı (toplam {len(bos) / 10:.1f} sn)")
         for a, b in don: (H if b - a > 6 else U).append(f"{ad}: {a:.1f}-{b:.1f} sn arası görüntü donuk")

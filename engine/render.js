@@ -139,6 +139,7 @@ function drawShow(seg, t) {
       s += `<g transform="translate(${cx},${y - 30}) scale(${k * big})" opacity="${t >= tAns && !correct ? 0.45 : 1}"><circle r="${cell * 0.42}" fill="#fff" stroke="${t >= tAns && correct ? '#2FB86B' : '#9B5DE5'}" stroke-width="${t >= tAns && correct ? 16 : 10}"/>${emoji(0, -6, o.emoji, cell * (SP.ucBe(o.emoji) ? 0.64 : 0.46))}
         ${o.label ? `<text y="${cell * 0.42 + 44}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="46" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(o.label)}</text>` : ''}</g>`;
     });
+    if (sh.konu) { const kk = pop(t, seg.start + 0.1, 0.4) * (ans && sh.countdown !== false ? 1 - clamp((t - (tAns - 2.6)) / 0.2) : 1); if (kk > 0) s += `<g transform="translate(${x},${y - (VERT ? 330 : 300) + 20 * Math.sin(t * 3)}) scale(${kk})">${emoji(0, 0, sh.konu, VERT ? 260 : 230)}</g>`; }   // soru kartında sorulan nesne (ör. "Domates ne renk?" → @domates), 2026-12-28 denetçi
     if (sh.countdown !== false && ans) [3, 2, 1].forEach((num, i) => {
       const tc = tAns - 2.4 + i * 0.8;
       if (t >= tc && t < tc + 0.75) {

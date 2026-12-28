@@ -68,7 +68,7 @@
  },
  "hashtags": [
   "pitişler",
-  "sebzelervrenkler",
+  "sebzelerverenkler",
   "renkleriöğreniyorum",
   "okulöncesi",
   "eğiticivideo",
@@ -116,40 +116,42 @@
         "e": "@brokoli",
         "x": 0.37,
         "y": 0.84,
-        "size": 300
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.45,
         "y": 0.84,
-        "size": 250,
+        "size": 160,
         "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.64,
         "y": 0.84,
-        "size": 300,
+        "size": 190,
         "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.72,
         "y": 0.84,
-        "size": 290,
+        "size": 180,
         "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -209,9 +211,9 @@
        "cam": "genis",
        "do": {
         "2": {
-         "act": "happy",
+         "act": "sad",
          "hop": 1,
-         "say": "Beni sevmiyor musun?"
+         "say": "Beni neden sevmiyorsun?"
         }
        }
       },
@@ -263,40 +265,42 @@
         "e": "@brokoli",
         "x": 0.37,
         "y": 0.84,
-        "size": 300
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.45,
         "y": 0.84,
-        "size": 250,
+        "size": 160,
         "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.64,
         "y": 0.84,
-        "size": 300,
+        "size": 190,
         "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.72,
         "y": 0.84,
-        "size": 290,
+        "size": 180,
         "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -327,7 +331,7 @@
          "enter": 1,
          "x": 0.4,
          "act": "walk",
-         "to": 0.46,
+         "to": 0.45,
          "dur": 1.2,
          "bekle": 0.9
         },
@@ -450,40 +454,42 @@
         "e": "@brokoli",
         "x": 0.37,
         "y": 0.84,
-        "size": 300
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.45,
         "y": 0.84,
-        "size": 250,
+        "size": 160,
         "hidden": false
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.64,
         "y": 0.84,
-        "size": 300,
+        "size": 190,
         "hidden": false
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.72,
         "y": 0.84,
-        "size": 290,
+        "size": 180,
         "hidden": false
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -618,40 +624,42 @@
         "e": "@brokoli",
         "x": 0.37,
         "y": 0.84,
-        "size": 300
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.45,
         "y": 0.84,
-        "size": 250,
+        "size": 160,
         "hidden": false
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.64,
         "y": 0.84,
-        "size": 300,
+        "size": 190,
         "hidden": false
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.72,
         "y": 0.84,
-        "size": 290,
+        "size": 180,
         "hidden": false
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -668,8 +676,9 @@
          "act": "happy",
          "hop": 1,
          "to": 0.54,
-         "dur": 1.2,
-         "bekle": 1.0
+         "dur": 1.0,
+         "bekle": 1.0,
+         "exit": 1
         },
         "1": {
          "act": "happy"
@@ -684,21 +693,20 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "3": {
-         "exit": 1
-        },
         "4": {
          "act": "happy",
          "hop": 1,
          "to": 0.54,
-         "dur": 1.0
+         "dur": 0.9,
+         "exit": 1
         },
         "5": {
          "act": "happy",
          "hop": 1,
          "to": 0.54,
-         "dur": 1.0,
-         "bekle": 1.8
+         "dur": 0.9,
+         "bekle": 1.9,
+         "exit": 1
         }
        }
       },
@@ -710,13 +718,6 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "4": {
-         "exit": 1
-        },
-        "5": {
-         "exit": 1,
-         "bekle": 0.3
-        },
         "2": {
          "act": "sad"
         }
@@ -766,7 +767,9 @@
          "enter": 1
         },
         "0": {
-         "act": "sad"
+         "act": "walk",
+         "to": 0.42,
+         "dur": 1.4
         }
        }
       },
@@ -782,7 +785,7 @@
         "0": {
          "act": "happy",
          "hop": 1,
-         "say": "Çok güzel!"
+         "say": "Çok güzelmiş!"
         }
        }
       },
@@ -826,7 +829,8 @@
         "label": "Mavi"
        }
       ],
-      "answer": 0
+      "answer": 0,
+      "konu": "@domates"
      },
      "lines": [
       {
@@ -863,7 +867,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.4,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -877,43 +881,44 @@
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.54,
         "y": 0.84,
-        "size": 250,
-        "hidden": false
+        "size": 160,
+        "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 190,
+        "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.54,
         "y": 0.84,
-        "size": 290,
-        "hidden": false
+        "size": 180,
+        "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -932,8 +937,11 @@
          "say": "Kırmızı!"
         },
         "3": {
+         "enter": 1,
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "to": 0.66,
+         "dur": 0.8
         }
        }
       },
@@ -997,7 +1005,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.4,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -1011,43 +1019,44 @@
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.54,
         "y": 0.84,
-        "size": 250,
-        "hidden": false
+        "size": 160,
+        "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 190,
+        "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.54,
         "y": 0.84,
-        "size": 290,
-        "hidden": false
+        "size": 180,
+        "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -1066,8 +1075,11 @@
          "say": "Havuç!"
         },
         "4": {
+         "enter": 1,
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "to": 0.66,
+         "dur": 0.8
         }
        }
       },
@@ -1102,7 +1114,8 @@
         "label": "Mor"
        }
       ],
-      "answer": 0
+      "answer": 0,
+      "konu": "@brokoli"
      },
      "lines": [
       {
@@ -1131,7 +1144,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.4,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -1145,43 +1158,44 @@
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.54,
         "y": 0.84,
-        "size": 250,
-        "hidden": false
+        "size": 160,
+        "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 190,
+        "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.54,
         "y": 0.84,
-        "size": 290,
-        "hidden": false
+        "size": 180,
+        "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -1200,8 +1214,11 @@
          "say": "Yeşil!"
         },
         "2": {
+         "enter": 1,
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "to": 0.66,
+         "dur": 0.8
         }
        }
       },
@@ -1265,7 +1282,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.4,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -1279,43 +1296,44 @@
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.54,
         "y": 0.84,
-        "size": 250,
-        "hidden": false
+        "size": 160,
+        "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 190,
+        "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.54,
         "y": 0.84,
-        "size": 290,
-        "hidden": false
+        "size": 180,
+        "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -1348,28 +1366,10 @@
        "do": {
         "0": {
          "act": "happy",
-         "hop": 1,
-         "bekle": 0.6
+         "hop": 1
         },
-        "2": {
-         "act": "happy",
-         "hop": 1,
-         "bekle": 0.6
-        },
-        "3": {
-         "act": "happy",
-         "hop": 1,
-         "bekle": 0.6
-        },
-        "4": {
-         "act": "happy",
-         "hop": 1,
-         "bekle": 0.6
-        },
-        "5": {
-         "act": "happy",
-         "hop": 1,
-         "bekle": 0.6
+        "1": {
+         "act": "happy"
         }
        }
       }
@@ -1389,7 +1389,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.25,
+        "x": 0.4,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -1403,43 +1403,44 @@
        },
        {
         "e": "@brokoli",
-        "x": 0.37,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 200
        },
        {
         "e": "@domates",
-        "x": 0.46,
+        "x": 0.54,
         "y": 0.84,
-        "size": 250,
-        "hidden": false
+        "size": 160,
+        "hidden": true
        },
        {
         "e": "@sebze_havuc",
-        "x": 0.62,
+        "x": 0.54,
         "y": 0.84,
-        "size": 300,
-        "hidden": false
+        "size": 190,
+        "hidden": true
        },
        {
         "e": "@patlican",
-        "x": 0.71,
+        "x": 0.54,
         "y": 0.84,
-        "size": 290,
-        "hidden": false
+        "size": 180,
+        "hidden": true
        },
        {
         "e": "@tencere",
         "x": 0.54,
         "y": 0.86,
-        "size": 200
+        "size": 295
        },
        {
         "e": "🥄",
         "size": 90,
         "hidden": true,
-        "tut": 0
+        "tut": 0,
+        "tut_yuk": 0.4,
+        "tut_ileri": 0.28
        }
       ]
      },
@@ -1453,23 +1454,36 @@
        "cam": "genis",
        "do": {
         "3": {
+         "enter": 1,
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "to": 0.64,
+         "dur": 0.8,
+         "bekle": 0.3
         },
         "4": {
+         "enter": 1,
          "act": "happy",
          "hop": 1,
-         "bekle": 0.8
+         "to": 0.72,
+         "dur": 0.8,
+         "bekle": 1.4
         },
         "5": {
+         "enter": 1,
          "act": "happy",
          "hop": 1,
-         "bekle": 1.6
+         "to": 0.8,
+         "dur": 0.8,
+         "bekle": 2.6
         },
         "2": {
+         "enter": 1,
          "act": "happy",
          "hop": 1,
-         "bekle": 2.4
+         "to": 0.3,
+         "dur": 0.8,
+         "bekle": 3.6
         }
        }
       },
