@@ -1,6 +1,7 @@
 # Shorts → ilgili video (YouTube Studio'da elle seçilir)
 Bağlantıyı aç → "İlgili video" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.
 
+- [ ] 2026-12-28 [Hangi Renk Eksik? 🥦 Sebzeler ve Renkler](https://studio.youtube.com/video/P0BQPuDK51k/edit) → **Sebzeler ve Renkler 🥦 Uras Yeşili Neden Sevmiyor?** (https://youtu.be/nt0T5tqasqA)
 - [ ] 2026-12-27 [Bil Bakalım! 2 Soru 🧠 Çocuklar İçin Bilmece](https://studio.youtube.com/video/fm0rHLUw0o4/edit) → **Kartondan Ev Yapımı, Emniyet Kemeri Nasıl Takılır?** (https://youtu.be/ybcNkAkop7s)
 - [ ] 2026-12-26 [Karton Ev Yağmurda Kaldı! 🌧️](https://studio.youtube.com/video/xSEt04O4ijI/edit) → **Kartondan Ev Yapımı 🏠 Yağmur Yağınca Ne Oldu?** (https://youtu.be/45in9ypa3Vo)
 - [ ] 2026-12-25 [Sarı ile Mavi Karışınca Ne Olur? 🎨](https://studio.youtube.com/video/z8pYOSHBIWU/edit) → **Renk Karıştırma 🎨 Sarı ile Mavi Karışınca Ne Olur?** (https://youtu.be/kVhKO1mX3tc)
