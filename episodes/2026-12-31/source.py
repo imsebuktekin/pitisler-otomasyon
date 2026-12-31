@@ -68,7 +68,7 @@ CH.append(dict(title="Turuncu Tilki", emoji="🦊", ara="Kurabiye Adam masalınd
     ("anne", "[curious] Ağaçların arkasında bir şey kıpırdamış... [gasps] *Turuncu* bir kuyruk!", {"cam": "genis", "do": {4: dict(enter=1, act="walk", to=.20, toy=.84, dur=1.6, bekle=2.5), 7: dict(act="shake"), 0: dict(act="idle", face="left")}}),
     ("anne", "[mischievously] Turuncu tilki tatlı tatlı konuşmuş. Gel, seni karşıya *geçireyim*, demiş.", {"cam": "genis", "do": {4: dict(act="talk", say="Gel, seni geçireyim!"), 0: dict(act="idle", face="left")}}),
     ("anne", "[curious] Kurabiye Adam düşünmüş. [softly] Bu tilki neden bu kadar tatlı konuşuyor?", {"cam": "yakin", "do": {0: dict(act="idle"), 4: dict(act="happy")}}),
-    ("anne", "[gasps] Tilki birden ağzını *kocaman* açmış!", {"cam": "genis", "do": {4: dict(act="talk", face="right", say="Hammm!"), 0: dict(act="shake", face="left")}}),
+    ("anne", "[gasps] Tilki birden *Hammm!* diye Kurabiye Adam'a doğru atılmış!", {"cam": "genis", "do": {4: dict(act="talk", say="Hammm!", to=.30, dur=.5, hop=1, bekle=1.7), 0: dict(act="shake", face="left", bekle=2.1)}}),
     ("anne", "[excited] Kurabiye Adam hop diye atlamış ve köprüden koşarak kaçmış!", {"cam": "genis", "do": {0: dict(act="run", face="right", to=1.2, dur=2.6), 4: dict(act="sad")}}),
   ]),
 ]))

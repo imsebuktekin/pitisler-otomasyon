@@ -716,19 +716,23 @@
       {
        "id": "c3s0l4",
        "who": "anne",
-       "text": "Tilki birden ağzını kocaman açmış!",
-       "say": "[gasps] Tilki birden ağzını KOCAMAN açmış!",
+       "text": "Tilki birden Hammm! diye Kurabiye Adam'a doğru atılmış!",
+       "say": "[gasps] Tilki birden HAMMM! diye Kurabiye Adam'a doğru atılmış!",
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
         "4": {
          "act": "talk",
-         "face": "right",
-         "say": "Hammm!"
+         "say": "Hammm!",
+         "to": 0.3,
+         "dur": 0.5,
+         "hop": 1,
+         "bekle": 1.7
         },
         "0": {
          "act": "shake",
-         "face": "left"
+         "face": "left",
+         "bekle": 2.1
         }
        }
       },
