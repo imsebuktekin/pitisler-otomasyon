@@ -27,10 +27,10 @@ AGX = .62
 def salon(agac=3, **ek):
     A = [dict(e="@uras3", x=.16, y=.80, size=520, face="right"), dict(e="@ada3", x=.33, y=.80, size=433, face="right"), dict(e="@baba3", x=.90, y=.80, size=780, face="left")]
     A += [dict(e=f"@{m}", x=AGX, y=.74, size=640, z=-1.2, hidden=(i + 3 != agac)) for i, m in enumerate(["cam_agaci", "yilbasi_agaci1", "yilbasi_agaci2", "yilbasi_agaci3", "yilbasi_agaci4", "yilbasi_agaci"])]
-    A += [dict(e="@sus_kutusu", size=170, hidden=True, tut=2), dict(e="@sus_kirmizi", x=.38, y=.90, size=70, hidden=True), dict(e="@sus_sari", x=.425, y=.91, size=70, hidden=True),
-          dict(e="@sus_mavi", x=.47, y=.90, size=70, hidden=True), dict(e="@yildiz", x=.45, y=.84, size=90, hidden=True), dict(e="@isik_dizisi", x=.36, y=.91, size=220, hidden=True),
+    A += [dict(e="@sus_kutusu", size=170, hidden=True, tut=2), dict(e="@sus_kirmizi", x=.33, y=.91, size=85, hidden=True), dict(e="@sus_sari", x=.385, y=.92, size=85, hidden=True),
+          dict(e="@sus_mavi", x=.44, y=.91, size=85, hidden=True), dict(e="@yildiz", x=.455, y=.855, size=115, hidden=True), dict(e="@isik_dizisi", x=.36, y=.91, size=220, hidden=True),
           dict(e="@saat", x=.44, y=.60, size=150, hidden=True), dict(e="@priz", x=.80, y=.64, size=110, z=-1.4, hidden=True), dict(e="@priz_fisli", x=.80, y=.64, size=110, z=-1.4, hidden=True),
-          dict(e="@fis", x=.30, y=.91, size=70, hidden=True), dict(e="@sus_kutusu", x=.44, y=.88, size=170, hidden=True)]
+          dict(e="@fis", x=.30, y=.91, size=70, hidden=True), dict(e="@sus_kutusu", x=.51, y=.88, size=170, hidden=True)]
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
 def degis(eski, yeni, b=0.0): return {eski: dict(exit=1, bekle=b), yeni: dict(enter=1, bekle=b)}
@@ -39,33 +39,33 @@ CH.append(dict(title="Süs Kutusu", emoji="📦", ara="Yılbaşı ağacı nasıl
   dict(bg="home", show=dict(type="story", actors=salon()), lines=[
     ("anne", "[warmly] Merhaba çocuklar! [excited] Bugün yılbaşı ağacımızı *süsleyeceğiz!*", {"cam": "genis", "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
     ("anne", "[curious] Salonda yeşil bir çam ağacı var. Ama hiç *süsü* yok.", {"cam": "genis", "gorsel_yok": "süs henüz yok", "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
-    ("anne", "[happy] Baba süs kutusunu getirdi. [whispers] Bakalım içinde ne var?", {"cam": "genis", "do": {9: dict(enter=1), 2: dict(act="walk", to=.56, dur=1.6), **degis(9, 19, 1.9)}}),
-    ("anne", "[excited] *Kırmızı* süs! *Sarı* süs! *Mavi* süs!", {"cam": "genis", "do": {10: dict(enter=1, bekle=.3), 11: dict(enter=1, bekle=1.1), 12: dict(enter=1, bekle=1.9)}}),
+    ("anne", "[happy] Baba süs kutusunu getirdi. [whispers] Bakalım içinde ne var?", {"cam": "genis", "do": {9: dict(enter=1), 2: dict(act="walk", to=.64, dur=1.6), **degis(9, 19, 1.9)}}),
+    ("anne", "[excited] *Kırmızı* süs! *Sarı* süs! *Mavi* süs!", {"cam": "yakin", "do": {10: dict(enter=1, bekle=.3), 11: dict(enter=1, bekle=1.1), 12: dict(enter=1, bekle=1.9)}}),
     ("ada", "[curious] Ama renkler *karışmış!*", {"cam": "genis", "do": {1: dict(act="talk", say="Karışmış!")}}),
     ("anne", "[warmly] Hadi sırayla takalım: kırmızı, sarı, *mavi*.", {"cam": "genis", "do": {2: dict(act="walk", to=.90, dur=1.2), 0: dict(act="happy"), 1: dict(act="happy")}}),
   ]),
 ]))
 CH.append(dict(title="Sırada Hangi Renk?", emoji="🔴", ara="Yılbaşı süsleri hangi sırayla takılır?", scenes=[
   dict(bg="home", show=dict(type="story", actors=salon(_0=dict(x=.30), _1=dict(x=.20), _2=dict(x=.94), **YER)), lines=[
-    ("anne", "[playful] Uras *kırmızı* süsü ağaca taktı.", {"cam": "genis", "do": {0: dict(act="walk", to=.52, dur=1.3), 10: dict(exit=1, bekle=.5), **degis(3, 4, 1.6)}}),
-    ("anne", "[happy] Ada da *sarı* süsü taktı.", {"cam": "genis", "do": {0: dict(act="walk", to=.78, dur=1.0), 1: dict(act="walk", to=.52, dur=1.5, bekle=.3), 11: dict(exit=1, bekle=1.1), **degis(4, 5, 1.9)}}),
+    ("anne", "[playful] Uras *kırmızı* süsü ağaca taktı.", {"cam": "genis", "do": {0: dict(act="walk", to=.52, dur=1.3), 1: dict(act="walk", to=.38, dur=.8, bekle=1.5), 10: dict(exit=1, bekle=.5), **degis(3, 4, 1.6)}}),
+    ("anne", "[happy] Ada da *sarı* süsü taktı.", {"cam": "genis", "do": {0: dict(act="walk", to=.78, dur=.9), 1: dict(act="walk", to=.52, dur=.9, bekle=.15), 11: dict(exit=1, bekle=.3), **degis(4, 5, 1.05)}}),
     ("anne", "[curious] Kırmızı, sarı... [whispers] Sırada hangi *renk* var?", {"cam": "genis", "pause": 1.5, "do": {0: dict(act="idle", face="left"), 1: dict(act="idle")}}),
     ("uras", "[excited] *Mavi!*", {"cam": "genis", "do": {0: dict(act="happy", hop=1, say="Mavi!")}}),
     ("anne", "[excited] Evet! Uras *mavi* süsü de taktı.", {"cam": "genis", "do": {1: dict(act="walk", to=.30, dur=1.0), 0: dict(act="walk", to=.48, dur=1.3, bekle=.2), 12: dict(exit=1, bekle=1.2), **degis(5, 6, 1.7)}}),
   ]),
 ]))
 CH.append(dict(title="Fişi Büyükler Takar", emoji="🔌", ara="Yılbaşı ışıklarının fişini kim takar?", scenes=[
-  dict(bg="home", show=dict(type="story", actors=salon(agac=6, _0=dict(x=.48), _1=dict(x=.24), _16=dict(hidden=False), _19=dict(hidden=False))), lines=[
-    ("anne", "[curious] En üst dala Uras *yetişemedi*. [warmly] Yüksek yerlere büyükler uzanır.", {"cam": "genis", "do": {0: dict(act="sad"), 2: dict(act="walk", to=.74, dur=1.4, bekle=1.6)}}),
+  dict(bg="home", show=dict(type="story", actors=salon(agac=6, _0=dict(x=.48), _1=dict(x=.24), _2=dict(x=.74), _16=dict(hidden=False), _19=dict(hidden=False))), lines=[
+    ("anne", "[curious] En üst dala Uras *yetişemedi*. [warmly] Yüksek yerlere büyükler uzanır.", {"cam": "genis", "do": {0: dict(act="sad"), 2: dict(act="cheer", bekle=1.6)}}),
     ("anne", "[playful] Sonra Uras ışıkları gördü. Fişini takmak istedi.", {"cam": "genis", "do": {14: dict(enter=1), 18: dict(enter=1), 0: dict(act="walk", to=.40, dur=1.2, bekle=1.0)}}),
     ("anne", "[gasps] Dur Uras! [deep voice] Fişi yalnız *büyükler* takar! dedi Baba.", {"cam": "genis", "do": {2: dict(act="talk", say="Fişi büyükler takar!"), 0: dict(act="idle")}}),
-    ("anne", "[happy] Baba fişi taktı ve ışıklar *yandı!*", {"cam": "genis", "do": {18: dict(tut=2), 2: dict(act="walk", to=.82, dur=.9), 14: dict(exit=1, bekle=.2), 16: dict(exit=1, bekle=1.3), 17: dict(enter=1, bekle=1.3), **degis(6, 7, 1.3), 0: dict(act="happy", hop=1, bekle=1.4), 1: dict(act="happy", hop=1, bekle=1.5)}}),
+    ("anne", "[happy] Baba fişi taktı ve ışıklar *yandı!*", {"cam": "genis", "do": {18: dict(tut=2, exit=1, bekle=1.3), 2: dict(act="walk", to=.79, dur=.9), 14: dict(exit=1, bekle=.2), 16: dict(exit=1, bekle=1.3), 17: dict(enter=1, bekle=1.3), **degis(6, 7, 1.3), 0: dict(act="happy", hop=1, bekle=1.4), 1: dict(act="happy", hop=1, bekle=1.5)}}),
   ]),
 ]))
 CH.append(dict(title="Sarı Yıldız Nerede?", emoji="⭐", ara="Yılbaşı ağacının tepesine ne takılır?", scenes=[
   dict(bg="home", show=dict(type="story", actors=salon(agac=7, _0=dict(x=.16), _1=dict(x=.32), _2=dict(x=.80), _17=dict(hidden=False), _19=dict(hidden=False))), lines=[
     ("anne", "[curious] Ama ağacın *tepesi* boş kaldı. [whispers] Yıldız nerede?", {"cam": "genis", "gorsel_yok": "yıldız henüz bulunmadı", "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
-    ("anne", "[gasps] Kutunun arkasından *sarı* bir ışık parlıyor!", {"cam": "genis", "do": {13: dict(enter=1, bekle=1.0)}}),
+    ("anne", "[gasps] Kutunun arkasından *sarı* bir ışık parlıyor!", {"cam": "yakin", "do": {13: dict(enter=1, bekle=1.0)}}),
     ("ada", "[excited] Buldum! Sarı *yıldız!*", {"cam": "genis", "do": {1: dict(act="walk", to=.40, dur=.8), 13: dict(tut=1, bekle=.8)}}),
     ("anne", "[warmly] Ada yıldızı Baba'ya verdi. Baba onu en *tepeye* taktı.", {"cam": "genis", "do": {1: dict(act="walk", to=.52, dur=1.0), 2: dict(act="walk", to=.70, dur=1.0), 13: dict(tut=2, bekle=1.2), **degis(7, 8, 2.6), 0: dict(act="happy", bekle=2.8)}}),
   ]),

@@ -181,30 +181,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -246,7 +246,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -301,7 +301,7 @@
         },
         "2": {
          "act": "walk",
-         "to": 0.56,
+         "to": 0.64,
          "dur": 1.6
         },
         "19": {
@@ -316,7 +316,7 @@
        "text": "Kırmızı süs! Sarı süs! Mavi süs!",
        "say": "[excited] KIRMIZI süs! SARI süs! MAVİ süs!",
        "model": "eleven_v4",
-       "cam": "genis",
+       "cam": "yakin",
        "do": {
         "10": {
          "enter": 1,
@@ -458,30 +458,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": false
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": false
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": false
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -523,7 +523,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": false
@@ -543,6 +543,12 @@
          "act": "walk",
          "to": 0.52,
          "dur": 1.3
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.38,
+         "dur": 0.8,
+         "bekle": 1.5
         },
         "10": {
          "exit": 1,
@@ -569,25 +575,25 @@
         "0": {
          "act": "walk",
          "to": 0.78,
-         "dur": 1.0
+         "dur": 0.9
         },
         "1": {
          "act": "walk",
          "to": 0.52,
-         "dur": 1.5,
-         "bekle": 0.3
+         "dur": 0.9,
+         "bekle": 0.15
         },
         "11": {
          "exit": 1,
-         "bekle": 1.1
+         "bekle": 0.3
         },
         "4": {
          "exit": 1,
-         "bekle": 1.9
+         "bekle": 1.05
         },
         "5": {
          "enter": 1,
-         "bekle": 1.9
+         "bekle": 1.05
         }
        }
       },
@@ -687,7 +693,7 @@
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.9,
+        "x": 0.74,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -748,30 +754,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -813,7 +819,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": false
@@ -833,9 +839,7 @@
          "act": "sad"
         },
         "2": {
-         "act": "walk",
-         "to": 0.74,
-         "dur": 1.4,
+         "act": "cheer",
          "bekle": 1.6
         }
        }
@@ -888,11 +892,13 @@
        "cam": "genis",
        "do": {
         "18": {
-         "tut": 2
+         "tut": 2,
+         "exit": 1,
+         "bekle": 1.3
         },
         "2": {
          "act": "walk",
-         "to": 0.82,
+         "to": 0.79,
          "dur": 0.9
         },
         "14": {
@@ -1018,30 +1024,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -1083,7 +1089,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": false
@@ -1114,7 +1120,7 @@
        "text": "Kutunun arkasından sarı bir ışık parlıyor!",
        "say": "[gasps] Kutunun arkasından SARI bir ışık parlıyor!",
        "model": "eleven_v4",
-       "cam": "genis",
+       "cam": "yakin",
        "do": {
         "13": {
          "enter": 1,
@@ -1268,30 +1274,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -1333,7 +1339,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -1535,30 +1541,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -1600,7 +1606,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -1759,30 +1765,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -1824,7 +1830,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -1982,30 +1988,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -2047,7 +2053,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -2204,30 +2210,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -2269,7 +2275,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
@@ -2408,30 +2414,30 @@
        },
        {
         "e": "@sus_kirmizi",
-        "x": 0.38,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.33,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_sari",
-        "x": 0.425,
-        "y": 0.91,
-        "size": 70,
+        "x": 0.385,
+        "y": 0.92,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@sus_mavi",
-        "x": 0.47,
-        "y": 0.9,
-        "size": 70,
+        "x": 0.44,
+        "y": 0.91,
+        "size": 85,
         "hidden": true
        },
        {
         "e": "@yildiz",
-        "x": 0.45,
-        "y": 0.84,
-        "size": 90,
+        "x": 0.455,
+        "y": 0.855,
+        "size": 115,
         "hidden": true
        },
        {
@@ -2473,7 +2479,7 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
+        "x": 0.51,
         "y": 0.88,
         "size": 170,
         "hidden": true
