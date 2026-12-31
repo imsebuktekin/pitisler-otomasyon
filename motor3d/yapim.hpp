@@ -31,6 +31,9 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
  if(ad.find("balon_")==0){V c=ad=="balon_kirmizi"?kirmizi:ad=="balon_mavi"?mavi:ad=="balon_yesil"?yesil:sari;Space t={{.05f*sinf(ph),.10f+.05f*sinf(ph*1.0f+1)+hop,0},rz(.05f*sinf(ph))};
   d.grid(PANE,60,60,[&](float u,float v){float q=pi*v,r=.74f*sinf(q)*(1-.18f*v),y=1.95f+.86f*cosf(q)-(v>.85f?.10f*(v-.85f)/.15f:0);r=max(r,.0008f);V p={r*sinf(u*tau),y,r*cosf(u*tau)};return Vertex{t(p),c,p};},true);
   pat(d,t.child({0,.96f,0}),{.10f,.07f,.10f},c*.85f,1,0,18,1);pat(d,t.child({-.28f,2.36f,.52f},ry(-.45f)*rx(-.4f)),{.10f,.17f,.03f},C(0xffffff),1,0,20,1,PANE);d.tube(CLOTH,40,8,[&](float u){return t(.09f*sinf(u*7+ph)*u,.92f-.95f*u,0);},C(0xfdf6e6),.018f,.018f);return true;}
+ // Dere (masal köprüsü, 2026-12-31): yere yayılmış uzun, dalgalı kenarlı buz mavisi su şeridi; sıçrama yok
+ if(ad=="dere"){V c=C(0x7cc4ee),k=C(0xd9f1ff);d.grid(PANE,96,16,[&](float u,float v){float q=u*tau,b=1+.05f*sinf(q*7+.4f)+.03f*sinf(q*3+1);V p={2.3f*b*v*sinf(q),.015f+.03f*sqrtf(max(0.f,1-v*v)),.62f*b*v*cosf(q)};return Vertex{p,v>.88f?k:c*(1.f+.08f*(1-v)),p};},true);
+  for(int i=0;i<5;i++){float x=-1.5f+.75f*i,z=.18f*((i*3)%3-1);d.tube(CLOTH,24,6,[&](float u){return V{x+.36f*(u-.5f),.05f,z+.03f*sinf(u*6.3f)};},k,.022f,.022f);}return true;}
  // Renk karıştırma (cuma yaratıcılık, 2026-12-24): boya_<renk> dolu kova, dokuk_<renk> devrilmiş ve boyası akan kova, golet_<renk> sıçrayan boya gölü
  if(ad.find("boya_")==0||ad.find("dokuk_")==0||ad.find("golet_")==0){string r=ad.substr(ad.find('_')+1);V c=r=="kirmizi"?kirmizi:r=="mavi"?mavi:r=="yesil"?C(0x3fbf4a):r=="turuncu"?C(0xff8a24):r=="mor"?C(0x8a4fd0):sari,M=C(0xf2f5fa),M2=C(0xa9b6cc);
   auto leke=[&](Space t,float rx_,float rz_,float dal){d.grid(PANE,72,14,[&](float u,float v){float q=u*tau,b=1+dal*sinf(q*5+.7f)+dal*.6f*sinf(q*3+2);V p={rx_*b*v*sinf(q),.02f+.13f*sqrtf(max(0.f,1-v*v)),rz_*b*v*cosf(q)};return Vertex{t(p),c,p};},true);};

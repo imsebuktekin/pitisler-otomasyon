@@ -108,6 +108,7 @@ def renk(ch, ci, H):
         sh = sc.get("show") or {}; A = [sade(a.get("e")) for a in sh.get("actors") or []]
         P = {i: a.split("_") for i, a in enumerate(A) if a.startswith(("boya_", "dokuk_", "golet_"))}
         if sh.get("type") != "story" or sc.get("mantik_gec") or not P: continue
+        if not any(t in ("boya", "dokuk") for t, _ in P.values()): continue   # yalnız gölet: su/dere olarak duruyor, boya deneyi değil
         gor = {i for i, a in enumerate(sh["actors"]) if not a.get("hidden")}
         for li, ln in enumerate(sc.get("lines", [])):
             ek = ln if isinstance(ln, dict) else ln[2] if len(ln) > 2 else {}; lid = f"c{ci}s{si}l{li}"; cik = set()

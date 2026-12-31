@@ -61,7 +61,7 @@
    "🐥 Sarı civciv, 🐷 pembe domuz, 🐄 beyaz inek peşinde",
    "🦊 Turuncu tilki tatlı tatlı konuşuyor",
    "🌉 Köprüde heyecanlı an",
-   "⛄ Sonunda hep birlikte kar topu",
+   "⛄ Sonunda hep birlikte karda oyun",
    "⭐ Masalın dersi: Herkesin tatlı sözüne hemen inanılmaz"
   ],
   "question": "❓ Kurabiye Adam'ın peşinden kimler koştu? Renkleriyle say!",
@@ -104,7 +104,8 @@
         "e": "@kurabiye_adam",
         "x": 0.5,
         "y": 0.84,
-        "size": 230
+        "size": 230,
+        "act": "sleep"
        }
       ]
      },
@@ -134,7 +135,7 @@
        "cam": "yakin",
        "do": {
         "0": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1
         }
        }
@@ -225,7 +226,7 @@
        "do": {
         "0": {
          "act": "run",
-         "x": -0.1,
+         "x": 0.05,
          "to": 0.62,
          "dur": 2.6
         }
@@ -393,7 +394,7 @@
       "actors": [
        {
         "e": "@kurabiye_adam",
-        "x": -0.1,
+        "x": 0.05,
         "y": 0.82,
         "size": 230,
         "face": "right"
@@ -582,8 +583,8 @@
       "actors": [
        {
         "e": "@kurabiye_adam",
-        "x": -0.1,
-        "y": 0.82,
+        "x": 0.05,
+        "y": 0.86,
         "size": 230,
         "face": "right"
        },
@@ -610,11 +611,11 @@
        },
        {
         "e": "@tilki",
-        "x": 0.8,
+        "x": -0.15,
         "y": 0.84,
         "size": 270,
         "hidden": true,
-        "face": "left"
+        "face": "right"
        },
        {
         "e": "@kopru",
@@ -622,6 +623,18 @@
         "y": 0.86,
         "size": 520,
         "hidden": false
+       },
+       {
+        "e": "@dere",
+        "x": 0.62,
+        "y": 0.9,
+        "size": 900
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.1,
+        "y": 0.76,
+        "size": 560
        }
       ]
      },
@@ -644,20 +657,21 @@
       {
        "id": "c3s0l1",
        "who": "anne",
-       "text": "Çalıların arkasında bir şey kıpırdamış... Turuncu bir kuyruk!",
-       "say": "[curious] Çalıların arkasında bir şey kıpırdamış... [gasps] TURUNCU bir kuyruk!",
+       "text": "Ağaçların arkasında bir şey kıpırdamış... Turuncu bir kuyruk!",
+       "say": "[curious] Ağaçların arkasında bir şey kıpırdamış... [gasps] TURUNCU bir kuyruk!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
         "4": {
          "enter": 1,
          "act": "walk",
-         "to": 0.68,
-         "dur": 2.0,
-         "bekle": 1.8
+         "to": 0.2,
+         "dur": 1.6,
+         "bekle": 2.4
         },
         "0": {
-         "act": "idle"
+         "act": "idle",
+         "face": "left"
         }
        }
       },
@@ -672,6 +686,10 @@
         "4": {
          "act": "talk",
          "say": "Gel, seni geçireyim!"
+        },
+        "0": {
+         "act": "idle",
+         "face": "left"
         }
        }
       },
@@ -700,9 +718,12 @@
        "cam": "yakin",
        "do": {
         "4": {
+         "act": "talk",
+         "say": "Hammm!"
+        },
+        "0": {
          "act": "shake",
-         "to": 0.55,
-         "dur": 0.6
+         "face": "left"
         }
        }
       },
@@ -716,9 +737,9 @@
        "do": {
         "0": {
          "act": "run",
-         "hop": 1,
+         "face": "right",
          "to": 1.2,
-         "dur": 1.6
+         "dur": 2.6
         },
         "4": {
          "act": "sad"
@@ -782,6 +803,12 @@
         "y": 0.86,
         "size": 520,
         "hidden": false
+       },
+       {
+        "e": "@dere",
+        "x": 0.3,
+        "y": 0.9,
+        "size": 900
        }
       ]
      },
@@ -796,7 +823,8 @@
        "do": {
         "0": {
          "act": "run",
-         "to": 0.48,
+         "x": 0.3,
+         "to": 0.52,
          "dur": 1.6
         }
        }
@@ -839,8 +867,8 @@
         "4": {
          "enter": 1,
          "act": "sad",
-         "to": 0.24,
-         "dur": 1.8,
+         "to": 0.38,
+         "dur": 2.2,
          "say": "Özür dilerim!"
         }
        }
@@ -854,27 +882,27 @@
        "cam": "genis",
        "do": {
         "0": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1,
          "bekle": 0.0
         },
         "1": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1,
          "bekle": 0.3
         },
         "2": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1,
          "bekle": 0.6
         },
         "3": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1,
          "bekle": 0.8999999999999999
         },
         "4": {
-         "act": "happy",
+         "act": "jump",
          "hop": 1,
          "bekle": 1.2
         }
@@ -911,7 +939,7 @@
   }
  ],
  "short": {
-  "chapter": 2,
+  "chapter": 3,
   "scenes": [
    0
   ],
