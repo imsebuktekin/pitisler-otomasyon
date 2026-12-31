@@ -1,6 +1,7 @@
 # Shorts → ilgili video (YouTube Studio'da elle seçilir)
 Bağlantıyı aç → "İlgili video" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.
 
+- [ ] 2026-12-31 [Sırada Hangi Renk Var? 🎄 Yılbaşı Ağacı](https://studio.youtube.com/video/OoTWHUrzEFA/edit) → **Yılbaşı Ağacı Süsleme 🎄 Sırada Hangi Renk Var?** (https://youtu.be/rTpnuh3vYn0)
 - [ ] 2026-12-31 [Sırada Hangi Renk Var? 🎄 Yılbaşı Ağacı](https://studio.youtube.com/video/ymLRGz3uI_U/edit) → **Yılbaşı Ağacı Süsleme 🎄 Sırada Hangi Renk Var?** (https://youtu.be/SFVI9Nqt60E)
 - [ ] 2026-12-31 [Turuncu Tilki Geliyor! 🦊 Zencefilli Kurabiye Adam](https://studio.youtube.com/video/qsSHQZE_abY/edit) → **Zencefilli Kurabiye Adam Masalı 🍪** (https://youtu.be/_cCu1npRJHE)
 - [ ] 2026-12-28 [Hangi Renk Eksik? 🥦 Sebzeler ve Renkler](https://studio.youtube.com/video/P0BQPuDK51k/edit) → **Sebzeler ve Renkler 🥦 Uras Yeşili Neden Sevmiyor?** (https://youtu.be/nt0T5tqasqA)
