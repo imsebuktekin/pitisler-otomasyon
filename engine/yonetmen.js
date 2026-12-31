@@ -49,13 +49,14 @@ function oyna(seg, n, T0, W, H) {
         if (d.act) { act = d.act; jt = l.start + (d.bekle || 0); js = d.sure || 3.4; yeni = true; } if (d.size)   // bekle: hareket replikten kaç sn sonra başlar; sure: sevinç kaç sn sürer
  size = d.size; if (d.x !== undefined) x = d.x;
         if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
-        if (d.enter) { vis = true; t0 = l.start; cik = null; }
-        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start, b: l.start + (d.dur || Math.max(.6, l.end - l.start)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit, hop: d.hop };
-        if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start, s]; }
+        const bk = d.bekle || 0;   // bekle: giriş, yürüyüş ve çıkış da replik başından bu kadar sonra (2026-12-31 denetçi: sürpriz söylenmeden görünmesin)
+        if (d.enter) { vis = true; t0 = l.start + bk; cik = null; }
+        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start + bk, b: l.start + bk + (d.dur || Math.max(.6, l.end - l.start - bk)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit, hop: d.hop };
+        if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start + bk, s]; }
         if (d.say) say = { txt: d.say, a: l.start, b: l.end + .6 };
       }
       const l = L[li], suan = l && t < l.end + .15, d = suan && l.do && (l.do[i] || l.do[String(i)]);
-      let ax = x, ay = y, giden = false; if (mv) { const q = EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t < mv.b; }
+      let ax = x, ay = y, giden = false; if (mv) { const q = EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t >= mv.a && t < mv.b; }
       let [wx, wy, wz] = yer(o, ax, ay, size);
       if (mv && mv.ucus) { const q = yum((t - mv.a) / (mv.b - mv.a)); wy += 3.4 * q; }
       if (mv && mv.hop && t < mv.b) { const q = Math.sin(Math.PI * clamp((t - mv.a) / (mv.b - mv.a))); wy += .75 * mv.hop * q; wz += 1.25 * mv.hop * q; }   // hop=1: koltuktan koltuğa, öne doğru kavisli zıplar
@@ -109,8 +110,9 @@ function oyna(seg, n, T0, W, H) {
         if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
       y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
   // tut=<oyuncu no>: nesne (trompet, davul, kepçe…) o oyuncunun elinde/önünde durur, onunla yürür ve zıplar. do içinde tut=<no> alır, tut=-1 bırakır.
-  O.forEach((o, i) => { let kim = o.a0.tut ?? -1, li = -1, g = null; for (let f = 0; f < n; f++) { const q = S[i][f], t = T0 + f / FPS;
-      while (li + 1 < L.length && L[li + 1].start <= t) { li++; const d = L[li].do && (L[li].do[i] || L[li].do[String(i)]); if (d && d.tut !== undefined) kim = d.tut; }
+  O.forEach((o, i) => { let kim = o.a0.tut ?? -1, li = -1, g = null, bek = null; for (let f = 0; f < n; f++) { const q = S[i][f], t = T0 + f / FPS;
+      while (li + 1 < L.length && L[li + 1].start <= t) { li++; const d = L[li].do && (L[li].do[i] || L[li].do[String(i)]); if (d && d.tut !== undefined) bek = [L[li].start + (d.bekle || 0), d.tut]; }
+      if (bek && t >= bek[0]) { kim = bek[1]; bek = null; }   // el değiştirme de bekle kadar sonra
       const h = kim >= 0 && S[kim] && S[kim][f]; if (!h) { g = null; continue; }
       const ol = h.boy, il = ol * (o.a0.tut_ileri ?? (INSAN.has(O[kim].k) ? .21 : .42)), yk = ol * (o.a0.tut_yuk ?? (INSAN.has(O[kim].k) ? .55 : .48)) - q.ol * (o.kat ? MERKEZ[o.k] ?? o.kat.h * BIRIM / 2 : 0), e = h.h === 'joy' ? egri(h.faz).hop * .42 * h.ol : 0, H1 = [h.wx + Math.sin(h.yaw) * il, h.wy + (h.sic || 0) + yk + e, h.wz + Math.cos(h.yaw) * il + .05];
       g = g ? Math.min(1, g + 1 / 8) : f ? 1 / 8 : 1; [q.wx, q.wy, q.wz] = g < 1 ? [q.wx, q.wy, q.wz].map((x, j) => lerp(x, H1[j], yum(g))) : H1; q.yaw = h.yaw - Math.PI / 2 * (o.a0.tut_yan ?? 0); h.tutan = 1; q.k = Math.max(q.k, h.k * (o.a0.hidden && !q.k ? 0 : 1)); q.giden = h.giden; } });

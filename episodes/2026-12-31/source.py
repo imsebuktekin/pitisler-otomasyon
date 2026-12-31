@@ -63,12 +63,12 @@ CH.append(dict(title="Kardan Adam", emoji="⛄", ara="Kurabiye Adam kardan adamd
   ]),
 ]))
 CH.append(dict(title="Turuncu Tilki", emoji="🦊", ara="Kurabiye Adam masalında tilki ne yaptı?", scenes=[
-  dict(bg="winter@gunbatimi", show=dict(type="story", actors=kis(_0=dict(x=.05, y=.86), _4=dict(x=-.15, face="right"), _5=dict(hidden=False), _6=dict(e="@dere", x=.62, y=.90, size=900), _7=dict(e="@cam_agaci", x=.10, y=.76, size=560))), lines=[
+  dict(bg="winter@gunbatimi", show=dict(type="story", actors=kis(_0=dict(x=.05, y=.86), _4=dict(x=.10, y=.75, face="right"), _5=dict(hidden=False), _6=dict(e="@dere", x=.62, y=.90, size=900), _7=dict(e="@cam_agaci", x=.10, y=.79, size=560))), lines=[
     ("anne", "[whispers] Kurabiye Adam bir köprünün başına gelmiş ve durmuş.", {"cam": "genis", "do": {0: dict(act="run", to=.40, dur=2.0)}}),
-    ("anne", "[curious] Ağaçların arkasında bir şey kıpırdamış... [gasps] *Turuncu* bir kuyruk!", {"cam": "genis", "do": {4: dict(enter=1, act="walk", to=.20, dur=1.6, bekle=2.4), 0: dict(act="idle", face="left")}}),
+    ("anne", "[curious] Ağaçların arkasında bir şey kıpırdamış... [gasps] *Turuncu* bir kuyruk!", {"cam": "genis", "do": {4: dict(enter=1, act="walk", to=.20, toy=.84, dur=1.6, bekle=2.5), 7: dict(act="shake"), 0: dict(act="idle", face="left")}}),
     ("anne", "[mischievously] Turuncu tilki tatlı tatlı konuşmuş. Gel, seni karşıya *geçireyim*, demiş.", {"cam": "genis", "do": {4: dict(act="talk", say="Gel, seni geçireyim!"), 0: dict(act="idle", face="left")}}),
     ("anne", "[curious] Kurabiye Adam düşünmüş. [softly] Bu tilki neden bu kadar tatlı konuşuyor?", {"cam": "yakin", "do": {0: dict(act="idle"), 4: dict(act="happy")}}),
-    ("anne", "[gasps] Tilki birden ağzını *kocaman* açmış!", {"cam": "yakin", "do": {4: dict(act="talk", say="Hammm!"), 0: dict(act="shake", face="left")}}),
+    ("anne", "[gasps] Tilki birden ağzını *kocaman* açmış!", {"cam": "genis", "do": {4: dict(act="talk", face="right", say="Hammm!"), 0: dict(act="shake", face="left")}}),
     ("anne", "[excited] Kurabiye Adam hop diye atlamış ve köprüden koşarak kaçmış!", {"cam": "genis", "do": {0: dict(act="run", face="right", to=1.2, dur=2.6), 4: dict(act="sad")}}),
   ]),
 ]))
