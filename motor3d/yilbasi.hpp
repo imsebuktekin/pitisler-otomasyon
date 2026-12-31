@@ -5,15 +5,22 @@ void yildizCiz(Stage&d,Space t,float R,V c,float kal=.30f){for(int on:{1,-1})d.g
 void susTop(Stage&d,Space t,float R,V c,bool serit=true){pat(d,t,gray(R),c,1,0,24,1,PANE);if(serit)d.ring(PANE,t(0,0,0),t.B*rx(pi/2),R*.965f,R*.065f,wht,30,8);silindir(d,t.child({0,R*1.03f,0},rz(pi/2)),R*.24f,R*.16f,SARI,PANE,16);d.ring(PANE,t({0,R*1.32f,0}),t.B,R*.15f,R*.05f,SARI,16,6);}
 const V SUSR[5]={KIRMIZI,SARI,MAVI,rgb(0xf06cb0),rgb(0x9a5be0)};
 // asama 1: birkaç süs · 2: bütün süsler · 3: süsler + ışıklar + yıldız
-void yilbasiAgaci(Stage&d,Space r,int asama,float ph){const float k=1.15f;cam(d,r,k,C(0x35924a));
+// nc: takılı renk sayısı (1 kırmızı, 2 +sarı, 3 +mavi; renk sırası dersi, 2026-12-31 denetçi) · isik: yanan ışıklar · yildiz: tepede yıldız
+void yilbasiAgaci(Stage&d,Space r,int nc,bool isik,bool yildiz,float ph){const float k=1.15f;cam(d,r,k,C(0x35924a));
  silindir(d,r.child({0,.13f,0},rz(pi/2)),.30f,.13f,KIRMIZI,PANE,40,-1,.06f);d.ring(PANE,r(0,.25f,0),r.B*rx(pi/2),.30f,.035f,SARI,40,8);
  auto yer=[&](int i,float t,float v,float dis){float y=.38f+.42f*i,R=.68f-.14f*i,w=R*powf(1-v,.85f)*(1+.07f*sinf(t*7+i)*(1-v))+dis;return V{w*cosf(t),y+.68f*v-(1-v)*.05f*(1+sinf(t*7+i)),w*sinf(t)}*k;};
- int s=0;for(int i=0;i<4;i++){int n=7-i;for(int j=0;j<n;j++,s++){if(asama==1&&(s%3!=0))continue;float t=tau*(j+.5f*(i&1))/n+.35f;susTop(d,r.child(yer(i,t,.10f,.03f)),.088f-.006f*i,SUSR[(j+2*i)%5],j%2==0);}}
- if(asama<3)return;
+ int s=0;for(int i=0;i<4;i++){int n=7-i;for(int j=0;j<n;j++,s++){if(s%3>=nc)continue;float t=tau*(j+.5f*(i&1))/n+.35f;const V RS[3]={KIRMIZI,SARI,MAVI};susTop(d,r.child(yer(i,t,.10f,.03f)),.088f-.006f*i,RS[s%3],j%2==0);}}
+ if(!isik)return;
  for(int i=0;i<4;i++){int n=12-2*i;for(int j=0;j<n;j++){float t=tau*(j+.25f)/n,v=.36f+.05f*sinf(t*3);V c[4]={rgb(0xffe27a),rgb(0xff8f7a),rgb(0x8fe0ff),rgb(0xb6ff9a)};pat(d,r.child(yer(i,t,v,.035f)),gray(.036f),c[(j+i)%4]*(1.05f+.22f*sinf(ph*2+j*1.7f+i)),1,0,12,1,GLOW_);}}
- yildizCiz(d,{r(0,2.70f,0),M{}},.27f,C(0xffc928));}
+ if(yildiz)yildizCiz(d,{r(0,2.70f,0),M{}},.27f,C(0xffc928));}
 bool yilbasiCiz(Stage&d,const string&ad,const Act&a){Space e={{0,0,0},ry(.30f)};
- if(ad=="yilbasi_agaci"||ad=="yilbasi_agaci1"||ad=="yilbasi_agaci2"){yilbasiAgaci(d,e,ad.back()=='1'?1:ad.back()=='2'?2:3,a.ph);return true;}
+ if(ad=="yilbasi_agaci"||(ad.rfind("yilbasi_agaci",0)==0&&ad.size()==14)){char c=ad.back();int nc=c=='1'?1:c=='2'?2:3;yilbasiAgaci(d,e,nc,c=='4'||c=='i',c=='i',a.ph);return true;}
+ // Priz ve fiş (güvenlik dersi: fişi yalnız büyükler takar): priz duvar kapağı, priz_fisli takılı fişli hâli, fis elde taşınan kablolu fiş
+ if(ad=="priz"||ad=="priz_fisli"){Space t={{0,0,0},ry(.15f)};kutu(d,t.child({0,.62f,0}),{.42f,.42f,.08f},C(0xf4f1ea),.25f,PANE,40);pat(d,t.child({0,.62f,.08f}),{.27f,.27f,.03f},C(0xe2ddd2),1,0,32,1,PANE);
+  if(ad=="priz"){for(int j:{-1,1})pat(d,t.child({.10f*j,.62f,.11f}),{.045f,.045f,.02f},C(0x3a3a3a),1,0,16,1,PANE);}
+  else{kutu(d,t.child({0,.62f,.22f}),{.17f,.17f,.14f},C(0xffffff),.35f,PANE,30);d.tube(CLOTH,40,8,[&](float u){return t(V{.05f*sinf(u*5),.62f-.62f*u,.36f+.25f*u});},C(0x2f7d46),.035f,.035f);}return true;}
+ if(ad=="fis"){Space t={{0,0,0},ry(.35f)};kutu(d,t.child({0,.80f,0}),{.30f,.30f,.24f},C(0xffffff),.35f,PANE,30);for(int j:{-1,1})silindir(d,t.child({.11f*j,1.18f,0},rz(pi/2)),.035f,.12f,C(0xc9ccd2),PANE,12);
+  d.tube(CLOTH,40,8,[&](float u){return t(V{.25f*sinf(u*4),.52f-.45f*u,-.35f*u});},C(0x2f7d46),.04f,.04f);return true;}
  if(ad.rfind("sus_",0)==0&&ad!="sus_kutusu"){V c=ad=="sus_kirmizi"?KIRMIZI:ad=="sus_sari"?SARI:MAVI;susTop(d,{{0,.95f,0},ry(.3f)*rx(.16f)},.80f,c);return true;}
  if(ad=="yildiz"){yildizCiz(d,{{0,1.05f,0},ry(-.28f)},1.05f,C(0xffc928));return true;}
  if(ad=="hediye"){V c=KIRMIZI,s=SARI;Space t={{0,0,0},ry(.55f)};kutu(d,t.child({0,.62f,0}),{.72f,.62f,.72f},c,.08f,PANE,50);kutu(d,t.child({0,1.30f,0}),{.80f,.14f,.80f},c*1.02f,.2f,PANE,50);

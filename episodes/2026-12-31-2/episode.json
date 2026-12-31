@@ -106,7 +106,7 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.22,
+        "x": 0.16,
         "y": 0.8,
         "size": 520,
         "face": "right"
@@ -120,7 +120,7 @@
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.88,
+        "x": 0.9,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -150,6 +150,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -159,41 +175,43 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
         "hidden": true
        },
        {
@@ -201,6 +219,36 @@
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
@@ -247,14 +295,18 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "9": {
+         "exit": 1,
+         "bekle": 1.9
+        },
         "2": {
          "act": "walk",
-         "to": 0.54,
-         "dur": 1.4
+         "to": 0.5,
+         "dur": 1.6
         },
-        "7": {
+        "19": {
          "enter": 1,
-         "bekle": 1.3
+         "bekle": 1.9
         }
        }
       },
@@ -264,17 +316,17 @@
        "text": "Kırmızı süs! Sarı süs! Mavi süs!",
        "say": "[excited] KIRMIZI süs! SARI süs! MAVİ süs!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
-        "8": {
+        "10": {
          "enter": 1,
          "bekle": 0.3
         },
-        "9": {
+        "11": {
          "enter": 1,
          "bekle": 1.1
         },
-        "10": {
+        "12": {
          "enter": 1,
          "bekle": 1.9
         }
@@ -286,7 +338,7 @@
        "text": "Ama renkler karışmış!",
        "say": "[curious] Ama renkler KARIŞMIŞ!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
         "1": {
          "act": "talk",
@@ -304,7 +356,7 @@
        "do": {
         "2": {
          "act": "walk",
-         "to": 0.86,
+         "to": 0.9,
          "dur": 1.2
         },
         "0": {
@@ -331,21 +383,21 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.22,
+        "x": 0.3,
         "y": 0.8,
         "size": 520,
         "face": "right"
        },
        {
         "e": "@ada3_bahar",
-        "x": 0.33,
+        "x": 0.2,
         "y": 0.8,
         "size": 433,
         "face": "right"
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.88,
+        "x": 0.94,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -375,6 +427,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -384,41 +452,43 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": false
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": false,
-        "tut": 0
+        "hidden": false
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": false,
-        "tut": 1
+        "hidden": false
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": false
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
         "hidden": true
        },
        {
@@ -427,6 +497,36 @@
         "y": 0.6,
         "size": 150,
         "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
+        "hidden": false
        }
       ]
      },
@@ -441,12 +541,12 @@
        "do": {
         "0": {
          "act": "walk",
-         "to": 0.5,
-         "dur": 1.2
+         "to": 0.52,
+         "dur": 1.3
         },
-        "8": {
+        "10": {
          "exit": 1,
-         "bekle": 1.6
+         "bekle": 0.5
         },
         "3": {
          "exit": 1,
@@ -466,19 +566,28 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "1": {
-         "act": "walk",
-         "to": 0.44,
-         "dur": 1.2
-        },
-        "9": {
-         "exit": 1,
-         "bekle": 1.6
-        },
         "0": {
          "act": "walk",
-         "to": 0.3,
+         "to": 0.78,
          "dur": 1.0
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.5,
+         "bekle": 0.3
+        },
+        "11": {
+         "exit": 1,
+         "bekle": 1.1
+        },
+        "4": {
+         "exit": 1,
+         "bekle": 1.9
+        },
+        "5": {
+         "enter": 1,
+         "bekle": 1.9
         }
        }
       },
@@ -492,7 +601,8 @@
        "pause": 1.5,
        "do": {
         "0": {
-         "act": "idle"
+         "act": "idle",
+         "face": "left"
         },
         "1": {
          "act": "idle"
@@ -505,15 +615,12 @@
        "text": "Mavi!",
        "say": "[excited] MAVİ!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
         "0": {
          "act": "happy",
          "hop": 1,
          "say": "Mavi!"
-        },
-        "10": {
-         "enter": 1
         }
        }
       },
@@ -525,22 +632,28 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "0": {
+        "1": {
          "act": "walk",
-         "to": 0.5,
+         "to": 0.3,
          "dur": 1.0
         },
-        "10": {
-         "exit": 1,
-         "bekle": 1.4
+        "0": {
+         "act": "walk",
+         "to": 0.48,
+         "dur": 1.3,
+         "bekle": 0.2
         },
-        "4": {
+        "12": {
          "exit": 1,
-         "bekle": 1.4
+         "bekle": 1.2
         },
         "5": {
+         "exit": 1,
+         "bekle": 1.7
+        },
+        "6": {
          "enter": 1,
-         "bekle": 1.4
+         "bekle": 1.7
         }
        }
       }
@@ -560,21 +673,21 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.4,
+        "x": 0.48,
         "y": 0.8,
         "size": 520,
         "face": "right"
        },
        {
         "e": "@ada3_bahar",
-        "x": 0.3,
+        "x": 0.24,
         "y": 0.8,
         "size": 433,
         "face": "right"
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.88,
+        "x": 0.9,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -601,7 +714,23 @@
         "y": 0.74,
         "size": 640,
         "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
         "hidden": false
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
        },
        {
         "e": "@yilbasi_agaci",
@@ -613,41 +742,43 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": false
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
         "hidden": true
        },
        {
@@ -656,6 +787,36 @@
         "y": 0.6,
         "size": 150,
         "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
+        "hidden": false
        }
       ]
      },
@@ -669,13 +830,13 @@
        "cam": "genis",
        "do": {
         "0": {
-         "act": "happy",
-         "hop": 1
+         "act": "sad"
         },
         "2": {
          "act": "walk",
-         "to": 0.76,
-         "dur": 1.2
+         "to": 0.74,
+         "dur": 1.4,
+         "bekle": 1.6
         }
        }
       },
@@ -687,13 +848,17 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "12": {
+        "14": {
+         "enter": 1
+        },
+        "18": {
          "enter": 1
         },
         "0": {
          "act": "walk",
-         "to": 0.5,
-         "dur": 1.0
+         "to": 0.4,
+         "dur": 1.2,
+         "bekle": 1.0
         }
        }
       },
@@ -703,7 +868,7 @@
        "text": "Dur Uras! Fişi yalnız büyükler takar! dedi Baba.",
        "say": "[gasps] Dur Uras! [deep voice] Fişi yalnız BÜYÜKLER takar! dedi Baba.",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
         "2": {
          "act": "talk",
@@ -722,16 +887,43 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
+        "18": {
+         "tut": 2
+        },
         "2": {
-         "act": "idle"
+         "act": "walk",
+         "to": 0.82,
+         "dur": 0.9
+        },
+        "14": {
+         "exit": 1,
+         "bekle": 0.2
+        },
+        "16": {
+         "exit": 1,
+         "bekle": 1.3
+        },
+        "17": {
+         "enter": 1,
+         "bekle": 1.3
+        },
+        "6": {
+         "exit": 1,
+         "bekle": 1.3
+        },
+        "7": {
+         "enter": 1,
+         "bekle": 1.3
         },
         "0": {
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "bekle": 1.4
         },
         "1": {
          "act": "happy",
-         "hop": 1
+         "hop": 1,
+         "bekle": 1.5
         }
        }
       }
@@ -751,21 +943,21 @@
       "actors": [
        {
         "e": "@uras3_bahar",
-        "x": 0.4,
+        "x": 0.16,
         "y": 0.8,
         "size": 520,
         "face": "right"
        },
        {
         "e": "@ada3_bahar",
-        "x": 0.3,
+        "x": 0.32,
         "y": 0.8,
         "size": 433,
         "face": "right"
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.76,
+        "x": 0.8,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -792,6 +984,22 @@
         "y": 0.74,
         "size": 640,
         "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
         "hidden": false
        },
        {
@@ -804,42 +1012,44 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": false
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
@@ -847,6 +1057,36 @@
         "y": 0.6,
         "size": 150,
         "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
+        "hidden": false
        }
       ]
      },
@@ -874,16 +1114,11 @@
        "text": "Kutunun arkasından sarı bir ışık parlıyor!",
        "say": "[gasps] Kutunun arkasından SARI bir ışık parlıyor!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
-        "1": {
-         "act": "walk",
-         "to": 0.42,
-         "dur": 1.0
-        },
-        "11": {
+        "13": {
          "enter": 1,
-         "bekle": 1.2
+         "bekle": 1.0
         }
        }
       },
@@ -893,12 +1128,16 @@
        "text": "Buldum! Sarı yıldız!",
        "say": "[excited] Buldum! Sarı YILDIZ!",
        "model": "eleven_v4",
-       "cam": "yakin",
+       "cam": "genis",
        "do": {
         "1": {
-         "act": "happy",
-         "hop": 1,
-         "say": "Buldum!"
+         "act": "walk",
+         "to": 0.4,
+         "dur": 0.8
+        },
+        "13": {
+         "tut": 1,
+         "bekle": 0.8
         }
        }
       },
@@ -910,23 +1149,31 @@
        "model": "eleven_v4",
        "cam": "genis",
        "do": {
-        "11": {
-         "exit": 1,
-         "bekle": 2.6
+        "1": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.0
         },
         "2": {
          "act": "walk",
          "to": 0.7,
-         "dur": 1.0,
-         "bekle": 0.6
+         "dur": 1.0
         },
-        "5": {
+        "13": {
+         "tut": 2,
+         "bekle": 1.2
+        },
+        "7": {
          "exit": 1,
          "bekle": 2.6
         },
-        "6": {
+        "8": {
          "enter": 1,
          "bekle": 2.6
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 2.8
         }
        }
       }
@@ -960,7 +1207,7 @@
        },
        {
         "e": "@baba3_bahar",
-        "x": 0.82,
+        "x": 0.84,
         "y": 0.8,
         "size": 780,
         "face": "left"
@@ -990,6 +1237,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -999,42 +1262,44 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
@@ -1042,6 +1307,36 @@
         "y": 0.6,
         "size": 150,
         "hidden": false
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
+        "hidden": true
        }
       ]
      },
@@ -1209,6 +1504,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -1218,48 +1529,80 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
@@ -1385,6 +1728,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -1394,48 +1753,80 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
@@ -1560,6 +1951,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -1569,48 +1976,80 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
@@ -1734,6 +2173,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -1743,48 +2198,80 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
@@ -1890,6 +2377,22 @@
         "hidden": true
        },
        {
+        "e": "@yilbasi_agaci3",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci4",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
         "e": "@yilbasi_agaci",
         "x": 0.62,
         "y": 0.74,
@@ -1899,48 +2402,80 @@
        },
        {
         "e": "@sus_kutusu",
-        "x": 0.44,
-        "y": 0.86,
         "size": 170,
-        "hidden": true
+        "hidden": true,
+        "tut": 2
        },
        {
         "e": "@sus_kirmizi",
+        "x": 0.38,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@sus_sari",
+        "x": 0.425,
+        "y": 0.91,
         "size": 70,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@sus_mavi",
+        "x": 0.47,
+        "y": 0.9,
         "size": 70,
-        "hidden": true,
-        "tut": 0
+        "hidden": true
        },
        {
         "e": "@yildiz",
+        "x": 0.45,
+        "y": 0.84,
         "size": 90,
-        "hidden": true,
-        "tut": 1
+        "hidden": true
        },
        {
         "e": "@isik_dizisi",
-        "x": 0.62,
-        "y": 0.7,
-        "size": 520,
-        "z": -1.0,
-        "hidden": false
+        "x": 0.36,
+        "y": 0.91,
+        "size": 220,
+        "hidden": true
        },
        {
         "e": "@saat",
         "x": 0.44,
         "y": 0.6,
         "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@priz",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": true
+       },
+       {
+        "e": "@priz_fisli",
+        "x": 0.8,
+        "y": 0.64,
+        "size": 110,
+        "z": -1.4,
+        "hidden": false
+       },
+       {
+        "e": "@fis",
+        "x": 0.3,
+        "y": 0.91,
+        "size": 70,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.88,
+        "size": 170,
         "hidden": true
        }
       ]
