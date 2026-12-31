@@ -39,7 +39,7 @@ CH.append(dict(title="Süs Kutusu", emoji="📦", ara="Yılbaşı ağacı nasıl
   dict(bg="home", show=dict(type="story", actors=salon()), lines=[
     ("anne", "[warmly] Merhaba çocuklar! [excited] Bugün yılbaşı ağacımızı *süsleyeceğiz!*", {"cam": "genis", "do": {0: dict(act="happy"), 1: dict(act="happy")}}),
     ("anne", "[curious] Salonda yeşil bir çam ağacı var. Ama hiç *süsü* yok.", {"cam": "genis", "gorsel_yok": "süs henüz yok", "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
-    ("anne", "[happy] Baba süs kutusunu getirdi. [whispers] Bakalım içinde ne var?", {"cam": "genis", "do": {9: dict(enter=1), 2: dict(act="walk", to=.50, dur=1.6), **degis(9, 19, 1.9)}}),
+    ("anne", "[happy] Baba süs kutusunu getirdi. [whispers] Bakalım içinde ne var?", {"cam": "genis", "do": {9: dict(enter=1), 2: dict(act="walk", to=.56, dur=1.6), **degis(9, 19, 1.9)}}),
     ("anne", "[excited] *Kırmızı* süs! *Sarı* süs! *Mavi* süs!", {"cam": "genis", "do": {10: dict(enter=1, bekle=.3), 11: dict(enter=1, bekle=1.1), 12: dict(enter=1, bekle=1.9)}}),
     ("ada", "[curious] Ama renkler *karışmış!*", {"cam": "genis", "do": {1: dict(act="talk", say="Karışmış!")}}),
     ("anne", "[warmly] Hadi sırayla takalım: kırmızı, sarı, *mavi*.", {"cam": "genis", "do": {2: dict(act="walk", to=.90, dur=1.2), 0: dict(act="happy"), 1: dict(act="happy")}}),
