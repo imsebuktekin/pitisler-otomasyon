@@ -52,7 +52,7 @@ function oyna(seg, n, T0, W, H) {
         const bk = d.bekle || 0;   // bekle: giriş, yürüyüş ve çıkış da replik başından bu kadar sonra (2026-12-31 denetçi: sürpriz söylenmeden görünmesin)
         if (d.enter) { vis = true; t0 = l.start + bk; cik = null; }
         if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start + bk, b: l.start + bk + (d.dur || Math.max(.6, l.end - l.start - bk)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit, hop: d.hop };
-        if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start + bk, s]; }
+        if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start + (d.exit_bekle ?? bk), s]; }   // exit_bekle: aynı satırda önce el değiştirip sonra çıkan eşya
         if (d.say) say = { txt: d.say, a: l.start, b: l.end + .6 };
       }
       const l = L[li], suan = l && t < l.end + .15, d = suan && l.do && (l.do[i] || l.do[String(i)]);
