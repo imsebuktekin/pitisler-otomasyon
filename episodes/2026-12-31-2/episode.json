@@ -1,0 +1,2019 @@
+{
+ "date": "2026-12-31",
+ "saat": 13,
+ "kadro": "aile",
+ "title": "Yılbaşı Ağacı Süsleme 🎄 Sırada Hangi Renk Var? | Pitişler",
+ "arama": "yılbaşı ağacı süsleme",
+ "intro_title": "Yılbaşı Ağacı Süsleme",
+ "thumbnail": {
+  "style": "masal",
+  "title": "RENKLİ|YILBAŞI AĞACI",
+  "bg": "home",
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.5,
+  "scene": [
+   {
+    "e": "@sus_kirmizi",
+    "x": 0.33,
+    "ayak": 0.76,
+    "size": 120,
+    "z": 2
+   },
+   {
+    "e": "@sus_sari",
+    "x": 0.42,
+    "ayak": 0.76,
+    "size": 120,
+    "z": 2
+   },
+   {
+    "e": "@sus_mavi",
+    "x": 0.51,
+    "ayak": 0.76,
+    "size": 120,
+    "z": 2
+   },
+   {
+    "e": "@yilbasi_agaci2",
+    "x": 0.655,
+    "ayak": 0.96,
+    "size": 460,
+    "z": 3
+   },
+   {
+    "e": "@uras3_bahar",
+    "x": 0.885,
+    "ayak": 0.985,
+    "size": 500,
+    "z": 5,
+    "act": "happy",
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "renkler",
+  "aliskanliklar"
+ ],
+ "description": {
+  "greeting_emoji": "🎄",
+  "hook": "Yılbaşı ağacımızı süslüyoruz! Kırmızı, sarı, mavi... Sırada hangi renk var? Peki sarı yıldız nerede saklanmış?",
+  "intro": "Anne anlatıyor; Uras, Ada ve Baba süs kutusunu açıyor, süsleri renk sırasıyla takıyor, sarı yıldızı arıyor ve hep birlikte geri sayıyor.",
+  "bullets": [
+   "🔴🟡🔵 Süsleri renk sırasıyla takıyoruz",
+   "🙋 Yüksek dallara büyükler uzanır",
+   "🔌 Işıkların fişini yalnız büyükler takar",
+   "⭐ Sarı yıldız en tepeye",
+   "🔟 10'dan geriye sayıyoruz: Mutlu yıllar!",
+   "🧠 Videonun sonunda 4 pekiştirme sorusu: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Senin ağacında en çok hangi renk süs var?",
+  "method": "Öykü bir sorunla başlar (süslerin renkleri karışmış); renk sırası tekrar edilir, izleyen çocuk sıradaki rengi söyler. Güvenlik kuralı (fiş) olayın içinde gösterilir.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Evde süsleri birlikte renk sırasıyla dizin ve 'sırada hangi renk var?' diye sorun; prize ve ışıklara yalnız büyükler dokunsun. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "yılbaşı",
+  "yılbaşıağacı",
+  "renkler",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "yılbaşı ağacı süsleme",
+  "yılbaşı hazırlığı",
+  "yeni yıl çocuk videosu",
+  "renk sırası",
+  "renkleri öğreniyorum",
+  "geri sayım",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Süs Kutusu",
+   "emoji": "📦",
+   "ara": "Yılbaşı ağacı nasıl süslenir?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.22,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.33,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.88,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": true
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün yılbaşı ağacımızı süsleyeceğiz!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün yılbaşı ağacımızı SÜSLEYECEĞİZ!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Salonda yeşil bir çam ağacı var. Ama hiç süsü yok.",
+       "say": "[curious] Salonda yeşil bir çam ağacı var. Ama hiç SÜSÜ yok.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "süs henüz yok",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Baba süs kutusunu getirdi. Bakalım içinde ne var?",
+       "say": "[happy] Baba süs kutusunu getirdi. [whispers] Bakalım içinde ne var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.54,
+         "dur": 1.4
+        },
+        "7": {
+         "enter": 1,
+         "bekle": 1.3
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Kırmızı süs! Sarı süs! Mavi süs!",
+       "say": "[excited] KIRMIZI süs! SARI süs! MAVİ süs!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "8": {
+         "enter": 1,
+         "bekle": 0.3
+        },
+        "9": {
+         "enter": 1,
+         "bekle": 1.1
+        },
+        "10": {
+         "enter": 1,
+         "bekle": 1.9
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "ada",
+       "text": "Ama renkler karışmış!",
+       "say": "[curious] Ama renkler KARIŞMIŞ!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "talk",
+         "say": "Karışmış!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Hadi sırayla takalım: kırmızı, sarı, mavi.",
+       "say": "[warmly] Hadi sırayla takalım: kırmızı, sarı, MAVİ.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.86,
+         "dur": 1.2
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sırada Hangi Renk?",
+   "emoji": "🔴",
+   "ara": "Yılbaşı süsleri hangi sırayla takılır?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.22,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.33,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.88,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": false,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": false,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": true
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Uras kırmızı süsü ağaca taktı.",
+       "say": "[playful] Uras KIRMIZI süsü ağaca taktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.5,
+         "dur": 1.2
+        },
+        "8": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "3": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "4": {
+         "enter": 1,
+         "bekle": 1.6
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Ada da sarı süsü taktı.",
+       "say": "[happy] Ada da SARI süsü taktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.44,
+         "dur": 1.2
+        },
+        "9": {
+         "exit": 1,
+         "bekle": 1.6
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Kırmızı, sarı... Sırada hangi renk var?",
+       "say": "[curious] Kırmızı, sarı... [whispers] Sırada hangi RENK var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "uras",
+       "text": "Mavi!",
+       "say": "[excited] MAVİ!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Mavi!"
+        },
+        "10": {
+         "enter": 1
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Evet! Uras mavi süsü de taktı.",
+       "say": "[excited] Evet! Uras MAVİ süsü de taktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.5,
+         "dur": 1.0
+        },
+        "10": {
+         "exit": 1,
+         "bekle": 1.4
+        },
+        "4": {
+         "exit": 1,
+         "bekle": 1.4
+        },
+        "5": {
+         "enter": 1,
+         "bekle": 1.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fişi Büyükler Takar",
+   "emoji": "🔌",
+   "ara": "Yılbaşı ışıklarının fişini kim takar?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.88,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": true
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "En üst dala Uras yetişemedi. Yüksek yerlere büyükler uzanır.",
+       "say": "[curious] En üst dala Uras YETİŞEMEDİ. [warmly] Yüksek yerlere büyükler uzanır.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.76,
+         "dur": 1.2
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Sonra Uras ışıkları gördü. Fişini takmak istedi.",
+       "say": "[playful] Sonra Uras ışıkları gördü. Fişini takmak istedi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "enter": 1
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.5,
+         "dur": 1.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Dur Uras! Fişi yalnız büyükler takar! dedi Baba.",
+       "say": "[gasps] Dur Uras! [deep voice] Fişi yalnız BÜYÜKLER takar! dedi Baba.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Fişi büyükler takar!"
+        },
+        "0": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "anne",
+       "text": "Baba fişi taktı ve ışıklar yandı!",
+       "say": "[happy] Baba fişi taktı ve ışıklar YANDI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "idle"
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı Yıldız Nerede?",
+   "emoji": "⭐",
+   "ara": "Yılbaşı ağacının tepesine ne takılır?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.4,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Ama ağacın tepesi boş kaldı. Yıldız nerede?",
+       "say": "[curious] Ama ağacın TEPESİ boş kaldı. [whispers] Yıldız nerede?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "yıldız henüz bulunmadı",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Kutunun arkasından sarı bir ışık parlıyor!",
+       "say": "[gasps] Kutunun arkasından SARI bir ışık parlıyor!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.42,
+         "dur": 1.0
+        },
+        "11": {
+         "enter": 1,
+         "bekle": 1.2
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "ada",
+       "text": "Buldum! Sarı yıldız!",
+       "say": "[excited] Buldum! Sarı YILDIZ!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Buldum!"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Ada yıldızı Baba'ya verdi. Baba onu en tepeye taktı.",
+       "say": "[warmly] Ada yıldızı Baba'ya verdi. Baba onu en TEPEYE taktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "11": {
+         "exit": 1,
+         "bekle": 2.6
+        },
+        "2": {
+         "act": "walk",
+         "to": 0.7,
+         "dur": 1.0,
+         "bekle": 0.6
+        },
+        "5": {
+         "exit": 1,
+         "bekle": 2.6
+        },
+        "6": {
+         "enter": 1,
+         "bekle": 2.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mutlu Yıllar!",
+   "emoji": "🎉",
+   "ara": "Yılbaşında geri sayım nasıl yapılır?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.82,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Ağaç ışıl ışıl! Şimdi hep birlikte sayalım!",
+       "say": "[excited] Ağaç ışıl ışıl! Şimdi hep birlikte SAYALIM!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "On... dokuz... sekiz... yedi... altı... beş... dört... üç... iki... bir...",
+       "say": "[slowly] On... dokuz... sekiz... yedi... altı... beş... dört... üç... iki... bir...",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "gorsel_yok": "saat ekranda",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Mutlu yıllar!",
+       "say": "[excited] MUTLU YILLAR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Yılbaşı ağacı süslemede nelere dikkat edilir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟢",
+        "label": "Yeşil"
+       },
+       {
+        "emoji": "🔵",
+        "label": "Mavi"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Sana dört soru soracağım. Hazır mısın?",
+       "say": "[excited] Şimdi sıra sende! Sana DÖRT soru soracağım. Hazır mısın?",
+       "model": "eleven_v4",
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Kırmızı, sarı... Sırada hangi renk var? Yeşil mi, mavi mi?",
+       "say": "[curious] Kırmızı, sarı... Sırada hangi renk var? Yeşil mi, mavi mi?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c5s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s1l0",
+       "who": "uras",
+       "text": "Mavi!",
+       "say": "[excited] MAVİ!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Mavi!"
+        }
+       }
+      },
+      {
+       "id": "c5s1l1",
+       "who": "anne",
+       "text": "Bravo! Sırada mavi var.",
+       "say": "[happy] Bravo! Sırada MAVİ var.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "mavi süs ağaçta",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟣",
+        "label": "Mor"
+       },
+       {
+        "emoji": "🟡",
+        "label": "Sarı"
+       }
+      ],
+      "answer": 1,
+      "konu": "@yildiz"
+     },
+     "lines": [
+      {
+       "id": "c5s2l0",
+       "who": "anne",
+       "text": "Yıldızımız ne renkti? Mor mu, sarı mı?",
+       "say": "[curious] Yıldızımız ne renkti? Mor mu, sarı mı?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c5s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s3l0",
+       "who": "ada",
+       "text": "Sarı!",
+       "say": "[happy] SARI!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Sarı!"
+        }
+       }
+      },
+      {
+       "id": "c5s3l1",
+       "who": "anne",
+       "text": "Aferin! Yıldız sarı.",
+       "say": "[excited] Aferin! Yıldız SARI.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "👨",
+        "label": "Büyükler"
+       },
+       {
+        "emoji": "🧒",
+        "label": "Çocuklar"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c5s4l0",
+       "who": "anne",
+       "text": "Işığın fişini kim takar? Büyükler mi, çocuklar mı?",
+       "say": "[curious] Işığın fişini kim takar? Büyükler mi, çocuklar mı?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c5s4l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s5l0",
+       "who": "uras",
+       "text": "Büyükler!",
+       "say": "[playful] BÜYÜKLER!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "say": "Büyükler!"
+        }
+       }
+      },
+      {
+       "id": "c5s5l1",
+       "who": "anne",
+       "text": "Doğru! Fişi büyükler takar.",
+       "say": "[slowly] Doğru! Fişi BÜYÜKLER takar.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "2️⃣",
+        "label": "İki"
+       },
+       {
+        "emoji": "5️⃣",
+        "label": "Beş"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c5s6l0",
+       "who": "anne",
+       "text": "Birden önce hangi sayı var? İki mi, beş mi?",
+       "say": "[curious] Birden önce hangi sayı var? İki mi, beş mi?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c5s6l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s7l0",
+       "who": "ada",
+       "text": "İki!",
+       "say": "[excited] İKİ!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "İki!"
+        }
+       }
+      },
+      {
+       "id": "c5s7l1",
+       "who": "anne",
+       "text": "Dört soruyu da bildin. Aferin sana!",
+       "say": "[excited] DÖRT soruyu da bildin. Aferin sana!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.0
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.3
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Yılbaşı ağacı süslerken neler öğrendik?",
+   "scenes": [
+    {
+     "bg": "home",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_bahar",
+        "x": 0.3,
+        "y": 0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_bahar",
+        "x": 0.42,
+        "y": 0.8,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_bahar",
+        "x": 0.84,
+        "y": 0.8,
+        "size": 780,
+        "face": "left"
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci1",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci2",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": true
+       },
+       {
+        "e": "@yilbasi_agaci",
+        "x": 0.62,
+        "y": 0.74,
+        "size": 640,
+        "z": -1.2,
+        "hidden": false
+       },
+       {
+        "e": "@sus_kutusu",
+        "x": 0.44,
+        "y": 0.86,
+        "size": 170,
+        "hidden": true
+       },
+       {
+        "e": "@sus_kirmizi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@sus_sari",
+        "size": 70,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@sus_mavi",
+        "size": 70,
+        "hidden": true,
+        "tut": 0
+       },
+       {
+        "e": "@yildiz",
+        "size": 90,
+        "hidden": true,
+        "tut": 1
+       },
+       {
+        "e": "@isik_dizisi",
+        "x": 0.62,
+        "y": 0.7,
+        "size": 520,
+        "z": -1.0,
+        "hidden": false
+       },
+       {
+        "e": "@saat",
+        "x": 0.44,
+        "y": 0.6,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Süsleri sırayla taktık: kırmızı, sarı, mavi. Fişi büyükler taktı, sarı yıldız en tepede!",
+       "say": "[warmly] Süsleri sırayla taktık: kırmızı, sarı, mavi. Fişi büyükler taktı, sarı yıldız en tepede!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "süsler ve yıldız ağaçta",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "anne",
+       "text": "Mutlu yıllar çocuklar! Hoşça kalın!",
+       "say": "[happy] Mutlu yıllar çocuklar! [warmly] Hoşça kalın!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.0
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.3
+        },
+        "2": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "SIRADA HANGİ|RENK VAR?",
+  "title": "Sırada Hangi Renk Var? 🎄 Yılbaşı Ağacı #shorts",
+  "description": {
+   "greeting_emoji": "🎄",
+   "hook": "Kırmızı, sarı... Sırada hangi renk var?",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "yılbaşı",
+   "renkler"
+  ]
+ },
+ "arka": []
+}
