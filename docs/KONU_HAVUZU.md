@@ -54,51 +54,53 @@ Eski öğretici sıra (yayın takvimi bitince):
    Cuma (yaratıcılık, 10 dk üstü; yukarıdaki cuma sırasından önce gelir): 1 Ocak **Gökkuşağı Renkleri** 🌈 Renkler Nereye Kayboldu? · 8 Ocak **Şekiller ve Renkler** 🔺 Renkli Şekillerden Ev Yapalım! · 15 Ocak **Renkli Hayvanlar** 🐘 Mavi Boyaya Kim Bastı? · 22 Ocak **Renkli Kurabiye** Süsleme 🍪 Hangi Renk Şeker? · 29 Ocak **Sebzeler ve Renkler** ile Yüz Yapalım 🥕
 **YAYIN TAKVİMİ (kullanıcı, 2026-12-23; aşağıdaki bütün eski sıralardan ÖNCE gelir).** Pazartesi, salı, perşembe 13:00 ve cumartesi. Pazartesi karton, salı sebze ya da balon, **perşembe 13:00 ve cumartesi EĞİTİCİ DİKKAT VİDEOSU** (kuralları ve tam liste: docs/DIKKAT_VIDEOLARI.md).
    Neden bu dört konu: docs/BUYUK_KANALLAR.md. Olaylar bizimdir, kaynak videolar kopyalanmaz. Karton kesmeyi büyükler yapar. Başlıklar YouTube arama önerilerine göre seçildi (2026-12-23); o sabah `tools/arama.py` ile bir kez daha bak, kalın kısım `EP["arama"]`'dır, sonuna " | Pitişler" gelir; toplam en çok 62 karakter (kullanıcı, 2026-12-24).
+   > **SIRA KAYDI (kullanıcı, 2026-12-31: "yayınlayamadığımız eski gönderileri sıraya koy, diğer konuları da sırasıyla kaydır"):** 29 Aralık (Renkli Balonlar) ve 30 Aralık (Merkür ve Venüs) bölümleri çıkmadı. Salı ve çarşamba sırası birer hafta kaydı, öbür günler aynı kaldı. **Kural:** bir gün video çıkmazsa konusu atlanmaz, aynı günün gelecek haftasına geçer ve o günün sırası bir hafta kayar; bu tabloyu, RENK_SERISI.md tarihini, `renk_<tarih>.json` adını ve gezegenlerde `config/seriler.json`'ı birlikte güncelle, sabah raporunda söyle.
+
    | Tarih | Konu | Başlık |
    |---|---|---|
    | 26 Aralık cmt | Kartondan ev yapıyoruz: yağmur yağınca ne oldu? (`@karton_kutu @karton_ev`) | **Kartondan Ev Yapımı** 🏠 Yağmur Yağınca Ne Oldu? |
    | 28 Aralık pzt | Sebzeler ve renkleri: Uras yeşili sevmiyor (senaryo hazır) | **Sebzeler ve Renkler** 🥦 Uras Yeşili Neden Sevmiyor? |
-   | 29 Aralık sal | Balonlar uçtu, rengiyle aranıyor (senaryo hazır) | **Renkli Balonlar** 🎈 Kırmızı Balon Nereye Uçtu? |
    | 31 Aralık per 13:00 | Yılbaşı ağacı: süslerin renk sırası (kullanıcının isteği; aşağıda hazır; 11:00'de masal) | **Yılbaşı Ağacı Süsleme** 🎄 Sırada Hangi Renk Var? |
    | 2 Ocak cmt | DİKKAT: yürüyen merdiven, kenardaki sarı çizgi | **Yürüyen Merdiven** 🛗 Sarı Çizgiye Basma! |
    | 4 Ocak pzt | Karton arabaları boyayıp yarışıyoruz (`@karton_araba_<renk>`) | **Renkli Arabalar** 🏎️ Hangi Renk Kazanacak? |
-   | 5 Ocak sal | Evde kırmızı avı: ipuçlarıyla kırmızı eşyalar bulunur, sonuncusu Uras'ın beresi (sebze DEĞİL: 28 Aralık'ta vardı) | **Renkleri Öğreniyorum** 🔴 Evde Kırmızı Avı! |
+   | 5 Ocak sal | Balonlar uçtu, rengiyle aranıyor (senaryo hazır) | **Renkli Balonlar** 🎈 Kırmızı Balon Nereye Uçtu? |
    | 7 Ocak per 13:00 | DİKKAT: mağazada kaybolma; görevliye kıyafetinin rengi söylenir (Ada'nın beresi mor) | **Kaybolan Çocuk** 🛍️ Mor Bereli Ada Nerede? |
    | 9 Ocak cmt | DİKKAT: okul servisi (`@otobus` sarıdır) | **Okul Servisi** 🚌 Dikkat, Sarı Servis Geliyor! |
    | 11 Ocak pzt | Kartondan kale: her kapı bir renk, doğru rengi söyleyene açılır | **Kartondan Kale Yapımı** 🏰 Hangi Renk Kapı Açılacak? |
-   | 12 Ocak sal | Sebze çorbası: her sebze girince tencerenin rengi değişir mi? (`@tencere`; 28 Aralık'taki olay tekrarlanmaz) | **Sebze Çorbası** 🍲 Çorba Hangi Renk Oldu? |
+   | 12 Ocak sal | Evde kırmızı avı: ipuçlarıyla kırmızı eşyalar bulunur, sonuncusu Uras'ın beresi (sebze DEĞİL: 28 Aralık'ta vardı) | **Renkleri Öğreniyorum** 🔴 Evde Kırmızı Avı! |
    | 14 Ocak per 13:00 | DİKKAT: karşıdan karşıya geçme (trafik ışığı modeli eklenecek) | **Trafik Işıkları** 🚦 Kırmızıda Dur, Yeşilde Geç! |
    | 16 Ocak cmt | DİKKAT: asansör, düğmelerin renkleri (asansör modeli eklenecek) | **Asansör** Çizgi Film 🛗 Kırmızı Düğmeye Basma! |
    | 18 Ocak pzt | Kartondan roket: üç renkli roket, geri sayımı rengi bilinen kazanır | **Kartondan Roket Yapımı** 🚀 Hangi Renk Uçacak? |
-   | 19 Ocak sal | Balonları renklerine göre sayıyoruz | **Uçan Balonlar** 🎈 Kaç Kırmızı, Kaç Mavi? |
+   | 19 Ocak sal | Sebze çorbası: her sebze girince tencerenin rengi değişir mi? (`@tencere`; 28 Aralık'taki olay tekrarlanmaz) | **Sebze Çorbası** 🍲 Çorba Hangi Renk Oldu? |
    | 21 Ocak per 13:00 | DİKKAT: tanımadığın biri kırmızı kutuda hediye verirse (yumuşak anlatım) | **Yabancılarla Konuşmamalıyız** 🎁 Kırmızı Kutu Kimin? |
    | 23 Ocak cmt | DİKKAT: okul kuralları, yeşil kart doğru, kırmızı kart yanlış (okul modeli eklenecek) | **Okul Kuralları** 🎒 Yeşil Kart mı, Kırmızı Kart mı? |
+   | 26 Ocak sal | Balonları renklerine göre sayıyoruz | **Uçan Balonlar** 🎈 Kaç Kırmızı, Kaç Mavi? |
    | 28 Ocak per 13:00 | DİKKAT: oyun parkı (kaydırak, salıncak modeli eklenecek) | **Oyun Parkı** 🛝 Renkli Kaydırakta Sıra Kimde? |
    | 30 Ocak cmt | DİKKAT: mutfakta sıcak; ocağın kırmızı ışığı "sıcak" demektir (ocak modeli eklenecek) | **Dikkat Et, Sıcak!** 🍲 Kırmızı Işık Yanıyor! |
-   Şubat dikkat sırası: metro ve tren, deprem, yemek yerken, priz ve ilaç, yangın, bisiklet, araba 2, döner kapı. Haziran: havuz ve deniz, havaalanı. 25-26 Ocak pazartesi-salı: karton ve sebzeden yeni olay.
+   Şubat dikkat sırası: metro ve tren, deprem, yemek yerken, priz ve ilaç, yangın, bisiklet, araba 2, döner kapı. Haziran: havuz ve deniz, havaalanı. 25 Ocak pazartesi: kartondan yeni olay. 2 Şubat salı: sebzeden yeni olay.
    Yedek: hangi balon patladı, sebzeler ve renkleri.
    Sonrası: izlenmesi en iyi iki temadan yeni yorumlar, sonra aşağıdaki eski sıra.
 
    **ÇARŞAMBA (sırası değişmez):**
-   Başlık (renk serisi, 2026-12-27): "**Gezegenlerin Renkleri** 🪐 Merkür Gri, Venüs Sarı! | Pitişler" · 6 Ocak "🌍 Dünya Mavi, Mars Kırmızı!" · 13 Ocak "🪐 Jüpiter ve Satürn Ne Renk?" · 20 Ocak "🔵 En Mavi Gezegen Hangisi?" (Uranüs mavi-yeşil, Neptün mavi). Her gezegen rengini de söyler; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
+   Başlık (renk serisi, 2026-12-27): 6 Ocak "**Gezegenlerin Renkleri** 🪐 Merkür Gri, Venüs Sarı! | Pitişler" · 13 Ocak "🌍 Dünya Mavi, Mars Kırmızı!" · 20 Ocak "🪐 Jüpiter ve Satürn Ne Renk?" · 27 Ocak "🔵 En Mavi Gezegen Hangisi?" (Uranüs mavi-yeşil, Neptün mavi). Her gezegen rengini de söyler; birleşik video "**Gezegenler Çocuklar İçin** 🪐 Konuşan Gezegenler"; dinozorlar "**Dinozor Çizgi Filmi** 🦖 …".
    | Tarih | Bölüm |
    |---|---|
-   | 30 Aralık | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
-   | 6 Ocak | Konuşan Gezegenler 2: Dünya ve Mars. Su, canlılar ve arkadaşı Ay; Mars paslı tozu yüzünden kırmızı |
-   | 13 Ocak | Konuşan Gezegenler 3: Jüpiter ve Satürn. Jüpiter en büyük, dev kırmızı lekesi bir fırtına; Satürn'ün halkası sayısız buz ve kaya |
-   | 20 Ocak | Konuşan Gezegenler 4: Uranüs ve Neptün. Uranüs yan yatmış döner; Neptün en uzak, çok rüzgârlı. Sonda sekizi sıraya geçer |
-   | 27 Ocak | **Konuşan Gezegenler: sekizi tek videoda** |
-   | 3, 10, 17, 24 Şubat | T-Rex · Triceratops (üç boynuz saymaca) · Uzun boyunlu dinozor (uzun/kısa) · Dinozor yumurtası |
+   | 6 Ocak | Konuşan Gezegenler 1: Merkür ve Venüs. Güneş: "Gezegenlerim, sıraya geçin!" Merkür en yakın, en küçük, en hızlı; Venüs en sıcak ve çok parlak |
+   | 13 Ocak | Konuşan Gezegenler 2: Dünya ve Mars. Su, canlılar ve arkadaşı Ay; Mars paslı tozu yüzünden kırmızı |
+   | 20 Ocak | Konuşan Gezegenler 3: Jüpiter ve Satürn. Jüpiter en büyük, dev kırmızı lekesi bir fırtına; Satürn'ün halkası sayısız buz ve kaya |
+   | 27 Ocak | Konuşan Gezegenler 4: Uranüs ve Neptün. Uranüs yan yatmış döner; Neptün en uzak, çok rüzgârlı. Sonda sekizi sıraya geçer |
+   | 3 Şubat | **Konuşan Gezegenler: sekizi tek videoda** |
+   | 10, 17, 24 Şubat, 3 Mart | T-Rex · Triceratops (üç boynuz saymaca) · Uzun boyunlu dinozor (uzun/kısa) · Dinozor yumurtası |
    - **26 Aralık karton ev (örnek kapak 24 Aralık'ta kullanıcıya gösterildi):** `.claude/skills/pitisler-gorsel/ornekler/karton_ev_kapak.json` (süreyi videodan yaz). Olay kapakta görünür: ev yağmurda, Ada üzgün, Uras'ın bir fikri var. **Yağmur artık motorda var:** kapakta `yagmur=True`; videoda `show` içinde `yagmur=True` (baştan yağar) ya da replikte `yagmur=True` / `yagmur=False` (o cümlede başlar / diner). "Yağmur yağıyor" denen replikte yağmur yoksa nesne denetimi durdurur. Mekân `park@kis` (kar değil yağmur; `winter` verme). Karton evi videoda gerçek boyda tut: çocuklar içine girebilir, yani evin boyu Uras'tan biraz büyük; kapakta evin küçük durması arkada olduğundandır.
    - Modeller HAZIR (2026-12-23): karton, sebze (yüzlü, konuşur), balon, yürüyen merdiven, 8 gezegen. Örnek görseller ve kapaklar: `docs/ornekler/`. Yürüyen merdivende basamaklar yan camın arkasında kalıyor: binen kahramanın görünmesini `tools/film_onizle.js` ile denetle.
    - **SIRA DEĞİŞMEZ (kullanıcı, 2026-12-23: "gezegen listesini sıraya koy ve sırayla kendilerini anlatsınlar"):** Merkür, Venüs, Dünya, Mars, Jüpiter, Satürn, Uranüs, Neptün (Güneş'e yakınlık). Her gezegen aynı düzenle gelir: sahneye girer,
      "Ben Merkür'üm! Güneş'e en yakın benim!" diye kendi sesiyle 4-6 kısa cümle konuşur, bir numarasını yapar, sıradakini çağırır. Her bölümün başında önceki gezegenler sırayla bir kez sayılır. Her gezegenin kısmı ayrı `chapter` olsun.
-   - **Dizi bitince tek video: "Konuşan Gezegenler" (kullanıcı, 2026-12-23): 27 Ocak çarşamba.** `python3 tools/make_compilation.py 2027-01-27 --seri gezegenler`: dört bölümü sırayla birleştirir, yeni ses gerekmez; başlık ve kapak `config/seriler.json`'da hazır. "Derleme" sözü yazılmaz.
+   - **Dizi bitince tek video: "Konuşan Gezegenler" (kullanıcı, 2026-12-23): 3 Şubat çarşamba.** `python3 tools/make_compilation.py 2027-02-03 --seri gezegenler`: dört bölümü sırayla birleştirir, yeni ses gerekmez; başlık ve kapak `config/seriler.json`'da hazır. "Derleme" sözü yazılmaz.
    - Anne açar ("Merhaba çocuklar! Bugün Merkür ile Venüs'ü tanıyacağız."), sonra gezegen kendini anlatır (tanıtma yasağı yalnızca aile içindir). Sonda 4 soru. Şarkı yok, kredi sınırı aynı.
    - `bg="space"`; `@gunes @ay @merkur @venus @dunya @mars @jupiter @saturn @uranus @neptun` konuşur (`act="talk"`), sevinir (`happy`), üzülür (`sad`). Kapak: koyu uzay, TEK dev gezegen yüzü, en çok 2 kelime, `act="happy"` ya da `act="korku"`.
    - Bilgiler gerçek olmalı; emin olmadığın sayıyı yazma. MiniYo'nun sözü, melodisi, çizimi kullanılmaz (docs/MINIYO_ANALIZI.md).
-   - Dinozor modelleri henüz YOK; 3 Şubat'tan önce `motor3d/`'ye eklenir.
-   - Karar: 11 Mart, `python3 tools/seri_karsilastir.py` (her bölümün 14. gün izlenmesi). %20'den az fark beraberliktir.
+   - Dinozor modelleri henüz YOK; 10 Şubat'tan önce `motor3d/`'ye eklenir.
+   - Karar: 18 Mart (sıra kaydığı için; son dinozor bölümünün 14. günü 17 Mart), `python3 tools/seri_karsilastir.py` (her bölümün 14. gün izlenmesi). %20'den az fark beraberliktir.
 **31 ARALIK 2026 PERŞEMBE 13:00 = YILBAŞI HAZIRLIĞI (kullanıcı isteği, 2026-12-23; tarih sabit; klasör `episodes/2026-12-31-2`)**
    Evde ağaç süsleme ve yılbaşı hazırlığı. Öğretici bölüm + 4 soru, 3B aile oynar (Anne anlatır), `bg="home"`, kurabiye için `mutfak`, dışarısı `winter`.
    Akış önerisi (her adım sahnede yapılır, eşya elde ya da ortada görünür):

@@ -112,8 +112,7 @@ Shorts'u 17:00'de** (Türkiye saati) yayına alır. Denetim çizimi en geç **07
 Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
 1. `account_get_usage` çağır. `kalan = character_limit - character_count`. Yenilemeye kalan günleri
    `next_character_count_reset_unix`'ten hesapla, pazarları çıkar, perşembeyi iki say → `gun` (haftada 7 yeni video, en çok 22.500 kredi).
-   **25-30 Aralık özel plan:** 23 Aralık gecesi 12.063 kredi kaldı, yenileme 30 Aralık 18:26. 24 Aralık ~1.900; 25 Aralık en çok 3.000; 26, 28, 29 ve 30 Aralık en çok 1.700'er. **26 Aralık öğlen 5.438 kredi kaldı:** 28, 29 ve 30 Aralık en çok 1.800'er (~3,5-4 dk konuşma). Bu üç gün video 6 dakikadan kısa kalabilir; eski öyküyle UZATMA. Kısa kalan süreyi konuşmasız ama sürekli hareketli olay sahneleriyle (kovalama, arama, yakalama) biraz uzatabilirsin. 31 Aralık'tan itibaren yeni öykü yine en az 6 dk.
-   Bu dört bölüm daha kısa olur (4-5 dk, ses kalitesi ve model aynı kalır); yaratıcılık bölümünün süresini konuşmasız yapım sahneleri taşır.
+   **Kredi 30 Aralık 2026'da yenilendi (31 Aralık sabahı kalan ~121.000; sonraki yenileme 30 Ocak):** kısa bölüm dönemi bitti. 1 Ocak'tan itibaren yeni öykü yine en az 6 dk, bölüm başına en çok 3.000 kredi (cuma 4.500).
    `gunluk = kalan / gun`.
 2. Moda karar ver ve raporda yaz:
    - **normal** (`gunluk ≥ 3.000`): `python3 tools/make_episode.py episodes/$D` (tüm sesler eleven_v4).

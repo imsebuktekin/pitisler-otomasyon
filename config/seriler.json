@@ -1,16 +1,16 @@
 {
  "_aciklama": "Çarşamba konu yarışı (kullanıcı, 2026-12-23): gezegenler ve dinozorlar aynı yaşta (yayından 14 gün sonra) karşılaştırılır; python3 tools/seri_karsilastir.py",
  "gezegenler": [
-  "2026-12-30",
   "2027-01-06",
   "2027-01-13",
-  "2027-01-20"
+  "2027-01-20",
+  "2027-01-27"
  ],
  "dinozorlar": [
-  "2027-02-03",
   "2027-02-10",
   "2027-02-17",
-  "2027-02-24"
+  "2027-02-24",
+  "2027-03-03"
  ],
  "_video": {
   "gezegenler": {
