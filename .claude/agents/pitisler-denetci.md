@@ -24,6 +24,7 @@ Sana bölüm klasörü (`episodes/<tarih>`) ve denetim klasörü verilir (`git f
      - **Renk:** söylenen renk ekrandaki renk mi; karışım doğru mu (sarı + mavi = yeşil, kırmızı + sarı = turuncu, kırmızı + mavi = mor)?
      - **Neden-sonuç ve süreklilik:** bir önceki kareden buna mantıklı geçiliyor mu (kim neredeydi, elinde ne vardı, nasıl geldi)?
      - Hareket tek karede anlaşılmaz: araç, kazma ve taşıma sahnelerinde art arda karelere bak. **`ark_` ile başlayan eski öyküleri de aynı sertlikte denetle;** daha önce yayınlanmış olması onay sayılmaz.
+   - **Ev içi kadraj (kullanıcı, 2026-12-31):** ev ve mutfakta geniş planda herkes baştan ayağa görünüyor, zemin altta duruyor mu? Belden kesik kadraj kamerayı havada gösterir: onay verme (yakın plan hariç). Duvarın bittiği yer ya da gökyüzü görünüyor mu? Görünmemeli.
    - Yüz kesilmiş, biri kadraj dışında, karakterler birbirini kapatmış mı? Arka plan anlatılan yer mi?
    - Duygu cümleye uyuyor mu (üzgün sözde gülen yüz)?
    - Tekrar var mı: son 14 günün videolarındaki öykü, kahraman ya da olay (ör. kepçe, damperli kamyon) yine mi kullanılmış? Varsa onay verme (kullanıcı, 2026-12-26).

@@ -16,6 +16,7 @@ Bütün yeteneklerin tek yöntemde birleşmiş hâli: **3B sahne + oyunculuk + a
 1. **Işık hikâyeyi anlatsın:** `bg="park"` neşe, `@sabah` başlangıç, `@gunbatimi` tehlike/veda/yolculuk, `@gece` gerilim ya da uyku, `@masal` hayal. Bir masalda en az 3 farklı ışık; duygu dönünce ışık da dönsün.
 2. **Her replik bir hareket:** `do` içinde oyuncu ne yapıyorsa yaz; `say` kısa olsun (1-3 kelime).
 3. **Vurgu için kamera:** repliğe `cam="genis"` (yer tanıtımı), `"yakin"` (duygu), `"takip"`, `"alcak"` (heybet, kötü karakter), `"kus"` (yukarıdan, kaçış, kaybolma); `zoom=1.6` daha yakın. Bir sahnede en çok iki elle kamera; gerisini yönetmene bırak.
+   **Ev içinde zemin ve ayaklar hep görünür (kullanıcı, 2026-12-31):** `home` ve `mutfak`ta yakın plan dışındaki her kadrajda herkes baştan ayağa görünür, halı ve döşeme altta kalır; kamerayı motor kendisi geri çeker (`yonetmen.js` `sigdir`). `yakin` yalnız duygu ve küçük eşya içindir, art arda iki replikte kullanma. `tools/kadraj.js` ölçer, bozuksa yayın durur.
 4. **Sessizlik:** büyük olaydan önceki replik kısa ve sakin olsun; olay (evin uçması gibi) kendi repliğinde geçsin.
 5. **Derinlik:** `x` aralığını en az .14 bırak; öne `y` büyük, arkaya `y` küçük. Elle derinlik `z=` (-4 uzak, 1.8 yakın), yükseklik `yuk=`. Üst üste durma (Bremen kulesi): aynı `x`, her biri en az .08 azalan `y` (`.8 .6 .42 .26`); motor alttan üste sırtlarına dizer, sonradan `enter` ile gelen de tepeye çıkar.
 6. **Üfleme:** `say="Huuuu!"` ya da `"Püüüf!"` rüzgâr çizgilerini kendisi çıkarır.

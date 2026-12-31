@@ -168,7 +168,19 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     if (!dik && R.length !== 1 && l && ['genis', 'wide'].includes(l.cam)) K.y = Math.min(K.y, .40 * K.gen * yk);   // geniş planda ayaklar kesilmez
     if (dik) el *= .6;
     if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
+    if (P.tur !== 'yakin') sigdir(K, az, el, ff, P.tur === 'genis' || P.tur === 'grup');
     return [K.x, K.y, K.z, Math.log(K.gen), az, el, diy, K.nx, K.ny, K.nz]; };
+  // Ev içi: yakın plan dışında ayaklar ve zemin kadrajda kalır, baş kesilmez, duvarın bittiği yer görünmez (kullanıcı, 2026-12-31: "belden yukarısını çekmiş, kamera havada gibi")
+  const acik = gen => lerp(.50, .80, clamp((gen - 2.5) / 8)) * (dik ? .62 : 1);
+  const sigdir = (K, az, el, f, hepsi) => { if (!ic) return; const V = [];
+    S.forEach((x, i) => { if (O[i].tur !== 'hayvan' && !INSAN.has(O[i].k)) return; for (const g of [f, Math.min(n - 1, f + 12)]) if (x[g].k > .35 && Math.abs(x[g].wx) < 6) V.push(x[g]); }); if (!V.length) return;
+    const sinir = dik ? 6.2 : 11.6; 
+    for (let k = 0; k < 14; k++) { const uzk = K.gen / (2 * Math.tan(acik(K.gen) / 2)), kam = { goz: [clamp(K.x + uzk * Math.sin(az) * Math.cos(el), -8, 8), Math.min(4.8, Math.max(.32, K.y + uzk * Math.sin(el))), K.z + uzk * Math.cos(az) * Math.cos(el)], hed: [K.x, K.y, K.z], gen: K.gen };
+      let alt = -9, ust = 9, ol = 1, sol = 9, sag = -9; for (const q of V) { const a = izdus(kam, [q.wx, q.ust ? q.wy : 0, q.wz + .25], W), b = izdus(kam, [q.wx, Math.max(q.wy, 0) + q.boy * 1.08, q.wz], W), g = q.boy * .24 * a[2]; if (a[1] / H > alt) { alt = a[1] / H; ol = a[2]; } ust = Math.min(ust, b[1] / H); sol = Math.min(sol, (a[0] - g) / W); sag = Math.max(sag, (a[0] + g) / W); }
+      const boy = alt - ust, en = hepsi && !dik ? sag - sol : 0, bol = Math.max(boy / .90, en / .95); if (bol > 1.004 && K.gen < sinir) { K.gen = Math.min(sinir, K.gen * bol * 1.01); continue; }          // sığmıyor: geri çekil
+      const kay = alt > .45 ? alt - .45 : ust < -.45 && alt < .44 ? Math.max(ust + .45, alt - .44) : 0, yan = !hepsi || dik ? 0 : sol < .02 ? sol - .02 : sag > .98 ? sag - .98 : 0;
+      if (Math.abs(kay) < .003 && Math.abs(yan) < .003) break; K.y -= kay * H / ol; K.x += yan * W / ol; }
+    const uz = K.gen / (2 * Math.tan(acik(K.gen) / 2)), yar = K.gen / 2 * (uz + K.z + 3.2) / uz * (1 + Math.abs(az) * .4), orta = -Math.tan(az) * (K.z + 3.2), pay = Math.max(0, 8.7 - yar); K.x = clamp(K.x + orta, -pay, pay) - orta; };
   const D = []; let v1 = null, v2 = null; const a1 = 1 - Math.exp(-1 / (FPS * .24)), a2 = 1 - Math.exp(-1 / (FPS * .24)); let sars = 0;
   for (let f = 0; f < n; f++) {
     const ts = f / FPS, h = hedef(f); if (!v1) { v1 = h.slice(); v2 = h.slice(); if (giris) { v1[3] = v2[3] = Math.log(dik ? 6.5 : 9.5); v1[0] = v2[0] = h[0] * .4; } }
