@@ -1,6 +1,7 @@
 # Shorts → ilgili video (YouTube Studio'da elle seçilir)
 Bağlantıyı aç → "İlgili video" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.
 
+- [ ] 2027-01-01 [Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri](https://studio.youtube.com/video/iZofCqcvSY4/edit) → **Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu?** (https://youtu.be/jkxlyebb7Nw)
 - [ ] 2027-01-01 [Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri](https://studio.youtube.com/video/svFd_gGbW4k/edit) → **Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu?** (https://youtu.be/uakTEJSQHT8)
 - [ ] 2026-12-31 [Sırada Hangi Renk Var? 🎄 Yılbaşı Ağacı](https://studio.youtube.com/video/OoTWHUrzEFA/edit) → **Yılbaşı Ağacı Süsleme 🎄 Sırada Hangi Renk Var?** (https://youtu.be/rTpnuh3vYn0)
 - [ ] 2026-12-31 [Sırada Hangi Renk Var? 🎄 Yılbaşı Ağacı](https://studio.youtube.com/video/ymLRGz3uI_U/edit) → **Yılbaşı Ağacı Süsleme 🎄 Sırada Hangi Renk Var?** (https://youtu.be/SFVI9Nqt60E)
