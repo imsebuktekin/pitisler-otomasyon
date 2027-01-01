@@ -46,6 +46,16 @@ NURSERY = ["nursery rhymes"] + [d + " nursery rhymes" for d in ("turkish", "span
 NURSERY_SATIR = " | ".join(t[0].upper() + t[1:] for t in NURSERY)
 
 
+def nursery_baslik(title):
+    """Yüklenen başlıklarda "| Pitişler" yerine "| Nursery Rhymes" yazar (kullanıcı, 2027-01-01; 2 Ocak'tan itibaren). Yoksa sona (#shorts'tan önce) ekler; 100 karakteri aşacaksa eklemez."""
+    if "| Nursery Rhymes" in title:
+        return title
+    bas, _, kuyruk = title.partition(" #")
+    bas = bas.replace("| Pitişler", "").rstrip()
+    yeni = bas + " | Nursery Rhymes" + (" #" + kuyruk if kuyruk else "")
+    return yeni if len(yeni) <= 100 else title
+
+
 def nurseryli(description, tags):
     """Açıklamanın sonuna nursery rhymes satırını, etiketlerin başına nursery etiketlerini koyar (iki kez eklemez; YouTube sınırları: 5000 ve 500 karakter)."""
     d = description or ""
@@ -61,7 +71,7 @@ def nurseryli(description, tags):
 
 def upload_video(path, title, description, tags, privacy="public", publish_at=None, category="27", made_for_kids=True):
     tok = access_token()
-    description, tags = nurseryli(description, tags)
+    title, (description, tags) = nursery_baslik(title), nurseryli(description, tags)
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids, "embeddable": True, "license": "youtube"}
     if publish_at:  # zamanlanmış yayın: private + publishAt
         status.update(privacyStatus="private", publishAt=publish_at)
