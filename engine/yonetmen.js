@@ -172,7 +172,7 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     if (!dik && R.length !== 1 && l && ['genis', 'wide'].includes(l.cam)) K.y = Math.min(K.y, .40 * K.gen * yk);   // geniş planda ayaklar kesilmez
     if (dik) el *= .6;
     if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
-    if (P.tur !== 'yakin') sigdir(K, az, el, ff, P.tur === 'genis' || P.tur === 'grup');
+    if (!l || l.cam !== 'yakin') sigdir(K, az, el, ff, P.tur === 'genis' || P.tur === 'grup');
     return [K.x, K.y, K.z, Math.log(K.gen), az, el, diy, K.nx, K.ny, K.nz]; };
   // Her sahne (ev içi ve dışarı): yakın plan dışında ayaklar ve zemin kadrajda kalır, baş kesilmez; evde duvarın bittiği yer görünmez (kullanıcı, 2026-12-31 ve 2027-01-01: "belden yukarısını çekmiş, kamera havada gibi")
   const acik = gen => lerp(.50, .80, clamp((gen - 2.5) / 8)) * (dik ? .62 : 1);
