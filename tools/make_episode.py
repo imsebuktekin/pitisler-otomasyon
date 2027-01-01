@@ -109,7 +109,7 @@ n = sum(len(s["lines"]) for c in EP["chapters"] for s in c["scenes"])
 words = sum(len(l["text"].split()) for c in EP["chapters"] for s in c["scenes"] for l in s["lines"])
 # Gerçek üretim gruplar halinde yapılır (tools/voice_batch.py): her replik arasına ayırıcı girer ve o da ücretlidir
 SEP_LEN = {CHEAP: len("\n\n<break time=\"1.5s\" />\n\n")}
-cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * 0.5 for j in jobs)
+cost = sum((len(j["prompt"]) + SEP_LEN.get(j["model_id"], len("\n\n[long pause]\n\n"))) * 1.0 for j in jobs)   # 2027-01-01 ölçüldü: ElevenLabs akışında eleven_v4 karakter başına 1 kredi (hesap sayacı 4.608 → 8.805, 4.197 karakter)
 print(f"{len(EP['chapters'])} bölüm, {n} replik, {words} kelime (~{words / 2.1 / 60:.1f} dk konuşma). Eksik ses: {len(jobs)}")
 print(f"Mod: {MODE} | Tahmini seslendirme maliyeti: ~{cost:.0f} kredi (sınır: {VOICE_CAP}; bölüm toplamı en fazla 3.000; cuma yaratıcılık 4.500)")
 if cost > VOICE_CAP:
