@@ -1,0 +1,25 @@
+name: Açıklama ve etiketlere nursery rhymes
+
+# Yayındaki videolara ekler (kullanıcı, 2027-01-01). Yeni yüklemelerde tools/youtube_api.py kendisi ekler.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/nursery_ekle.py"]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  ekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekle
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 tools/nursery_ekle.py 60

@@ -41,8 +41,27 @@ def _req(method, url, token, body=None, headers=None, raw=None):
         raise SystemExit(f"YouTube API hatası {e.code}: {e.read().decode()[:800]}")
 
 
+# "Nursery rhymes" (kullanıcı, 2027-01-01): her video açıklamasına ve etiketlerine 5 dil için eklenir.
+NURSERY = ["nursery rhymes"] + [d + " nursery rhymes" for d in ("turkish", "spanish", "russian", "arabic", "german")]
+NURSERY_SATIR = " | ".join(t[0].upper() + t[1:] for t in NURSERY)
+
+
+def nurseryli(description, tags):
+    """Açıklamanın sonuna nursery rhymes satırını, etiketlerin başına nursery etiketlerini koyar (iki kez eklemez; YouTube sınırları: 5000 ve 500 karakter)."""
+    d = description or ""
+    if NURSERY_SATIR not in d:
+        d = d[:4998 - len(NURSERY_SATIR)].rstrip() + "\n\n" + NURSERY_SATIR
+    t, n = [], 0
+    for e in NURSERY + [x for x in (tags or []) if x.lower() not in NURSERY]:
+        u = len(e) + (3 if " " in e else 1)   # boşluklu etiket tırnakla sayılır
+        if n + u <= 480:
+            t.append(e); n += u
+    return d, t
+
+
 def upload_video(path, title, description, tags, privacy="public", publish_at=None, category="27", made_for_kids=True):
     tok = access_token()
+    description, tags = nurseryli(description, tags)
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids, "embeddable": True, "license": "youtube"}
     if publish_at:  # zamanlanmış yayın: private + publishAt
         status.update(privacyStatus="private", publishAt=publish_at)
@@ -76,8 +95,10 @@ def update_description(video_id, description):
     tok = access_token()
     v = get_video(video_id)
     sn = v["snippet"]
-    body = {"id": video_id, "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "description": description[:5000],
-                                         "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+    description, tags = nurseryli(description, sn.get("tags", []))
+    body = {"id": video_id, "snippet": {"title": sn["title"], "categoryId": sn["categoryId"], "description": description,
+                                         "tags": tags, "defaultLanguage": sn.get("defaultLanguage", "tr"),
+                                         "defaultAudioLanguage": sn.get("defaultAudioLanguage", "tr")}}
     _, r = _req("PUT", f"{API}/videos?part=snippet", tok, body)
     return r
 
@@ -195,8 +216,10 @@ def move_to_top(playlist_id, video_id):
 def update_title(video_id, title):
     tok = access_token()
     sn = get_video(video_id)["snippet"]
-    body = {"id": video_id, "snippet": {"title": title[:100], "categoryId": sn["categoryId"], "description": sn.get("description", ""),
-                                         "tags": sn.get("tags", []), "defaultLanguage": sn.get("defaultLanguage", "tr")}}
+    description, tags = nurseryli(sn.get("description", ""), sn.get("tags", []))
+    body = {"id": video_id, "snippet": {"title": title[:100], "categoryId": sn["categoryId"], "description": description,
+                                         "tags": tags, "defaultLanguage": sn.get("defaultLanguage", "tr"),
+                                         "defaultAudioLanguage": sn.get("defaultAudioLanguage", "tr")}}
     _, r = _req("PUT", f"{API}/videos?part=snippet", tok, body)
     return r
 
