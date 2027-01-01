@@ -39,6 +39,7 @@ function oyna(seg, n, T0, W, H) {
     const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
     let act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
     let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false, kem = a0.kemer ? 1 : 0, kt = null;
+    let jb = false, sonJoy = -99;
     for (let f = 0; f < n; f++) {
       const t = T0 + f / FPS;
       while (li + 1 < L.length && L[li + 1].start <= t) {
@@ -72,6 +73,9 @@ function oyna(seg, n, T0, W, H) {
       if (a0.surus && act === 'drive') yh = 'drive';   // kesit araba (@araba_ici): tekerler döner, dünya arkadan akar
       if (kt) kem = lerp(kt[1], kt[2], yum((t - kt[0]) / kt[3]));
       if (o.tur === 'hayvan' && yh === 'walk' && hiz / ol > 2.5) yh = 'run';
+      // Sevinç yalnız 2 zıplamadır, tekrarlamaz (kullanıcı, 2026-12-31 / 2027-01-01: "3-4 kez zıplamasın"); yeni bir sevinç hareketi verilirse yeniden 2 kez
+      if (yeni && t >= jt && yh === 'joy' && t - sonJoy < 2.5) { yeni = false; if (h !== 'joy') jb = true; }   // art arda sevinç repliği zıplamayı uzatmaz
+      if (yh !== 'joy' || (yeni && t >= jt)) jb = false; else if (h === 'joy' && faz >= 1.85) jb = true; if (jb) yh = 'idle'; if (yh === 'joy') sonJoy = t;
       if (yh !== h) { if (h) { h2 = h; f2 = faz; tc = t; } h = yh; if (h === 'joy') faz = 0; yeni = yeni && h !== 'joy'; }
       else if (yeni && h === 'joy' && t >= jt) { h2 = 'joy'; f2 = faz; tc = t; faz = 0; yeni = false; }   // zaten seviniyordu: aynı replikte sevinenlerle birlikte baştan başlar
       const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
@@ -170,16 +174,17 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
     if (P.tur !== 'yakin') sigdir(K, az, el, ff, P.tur === 'genis' || P.tur === 'grup');
     return [K.x, K.y, K.z, Math.log(K.gen), az, el, diy, K.nx, K.ny, K.nz]; };
-  // Ev içi: yakın plan dışında ayaklar ve zemin kadrajda kalır, baş kesilmez, duvarın bittiği yer görünmez (kullanıcı, 2026-12-31: "belden yukarısını çekmiş, kamera havada gibi")
+  // Her sahne (ev içi ve dışarı): yakın plan dışında ayaklar ve zemin kadrajda kalır, baş kesilmez; evde duvarın bittiği yer görünmez (kullanıcı, 2026-12-31 ve 2027-01-01: "belden yukarısını çekmiş, kamera havada gibi")
   const acik = gen => lerp(.50, .80, clamp((gen - 2.5) / 8)) * (dik ? .62 : 1);
-  const sigdir = (K, az, el, f, hepsi) => { if (!ic) return; const V = [];
-    S.forEach((x, i) => { if (O[i].tur !== 'hayvan' && !INSAN.has(O[i].k)) return; for (const g of [f, Math.min(n - 1, f + 12)]) if (x[g].k > .35 && Math.abs(x[g].wx) < 6) V.push(x[g]); }); if (!V.length) return;
-    const sinir = dik ? 6.2 : 11.6; 
-    for (let k = 0; k < 14; k++) { const uzk = K.gen / (2 * Math.tan(acik(K.gen) / 2)), kam = { goz: [clamp(K.x + uzk * Math.sin(az) * Math.cos(el), -8, 8), Math.min(4.8, Math.max(.32, K.y + uzk * Math.sin(el))), K.z + uzk * Math.cos(az) * Math.cos(el)], hed: [K.x, K.y, K.z], gen: K.gen };
-      let alt = -9, ust = 9, ol = 1, sol = 9, sag = -9; for (const q of V) { const a = izdus(kam, [q.wx, q.ust ? q.wy : 0, q.wz + .25], W), b = izdus(kam, [q.wx, Math.max(q.wy, 0) + q.boy * 1.08, q.wz], W), g = q.boy * .24 * a[2]; if (a[1] / H > alt) { alt = a[1] / H; ol = a[2]; } ust = Math.min(ust, b[1] / H); sol = Math.min(sol, (a[0] - g) / W); sag = Math.max(sag, (a[0] + g) / W); }
+  const sigdir = (K, az, el, f, hepsi) => { const V = [];
+    S.forEach((x, i) => { if (O[i].a0.otur || (O[i].tur !== 'hayvan' && !INSAN.has(O[i].k))) return; for (const g of [f, Math.min(n - 1, f + 12)]) if (x[g].k > .35 && Math.abs(x[g].wx) < 6) V.push(x[g]); }); if (!V.length) return;
+    const sinir = dik ? (ic ? 6.2 : 7.5) : 11.6; 
+    for (let k = 0; k < 14; k++) { const uzk = K.gen / (2 * Math.tan(acik(K.gen) / 2)), kam = { goz: [ic ? clamp(K.x + uzk * Math.sin(az) * Math.cos(el), -8, 8) : K.x + uzk * Math.sin(az) * Math.cos(el), Math.min(ic ? 4.8 : 99, Math.max(.32, K.y + uzk * Math.sin(el))), K.z + uzk * Math.cos(az) * Math.cos(el)], hed: [K.x, K.y, K.z], gen: K.gen };
+      let alt = -9, ust = 9, ol = 1, sol = 9, sag = -9; for (const q of V) { const a = izdus(kam, [q.wx, q.ust || q.uc ? q.wy : 0, q.wz + .25], W), b = izdus(kam, [q.wx, Math.max(q.wy, 0) + q.boy * 1.08, q.wz], W), g = q.boy * .24 * a[2]; if (a[1] / H > alt) { alt = a[1] / H; ol = a[2]; } ust = Math.min(ust, b[1] / H); sol = Math.min(sol, (a[0] - g) / W); sag = Math.max(sag, (a[0] + g) / W); }
       const boy = alt - ust, en = hepsi && !dik ? sag - sol : 0, bol = Math.max(boy / .90, en / .95); if (bol > 1.004 && K.gen < sinir) { K.gen = Math.min(sinir, K.gen * bol * 1.01); continue; }          // sığmıyor: geri çekil
       const kay = alt > .45 ? alt - .45 : ust < -.45 && alt < .44 ? Math.max(ust + .45, alt - .44) : 0, yan = !hepsi || dik ? 0 : sol < .02 ? sol - .02 : sag > .98 ? sag - .98 : 0;
       if (Math.abs(kay) < .003 && Math.abs(yan) < .003) break; K.y -= kay * H / ol; K.x += yan * W / ol; }
+    if (!ic) return;
     const uz = K.gen / (2 * Math.tan(acik(K.gen) / 2)), yar = K.gen / 2 * (uz + K.z + 3.2) / uz * (1 + Math.abs(az) * .4), orta = -Math.tan(az) * (K.z + 3.2), pay = Math.max(0, 8.7 - yar); K.x = clamp(K.x + orta, -pay, pay) - orta; };
   const D = []; let v1 = null, v2 = null; const a1 = 1 - Math.exp(-1 / (FPS * .24)), a2 = 1 - Math.exp(-1 / (FPS * .24)); let sars = 0;
   for (let f = 0; f < n; f++) {

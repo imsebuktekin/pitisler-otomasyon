@@ -82,7 +82,7 @@ def olc(D):
         for a, b in don: (H if b - a > 6 else U).append(f"{ad}: {a:.1f}-{b:.1f} sn arası görüntü donuk")
         for x in tit[:8]: U.append(f"{ad}: {x:.1f}. sn'de bir an görünüp kaybolan şey (titreme)")
         for a, s in sessiz(v): (H if s > 4 else U).append(f"{ad}: {a:.1f}. sn'de {s:.1f} sn sessizlik")
-        for x in json.loads(subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "kadraj.js"), t], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]):   # ev içinde ayaklar ve zemin görünür (kullanıcı, 2026-12-31)
+        for x in json.loads(subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "kadraj.js"), t], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]):   # ayaklar ve zemin görünür, ev içi ve dışarı (kullanıcı, 2026-12-31 ve 2027-01-01)
             for k, soz in (("ayak", "ayaklar ve zemin"), ("bas", "baş")):
                 if x[k] > .10: H.append(f"{ad}: {x['bas_sn']}. sn'de başlayan {x['bg']} sahnesinde karelerin %{x[k] * 100:.0f}'inde {soz} kadraj dışında (kamera havada gibi durur)")
         sayfalar(v, tl, cik, ad, sut)
