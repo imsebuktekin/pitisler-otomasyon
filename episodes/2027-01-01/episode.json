@@ -1,0 +1,2975 @@
+{
+ "date": "2027-01-01",
+ "kadro": "aile",
+ "yaratici": true,
+ "title": "Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu? | Pitişler",
+ "arama": "gökkuşağı renkleri",
+ "intro_title": "Gökkuşağı Renkleri",
+ "thumbnail": {
+  "style": "masal",
+  "title": "GÖKKUŞAĞI|RENKLERİ",
+  "bg": "winter",
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.5,
+  "scene": [
+   {
+    "e": "@gokkusagi3",
+    "x": 0.545,
+    "ayak": 0.955,
+    "size": 620,
+    "z": 1
+   },
+   {
+    "e": "@uras3_kis",
+    "x": 0.89,
+    "ayak": 0.985,
+    "size": 500,
+    "z": 5,
+    "act": "korku",
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "yaratici",
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🌈",
+  "hook": "Yağmurdan sonra gökkuşağı çıktı ama bembeyaz! Uras ile Ada yedi rengi tek tek buluyor: kırmızı domates, turuncu havuç, sarı civciv... Peki mor nerede saklanmış?",
+  "intro": "Anne anlatıyor; Uras ile Ada gökkuşağının yedi rengini sırayla buluyor. Her yeni renkte baştan sayıyoruz, sen de Anne'yle birlikte say! Sonunda evde kendi gökkuşağını yap.",
+  "bullets": [
+   "🍅 Kırmızı domates yuvarlanıp kaçıyor",
+   "🥕 Kardan adamın turuncu havucu",
+   "🐥 Sarı civciv saklanmış",
+   "🐸 Yeşil kurbağa zıplıyor",
+   "📦 Mavi kutudan kim çıktı?",
+   "🌙 Gece gökyüzü lacivert",
+   "💜 Mor nerede saklanmış?",
+   "✂️ Sen de yap: kâğıt şeritler ve pamukla gökkuşağı"
+  ],
+  "question": "❓ Gökkuşağının en sevdiğin rengi hangisi?",
+  "method": "Her renk küçük bir olayla bulunur ve tam adı söylendiği anda gökkuşağına döner. Her buluştan sonra renkler baştan sayılır; çocuk sırayı tekrar ederek öğrenir. Sonda evdeki güvenli malzemeyle adım adım etkinlik var.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Yağmurdan sonra güneş çıkınca birlikte gökyüzüne bakın; evde renkli kâğıt şeritlerle gökkuşağı yapın (makası büyükler kullanır). Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "gökkuşağı",
+  "renkler",
+  "okulöncesi",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "gökkuşağı renkleri",
+  "gökkuşağının renkleri",
+  "gökkuşağı",
+  "renkleri öğreniyorum",
+  "renkler",
+  "çocuklar için renkler",
+  "gökkuşağı yapımı",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Renksiz Gökkuşağı",
+   "emoji": "🌈",
+   "ara": "Gökkuşağı renkleri nelerdir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün gökkuşağının renklerini bulacağız!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün gökkuşağının RENKLERİNİ bulacağız!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "giriş; gökkuşağı birazdan yağmurdan sonra çıkacak",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Karlı bir kış sabahı, Uras ile Ada bahçede oynuyordu.",
+       "say": "[softly] Karlı bir kış sabahı, Uras ile Ada bahçede oynuyordu.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "run",
+         "to": 0.28,
+         "dur": 1.6
+        },
+        "1": {
+         "act": "run",
+         "to": 0.48,
+         "dur": 1.6,
+         "bekle": 0.3
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Birden gökyüzü karardı ve yağmur yağmaya başladı!",
+       "say": "[gasps] Birden gökyüzü karardı ve yağmur YAĞMAYA başladı!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "yagmur": true,
+       "do": {
+        "0": {
+         "act": "sad"
+        },
+        "1": {
+         "act": "sad"
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "anne",
+       "text": "Sonra yağmur dindi ve güneş çıktı.",
+       "say": "[happy] Sonra yağmur dindi ve GÜNEŞ çıktı.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "11": {
+         "enter": 1,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Gökyüzünde kocaman bir gökkuşağı belirdi. Ama bu ne?",
+       "say": "[curious] Gökyüzünde kocaman bir GÖKKUŞAĞI belirdi. [whispers] Ama bu ne?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "enter": 1,
+         "bekle": 1.2
+        },
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Gökkuşağı bembeyazdı! Hiç rengi yoktu.",
+       "say": "[gasps] Gökkuşağı BEMBEYAZDI! Hiç rengi yoktu.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "shake"
+        },
+        "1": {
+         "act": "shake"
+        }
+       }
+      },
+      {
+       "id": "c0s0l6",
+       "who": "ada",
+       "text": "Renkler nereye gitti?",
+       "say": "[sad] Renkler nereye GİTTİ?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "sad",
+         "say": "Renkler nerede?"
+        }
+       }
+      },
+      {
+       "id": "c0s0l7",
+       "who": "uras",
+       "text": "Hadi, renkleri bulalım!",
+       "say": "[excited] Hadi, renkleri BULALIM!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Bulalım!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l8",
+       "who": "anne",
+       "text": "Gökkuşağının yedi rengi var. Bir rengi bulunca, o renk gökkuşağına geri döner.",
+       "say": "[warmly] Gökkuşağının YEDİ rengi var. Bir rengi bulunca, o renk gökkuşağına geri döner.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kırmızı Domates",
+   "emoji": "🍅",
+   "ara": "Gökkuşağının ilk rengi hangisidir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@domates",
+        "x": 1.15,
+        "y": 0.86,
+        "size": 110
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "İlk renk, en üstteki renk. Sence hangi renk?",
+       "say": "[curious] İlk renk, en üstteki renk. [whispers] Sence hangi renk?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "O da ne? Karların üstünde bir şey yuvarlanıyor...",
+       "say": "[playful] O da ne? Karların üstünde bir şey YUVARLANIYOR...",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "spin",
+         "to": 0.7,
+         "dur": 2.4,
+         "bekle": 0.4
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Kırmızı bir domates! Yuvarlana yuvarlana kaçıyor!",
+       "say": "[excited] KIRMIZI bir domates! Yuvarlana yuvarlana kaçıyor!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "spin",
+         "to": 0.86,
+         "dur": 2.0,
+         "bekle": 0.6
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "uras",
+       "text": "Dur domates, dur!",
+       "say": "[playful] Dur domates, DUR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "run",
+         "to": 0.78,
+         "dur": 1.5,
+         "say": "Dur domates!"
+        },
+        "12": {
+         "act": "spin",
+         "to": 0.9,
+         "dur": 1.2
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "anne",
+       "text": "Uras domatesi yakaladı ve havaya kaldırdı.",
+       "say": "[happy] Uras domatesi yakaladı ve havaya KALDIRDI.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "tut": 0,
+         "bekle": 0.5
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 0.8
+        }
+       }
+      },
+      {
+       "id": "c1s0l5",
+       "who": "anne",
+       "text": "Hop! Kırmızı renk gökkuşağına döndü!",
+       "say": "[excited] Hop! KIRMIZI renk gökkuşağına döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "3": {
+         "exit": 1,
+         "bekle": 1.0
+        },
+        "4": {
+         "enter": 1,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Turuncu Havuç",
+   "emoji": "🥕",
+   "ara": "Kırmızıdan sonra hangi renk gelir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.22,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.34,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@kardan_adam",
+        "x": 0.74,
+        "y": 0.82,
+        "size": 480
+       },
+       {
+        "e": "@havuc",
+        "x": 0.64,
+        "y": 0.88,
+        "size": 90
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Sırada hangi renk var?",
+       "say": "[curious] Sırada hangi renk var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Bahçede kocaman bir kardan adam vardı. Burnu turuncu bir havuçtu.",
+       "say": "[playful] Bahçede kocaman bir kardan adam vardı. Burnu TURUNCU bir havuçtu.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.4
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Kardan adamın yanında da yedek bir havuç duruyordu.",
+       "say": "[happy] Kardan adamın yanında da yedek bir HAVUÇ duruyordu.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "13": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c2s0l3",
+       "who": "ada",
+       "text": "Havucunu ödünç verir misin?",
+       "say": "[softly] Havucunu ÖDÜNÇ verir misin?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "talk",
+         "say": "Ödünç verir misin?"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Kardan adam gülümsedi. Al! dedi kardan adam.",
+       "say": "[warmly] Kardan adam gülümsedi. Al! dedi kardan adam.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.58,
+         "dur": 0.8
+        },
+        "13": {
+         "tut": 1,
+         "bekle": 1.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l5",
+       "who": "anne",
+       "text": "Hop! Turuncu renk de gökkuşağına döndü!",
+       "say": "[excited] Hop! TURUNCU renk de gökkuşağına döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "4": {
+         "exit": 1,
+         "bekle": 1.0
+        },
+        "5": {
+         "enter": 1,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.3
+        }
+       }
+      },
+      {
+       "id": "c2s0l6",
+       "who": "anne",
+       "text": "Kırmızı... turuncu!",
+       "say": "[slowly] Kırmızı... TURUNCU!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı Civciv Saklanmış",
+   "emoji": "🐥",
+   "ara": "Turuncudan sonra hangi renk gelir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.76,
+        "y": 0.8,
+        "size": 560
+       },
+       {
+        "e": "@civciv",
+        "x": 0.76,
+        "y": 0.76,
+        "size": 120,
+        "face": "left",
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Sırada hangi renk var?",
+       "say": "[curious] Sırada hangi renk var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Ağacın arkasından bir ses geliyor. Cik cik!",
+       "say": "[whispers] Ağacın arkasından bir ses geliyor. [playful] Cik cik!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "gorsel_yok": "civciv ağacın arkasında saklı",
+       "do": {
+        "12": {
+         "act": "shake",
+         "bekle": 1.6
+        },
+        "0": {
+         "act": "idle",
+         "face": "right"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "uras",
+       "text": "Kim var orada?",
+       "say": "[curious] Kim var orada?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.5,
+         "dur": 1.2,
+         "say": "Kim var orada?"
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Sarı bir civciv! Saklambaç oynuyormuş!",
+       "say": "[excited] SARI bir civciv! Saklambaç oynuyormuş!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "13": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.64,
+         "toy": 0.86,
+         "dur": 1.0,
+         "bekle": 0.3
+        }
+       }
+      },
+      {
+       "id": "c3s0l4",
+       "who": "anne",
+       "text": "Hop! Sarı renk de döndü!",
+       "say": "[excited] Hop! SARI renk de döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "13": {
+         "act": "happy",
+         "hop": 1,
+         "to": 0.46,
+         "dur": 1.2
+        },
+        "5": {
+         "exit": 1,
+         "bekle": 2.6
+        },
+        "6": {
+         "enter": 1,
+         "bekle": 2.6
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.7
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.9000000000000004
+        }
+       }
+      },
+      {
+       "id": "c3s0l5",
+       "who": "anne",
+       "text": "Kırmızı, turuncu, sarı!",
+       "say": "[slowly] Kırmızı, turuncu, SARI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "13": {
+         "act": "happy",
+         "hop": 1
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yeşil Kurbağa",
+   "emoji": "🐸",
+   "ara": "Sarıdan sonra hangi renk gelir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@kurbaga",
+        "x": 1.15,
+        "y": 0.86,
+        "size": 150,
+        "face": "left"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Sırada hangi renk var?",
+       "say": "[curious] Sırada hangi renk var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Vrak vrak! Biri zıplıyor.",
+       "say": "[playful] Vrak vrak! Biri ZIPLIYOR.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "jump",
+         "hop": 1,
+         "to": 0.88,
+         "dur": 1.6,
+         "bekle": 0.5
+        }
+       }
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Yeşil bir kurbağa! Zıplaya zıplaya geliyor!",
+       "say": "[excited] YEŞİL bir kurbağa! Zıplaya zıplaya geliyor!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "jump",
+         "hop": 1,
+         "to": 0.7,
+         "dur": 1.8,
+         "bekle": 0.5
+        }
+       }
+      },
+      {
+       "id": "c4s0l3",
+       "who": "ada",
+       "text": "Merhaba kurbağa!",
+       "say": "[happy] Merhaba KURBAĞA!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "talk",
+         "say": "Merhaba kurbağa!"
+        }
+       }
+      },
+      {
+       "id": "c4s0l4",
+       "who": "anne",
+       "text": "Hop! Yeşil renk döndü!",
+       "say": "[excited] Hop! YEŞİL renk döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "12": {
+         "act": "jump",
+         "hop": 1,
+         "to": 0.56,
+         "dur": 1.4
+        },
+        "6": {
+         "exit": 1,
+         "bekle": 2.4
+        },
+        "7": {
+         "enter": 1,
+         "bekle": 2.4
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.5
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.7
+        }
+       }
+      },
+      {
+       "id": "c4s0l5",
+       "who": "anne",
+       "text": "Kırmızı, turuncu, sarı, yeşil!",
+       "say": "[slowly] Kırmızı, turuncu, sarı, YEŞİL!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mavi Kutu",
+   "emoji": "📦",
+   "ara": "Yeşilden sonra hangi renk gelir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@kutu_mavi",
+        "x": 0.7,
+        "y": 0.84,
+        "size": 200
+       },
+       {
+        "e": "@kedi",
+        "x": 0.74,
+        "y": 0.79,
+        "size": 200,
+        "face": "left",
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Sırada hangi renk var?",
+       "say": "[curious] Sırada hangi renk var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Bahçede mavi bir kutu var. İçinden tık tık diye ses geliyor.",
+       "say": "[whispers] Bahçede MAVİ bir kutu var. İçinden tık tık diye ses geliyor.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "12": {
+         "act": "shake",
+         "bekle": 2.2
+        }
+       }
+      },
+      {
+       "id": "c5s0l2",
+       "who": "uras",
+       "text": "Tık tık... Kim var?",
+       "say": "[curious] Tık tık... KİM var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.2,
+         "say": "Kim var?"
+        }
+       }
+      },
+      {
+       "id": "c5s0l3",
+       "who": "anne",
+       "text": "Kutunun arkasından bir kedi çıktı! Miyav!",
+       "say": "[gasps] Kutunun arkasından bir KEDİ çıktı! Miyav!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "13": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.84,
+         "toy": 0.86,
+         "dur": 1.0,
+         "bekle": 1.0
+        }
+       }
+      },
+      {
+       "id": "c5s0l4",
+       "who": "anne",
+       "text": "Hop! Mavi renk de döndü!",
+       "say": "[excited] Hop! MAVİ renk de döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "13": {
+         "act": "happy"
+        },
+        "7": {
+         "exit": 1,
+         "bekle": 2.5
+        },
+        "8": {
+         "enter": 1,
+         "bekle": 2.5
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.6
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.8000000000000003
+        }
+       }
+      },
+      {
+       "id": "c5s0l5",
+       "who": "anne",
+       "text": "Kırmızı, turuncu, sarı, yeşil, mavi!",
+       "say": "[slowly] Kırmızı, turuncu, sarı, yeşil, MAVİ!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "13": {
+         "act": "happy"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lacivert Gece",
+   "emoji": "🌙",
+   "ara": "Gece gökyüzü ne renk olur?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s0l0",
+       "who": "anne",
+       "text": "Sırada zor bir renk var: lacivert, yani koyu mavi.",
+       "say": "[curious] Sırada zor bir renk var: LACİVERT, yani koyu mavi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c6s0l1",
+       "who": "baba",
+       "text": "Gökyüzü gece ne renk olur, biliyor musunuz?",
+       "say": "[warmly] Gökyüzü gece ne renk olur, BİLİYOR musunuz?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 1.5,
+       "do": {
+        "2": {
+         "enter": 1,
+         "act": "walk",
+         "to": 0.74,
+         "dur": 1.6,
+         "say": "Gece ne renk?"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter@gece",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.74,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s1l0",
+       "who": "anne",
+       "text": "Gece oldu. Gökyüzü koyu mavi, yani lacivert!",
+       "say": "[whispers] Gece oldu. Gökyüzü koyu mavi, yani LACİVERT!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c6s1l1",
+       "who": "ada",
+       "text": "Gökyüzü lacivert oldu!",
+       "say": "[excited] Gökyüzü LACİVERT oldu!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "say": "Lacivert!"
+        }
+       }
+      },
+      {
+       "id": "c6s1l2",
+       "who": "anne",
+       "text": "Hop! Lacivert renk de döndü!",
+       "say": "[excited] Hop! LACİVERT renk de döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "8": {
+         "exit": 1,
+         "bekle": 1.0
+        },
+        "9": {
+         "enter": 1,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.1
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.3
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 1.1
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.38,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.74,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c6s2l0",
+       "who": "anne",
+       "text": "Sabah oldu. Kırmızı, turuncu, sarı, yeşil, mavi, lacivert!",
+       "say": "[happy] Sabah oldu. [slowly] Kırmızı, turuncu, sarı, yeşil, mavi, LACİVERT!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 1.25,
+         "dur": 2.6,
+         "bekle": 0.8
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mor Nerede?",
+   "emoji": "💜",
+   "ara": "Gökkuşağının son rengi hangisidir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.24,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.42,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@kutu_mavi",
+        "x": 0.84,
+        "y": 0.84,
+        "size": 200
+       },
+       {
+        "e": "@cam_agaci",
+        "x": 0.7,
+        "y": 0.78,
+        "size": 560
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c7s0l0",
+       "who": "anne",
+       "text": "Bir renk kaldı: mor. Mor nerede?",
+       "say": "[curious] Bir renk kaldı: MOR. [whispers] Mor nerede?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 1.5,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c7s0l1",
+       "who": "anne",
+       "text": "Ağacın altına baktılar... yok!",
+       "say": "[playful] Ağacın altına baktılar... [sad] YOK!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.6,
+         "dur": 1.4
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.52,
+         "dur": 1.4
+        },
+        "13": {
+         "act": "shake",
+         "bekle": 1.5
+        }
+       }
+      },
+      {
+       "id": "c7s0l2",
+       "who": "anne",
+       "text": "Kutunun içine baktılar... yok!",
+       "say": "[playful] Kutunun içine baktılar... [sad] YOK!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.76,
+         "dur": 1.2
+        },
+        "12": {
+         "act": "shake",
+         "bekle": 1.3
+        }
+       }
+      },
+      {
+       "id": "c7s0l3",
+       "who": "ada",
+       "text": "Mor hiçbir yerde yok!",
+       "say": "[sad] Mor hiçbir yerde YOK!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "sad",
+         "say": "Mor yok!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l4",
+       "who": "uras",
+       "text": "Ada! Mor senin başında!",
+       "say": "[laughs] Ada! Mor senin BAŞINDA!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy",
+         "face": "left",
+         "say": "Başında!"
+        }
+       }
+      },
+      {
+       "id": "c7s0l5",
+       "who": "anne",
+       "text": "Ada'nın beresi mordu! Herkes güldü.",
+       "say": "[gasps] Ada'nın beresi MORDU! [laughs] Herkes güldü.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 1.2
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 1.4
+        }
+       }
+      },
+      {
+       "id": "c7s0l6",
+       "who": "anne",
+       "text": "Hop! Mor renk de döndü!",
+       "say": "[excited] Hop! MOR renk de döndü!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "9": {
+         "exit": 1,
+         "bekle": 2.3
+        },
+        "10": {
+         "enter": 1,
+         "bekle": 2.3
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Yedi Renk Tamam!",
+   "emoji": "✨",
+   "ara": "Gökkuşağı ne zaman çıkar?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.28,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.46,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 0.68,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c8s0l0",
+       "who": "anne",
+       "text": "Gökkuşağı rengârenk oldu!",
+       "say": "[excited] Gökkuşağı RENGÂRENK oldu!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c8s0l1",
+       "who": "anne",
+       "text": "Kırmızı... turuncu... sarı... yeşil... mavi... lacivert... mor!",
+       "say": "[slowly] Kırmızı... turuncu... sarı... yeşil... mavi... lacivert... MOR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 1.0,
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c8s0l2",
+       "who": "anne",
+       "text": "Gökkuşağı, güneş ışığı yağmur damlalarından geçince görünür.",
+       "say": "[warmly] Gökkuşağı, güneş ışığı yağmur damlalarından geçince GÖRÜNÜR.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "11": {
+         "act": "spin"
+        }
+       }
+      },
+      {
+       "id": "c8s0l3",
+       "who": "anne",
+       "text": "Herkes zıpladı!",
+       "say": "[excited] Herkes ZIPLADI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 5.0,
+       "do": {
+        "0": {
+         "act": "jump",
+         "hop": 1,
+         "bekle": 0.0
+        },
+        "1": {
+         "act": "jump",
+         "hop": 1,
+         "bekle": 0.3
+        },
+        "2": {
+         "act": "jump",
+         "hop": 1,
+         "bekle": 0.6
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sen de Yap!",
+   "emoji": "✂️",
+   "ara": "Evde gökkuşağı nasıl yapılır?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.2,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.82,
+        "y": 0.82,
+        "size": 433,
+        "face": "left"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.51,
+        "y": 0.9,
+        "size": 430,
+        "hidden": true
+       },
+       {
+        "e": "@bulut",
+        "x": 0.33,
+        "y": 0.9,
+        "size": 150,
+        "hidden": true
+       },
+       {
+        "e": "@bulut",
+        "x": 0.69,
+        "y": 0.9,
+        "size": 150,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c9s0l0",
+       "who": "anne",
+       "text": "Şimdi sıra sende! Kendi gökkuşağını yap.",
+       "say": "[excited] Şimdi sıra SENDE! Kendi gökkuşağını yap.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c9s0l1",
+       "who": "anne",
+       "text": "Renkli kâğıt şeritler, pamuk ve yapıştırıcı hazırla. Makası büyükler kullanır.",
+       "say": "[warmly] Renkli kâğıt şeritler, pamuk ve yapıştırıcı hazırla. Makası büyükler kullanır.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 2.0,
+       "gorsel_yok": "malzeme izleyicinin evinde; ekranda gökkuşağı adım adım oluşur",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c9s0l2",
+       "who": "anne",
+       "text": "Önce kırmızı şeridi yapıştır.",
+       "say": "[slowly] Önce KIRMIZI şeridi yapıştır.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 14.0,
+       "gorsel_yok": "kâğıt izleyicinin evinde",
+       "do": {
+        "12": {
+         "enter": 1,
+         "bekle": 1.2
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.3,
+         "dur": 1.0
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.5
+        }
+       }
+      },
+      {
+       "id": "c9s0l3",
+       "who": "anne",
+       "text": "Altına turuncu şeridi.",
+       "say": "[slowly] Altına TURUNCU şeridi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 14.0,
+       "gorsel_yok": "şeritler ekrandaki küçük gökkuşağında",
+       "do": {
+        "12": {
+         "exit": 1,
+         "bekle": 1.0
+        },
+        "13": {
+         "enter": 1,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 2.0
+        }
+       }
+      },
+      {
+       "id": "c9s0l4",
+       "who": "anne",
+       "text": "Sonra sarı, sonra yeşil.",
+       "say": "[slowly] Sonra SARI, sonra YEŞİL.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 14.0,
+       "gorsel_yok": "şeritler ekrandaki küçük gökkuşağında",
+       "do": {
+        "13": {
+         "exit": 1,
+         "bekle": 0.4
+        },
+        "14": {
+         "exit": 1,
+         "bekle": 1.4
+        },
+        "15": {
+         "enter": 1,
+         "bekle": 1.4
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.72,
+         "dur": 1.0,
+         "bekle": 2.0
+        }
+       }
+      },
+      {
+       "id": "c9s0l5",
+       "who": "anne",
+       "text": "Sonra mavi, lacivert ve mor.",
+       "say": "[slowly] Sonra mavi, lacivert ve MOR.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 14.0,
+       "gorsel_yok": "şeritler ekrandaki küçük gökkuşağında",
+       "do": {
+        "15": {
+         "exit": 1,
+         "bekle": 0.3
+        },
+        "16": {
+         "exit": 1,
+         "bekle": 1.2
+        },
+        "17": {
+         "enter": 1,
+         "bekle": 1.2
+        },
+        "18": {
+         "enter": 1,
+         "bekle": 2.1
+        },
+        "0": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 3.0
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 3.3
+        }
+       }
+      },
+      {
+       "id": "c9s0l6",
+       "who": "anne",
+       "text": "İki uca pamuk yapıştır. Bulut oldu!",
+       "say": "[playful] İki uca PAMUK yapıştır. Bulut oldu!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 10.0,
+       "do": {
+        "19": {
+         "enter": 1,
+         "bekle": 1.6
+        },
+        "20": {
+         "enter": 1,
+         "bekle": 2.6
+        },
+        "0": {
+         "act": "happy",
+         "bekle": 3.4
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 3.6
+        }
+       }
+      },
+      {
+       "id": "c9s0l7",
+       "who": "anne",
+       "text": "İşte gökkuşağın! Aferin!",
+       "say": "[excited] İşte gökkuşağın! AFERİN!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "jump",
+         "hop": 1
+        },
+        "1": {
+         "act": "jump",
+         "hop": 1,
+         "bekle": 0.3
+        }
+       }
+      },
+      {
+       "id": "c9s0l8",
+       "who": "anne",
+       "text": "Senin üstünde bu renklerden biri var mı? Göster!",
+       "say": "[warmly] Senin üstünde bu renklerden biri var mı? GÖSTER!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 3.0,
+       "do": {
+        "0": {
+         "act": "wave"
+        },
+        "1": {
+         "act": "wave",
+         "bekle": 0.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Gökkuşağının yedi rengi nelerdir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@uras3_kis",
+        "x": 0.3,
+        "y": 0.82,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.82,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@baba3_kis",
+        "x": 1.2,
+        "y": 0.82,
+        "size": 780,
+        "face": "left",
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi0",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi1",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi2",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi3",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi4",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi5",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi6",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": true
+       },
+       {
+        "e": "@gokkusagi",
+        "x": 0.56,
+        "y": 0.62,
+        "size": 1150,
+        "z": -3.6,
+        "hidden": false
+       },
+       {
+        "e": "@gunes",
+        "x": 0.13,
+        "y": 0.3,
+        "size": 230,
+        "z": -4.0,
+        "hidden": false
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c10s0l0",
+       "who": "anne",
+       "text": "Yedi renk: kırmızı, turuncu, sarı, yeşil, mavi, lacivert, mor!",
+       "say": "[warmly] Yedi renk: kırmızı, turuncu, sarı, yeşil, mavi, lacivert, MOR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c10s0l1",
+       "who": "anne",
+       "text": "Hoşça kalın çocuklar!",
+       "say": "[happy] Hoşça kalın ÇOCUKLAR!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "wave"
+        },
+        "1": {
+         "act": "wave",
+         "bekle": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 7,
+  "scenes": [
+   0
+  ],
+  "hook": "MOR|NEREDE?",
+  "title": "Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri #shorts",
+  "description": {
+   "greeting_emoji": "🌈",
+   "hook": "Gökkuşağının son rengi mor kayıp! Peki mor nerede saklanmış?",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "gökkuşağı",
+   "renkler"
+  ]
+ },
+ "arka": []
+}
