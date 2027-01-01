@@ -52,6 +52,7 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
   return true;}
  // Gökkuşağı (renk serisi, 2026-12-27): gokkusagi0 renksiz, gokkusagi1..6 dıştan içe ilk 1..6 renk geri gelmiş, gokkusagi hepsi (kırmızı, turuncu, sarı, yeşil, mavi, lacivert, mor)
  // Kâğıt gökkuşağı (1 Ocak "Sen de yap"): serit_gok1..7 yalnız yapıştırılmış ilk N kâğıt şerit (bulutsuz, beyaz yay yok); seritler: elde taşınan 7 renkli şerit demeti
+ if(ad=="pamuk"){for(int i=0;i<7;i++){float q=tau*i/7;pat(d,{{.34f*cosf(q)*(i?1:0),.30f+.10f*(i%2),.22f*sinf(q)*(i?1:0)},rx(0)},gray(i?.24f:.32f),C(0xffffff),3+i,.012f,30,1);}return true;}   // pamuk topağı (kâğıt gökkuşağının bulutları)
  if(ad.rfind("serit_gok",0)==0||ad=="seritler"){V r[7]={C(0xf0383e),C(0xff8a24),C(0xffd23a),C(0x3fbf4a),C(0x35a8f0),C(0x2f4fc0),C(0x9a4fd8)};
   if(ad=="seritler"){for(int i=0;i<7;i++){Space t={{0,.55f,0},rz(-.5f+.16f*i)};kutu(d,t.child({0,.45f,.02f*i}),{.07f,.50f,.012f},r[i],.3f,PANE,20);}return true;}
   int k=ad.back()-'0';for(int i=0;i<k;i++){float R=1.86f-.2f*i;d.grid(PANE,80,2,[&](float u,float v){float q=pi*u,rr=R-.18f*v;return Vertex{V{-rr*cosf(q),.30f+rr*sinf(q),0},r[i],V{0,0,1}};},true);}return true;}

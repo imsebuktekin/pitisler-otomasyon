@@ -28,7 +28,7 @@ GX, GY, GS, GZ = .56, .62, 1150, -3.6
 def sahne(n, *ekstra, **ek):
     A = [dict(e="@uras3", x=.20, y=.82, size=520, face="right"), dict(e="@ada3", x=.38, y=.82, size=433, face="right"), dict(e="@baba3", x=1.2, y=.82, size=780, face="left", hidden=True)]
     A += [dict(e=f"@gokkusagi{i}" if i < 7 else "@gokkusagi", x=GX, y=GY, size=GS, z=GZ, hidden=(i != n)) for i in range(8)]
-    A += [dict(e="@gunes", x=.12, y=.14, size=230, z=-4.0, hidden=(n < 0))]
+    A += [dict(e="@gunes", x=.12, y=.08, size=230, z=-5.5, hidden=(n < 0))]
     A += list(ekstra)
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
@@ -148,8 +148,8 @@ def yap():
     A = [dict(e="@uras3", x=.26, y=.84, size=520, face="right"), dict(e="@ada3", x=.72, y=.84, size=433, face="left"), dict(e="@baba3", x=.88, y=.82, size=780, face="left")]
     A += [dict(e="@gokkusagi", x=.5, y=.5, size=10, hidden=True) for _ in range(9)]   # 3-11: yer tutucu (numaralar bölümler arasında aynı kalsın)
     A += [dict(e=f"@serit_gok{i}", x=.50, y=.88, size=330, hidden=True) for i in range(1, 8)]   # 12-18
-    A += [dict(e="@seritler", size=120, tut=0, tut_yuk=.45), dict(e="@bulut", size=70, tut=1, tut_yuk=.45)]   # 19-20
-    A += [dict(e="@bulut", x=.40, y=.89, size=95, hidden=True), dict(e="@bulut", x=.60, y=.89, size=95, hidden=True)]   # 21-22
+    A += [dict(e="@seritler", size=110, tut=0, tut_yuk=.28), dict(e="@pamuk", size=70, tut=1, tut_yuk=.30)]   # 19-20
+    A += [dict(e="@pamuk", x=.405, y=.92, size=130, hidden=True), dict(e="@pamuk", x=.595, y=.92, size=130, hidden=True)]   # 21-22
     return A
 def kucuk(a, b, t=0.0): return {11 + a: dict(exit=1, bekle=t), 11 + b: dict(enter=1, bekle=t)} if a else {11 + b: dict(enter=1, bekle=t)}
 GIT_U = lambda t=0: dict(act="walk", to=.40, dur=.9, bekle=t)
@@ -162,7 +162,7 @@ CH.append(dict(title="Sen de Yap!", emoji="✂️", ara="Evde gökkuşağı nas�
     ("anne", "[slowly] Altına *turuncu* şeridi.", {"cam": "genis", "pause": 5.0, "do": {0: dict(act="walk", to=.30, dur=.8, bekle=1.6), **kucuk(1, 2, .8), 1: dict(act="happy", hop=1, bekle=2.4)}}),
     ("anne", "[slowly] Sonra *sarı*, sonra *yeşil.*", {"cam": "genis", "pause": 5.0, "do": {1: GIT_A(.1), 19: dict(tut=1, bekle=.1), 20: dict(tut=0, bekle=.1), **kucuk(2, 3, 1.0), **kucuk(3, 4, 2.0), 0: dict(act="happy", hop=1, bekle=2.8)}}),
     ("anne", "[slowly] Sonra mavi, lacivert ve *mor*.", {"cam": "genis", "pause": 5.0, "do": {1: dict(act="walk", to=.70, dur=.8, bekle=3.2), 19: dict(tut=0, bekle=3.0), 20: dict(tut=1, bekle=3.0), 0: GIT_U(.2), **kucuk(4, 5, 1.0), **kucuk(5, 6, 1.8), **kucuk(6, 7, 2.6)}}),
-    ("anne", "[playful] İki uca *pamuk* yapıştır. Bulut oldu!", {"cam": "genis", "pause": 4.0, "do": {1: GIT_A(), 20: dict(exit=1, bekle=1.2), 21: dict(enter=1, bekle=1.3), 22: dict(enter=1, bekle=2.0), 0: dict(act="happy", hop=1, bekle=2.6)}}),
+    ("anne", "[playful] İki uca *pamuk* yapıştır. Bulut oldu!", {"cam": "genis", "pause": 4.0, "do": {1: dict(act="walk", to=.64, dur=.8), 20: dict(exit=1, bekle=1.1), 21: dict(enter=1, bekle=1.2), 22: dict(enter=1, bekle=1.9), 0: dict(act="walk", to=.30, dur=.8), 2: dict(act="happy", bekle=2.4)}}),
     ("anne", "[excited] İşte gökkuşağın! *Aferin!*", {"cam": "genis", "do": {0: dict(act="jump", hop=1), 1: dict(act="jump", hop=1, bekle=.3), 2: dict(act="happy", bekle=.5)}}),
     ("anne", "[warmly] Senin üstünde bu renklerden biri var mı? *Göster!*", {"cam": "genis", "pause": 3.0, "do": {0: dict(act="wave"), 1: dict(act="wave", bekle=.4)}}),
   ]),
