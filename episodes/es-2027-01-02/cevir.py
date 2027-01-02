@@ -87,12 +87,12 @@ def hareket(c, l, d, cam=None, j=0):
     L = sahne(c, j)["lines"][l]; L["do"] = {str(a): b for a, b in d.items()} if d is not None else {}
     if cam: L["cam"] = cam
 AN, UR, AD = 0, 1, 2
-for c, yol in ((0, {AN: -.25, UR: -.11, AD: -.40}), (1, {AN: -.20, UR: .02, AD: -.36}), (2, {UR: -.08, AD: -.22, AN: -.38})):
+for c, yol in ((0, {AN: -.31, UR: -.07, AD: -.56}), (1, {AN: -.31, UR: .03, AD: -.57}), (2, {UR: -.08, AD: -.22, AN: -.38})):
     for i, s in yol.items(): oyuncu(sahne(c), i, yol=s)
 hareket(0, 3, {UR: dict(act="run", yol=.16, dur=1.2, say="¡Corriendo!")})
-hareket(0, 4, {AN: dict(act="walk", yol=-.14, dur=1.2), UR: dict(act="sad", bekle=.5)})
-hareket(0, 5, {UR: dict(act="walk", yol=-.10, dur=1.1, face="left"), AN: dict(act="idle")})
-hareket(1, 2, {UR: dict(act="walk", yol=-.04, yan=.55, dur=1.4)}, "kus")
+hareket(0, 4, {AN: dict(act="walk", yol=-.28, dur=1.2), UR: dict(act="sad", bekle=.5)})
+hareket(0, 5, {UR: dict(act="walk", yol=.02, dur=1.1, face="left"), AN: dict(act="idle")})
+hareket(1, 2, {UR: dict(act="walk", yol=.06, yan=.52, dur=1.4)}, "kus")
 hareket(1, 3, {UR: dict(act="walk", yan=0.0, dur=1.0, bekle=1.6), AN: dict(act="talk", say="¡Al centro!")}, "kus")
 hareket(1, 4, {UR: dict(act="happy", say="¡Al centro!")}, "kus")
 # binme: önde Uras, ortada Ada, arkasında Anne (Ada'nın hemen gerisinde); üçü de yukarı bakar
@@ -103,11 +103,14 @@ hareket(2, 4, {UR: dict(act="walk", yol=1.34, dur=1.4, bekle=1.2), AD: dict(act=
 sahne(3)["lines"][1]["cam"] = "kus"
 for sc in ep["chapters"][4]["scenes"]:
     for L in sc["lines"]:
-        if L.get("who") == "ada" and L.get("do", {}).get("2", {}).get("say"): L["do"]["2"]["say"] = "¡En el centro!"
+        if L.get("who") == "ada" and L.get("text") == "¡En el centro!" and L.get("do", {}).get("2", {}).get("say"): L["do"]["2"]["say"] = "¡En el centro!"
 for sc in ep["chapters"][4]["scenes"]:
     if any(L.get("cam") == "yakin" for L in sc["lines"]): sc["show"]["actors"][0]["hidden"] = True   # yakın planda kenarda yarım Anne kalmasın
 ep["chapters"][4]["scenes"][-1]["show"]["kalkis"] = False   # kısa İspanyolca cümlede çıkış savrulması kadrajı bozuyordu
 sahne(2)["lines"][4]["cam"] = "genis"
+ozet = sahne(5)["show"]["actors"]   # özet: merdiven ve sarı çizgi ekranda (bölüm 3 yerleşimi)
+for i, x in ((0, .14), (1, .40), (2, .29), (3, .80)): ozet[i]["x"] = x
+ozet[3].pop("hidden", None)
 ep["description"]["bullets"] = [b.replace("no se corre ni se sienta", "no corremos ni nos sentamos") for b in ep["description"]["bullets"]]
 
 json.dump(ep, open(os.path.join(D, "episode.json"), "w"), ensure_ascii=False, indent=1)
