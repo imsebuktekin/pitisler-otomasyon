@@ -59,7 +59,7 @@ CH.append(dict(title="Hep Birlikte Yukarı", emoji="⬆️", ara="Yürüyen merd
     ("anne", "[excited] Sonunda dikkatle bir adım atarız. Hop! *Vardık!*", {"cam": "kus", "do": {2: dict(act="walk", to=.86, dur=.8, bekle=1.6), 1: dict(act="walk", to=.79, dur=.8, bekle=1.9), 0: dict(act="walk", to=.72, dur=.8, bekle=2.2)}}),
   ]),
 ]))
-UST = dict(_0=dict(x=.69, yuk=2.8, z=-1.1), _1=dict(x=.78, yuk=2.8, z=-1.1), _2=dict(x=.86, yuk=2.8, z=-1.1))   # binişin bittiği yerler   # üst katta, merdivenin üst sahanlığında
+UST = dict(_0=dict(x=.85, yuk=2.8, z=-1.1, face="left"), _1=dict(x=.70, yuk=2.8, z=-1.1, face="left"), _2=dict(x=.77, yuk=2.8, z=-1.1, face="left"))   # binişin bittiği yerler   # üst katta, merdivenin üst sahanlığında
 CH.append(dict(title="Sarı Avı", emoji="🔎", ara="Yürüyen merdivende sarı olan ne var?", scenes=[
   dict(bg="sehir", show=dict(type="story", actors=avm(**UST)), lines=[
     ("anne", "[playful] Bir oyun! Burada *sarı* olan başka ne var?", {"cam": "kus", "pause": 3.0, "do": {1: dict(act="idle"), 2: dict(act="idle")}}),
@@ -71,7 +71,7 @@ CH.append(dict(title="Sarı Avı", emoji="🔎", ara="Yürüyen merdivende sarı
 CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6})
 def kart(opts, ans, lines, konu=None):
     return dict(bg="winter", cast=[], show=dict(type="choice", options=opts, answer=ans, **({"konu": konu} if konu else {})), lines=lines)
-def ceva(lines): return dict(bg="sehir", show=dict(type="story", actors=avm(_0=dict(x=.08, hidden=True), _1=dict(x=.40), _2=dict(x=.28))), lines=lines)   # Anne kenarda: yakın planda cevap veren çocuk tek başına
+def ceva(lines): return dict(bg="sehir", show=dict(type="story", actors=avm(_0=dict(x=.16), _1=dict(x=.62), _2=dict(x=.50), _3=dict(hidden=True))), lines=lines)   # cevaplar merdivenden uzakta; Anne solda, yakın planda cevap veren çocuk tek   # Anne kenarda: yakın planda cevap veren çocuk tek başına
 CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", ara="Yürüyen merdivende nelere dikkat edilir?", scenes=[
   kart([dict(emoji="🟡", label="Sarı"), dict(emoji="🔵", label="Mavi")], 0, lines=[
     ("anne", "[excited] Şimdi *dört* soru! Hazır mısın?", {"gorsel_yok": "soru kartı"}),

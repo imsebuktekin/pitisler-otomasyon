@@ -502,29 +502,29 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.69,
+        "x": 0.85,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
+        "face": "left",
         "yuk": 2.8
        },
        {
         "e": "@uras3_kis",
-        "x": 0.78,
+        "x": 0.7,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right",
+        "face": "left",
         "yuk": 2.8
        },
        {
         "e": "@ada3_kis",
-        "x": 0.86,
+        "x": 0.77,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right",
+        "face": "left",
         "yuk": 2.8
        },
        {
@@ -662,16 +662,15 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.08,
+        "x": 0.16,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
-        "hidden": true
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
@@ -679,7 +678,7 @@
        },
        {
         "e": "@ada3_kis",
-        "x": 0.28,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
@@ -689,7 +688,8 @@
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400
+        "size": 1400,
+        "hidden": true
        }
       ]
      },
@@ -755,16 +755,15 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.08,
+        "x": 0.16,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
-        "hidden": true
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
@@ -772,7 +771,7 @@
        },
        {
         "e": "@ada3_kis",
-        "x": 0.28,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
@@ -782,7 +781,8 @@
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400
+        "size": 1400,
+        "hidden": true
        }
       ]
      },
@@ -848,16 +848,15 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.08,
+        "x": 0.16,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
-        "hidden": true
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
@@ -865,7 +864,7 @@
        },
        {
         "e": "@ada3_kis",
-        "x": 0.28,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
@@ -875,7 +874,8 @@
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400
+        "size": 1400,
+        "hidden": true
        }
       ]
      },
@@ -941,16 +941,15 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.08,
+        "x": 0.16,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
-        "hidden": true
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
@@ -958,7 +957,7 @@
        },
        {
         "e": "@ada3_kis",
-        "x": 0.28,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
@@ -968,7 +967,8 @@
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400
+        "size": 1400,
+        "hidden": true
        }
       ]
      },
@@ -1021,16 +1021,15 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.08,
+        "x": 0.16,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right",
-        "hidden": true
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
@@ -1038,7 +1037,7 @@
        },
        {
         "e": "@ada3_kis",
-        "x": 0.28,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
@@ -1048,7 +1047,8 @@
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400
+        "size": 1400,
+        "hidden": true
        }
       ]
      },
