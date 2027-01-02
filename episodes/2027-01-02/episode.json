@@ -14,19 +14,18 @@
   "scene": [
    {
     "e": "@yuruyen_merdiven",
-    "x": 0.53,
+    "x": 0.56,
     "ayak": 0.94,
     "size": 480,
     "z": 1
    },
    {
     "e": "@uras3_kis",
-    "x": 0.885,
+    "x": 0.36,
     "ayak": 0.985,
     "size": 500,
     "z": 5,
-    "act": "korku",
-    "flip": true
+    "act": "korku"
    }
   ],
   "mevsim": "kis"
@@ -107,9 +106,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -185,7 +184,7 @@
        "do": {
         "0": {
          "act": "walk",
-         "to": 0.28,
+         "to": 0.24,
          "dur": 1.2
         },
         "1": {
@@ -204,8 +203,8 @@
        "do": {
         "1": {
          "act": "walk",
-         "to": 0.22,
-         "dur": 1.2,
+         "to": 0.34,
+         "dur": 1.0,
          "face": "left"
         }
        }
@@ -250,9 +249,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -372,9 +371,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -389,20 +388,20 @@
        "do": {
         "2": {
          "act": "walk",
-         "to": 0.37,
+         "to": 0.31,
          "dur": 1.6
         },
         "1": {
          "act": "walk",
-         "to": 0.29,
+         "to": 0.23,
          "dur": 1.6,
-         "bekle": 0.2
+         "bekle": 0.5
         },
         "0": {
          "act": "walk",
-         "to": 0.2,
+         "to": 0.14,
          "dur": 1.6,
-         "bekle": 0.4
+         "bekle": 1.0
         }
        }
       },
@@ -417,31 +416,31 @@
        "do": {
         "2": {
          "act": "idle",
-         "to": 0.69,
-         "yukari": 2.3,
+         "to": 0.7,
+         "yukari": 2.8,
          "dur": 8.0
         },
         "1": {
          "act": "idle",
-         "to": 0.61,
-         "yukari": 2.3,
+         "to": 0.62,
+         "yukari": 2.8,
          "dur": 8.0,
-         "bekle": 0.8
+         "bekle": 1.0
         },
         "0": {
          "act": "idle",
-         "to": 0.52,
-         "yukari": 2.3,
+         "to": 0.53,
+         "yukari": 2.8,
          "dur": 8.0,
-         "bekle": 1.8
+         "bekle": 2.0
         }
        }
       },
       {
        "id": "c2s0l2",
        "who": "anne",
-       "text": "Yürüyen merdivende koşmayız, oturmayız. Tutunup dururuz.",
-       "say": "[warmly] Yürüyen merdivende koşmayız, oturmayız. Tutunup DURURUZ.",
+       "text": "Yürüyen merdivende koşmayız, oturmayız. Kıpırdamadan dururuz.",
+       "say": "[warmly] Yürüyen merdivende koşmayız, oturmayız. Kıpırdamadan DURURUZ.",
        "model": "eleven_v4",
        "cam": "kus"
       },
@@ -469,19 +468,19 @@
        "do": {
         "2": {
          "act": "walk",
-         "to": 0.82,
+         "to": 0.86,
          "dur": 0.8,
          "bekle": 1.6
         },
         "1": {
          "act": "walk",
-         "to": 0.74,
+         "to": 0.79,
          "dur": 0.8,
          "bekle": 1.9
         },
         "0": {
          "act": "walk",
-         "to": 0.66,
+         "to": 0.72,
          "dur": 0.8,
          "bekle": 2.2
         }
@@ -503,36 +502,36 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.66,
+        "x": 0.69,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
         "face": "right",
-        "yuk": 2.3
+        "yuk": 2.8
        },
        {
         "e": "@uras3_kis",
-        "x": 0.74,
+        "x": 0.78,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
         "face": "right",
-        "yuk": 2.3
+        "yuk": 2.8
        },
        {
         "e": "@ada3_kis",
-        "x": 0.82,
+        "x": 0.86,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
         "face": "right",
-        "yuk": 2.3
+        "yuk": 2.8
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -667,7 +666,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -687,9 +687,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -759,7 +759,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -779,9 +780,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -851,7 +852,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -871,9 +873,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -943,7 +945,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -963,9 +966,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },
@@ -1022,7 +1025,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -1042,9 +1046,9 @@
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.52,
+        "x": 0.5,
         "y": 0.8,
-        "size": 1150
+        "size": 1400
        }
       ]
      },

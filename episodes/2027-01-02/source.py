@@ -8,7 +8,7 @@ EP = dict(
   date="2027-01-02", kadro="aile",
   title="Yürüyen Merdiven ⚠️ Sarı Çizgiye Basma! | Pitişler", arama="yürüyen merdiven",
   intro_title="Yürüyen Merdiven",
-  thumbnail=_KAPAK,
+  thumbnail=dict(_KAPAK, scene=[dict(_KAPAK["scene"][0], x=.56), dict(e="@uras3", x=.36, ayak=.985, size=500, z=5, act="korku")]),
   playlists=["dikkat", "renkler"],
   description=dict(greeting_emoji="⚠️",
     hook="Uras yürüyen merdivene koşarak binmek istiyor! Anne ona kenardaki sarı çizginin ne demek olduğunu gösteriyor.",
@@ -23,10 +23,10 @@ EP = dict(
         "alışveriş merkezi", "eğitici çizgi film", "2-5 yaş eğitici video", "pitişler", "ada ve uras"],
 )
 CH = []
-MX = .52
+MX = .50
 def avm(*ekstra, **ek):
     A = [dict(e="@anne3", x=.16, y=.84, z=-1.1, size=715, face="right"), dict(e="@uras3", x=.27, y=.84, z=-1.1, size=520, face="right"),
-         dict(e="@ada3", x=.06, y=.84, z=-1.1, size=433, face="right"), dict(e="@yuruyen_merdiven", x=MX, y=.80, size=1150)]
+         dict(e="@ada3", x=.06, y=.84, z=-1.1, size=433, face="right"), dict(e="@yuruyen_merdiven", x=MX, y=.80, size=1400)]
     A += list(ekstra)
     for k, v in ek.items(): A[int(k[1:])].update(v)
     return A
@@ -37,8 +37,8 @@ CH.append(dict(title="Yürüyen Merdiven", emoji="⚠️", ara="Yürüyen merdiv
     ("anne", "[happy] Anne, Uras ve Ada büyük bir çarşıya geldi. İşte bir *yürüyen merdiven!*", {"cam": "genis", "do": {0: dict(act="idle"), 1: dict(act="idle")}}),
     ("anne", "[curious] Basamaklar kendi kendine *yukarı* gidiyor.", {"cam": "kus", "do": {3: dict(act="idle")}}),
     ("uras", "[excited] Yaşasın! Ben *koşarak* binerim!", {"cam": "genis", "do": {1: dict(act="run", to=.36, dur=1.0, say="Koşarak binerim!")}}),
-    ("anne", "[gasps] Dur Uras! [warmly] *Dikkat!* Yürüyen merdivende koşulmaz, dedi Anne.", {"cam": "genis", "do": {0: dict(act="walk", to=.28, dur=1.2), 1: dict(act="sad", bekle=.5)}}),
-    ("anne", "[softly] Uras durdu ve Anne'nin *yanına* geldi.", {"cam": "genis", "do": {1: dict(act="walk", to=.22, dur=1.2, face="left")}}),
+    ("anne", "[gasps] Dur Uras! [warmly] *Dikkat!* Yürüyen merdivende koşulmaz, dedi Anne.", {"cam": "genis", "do": {0: dict(act="walk", to=.24, dur=1.2), 1: dict(act="sad", bekle=.5)}}),
+    ("anne", "[softly] Uras durdu ve Anne'nin *yanına* geldi.", {"cam": "genis", "do": {1: dict(act="walk", to=.34, dur=1.0, face="left")}}),
   ]),
 ]))
 CH.append(dict(title="Sarı Çizgiye Basma!", emoji="🟡", ara="Yürüyen merdivende sarı çizgi ne demek?", scenes=[
@@ -52,14 +52,14 @@ CH.append(dict(title="Sarı Çizgiye Basma!", emoji="🟡", ara="Yürüyen merdi
 ]))
 CH.append(dict(title="Hep Birlikte Yukarı", emoji="⬆️", ara="Yürüyen merdivende nasıl durulur?", scenes=[
   dict(bg="sehir", show=dict(type="story", actors=avm(_0=dict(x=.22, z=-1.1), _1=dict(x=.16, z=-1.1), _2=dict(x=.10, z=-1.1))), lines=[
-    ("anne", "[slowly] Şimdi dikkatle bindiler. Bir, iki... *hop!*", {"cam": "kus", "do": {2: dict(act="walk", to=.37, dur=1.6), 1: dict(act="walk", to=.29, dur=1.6, bekle=.2), 0: dict(act="walk", to=.20, dur=1.6, bekle=.4)}}),
-    ("anne", "[softly] Merdiven onları yavaş yavaş *yukarı* taşıdı.", {"cam": "kus", "pause": 4.0, "do": {2: dict(act="idle", to=.69, yukari=2.3, dur=8.0), 1: dict(act="idle", to=.61, yukari=2.3, dur=8.0, bekle=.8), 0: dict(act="idle", to=.52, yukari=2.3, dur=8.0, bekle=1.8)}}),
-    ("anne", "[warmly] Yürüyen merdivende koşmayız, oturmayız. Tutunup *dururuz*.", {"cam": "kus"}),
+    ("anne", "[slowly] Şimdi dikkatle bindiler. Bir, iki... *hop!*", {"cam": "kus", "do": {2: dict(act="walk", to=.31, dur=1.6), 1: dict(act="walk", to=.23, dur=1.6, bekle=.5), 0: dict(act="walk", to=.14, dur=1.6, bekle=1.0)}}),
+    ("anne", "[softly] Merdiven onları yavaş yavaş *yukarı* taşıdı.", {"cam": "kus", "pause": 4.0, "do": {2: dict(act="idle", to=.70, yukari=2.8, dur=8.0), 1: dict(act="idle", to=.62, yukari=2.8, dur=8.0, bekle=1.0), 0: dict(act="idle", to=.53, yukari=2.8, dur=8.0, bekle=2.0)}}),
+    ("anne", "[warmly] Yürüyen merdivende koşmayız, oturmayız. Kıpırdamadan *dururuz*.", {"cam": "kus"}),
     ("ada", "[curious] Sona geldik mi?", {"cam": "kus", "do": {2: dict(act="talk", say="Geldik mi?")}}),
-    ("anne", "[excited] Sonunda dikkatle bir adım atarız. Hop! *Vardık!*", {"cam": "kus", "do": {2: dict(act="walk", to=.82, dur=.8, bekle=1.6), 1: dict(act="walk", to=.74, dur=.8, bekle=1.9), 0: dict(act="walk", to=.66, dur=.8, bekle=2.2)}}),
+    ("anne", "[excited] Sonunda dikkatle bir adım atarız. Hop! *Vardık!*", {"cam": "kus", "do": {2: dict(act="walk", to=.86, dur=.8, bekle=1.6), 1: dict(act="walk", to=.79, dur=.8, bekle=1.9), 0: dict(act="walk", to=.72, dur=.8, bekle=2.2)}}),
   ]),
 ]))
-UST = dict(_0=dict(x=.66, yuk=2.3, z=-1.1), _1=dict(x=.74, yuk=2.3, z=-1.1), _2=dict(x=.82, yuk=2.3, z=-1.1))   # üst katta, merdivenin üst sahanlığında
+UST = dict(_0=dict(x=.69, yuk=2.8, z=-1.1), _1=dict(x=.78, yuk=2.8, z=-1.1), _2=dict(x=.86, yuk=2.8, z=-1.1))   # binişin bittiği yerler   # üst katta, merdivenin üst sahanlığında
 CH.append(dict(title="Sarı Avı", emoji="🔎", ara="Yürüyen merdivende sarı olan ne var?", scenes=[
   dict(bg="sehir", show=dict(type="story", actors=avm(**UST)), lines=[
     ("anne", "[playful] Bir oyun! Burada *sarı* olan başka ne var?", {"cam": "kus", "pause": 3.0, "do": {1: dict(act="idle"), 2: dict(act="idle")}}),
@@ -71,7 +71,7 @@ CH.append(dict(title="Sarı Avı", emoji="🔎", ara="Yürüyen merdivende sarı
 CD = ("anne", "[whispers] Üç... iki... bir...", {"pause": 0.6})
 def kart(opts, ans, lines, konu=None):
     return dict(bg="winter", cast=[], show=dict(type="choice", options=opts, answer=ans, **({"konu": konu} if konu else {})), lines=lines)
-def ceva(lines): return dict(bg="sehir", show=dict(type="story", actors=avm(_0=dict(x=.08), _1=dict(x=.40), _2=dict(x=.28))), lines=lines)   # Anne kenarda: yakın planda cevap veren çocuk tek başına
+def ceva(lines): return dict(bg="sehir", show=dict(type="story", actors=avm(_0=dict(x=.08, hidden=True), _1=dict(x=.40), _2=dict(x=.28))), lines=lines)   # Anne kenarda: yakın planda cevap veren çocuk tek başına
 CH.append(dict(title="Hadi Bakalım: 4 Soru!", emoji="🧠", ara="Yürüyen merdivende nelere dikkat edilir?", scenes=[
   kart([dict(emoji="🟡", label="Sarı"), dict(emoji="🔵", label="Mavi")], 0, lines=[
     ("anne", "[excited] Şimdi *dört* soru! Hazır mısın?", {"gorsel_yok": "soru kartı"}),
