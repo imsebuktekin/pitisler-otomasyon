@@ -1,0 +1,1157 @@
+{
+ "date": "2027-01-02",
+ "kadro": "aile",
+ "title": "Yürüyen Merdiven 🛗 Sarı Çizgiye Basma! | Pitişler",
+ "arama": "yürüyen merdiven",
+ "intro_title": "Yürüyen Merdiven",
+ "thumbnail": {
+  "style": "masal",
+  "title": "SARI ÇİZGİYE|BASMA!",
+  "bg": "sehir",
+  "badge": "{DK} DAKİKA",
+  "badge_yer": "sol",
+  "glow_x": 0.5,
+  "scene": [
+   {
+    "e": "@yuruyen_merdiven",
+    "x": 0.53,
+    "ayak": 0.94,
+    "size": 480,
+    "z": 1
+   },
+   {
+    "e": "@uras3_kis",
+    "x": 0.885,
+    "ayak": 0.985,
+    "size": 500,
+    "z": 5,
+    "act": "korku",
+    "flip": true
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "dikkat",
+  "renkler"
+ ],
+ "description": {
+  "greeting_emoji": "🛗",
+  "hook": "Uras yürüyen merdivene koşarak binmek istiyor! Anne ona kenardaki sarı çizginin ne demek olduğunu gösteriyor.",
+  "intro": "Anne anlatıyor; Uras ile Ada yürüyen merdivene dikkatle biniyor: sarı çizgiye basmıyoruz, ayaklarımız ortada, koşmuyoruz, sonda dikkatle adım atıyoruz.",
+  "bullets": [
+   "🟡 Kenardaki sarı çizgi: buraya basma!",
+   "👣 Ayaklar basamağın ortasında",
+   "🚫 Yürüyen merdivende koşulmaz, oturulmaz",
+   "⬆️ Sonunda dikkatle bir adım",
+   "🧠 Sonunda 4 soru: cevabı 3-2-1'den önce söyle!"
+  ],
+  "question": "❓ Sen yürüyen merdivene hiç bindin mi? Kimin yanında durdun?",
+  "method": "Kural bir olayla gösterilir: Uras koşmak ister, Anne durdurur, doğrusu adım adım yapılır. Sarı çizgi kuralın işaretidir; çocuk rengi ve kuralı birlikte hatırlar.",
+  "parent_note": "Video 2-5 yaş için hazırlandı. Alışveriş merkezinde yürüyen merdivene binmeden önce sarı çizgiyi birlikte gösterin; çocuğun elini tutun, bağcıkların bağlı olduğuna bakın. Dünya Sağlık Örgütü 2-4 yaş için günde en fazla 1 saat ekran süresi öneriyor; en iyisi birlikte izlemek."
+ },
+ "hashtags": [
+  "pitişler",
+  "yürüyenmerdiven",
+  "dikkat",
+  "güvenlik",
+  "eğiticivideo",
+  "çocukvideoları"
+ ],
+ "tags": [
+  "yürüyen merdiven",
+  "yürüyen merdiven çocuk",
+  "yürüyen merdivende dikkat",
+  "sarı çizgi",
+  "çocuk güvenliği",
+  "alışveriş merkezi",
+  "eğitici çizgi film",
+  "2-5 yaş eğitici video",
+  "pitişler",
+  "ada ve uras"
+ ],
+ "chapters": [
+  {
+   "title": "Yürüyen Merdiven",
+   "emoji": "🛗",
+   "ara": "Yürüyen merdivene nasıl binilir?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.26,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.05,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "Merhaba çocuklar! Bugün yürüyen merdivende dikkat etmeyi öğreneceğiz!",
+       "say": "[warmly] Merhaba çocuklar! [excited] Bugün yürüyen merdivende DİKKAT etmeyi öğreneceğiz!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Anne, Uras ve Ada büyük bir çarşıya geldi. İşte bir yürüyen merdiven!",
+       "say": "[happy] Anne, Uras ve Ada büyük bir çarşıya geldi. İşte bir YÜRÜYEN MERDİVEN!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Basamaklar kendi kendine yukarı gidiyor.",
+       "say": "[curious] Basamaklar kendi kendine YUKARI gidiyor.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "uras",
+       "text": "Yaşasın! Ben koşarak binerim!",
+       "say": "[excited] Yaşasın! Ben KOŞARAK binerim!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "run",
+         "to": 0.36,
+         "dur": 1.0,
+         "say": "Koşarak binerim!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "Dur Uras! Dikkat! Yürüyen merdivende koşulmaz, dedi Anne.",
+       "say": "[gasps] Dur Uras! [warmly] DİKKAT! Yürüyen merdivende koşulmaz, dedi Anne.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.28,
+         "dur": 1.2
+        },
+        "1": {
+         "act": "sad",
+         "bekle": 0.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Uras durdu ve Anne'nin yanına geldi.",
+       "say": "[softly] Uras durdu ve Anne'nin YANINA geldi.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.22,
+         "dur": 1.2,
+         "face": "left"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı Çizgiye Basma!",
+   "emoji": "🟡",
+   "ara": "Yürüyen merdivende sarı çizgi ne demek?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.33,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "Merdivenin kenarında ne renk bir çizgi var?",
+       "say": "[curious] Merdivenin kenarında ne renk bir çizgi var?",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "pause": 2.0,
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "Sarı! Sarı çizgi, buraya basma demek.",
+       "say": "[slowly] SARI! Sarı çizgi, buraya basma demek.",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Uras ayağını sarı çizgiye yaklaştırdı...",
+       "say": "[playful] Uras ayağını sarı çizgiye YAKLAŞTIRDI...",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.39,
+         "dur": 1.2
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "Hayır! dedi Anne. Ayaklarımız basamağın ortasında durur.",
+       "say": "[gasps] Hayır! dedi Anne. [warmly] Ayaklarımız basamağın ORTASINDA durur.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.34,
+         "dur": 0.8
+        },
+        "0": {
+         "act": "talk",
+         "say": "Ortada!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "uras",
+       "text": "Tamam! Ayaklarım ortada!",
+       "say": "[happy] Tamam! Ayaklarım ORTADA!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Ortada!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hep Birlikte Yukarı",
+   "emoji": "⬆️",
+   "ara": "Yürüyen merdivende nasıl durulur?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.26,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.33,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.16,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Şimdi dikkatle bindiler. Bir, iki... hop!",
+       "say": "[slowly] Şimdi dikkatle bindiler. Bir, iki... HOP!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.44,
+         "dur": 1.6
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.4,
+         "dur": 1.4,
+         "bekle": 0.3
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.34,
+         "dur": 1.4,
+         "bekle": 0.5
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "Merdiven onları yavaş yavaş yukarı taşıdı.",
+       "say": "[softly] Merdiven onları yavaş yavaş YUKARI taşıdı.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "pause": 4.0,
+       "do": {
+        "2": {
+         "act": "idle",
+         "to": 0.74,
+         "yukari": 2.3,
+         "dur": 6.5
+        },
+        "1": {
+         "act": "idle",
+         "to": 0.7,
+         "yukari": 2.3,
+         "dur": 6.5,
+         "bekle": 0.5
+        },
+        "0": {
+         "act": "idle",
+         "to": 0.64,
+         "yukari": 2.3,
+         "dur": 6.5,
+         "bekle": 1.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "Yürüyen merdivende koşmayız, oturmayız. Tutunup dururuz.",
+       "say": "[warmly] Yürüyen merdivende koşmayız, oturmayız. Tutunup DURURUZ.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "gorsel_yok": "kural; binenler durarak taşınıyor",
+       "do": {
+        "2": {
+         "exit": 1,
+         "bekle": 2.4
+        },
+        "1": {
+         "exit": 1,
+         "bekle": 2.8
+        },
+        "0": {
+         "exit": 1,
+         "bekle": 3.2
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.46,
+        "y": 0.84,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.56,
+        "y": 0.84,
+        "size": 433,
+        "face": "right"
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s1l0",
+       "who": "ada",
+       "text": "Sona geldik mi?",
+       "say": "[curious] Sona geldik mi?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "Geldik mi?"
+        }
+       }
+      },
+      {
+       "id": "c2s1l1",
+       "who": "anne",
+       "text": "Sonunda dikkatle bir adım atarız. Hop! Vardık!",
+       "say": "[excited] Sonunda dikkatle bir adım atarız. Hop! VARDIK!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.66,
+         "dur": 0.8,
+         "bekle": 1.6
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.56,
+         "dur": 0.8,
+         "bekle": 1.9
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.44,
+         "dur": 0.8,
+         "bekle": 2.2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sarı Avı",
+   "emoji": "🔎",
+   "ara": "Yürüyen merdivende sarı olan ne var?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.26,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.16,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.36,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "Bir oyun! Burada sarı olan başka ne var?",
+       "say": "[playful] Bir oyun! Burada SARI olan başka ne var?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 3.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "Basamakların ucundaki çizgiler de sarı!",
+       "say": "[excited] Basamakların ucundaki çizgiler de SARI!",
+       "model": "eleven_v4",
+       "cam": "yakin",
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "Anne'nin beresi de sarı!",
+       "say": "[happy] Anne'nin beresi de SARI!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy",
+         "hop": 1,
+         "bekle": 0.6
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "Senin üstünde sarı bir şey var mı? Göster!",
+       "say": "[warmly] Senin üstünde sarı bir şey var mı? GÖSTER!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 3.0,
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "wave",
+         "bekle": 0.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hadi Bakalım: 4 Soru!",
+   "emoji": "🧠",
+   "ara": "Yürüyen merdivende nelere dikkat edilir?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟡",
+        "label": "Sarı"
+       },
+       {
+        "emoji": "🔵",
+        "label": "Mavi"
+       }
+      ],
+      "answer": 0,
+      "konu": "@yuruyen_merdiven"
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "Şimdi dört soru! Hazır mısın?",
+       "say": "[excited] Şimdi DÖRT soru! Hazır mısın?",
+       "model": "eleven_v4",
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "Kenardaki çizgi ne renk? Sarı mı, mavi mi?",
+       "say": "[curious] Kenardaki çizgi ne renk? Sarı mı, mavi mi?",
+       "model": "eleven_v4",
+       "pause": 3.0
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "uras",
+       "text": "Sarı!",
+       "say": "[excited] SARI!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Sarı!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "✅",
+        "label": "Evet"
+       },
+       {
+        "emoji": "🚫",
+        "label": "Hayır"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s2l0",
+       "who": "anne",
+       "text": "Sarı çizgiye basar mıyız?",
+       "say": "[curious] Sarı çizgiye basar mıyız?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s2l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s3l0",
+       "who": "ada",
+       "text": "Hayır!",
+       "say": "[happy] HAYIR!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "Hayır!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🏃",
+        "label": "Koşarız"
+       },
+       {
+        "emoji": "🧍",
+        "label": "Dururuz"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s4l0",
+       "who": "anne",
+       "text": "Yürüyen merdivende koşar mıyız, durur muyuz?",
+       "say": "[curious] Yürüyen merdivende koşar mıyız, durur muyuz?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s4l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s5l0",
+       "who": "uras",
+       "text": "Dururuz!",
+       "say": "[playful] DURURUZ!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "Dururuz!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "👣",
+        "label": "Ortada"
+       },
+       {
+        "emoji": "🟡",
+        "label": "Kenarda"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s6l0",
+       "who": "anne",
+       "text": "Ayaklarımız nerede durur? Ortada mı, kenarda mı?",
+       "say": "[curious] Ayaklarımız nerede durur? Ortada mı, kenarda mı?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s6l1",
+       "who": "anne",
+       "text": "Üç... iki... bir...",
+       "say": "[whispers] Üç... iki... bir...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s7l0",
+       "who": "ada",
+       "text": "Ortada!",
+       "say": "[excited] ORTADA!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "Ortada!"
+        }
+       }
+      },
+      {
+       "id": "c4s7l1",
+       "who": "anne",
+       "text": "Hepsini bildin! Aferin sana!",
+       "say": "[excited] Hepsini BİLDİN! Aferin sana!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bugün Neler Öğrendik?",
+   "emoji": "⭐",
+   "ara": "Yürüyen merdiven kuralları nelerdir?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.05,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.34,
+        "y": 0.84,
+        "z": -0.8,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -0.65,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.58,
+        "y": 0.8,
+        "size": 1150
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "Sarı çizgiye basmayız, ayaklarımız ortada durur, koşmayız.",
+       "say": "[warmly] Sarı çizgiye basmayız, ayaklarımız ortada durur, KOŞMAYIZ.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "Hoşça kalın çocuklar!",
+       "say": "[happy] Hoşça kalın ÇOCUKLAR!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "wave",
+         "bekle": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "SARI ÇİZGİYE|BASMA!",
+  "title": "Sarı Çizgiye Basma! 🛗 Yürüyen Merdiven #shorts",
+  "description": {
+   "greeting_emoji": "🛗",
+   "hook": "Yürüyen merdivenin kenarındaki sarı çizgi ne demek? Önce sen söyle!",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video 2-5 yaş için hazırlandı."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "yürüyenmerdiven",
+   "dikkat"
+  ]
+ },
+ "arka": []
+}

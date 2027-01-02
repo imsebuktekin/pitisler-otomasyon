@@ -62,7 +62,7 @@ bool yapimEsya(Stage&d,const string&ad,const Act&a,int kare,int n){auto C=[](uns
   return true;}
  if(ad=="yuruyen_merdiven"){Space t={{0,0,0},ry(-.30f)};float k=frac(ph/tau);V gri=C(0x8f9ab5),koyu=C(0x4a5472),ray=C(0x39415c);int N=8;auto yol=[&](float s){return V{-1.75f+3.5f*s,.10f+2.25f*clamp((s-.12f)/.76f,0.f,1.f),0};};
   for(int i=0;i<=N;i++){float s=(i+k)/(N+1);V p=yol(s);kutu(d,t.child({p.x,p.y*.5f+.02f,0}),{.215f,p.y*.5f+.03f,.52f},gri,.06f,CLOTH);kutu(d,t.child({p.x,p.y+.055f,0}),{.215f,.018f,.52f},koyu,.1f,CLOTH);kutu(d,t.child({p.x-.19f,p.y+.065f,0}),{.025f,.016f,.52f},sari,.2f,CLOTH);}
-  for(int j:{-1,1}){for(int i=0;i<24;i++){float s=(i+.5f)/24;V p=yol(s);kutu(d,t.child({p.x,p.y+.30f,.60f*j}),{.085f,.42f,.03f},C(0x9fdcf0),.05f,CLOTH);}d.tube(CLOTH,60,12,[&](float u){V p=yol(u);return t(p.x,p.y+.76f,.60f*j);},ray,.065f,.065f);for(int e:{0,1}){V p=yol(e);pat(d,t.child({p.x,p.y+.60f,.60f*j}),{.14f,.17f,.06f},ray,1,0,20,1);}
+  for(int j:{-1,1}){for(int i=0;i<24;i++){float s=(i+.5f)/24;V p=yol(s);kutu(d,t.child({p.x,p.y+.17f,.60f*j}),{.085f,.20f,.03f},C(0x9fdcf0),.05f,CLOTH);}d.tube(CLOTH,60,12,[&](float u){V p=yol(u);return t(p.x,p.y+.40f,.60f*j);},ray,.065f,.065f);for(int e:{0,1}){V p=yol(e);pat(d,t.child({p.x,p.y+.30f,.60f*j}),{.14f,.15f,.06f},ray,1,0,20,1);}   // alçak korkuluk: binenler belden yukarı görünür (2027-01-02)
    d.tube(CLOTH,60,10,[&](float u){V p=yol(u);return t(p.x,max(.05f,p.y-.10f),.60f*j);},sari,.085f,.085f);}
   return true;}
  return false;}

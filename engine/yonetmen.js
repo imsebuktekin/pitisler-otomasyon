@@ -52,20 +52,20 @@ function oyna(seg, n, T0, W, H) {
         if (d.face) yon = d.face === 'right' ? 1 : -1; else if (d.flip !== undefined) yon = d.flip ? -1 : 1; else if (d.to !== undefined && Math.abs(d.to - x) > .02) yon = d.to > x ? 1 : -1;
         const bk = d.bekle || 0;   // bekle: giriş, yürüyüş ve çıkış da replik başından bu kadar sonra (2026-12-31 denetçi: sürpriz söylenmeden görünmesin)
         if (d.enter) { vis = true; t0 = l.start + bk; cik = null; }
-        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start + bk, b: l.start + bk + (d.dur || Math.max(.6, l.end - l.start - bk)), ucus: d.toy !== undefined && d.toy < y - .15, cik: !!d.exit, hop: d.hop };
+        if (d.to !== undefined || d.toy !== undefined) mv = { x0: x, y0: y, x1: d.to ?? x, y1: d.toy ?? y, a: l.start + bk, b: l.start + bk + (d.dur || Math.max(.6, l.end - l.start - bk)), ucus: d.yukari !== undefined || (d.toy !== undefined && d.toy < y - .15), yk: d.yukari, cik: !!d.exit, hop: d.hop };   // yukari: yürüyen merdivende olduğu yerde yükselir (dünya birimi; + yukarı, - aşağı)
         if (d.exit) { const s = mv ? .35 : .5; cik = [mv ? mv.b - s : l.start + (d.exit_bekle ?? bk), s]; }   // exit_bekle: aynı satırda önce el değiştirip sonra çıkan eşya
         if (d.say) say = { txt: d.say, a: l.start, b: l.end + .6 };
       }
       const l = L[li], suan = l && t < l.end + .15, d = suan && l.do && (l.do[i] || l.do[String(i)]);
-      let ax = x, ay = y, giden = false; if (mv) { const q = EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t >= mv.a && t < mv.b; }
+      let ax = x, ay = y, giden = false; if (mv) { const q = mv.yk !== undefined ? clamp((t - mv.a) / Math.max(.3, mv.b - mv.a)) : EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t >= mv.a && t < mv.b; }
       let [wx, wy, wz] = yer(o, ax, ay, size);
-      if (mv && mv.ucus) { const q = yum((t - mv.a) / (mv.b - mv.a)); wy += 3.4 * q; }
+      if (mv && mv.ucus) { const q = mv.yk !== undefined ? clamp((t - mv.a) / (mv.b - mv.a)) : yum((t - mv.a) / (mv.b - mv.a)); wy += (mv.yk ?? 3.4) * q; }
       if (mv && mv.hop && t < mv.b) { const q = Math.sin(Math.PI * clamp((t - mv.a) / (mv.b - mv.a))); wy += .75 * mv.hop * q; wz += 1.25 * mv.hop * q; }   // hop=1: koltuktan koltuğa, öne doğru kavisli zıplar
       if (mv && mv.cik && o.tur === 'hayvan') wz = lerp(wz, -.75, yum((t - mv.a) / (mv.b - mv.a)));   // eve/kapıya doğru girer
       const ol = o.boyut(size); let k = vis ? (t0 < 0 ? 1 : EF.yay(t - t0)) : 0; if (cik) k *= 1 - yum((t - cik[0]) / cik[1]);
       const konusan = suan && t < l.end && (l.actor === i || (d && d.say && l.actor === undefined)), hiz = eski ? Math.hypot(wx - eski[0], wz - eski[2]) * FPS : 0; eski = [wx, wy, wz];
       // hareket seçimi
-      let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle') act1 = 'walk'; if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
+      let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle' && !(mv && mv.yk !== undefined)) act1 = 'walk';   // yürüyen merdivende durarak taşınır if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
       if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
       let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
       if (GEZEGEN.has(o.k)) yh = act1 === 'talk' || konusan ? 'talk' : ['happy', 'cheer', 'jump'].includes(act1) ? 'joy' : act1 === 'sad' ? 'sad' : 'idle';   // Konuşan Gezegenler (pazartesi serisi)
