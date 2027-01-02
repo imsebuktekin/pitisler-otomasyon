@@ -85,12 +85,15 @@ def olc(D):
         for x in json.loads(subprocess.run(["node", os.path.join(os.path.dirname(os.path.abspath(__file__)), "kadraj.js"), t], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]):   # ayaklar ve zemin görünür, ev içi ve dışarı (kullanıcı, 2026-12-31 ve 2027-01-01)
             for k, soz in (("ayak", "ayaklar ve zemin"), ("bas", "baş"), ("yan", "bir karakterin yanı")):
                 if x[k] > {"ayak": .10, "bas": .15, "yan": .20}[k]: H.append(f"{ad}: {x['bas_sn']}. sn'de başlayan {x['bg']} sahnesinde karelerin %{x[k] * 100:.0f}'inde {soz} kadraj dışında (kamera havada gibi durur)")
-        for s in tl.get("segments", []):   # 3-2-1 sesi, rakamı ve cevap sırası (kullanıcı, 2027-01-02)
-            sc = s.get("scene") or {}; L = sc.get("lines") or s.get("lines") or []
-            c = next((i for i, l in enumerate(L) if l.get("answer")), None)
-            if c is None or (sc.get("show") or {}).get("type") != "choice" or (sc.get("show") or {}).get("countdown") is False: continue
-            say = next((l.get("sayim") for l in L[:c] if l.get("sayim")), None)
-            if not say or say[2] + .4 > L[c]["start"]: H.append(f"{ad}: {L[c]['start']:.1f}. sn'deki cevap geri sayım bitmeden geliyor ya da sayım yok ({L[c].get('id')})")
+        bekleyen = None   # 3-2-1 sesi, rakamı ve cevap sırası; cevap sonraki sahnede de olabilir (kullanıcı, 2027-01-02)
+        for s in tl.get("segments", []):
+            sh = (s.get("scene") or {}).get("show") or {}
+            L = s.get("lines") or (s.get("scene") or {}).get("lines") or []
+            for l in L:
+                if l.get("answer") and bekleyen is not None:
+                    if not bekleyen or bekleyen[2] + .4 > l["start"]: H.append(f"{ad}: {l['start']:.1f}. sn'deki cevap geri sayım bitmeden geliyor ya da sayım yok ({l.get('id')})")
+                    bekleyen = None
+                if sh.get("type") == "choice" and sh.get("countdown") is not False: bekleyen = l.get("sayim") or bekleyen or []
         sayfalar(v, tl, cik, ad, sut)
     k = os.path.join(B, "thumbnail.jpg")
     if not os.path.exists(k): H.append("kapak yok")

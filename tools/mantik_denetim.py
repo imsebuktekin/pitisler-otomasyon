@@ -125,16 +125,17 @@ def yukseklik(bolumler, H):
 
 
 def sayim(bolumler, H):
-    """3-2-1 CEVAPTAN ÖNCE (kullanıcı, 2027-01-02): her soru kartında cevabın hemen öncesi geri sayım repliğidir; sesi build.py sabit kayıttan koyar."""
+    """3-2-1 CEVAPTAN ÖNCE (kullanıcı, 2027-01-02). Cevap soru kartında ya da hemen SONRAKİ sahnede olabilir: ikisinde de önceki replik geri sayımdır."""
     for ci, ch in enumerate(bolumler):
+        onceki, kart = "", False
         for si, sc in enumerate(ch["scenes"]):
-            if (sc.get("show") or {}).get("type") != "choice" or sc.get("mantik_gec"): continue
-            onceki = ""
+            sh = sc.get("show") or {}; secim = sh.get("type") == "choice" and sh.get("countdown", True) and not sc.get("mantik_gec")
             for li, ln in enumerate(sc.get("lines", [])):
                 d = ln if isinstance(ln, dict) else {"text": ln[1], **(ln[2] if len(ln) > 2 else {})}
                 m = re.sub(r"\[[^\]]*\]|\*", "", d["text"]).strip().lower()
-                if d.get("answer") and (sc["show"].get("countdown", True)) and not SAYIM.match(onceki): H.append((f"c{ci}s{si}l{li}", "SAYIM", "cevaptan önceki replik \"Üç... iki... bir...\" değil (cevap sayım bitmeden verilir)"))
+                if d.get("answer") and (secim or (kart and li == 0)) and not SAYIM.match(onceki): H.append((f"c{ci}s{si}l{li}", "SAYIM", "cevaptan önceki replik \"Üç... iki... bir...\" değil (cevap sayım bitmeden verilir)"))
                 onceki = m
+            kart = secim
 
 
 def denetle(bolumler):

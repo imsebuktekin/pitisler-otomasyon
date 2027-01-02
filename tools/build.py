@@ -364,9 +364,13 @@ def song_timing(ep_dir, scene, t0):
 SAYIM = re.compile(r"(üç|tres)\W+(iki|dos)\W+(bir|uno)\W*$")
 
 
-def sayim_tik(lines, ans):
-    """Tık sesleri söylenen sayılarla aynı anda; geri sayım repliği yoksa eski sabit zaman."""
-    return next((l["sayim"] for l in reversed(lines) if l.get("sayim")), [ans["start"] - 2.4 + i * 0.8 for i in range(3)])
+def soru_sfx(show, lines):
+    """Tık sesleri söylenen sayılarla aynı anda (sayım hangi sahnedeyse orada); zil cevabın başında (cevap sonraki sahnede de olabilir)."""
+    ans = next((l for l in lines if l.get("answer")), None)
+    say = next((l["sayim"] for l in lines if l.get("sayim")), None)
+    if not say and ans and show.get("type") == "choice":
+        say = [ans["start"] - 2.4 + i * 0.8 for i in range(3)]
+    return [("tick", x) for x in say or []] + ([("ding", ans["start"])] if ans else [])
 
 
 def bekleme(ln):
@@ -445,10 +449,7 @@ def build_long(ep_dir, ep):
                 n = len(show.get("items", [])) or show.get("n", 0)
                 for ln in [l for l in lines if l.get("reveal")][:n] or lines[1:n + 1]:
                     sfx.append(("pop", ln["start"]))
-            if show.get("type") == "choice":
-                ans = next((l for l in lines if l.get("answer")), None)
-                if ans:
-                    sfx += [("tick", x) for x in sayim_tik(lines, ans)] + [("ding", ans["start"])]
+            sfx += soru_sfx(show, lines)
     for p0 in promo:
         sfx += promo_sfx(p0)
     af, ast, ad, oseg = ada_outro(t, ep.get("dil", ""))
@@ -492,10 +493,7 @@ def build_short(ep_dir, ep):
         if show.get("type") == "story":
             sfx += story_sfx(sc, lines)
             amb += story_amb(sc, st, t)
-        if show.get("type") == "choice":
-            ans = next((l for l in lines if l.get("answer")), None)
-            if ans:
-                sfx += [("tick", x) for x in sayim_tik(lines, ans)] + [("ding", ans["start"])]
+        sfx += soru_sfx(show, lines)
     promo = [1.2] if t > 12 else []  # kapak karesinden hemen sonra
     for p0 in promo:
         sfx += promo_sfx(p0)

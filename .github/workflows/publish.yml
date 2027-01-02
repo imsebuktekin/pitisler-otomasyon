@@ -52,7 +52,7 @@ jobs:
         id: ep
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then D="${{ github.event.inputs.date }}";
-          elif [ "$YALNIZ" = "true" ]; then D=$(git diff --name-only HEAD~1 HEAD -- "episodes/*/DENETLE" | tail -1 | cut -d/ -f2);
+          elif [ "$YALNIZ" = "true" ]; then [ "$(git diff --name-only HEAD~1 HEAD -- "episodes/*/DENETLE" | wc -l)" -le 1 ] || { echo "Bir gönderimde tek DENETLE değiştir (yoksa biri çizilmez)"; exit 1; }; D=$(git diff --name-only HEAD~1 HEAD -- "episodes/*/DENETLE" | tail -1 | cut -d/ -f2);
           else
             HAZIR=$(ls -d episodes/20*/ | sed 's#episodes/##; s#/##' | sort | while read d; do [ -f "episodes/$d/READY" ] && { [ ! -f "episodes/$d/published.json" ] || [ -f "episodes/$d/REPLACE" ]; } && echo "$d"; done || true)
             # En yeni günün ilk hazır videosu: perşembe önce 2027-01-07 (11:00), sonra 2027-01-07-2 (13:00)

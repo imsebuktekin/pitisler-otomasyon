@@ -132,6 +132,7 @@ function drawShow(seg, t) {
   } else if (sh.type === 'choice') {
     const opts = sh.options, n = opts.length, ans = seg.lines.find(l => l.answer);
     const tAns = ans ? ans.start : seg.end;
+    const sayan = seg.lines.find(l => l.sayim);   // cevap çoğu bölümde SONRAKİ sahnede: sayım yine de burada çizilir
     const cell = Math.min(STAGE.w / n, VERT ? 330 : 300);
     opts.forEach((o, i) => {
       let k = pop(t, seg.start + 0.3 + i * 0.45, 0.4); if (k <= 0) return;
@@ -142,9 +143,9 @@ function drawShow(seg, t) {
       s += `<g transform="translate(${cx},${y - 30}) scale(${k * big})" opacity="${t >= tAns && !correct ? 0.45 : 1}"><circle r="${cell * 0.42}" fill="#fff" stroke="${t >= tAns && correct ? '#2FB86B' : '#9B5DE5'}" stroke-width="${t >= tAns && correct ? 16 : 10}"/>${emoji(0, -6, o.emoji, cell * (SP.ucBe(o.emoji) ? 0.64 : 0.46))}
         ${o.label ? `<text y="${cell * 0.42 + 44}" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="46" fill="#fff" stroke="#3B1F7A" stroke-width="9" paint-order="stroke">${esc(o.label)}</text>` : ''}</g>`;
     });
-    if (sh.konu) { const kk = pop(t, seg.start + 0.1, 0.4) * (ans && sh.countdown !== false ? 1 - clamp((t - (tAns - 2.6)) / 0.2) : 1); if (kk > 0) s += `<g transform="translate(${x},${y - (VERT ? 330 : 300) + 20 * Math.sin(t * 3)}) scale(${kk})">${emoji(0, 0, sh.konu, VERT ? 260 : 230)}</g>`; }   // soru kartında sorulan nesne (ör. "Domates ne renk?" → @domates), 2026-12-28 denetçi
-    if (sh.countdown !== false && ans) [3, 2, 1].forEach((num, i) => {
-      const sayan = seg.lines.find(l => l.sayim), tc = sayan ? sayan.sayim[i] : tAns - 2.4 + i * 0.8;   // rakam, ses o sayıyı söylerken çıkar
+    if (sh.konu) { const kk = pop(t, seg.start + 0.1, 0.4) * ((sayan || ans) && sh.countdown !== false ? 1 - clamp((t - (sayan ? sayan.sayim[0] - 0.2 : tAns - 2.6)) / 0.2) : 1); if (kk > 0) s += `<g transform="translate(${x},${y - (VERT ? 330 : 300) + 20 * Math.sin(t * 3)}) scale(${kk})">${emoji(0, 0, sh.konu, VERT ? 260 : 230)}</g>`; }   // soru kartında sorulan nesne (ör. "Domates ne renk?" → @domates), 2026-12-28 denetçi
+    if (sh.countdown !== false && (sayan || ans)) [3, 2, 1].forEach((num, i) => {
+      const tc = sayan ? sayan.sayim[i] : tAns - 2.4 + i * 0.8;   // rakam, ses o sayıyı söylerken çıkar
       if (t >= tc && t < tc + 0.75) {
         const k = (t - tc) / 0.75;
         s += `<g transform="translate(${x},${y - (VERT ? 330 : 300)}) scale(${0.6 + ease(k) * 0.5})" opacity="${1 - Math.max(0, k - 0.6) / 0.4}"><circle r="90" fill="#7B4DE0" stroke="#fff" stroke-width="10"/>${bubble(0, 46, String(num), 130, '#3B1F7A')}</g>`;
