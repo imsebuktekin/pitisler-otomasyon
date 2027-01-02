@@ -1,17 +1,17 @@
 {
  "aile": 50,
  "hayvan": 50,
- "neden": "karşılaştırma için her taraftan en az 3 video gerekir (şimdi aile 3, hayvan 0); eşit gidilir",
+ "neden": "karşılaştırma için her taraftan en az 3 video gerekir (şimdi aile 6, hayvan 1); eşit gidilir",
  "tablo": {
   "aile": {
-   "video": 3,
-   "izlenme": 3645,
-   "begeni": 6
+   "video": 6,
+   "izlenme": 7302,
+   "begeni": 14
   },
   "hayvan": {
-   "video": 0,
-   "izlenme": 0,
-   "begeni": 0
+   "video": 1,
+   "izlenme": 1429,
+   "begeni": 5
   },
   "karma": {
    "video": 0,
