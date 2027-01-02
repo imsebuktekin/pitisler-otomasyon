@@ -69,14 +69,14 @@ def nurseryli(description, tags):
     return d, t
 
 
-def upload_video(path, title, description, tags, privacy="public", publish_at=None, category="27", made_for_kids=True):
+def upload_video(path, title, description, tags, privacy="public", publish_at=None, category="27", made_for_kids=True, dil="tr"):
     tok = access_token()
     title, (description, tags) = nursery_baslik(title), nurseryli(description, tags)
     status = {"privacyStatus": privacy, "selfDeclaredMadeForKids": made_for_kids, "embeddable": True, "license": "youtube"}
     if publish_at:  # zamanlanmış yayın: private + publishAt
         status.update(privacyStatus="private", publishAt=publish_at)
     meta = {"snippet": {"title": title[:100], "description": description[:5000], "tags": tags, "categoryId": category,
-                        "defaultLanguage": "tr", "defaultAudioLanguage": "tr"}, "status": status}
+                        "defaultLanguage": dil, "defaultAudioLanguage": dil}, "status": status}
     size = os.path.getsize(path)
     resp, _ = _req("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", tok, meta,
                    {"X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)})

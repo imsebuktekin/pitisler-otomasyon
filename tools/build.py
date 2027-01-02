@@ -158,10 +158,11 @@ def promo_sfx(p0):
     return [("whoosh", p0 + 0.05), ("click", p0 + 1.45), ("bell", p0 + 1.5), ("click", p0 + 2.85), ("ding", p0 + 2.9)]
 
 
-def ada_outro(t):
+def ada_outro(t, dil=""):
     """Kapanış: Ada'nın sesiyle 'abone olmayı ve beğenmeyi unutmayın' (tek seferlik üretilmiş, her bölümde tekrar kullanılır)."""
-    f = os.path.join(ROOT, "assets/outro/ada_abone.mp3")
-    meta = json.load(open(os.path.join(ROOT, "assets/outro/ada_abone.json")))
+    ek = "_" + dil if dil else ""   # İspanyolca sürüm: assets/outro/ada_abone_es
+    f = os.path.join(ROOT, f"assets/outro/ada_abone{ek}.mp3")
+    meta = json.load(open(os.path.join(ROOT, f"assets/outro/ada_abone{ek}.json")))
     d = dur(f)
     st = t + 0.5
     seg = {"ada": [round(st, 2), round(st + d, 2)], "subscribe": round(st + meta["subscribe_at"] + 0.15, 2), "like": round(st + meta["like_at"] + 0.15, 2)}
@@ -437,7 +438,7 @@ def build_long(ep_dir, ep):
                     sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
     for p0 in promo:
         sfx += promo_sfx(p0)
-    af, ast, ad, oseg = ada_outro(t)
+    af, ast, ad, oseg = ada_outro(t, ep.get("dil", ""))
     clips.append((af, ast, 1.0))
     sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
     jd2 = 4.0 if os.path.exists(jingle) else 0
@@ -449,7 +450,7 @@ def build_long(ep_dir, ep):
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_long.wav")
     mix(clips, sfx, total, out, off, bg=fon_plani(ep, chapters, total), amb=amb)
-    tl = {"mode": "long", "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters, "promo": promo}
+    tl = {"mode": "long", "dil": ep.get("dil"), "fps": FPS, "duration": total, "audio": out, "segments": segs, "chapters": chapters, "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_long.json"), "w"), ensure_ascii=False, indent=1)
     return tl
 
@@ -485,7 +486,7 @@ def build_short(ep_dir, ep):
     promo = [1.2] if t > 12 else []  # kapak karesinden hemen sonra
     for p0 in promo:
         sfx += promo_sfx(p0)
-    af, ast, ad, oseg = ada_outro(t)
+    af, ast, ad, oseg = ada_outro(t, ep.get("dil", ""))
     clips.append((af, ast, 1.0))
     sfx += [("pop", oseg["subscribe"]), ("ding", oseg["like"])]
     outro_len = 0.5 + ad + 0.6
@@ -493,7 +494,7 @@ def build_short(ep_dir, ep):
     total = round(t + outro_len, 2)
     out = os.path.join(ep_dir, "build", "mix_short.wav")
     mix(clips, sfx, total, out, off, bg=fon(ep), amb=amb)
-    tl = {"mode": "short", "fps": FPS, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
+    tl = {"mode": "short", "dil": ep.get("dil"), "fps": FPS, "duration": total, "audio": out, "segments": segs, "hook": sh["hook"], "cover": sh.get("cover"), "promo": promo}
     json.dump(tl, open(os.path.join(ep_dir, "build", "timeline_short.json"), "w"), ensure_ascii=False, indent=1)
     return tl
 

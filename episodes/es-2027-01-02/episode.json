@@ -1,0 +1,1117 @@
+{
+ "date": "2027-01-02",
+ "kadro": "aile",
+ "title": "Escalera Mecánica ⚠️ ¡No Pises la Línea Amarilla! | Pitişler",
+ "arama": "escalera mecánica",
+ "intro_title": "Escalera Mecánica",
+ "thumbnail": {
+  "style": "masal",
+  "title": "¡LÍNEA|AMARILLA!",
+  "bg": "sehir",
+  "badge": "{DK} MINUTOS",
+  "badge_yer": "sol",
+  "glow_x": 0.5,
+  "scene": [
+   {
+    "e": "@yuruyen_merdiven",
+    "x": 0.56,
+    "ayak": 0.94,
+    "size": 480,
+    "z": 1
+   },
+   {
+    "e": "@uras3_kis",
+    "x": 0.36,
+    "ayak": 0.985,
+    "size": 500,
+    "z": 5,
+    "act": "korku"
+   }
+  ],
+  "mevsim": "kis"
+ },
+ "playlists": [
+  "espanol"
+ ],
+ "description": {
+  "greeting_emoji": "⚠️",
+  "hook": "¡Uras quiere subir corriendo a la escalera mecánica! Mamá le enseña qué significa la línea amarilla.",
+  "intro": "Mamá cuenta la historia: Uras y Ada suben con cuidado. No pisamos la línea amarilla, los pies van en el centro, no corremos y al final damos un paso con cuidado.",
+  "bullets": [
+   "🟡 La línea amarilla del borde: ¡no la pises!",
+   "👣 Los pies en el centro del escalón",
+   "🚫 En la escalera mecánica no se corre ni se sienta",
+   "⬆️ Al final, un paso con cuidado",
+   "🧠 4 preguntas: ¡contesta antes del 3-2-1!"
+  ],
+  "question": "❓ ¿Has subido a una escalera mecánica? ¿Con quién ibas?",
+  "method": "La regla se enseña con una pequeña historia: Uras quiere correr, Mamá lo detiene y lo hacen bien paso a paso. El color amarillo ayuda a recordar la regla.",
+  "parent_note": "Video para niños de 2 a 5 años. Antes de subir, muestren juntos la línea amarilla, den la mano al niño y revisen los cordones."
+ },
+ "hashtags": [
+  "pitişler",
+  "escaleramecánica",
+  "seguridadinfantil",
+  "videoseducativos",
+  "niños",
+  "español"
+ ],
+ "tags": [
+  "escalera mecánica",
+  "seguridad para niños",
+  "línea amarilla",
+  "videos educativos para niños",
+  "dibujos animados en español",
+  "reglas de seguridad",
+  "preescolar",
+  "pitişler",
+  "ada y uras"
+ ],
+ "chapters": [
+  {
+   "title": "Escalera Mecánica",
+   "emoji": "⚠️",
+   "ara": "¿Cómo se sube a una escalera mecánica?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.16,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.27,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.06,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c0s0l0",
+       "who": "anne",
+       "text": "¡Hola, niños! Hoy aprendemos a tener cuidado en la escalera mecánica.",
+       "say": "[warmly] ¡Hola, niños! [excited] Hoy aprendemos a tener CUIDADO en la escalera mecánica.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c0s0l1",
+       "who": "anne",
+       "text": "Mamá, Uras y Ada llegaron a una tienda grande. ¡Una escalera mecánica!",
+       "say": "[happy] Mamá, Uras y Ada llegaron a una tienda grande. ¡Una ESCALERA MECÁNICA!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "idle"
+        },
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l2",
+       "who": "anne",
+       "text": "Los escalones suben solos.",
+       "say": "Los escalones SUBEN solos.",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c0s0l3",
+       "who": "uras",
+       "text": "¡Yupi! ¡Yo subo corriendo!",
+       "say": "[excited] ¡Yupi! ¡Yo subo CORRIENDO!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "run",
+         "to": 0.36,
+         "dur": 1.0,
+         "say": "¡Corriendo!"
+        }
+       }
+      },
+      {
+       "id": "c0s0l4",
+       "who": "anne",
+       "text": "¡Alto, Uras! ¡Aquí no se corre!, dijo Mamá.",
+       "say": "[gasps] ¡Alto, Uras! [warmly] ¡Aquí no se CORRE!, dijo Mamá.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "walk",
+         "to": 0.24,
+         "dur": 1.2
+        },
+        "1": {
+         "act": "sad",
+         "bekle": 0.5
+        }
+       }
+      },
+      {
+       "id": "c0s0l5",
+       "who": "anne",
+       "text": "Uras se detuvo y volvió con Mamá.",
+       "say": "[softly] Uras se detuvo y volvió con MAMÁ.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.34,
+         "dur": 1.0,
+         "face": "left"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "¡No Pises la Línea Amarilla!",
+   "emoji": "🟡",
+   "ara": "¿Qué significa la línea amarilla?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.24,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.33,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c1s0l0",
+       "who": "anne",
+       "text": "¿De qué color es la línea del borde?",
+       "say": "¿De qué color es la línea del borde?",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "pause": 2.0,
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l1",
+       "who": "anne",
+       "text": "¡Amarilla! La línea amarilla dice: no pises aquí.",
+       "say": "[slowly] ¡AMARILLA! La línea amarilla dice: no pises aquí.",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "1": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c1s0l2",
+       "who": "anne",
+       "text": "Uras acercó el pie a la línea amarilla...",
+       "say": "[playful] Uras ACERCÓ el pie a la línea amarilla...",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.37,
+         "dur": 1.2
+        }
+       }
+      },
+      {
+       "id": "c1s0l3",
+       "who": "anne",
+       "text": "¡No!, dijo Mamá. Los pies van en el centro.",
+       "say": "[gasps] ¡No!, dijo Mamá. [warmly] Los pies van en el CENTRO.",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "walk",
+         "to": 0.34,
+         "dur": 0.8
+        },
+        "0": {
+         "act": "talk",
+         "say": "¡Al centro!"
+        }
+       }
+      },
+      {
+       "id": "c1s0l4",
+       "who": "uras",
+       "text": "¡Sí! ¡Mis pies en el centro!",
+       "say": "[happy] ¡Sí! ¡Mis pies en el CENTRO!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "¡Al centro!"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Todos Juntos Arriba",
+   "emoji": "⬆️",
+   "ara": "¿Cómo hay que estar en la escalera mecánica?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.22,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.16,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.1,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c2s0l0",
+       "who": "anne",
+       "text": "Ahora suben con cuidado. Uno, dos... ¡hop!",
+       "say": "[slowly] Ahora suben con cuidado. Uno, dos... ¡HOP!",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.31,
+         "dur": 1.6
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.23,
+         "dur": 1.6,
+         "bekle": 0.5
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.14,
+         "dur": 1.6,
+         "bekle": 1.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l1",
+       "who": "anne",
+       "text": "La escalera los llevó despacio hacia arriba.",
+       "say": "[softly] La escalera los llevó despacio hacia ARRIBA.",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "pause": 4.0,
+       "do": {
+        "2": {
+         "act": "idle",
+         "to": 0.7,
+         "yukari": 2.8,
+         "dur": 8.0
+        },
+        "1": {
+         "act": "idle",
+         "to": 0.62,
+         "yukari": 2.8,
+         "dur": 8.0,
+         "bekle": 1.0
+        },
+        "0": {
+         "act": "idle",
+         "to": 0.53,
+         "yukari": 2.8,
+         "dur": 8.0,
+         "bekle": 2.0
+        }
+       }
+      },
+      {
+       "id": "c2s0l2",
+       "who": "anne",
+       "text": "No corremos ni nos sentamos. Nos quedamos quietos.",
+       "say": "[warmly] No corremos ni nos sentamos. Nos quedamos QUIETOS.",
+       "model": "eleven_v4",
+       "cam": "kus"
+      },
+      {
+       "id": "c2s0l3",
+       "who": "ada",
+       "text": "¿Ya llegamos?",
+       "say": "[curious] ¿Ya llegamos?",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "2": {
+         "act": "talk",
+         "say": "¿Ya llegamos?"
+        }
+       }
+      },
+      {
+       "id": "c2s0l4",
+       "who": "anne",
+       "text": "Al final damos un paso con cuidado. ¡Hop! ¡Llegamos!",
+       "say": "[excited] Al final damos un paso con cuidado. ¡Hop! ¡LLEGAMOS!",
+       "model": "eleven_v4",
+       "cam": "kus",
+       "do": {
+        "2": {
+         "act": "walk",
+         "to": 0.86,
+         "dur": 0.8,
+         "bekle": 1.6
+        },
+        "1": {
+         "act": "walk",
+         "to": 0.79,
+         "dur": 0.8,
+         "bekle": 1.9
+        },
+        "0": {
+         "act": "walk",
+         "to": 0.72,
+         "dur": 0.8,
+         "bekle": 2.2
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Buscamos el Amarillo",
+   "emoji": "🔎",
+   "ara": "¿Qué cosas amarillas hay?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.14,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.4,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.29,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.8,
+        "y": 0.8,
+        "size": 1400
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c3s0l0",
+       "who": "anne",
+       "text": "¡Un juego! ¿Qué más es amarillo aquí?",
+       "say": "[playful] ¡Un juego! ¿Qué más es AMARILLO aquí?",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 3.0,
+       "do": {
+        "1": {
+         "act": "idle"
+        },
+        "2": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l1",
+       "who": "anne",
+       "text": "¡Las rayas de los escalones son amarillas!",
+       "say": "[excited] ¡Las rayas de los escalones son AMARILLAS!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "3": {
+         "act": "idle"
+        }
+       }
+      },
+      {
+       "id": "c3s0l2",
+       "who": "anne",
+       "text": "¡El gorro de Mamá es amarillo!",
+       "say": "[happy] ¡El gorro de Mamá es AMARILLO!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "do": {
+        "0": {
+         "act": "happy"
+        },
+        "1": {
+         "act": "happy",
+         "bekle": 0.6
+        }
+       }
+      },
+      {
+       "id": "c3s0l3",
+       "who": "anne",
+       "text": "¿Llevas algo amarillo? ¡Enséñalo!",
+       "say": "[warmly] ¿Llevas algo amarillo? ¡ENSÉÑALO!",
+       "model": "eleven_v4",
+       "cam": "genis",
+       "pause": 3.0,
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "wave",
+         "bekle": 0.4
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "¡4 Preguntas!",
+   "emoji": "🧠",
+   "ara": "¿Qué cuidados hay en la escalera mecánica?",
+   "scenes": [
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🟡",
+        "label": "Amarilla"
+       },
+       {
+        "emoji": "🔵",
+        "label": "Azul"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s0l0",
+       "who": "anne",
+       "text": "¡Ahora, cuatro preguntas!",
+       "say": "[excited] ¡Ahora, CUATRO preguntas!",
+       "model": "eleven_v4",
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l1",
+       "who": "anne",
+       "text": "¿La línea del borde es amarilla o azul?",
+       "say": "¿La línea del borde es amarilla o azul?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s0l2",
+       "who": "anne",
+       "text": "Tres... dos... uno...",
+       "say": "[whispers] Tres... dos... uno...",
+       "model": "eleven_v4",
+       "pause": 0.6
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.12,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.62,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s1l0",
+       "who": "uras",
+       "text": "¡Amarilla!",
+       "say": "[excited] ¡AMARILLA!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "¡Amarilla!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "✅",
+        "label": "Sí"
+       },
+       {
+        "emoji": "🚫",
+        "label": "No"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s2l0",
+       "who": "anne",
+       "text": "¿Pisamos la línea amarilla?",
+       "say": "¿Pisamos la línea amarilla?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s2l1",
+       "who": "anne",
+       "text": "Tres... dos... uno...",
+       "say": "[whispers] Tres... dos... uno...",
+       "model": "eleven_v4",
+       "pause": 0.6,
+       "kopya": "c4s0l2"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.12,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.62,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s3l0",
+       "who": "ada",
+       "text": "¡No!",
+       "say": "[happy] ¡NO!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "¡No!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "🏃",
+        "label": "Corremos"
+       },
+       {
+        "emoji": "🧍",
+        "label": "Quietos"
+       }
+      ],
+      "answer": 1
+     },
+     "lines": [
+      {
+       "id": "c4s4l0",
+       "who": "anne",
+       "text": "En la escalera mecánica, ¿corremos o nos quedamos quietos?",
+       "say": "[curious] En la escalera mecánica, ¿corremos o nos quedamos quietos?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s4l1",
+       "who": "anne",
+       "text": "Tres... dos... uno...",
+       "say": "[whispers] Tres... dos... uno...",
+       "model": "eleven_v4",
+       "pause": 0.6,
+       "kopya": "c4s0l2"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.12,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.62,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s5l0",
+       "who": "uras",
+       "text": "¡Quietos!",
+       "say": "[playful] ¡QUIETOS!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "yakin",
+       "do": {
+        "1": {
+         "act": "happy",
+         "say": "¡Quietos!"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "bg": "winter",
+     "cast": [],
+     "show": {
+      "type": "choice",
+      "options": [
+       {
+        "emoji": "👣",
+        "label": "Centro"
+       },
+       {
+        "emoji": "🟡",
+        "label": "Borde"
+       }
+      ],
+      "answer": 0
+     },
+     "lines": [
+      {
+       "id": "c4s6l0",
+       "who": "anne",
+       "text": "¿Dónde van los pies? ¿En el centro o en el borde?",
+       "say": "¿Dónde van los pies? ¿En el centro o en el borde?",
+       "model": "eleven_v4",
+       "pause": 3.0,
+       "gorsel_yok": "soru kartı"
+      },
+      {
+       "id": "c4s6l1",
+       "who": "anne",
+       "text": "Tres... dos... uno...",
+       "say": "[whispers] Tres... dos... uno...",
+       "model": "eleven_v4",
+       "pause": 0.6,
+       "kopya": "c4s0l2"
+      }
+     ]
+    },
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.12,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.62,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c4s7l0",
+       "who": "ada",
+       "text": "¡En el centro!",
+       "say": "[excited] ¡EN EL CENTRO!",
+       "model": "eleven_v4",
+       "answer": true,
+       "cam": "genis",
+       "do": {
+        "2": {
+         "act": "happy",
+         "say": "¡Al centro!"
+        }
+       }
+      },
+      {
+       "id": "c4s7l1",
+       "who": "anne",
+       "text": "¡Acertaste todo! ¡Muy bien!",
+       "say": "[excited] ¡Acertaste TODO! ¡Muy bien!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy",
+         "bekle": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "¿Qué Aprendimos?",
+   "emoji": "⭐",
+   "ara": "¿Cuáles son las reglas de la escalera mecánica?",
+   "scenes": [
+    {
+     "bg": "sehir",
+     "show": {
+      "type": "story",
+      "actors": [
+       {
+        "e": "@anne3_kis",
+        "x": 0.12,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 715,
+        "face": "right"
+       },
+       {
+        "e": "@uras3_kis",
+        "x": 0.62,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 520,
+        "face": "right"
+       },
+       {
+        "e": "@ada3_kis",
+        "x": 0.5,
+        "y": 0.84,
+        "z": -1.1,
+        "size": 433,
+        "face": "right"
+       },
+       {
+        "e": "@yuruyen_merdiven",
+        "x": 0.5,
+        "y": 0.8,
+        "size": 1400,
+        "hidden": true
+       }
+      ]
+     },
+     "lines": [
+      {
+       "id": "c5s0l0",
+       "who": "anne",
+       "text": "No pisamos la línea, pies en el centro y no corremos.",
+       "say": "[warmly] No pisamos la línea, pies en el centro y NO CORREMOS.",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "happy"
+        },
+        "2": {
+         "act": "happy"
+        }
+       }
+      },
+      {
+       "id": "c5s0l1",
+       "who": "anne",
+       "text": "¡Adiós, niños!",
+       "say": "[happy] ¡Adiós, NIÑOS!",
+       "model": "eleven_v4",
+       "cam": "wide",
+       "do": {
+        "1": {
+         "act": "wave"
+        },
+        "2": {
+         "act": "wave",
+         "bekle": 0.3
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "short": {
+  "chapter": 1,
+  "scenes": [
+   0
+  ],
+  "hook": "¡LÍNEA|AMARILLA!",
+  "title": "¡No Pises la Línea Amarilla! ⚠️ Escalera Mecánica #shorts",
+  "description": {
+   "greeting_emoji": "⚠️",
+   "hook": "¿Qué significa la línea amarilla de la escalera mecánica? ¡Contesta tú primero!",
+   "intro": "",
+   "bullets": [],
+   "question": "",
+   "parent_note": "Video para niños de 2 a 5 años."
+  },
+  "hashtags": [
+   "shorts",
+   "pitişler",
+   "escaleramecánica",
+   "niños"
+  ]
+ },
+ "arka": [],
+ "dil": "es",
+ "saat": 19
+}

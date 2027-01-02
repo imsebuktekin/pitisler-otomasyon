@@ -12,6 +12,9 @@ const TL = require('./sprites.js').boyla(JSON.parse(fs.readFileSync(args[0], 'ut
 const OUT = args[1];
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 const VERT = TL.mode === 'short';
+// Ekrandaki sabit yazılar: Türkçe; İspanyolca sürümde (TL.dil = 'es') İspanyolca
+const Y = TL.dil === 'es' ? { soyle: '🎤 ¡Canta conmigo!', son1: '¡Suscríbete y', son2: 'dale me gusta!', abone: 'SUSCRÍBETE', abonek: 'SUSCRÍBETE', oldu: 'SUSCRITO ✓', olduk: 'SUSCRITO', begen: 'ME GUSTA', anne: 'Mamá', baba: 'Papá' }
+  : { soyle: '🎤 Sen de söyle!', son1: 'Abone olmayı ve', son2: 'beğenmeyi unutmayın!', abone: 'ABONE OL', abonek: 'ABONE OL', oldu: 'ABONE OLUNDU ✓', olduk: 'ABONE OLUNDU', begen: 'BEĞEN', anne: 'Anne', baba: 'Baba' };
 const W = VERT ? 1080 : 1920, H = VERT ? 1920 : 1080, FPS = 25;   // film motoruyla (yonetmen.js) AYNI olmalı: 30 olunca Shorts filmi sese göre kaydı ve sonunda düz sahneye düştü (denetçi, 2026-12-24)
 const ROOT = path.join(__dirname, '..');
 
@@ -342,7 +345,7 @@ function drawScene(seg, t) {
       ${emoji(-bw / 2 + 70, 0, '🎤', 60)}<text y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${fz}" fill="#3B1F7A">${txt}</text></g>`;
     // İzleyiciye çağrı
     const pk = 1 + 0.06 * Math.sin(t * 6);
-    s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, '🎤 Sen de söyle!', VERT ? 46 : 44, '#2FB86B')}</g>`;
+    s += `<g transform="translate(${VERT ? W / 2 : W / 2 + 110},${VERT ? 690 : 245}) scale(${pk})">${pill(0, 0, Y.soyle, VERT ? 46 : 44, '#2FB86B')}</g>`;
   }
   return s;
 }
@@ -458,7 +461,7 @@ function drawOutro(seg, t) {
   const amood = adaTalk ? (Math.floor(t * 9) % 2 ? 'talk' : 'happy') : 'happy';
   s += `<g transform="translate(${ax},${ay}) scale(${asc})">${C.ada({ talk: !!adaTalk, mood: amood, armL: 30, armR: 140 })}</g>`;
   // Başlık
-  s += `<g transform="translate(${W / 2},${VERT ? 330 : 150}) scale(${k})">${bubble(0, 0, 'Abone olmayı ve', VERT ? 72 : 96)}${bubble(0, VERT ? 96 : 112, 'beğenmeyi unutmayın!', VERT ? 72 : 96)}</g>`;
+  s += `<g transform="translate(${W / 2},${VERT ? 330 : 150}) scale(${k})">${bubble(0, 0, Y.son1, VERT ? 72 : 96)}${bubble(0, VERT ? 96 : 112, Y.son2, VERT ? 72 : 96)}</g>`;
   // Düğmeler
   const subDone = seg.subscribe && t >= seg.subscribe, likeDone = seg.like && t >= seg.like;
   const bx = VERT ? W / 2 : 1300, sy = VERT ? 700 : 470, ly = VERT ? 900 : 680, bs = VERT ? 1.0 : 1.1;
@@ -466,9 +469,9 @@ function drawOutro(seg, t) {
   const subK = pop(t, seg.start + 0.3, 0.45) * press(seg.subscribe), likeK = pop(t, seg.start + 0.5, 0.45) * press(seg.like);
   s += `<g transform="translate(${bx},${sy}) scale(${subK * bs})"><rect x="${subDone ? -390 : -330}" y="-75" width="${subDone ? 780 : 660}" height="150" rx="75" fill="${subDone ? '#8E8E99' : '#E62117'}" stroke="#fff" stroke-width="10"/>
     <g transform="translate(${subDone ? -300 : -235},0)"><rect x="-48" y="-34" width="96" height="68" rx="18" fill="#fff"/><path d="M -14 -20 L 22 0 L -14 20 Z" fill="${subDone ? '#8E8E99' : '#E62117'}"/></g>
-    <text x="${subDone ? 55 : 40}" y="20" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 54 : 64}" fill="#fff">${subDone ? 'ABONE OLUNDU ✓' : 'ABONE OL'}</text></g>`;
+    <text x="${subDone ? 55 : 40}" y="20" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 54 : 64}" fill="#fff">${subDone ? Y.oldu : Y.abone}</text></g>`;
   s += `<g transform="translate(${bx},${ly}) scale(${likeK * bs})"><rect x="-260" y="-70" width="520" height="140" rx="70" fill="${likeDone ? '#3A8EEB' : '#fff'}" stroke="${likeDone ? '#fff' : '#3A8EEB'}" stroke-width="10"/>
-    ${emoji(-150, 0, '👍', 80)}<text x="50" y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="64" fill="${likeDone ? '#fff' : '#3A8EEB'}">BEĞEN</text></g>`;
+    ${emoji(-150, 0, '👍', 80)}<text x="${TL.dil ? 70 : 50}" y="22" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${TL.dil ? 52 : 64}" fill="${likeDone ? '#fff' : '#3A8EEB'}">${Y.begen}</text></g>`;
   // El işareti: başlangıçtan ABONE OL'a, oradan BEĞEN'e gider ve basar
   if (seg.subscribe) {
     const h0 = [bx + 420, (VERT ? 1300 : 1000)], h1 = [bx + 120, sy + 40], h2 = [bx + 100, ly + 40];
@@ -503,7 +506,7 @@ function drawPromo(t) {
   const bw = subDone ? 500 : 440;
   s += `<g transform="translate(${bw / 2},50) scale(${press(tSub)})"><rect x="${-bw / 2}" y="-46" width="${bw}" height="92" rx="46" fill="${subDone ? '#8E8E99' : '#E62117'}" stroke="#fff" stroke-width="7"/>
     <g transform="translate(${-bw / 2 + 58},0)"><rect x="-30" y="-21" width="60" height="42" rx="12" fill="#fff"/><path d="M -9 -12 L 14 0 L -9 12 Z" fill="${subDone ? '#8E8E99' : '#E62117'}"/></g>
-    <text x="${subDone ? 8 : 4}" y="14" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 36 : 42}" fill="#fff">${subDone ? 'ABONE OLUNDU' : 'ABONE OL'}</text>
+    <text x="${subDone ? 8 : 4}" y="14" text-anchor="middle" font-family="Pitis" font-weight="700" font-size="${subDone ? 36 : 42}" fill="#fff">${subDone ? Y.olduk : Y.abonek}</text>
     <g transform="translate(${bw / 2 - 48},0) rotate(${ring})">${emoji(0, 0, '🔔', 44)}</g></g>`;
   // BEĞEN düğmesi
   const lx = bw + 70;
@@ -584,7 +587,7 @@ function frameSVG(t) {
     s += `<g transform="translate(0,${-8 * Math.abs(Math.sin(t * 3))})">${hk.map((h, i) => bubble(540, 230 + i * 120, h, 100, '#3B1F7A', i * 2)).join('')}</g>`;
     const cur = seg.lines.find(l => t >= l.start && t < l.end);
     if (cur) {
-      const nm = { baba: ['Baba', '#F28C28'], anne: ['Anne', '#1FB5A6'], ada: ['Ada', '#E24E8E'], uras: ['Uras', '#2F7BD6'] }[cur.who];
+      const nm = { baba: [Y.baba, '#F28C28'], anne: [Y.anne, '#1FB5A6'], ada: ['Ada', '#E24E8E'], uras: ['Uras', '#2F7BD6'] }[cur.who];
       const txt = cur.text.length > 62 ? cur.text.slice(0, 61) + '…' : cur.text;
       const fsz = Math.min(38, Math.floor(740 / (txt.length * 0.52)));
       s += `<g transform="translate(540,${230 + hk.length * 120})"><rect x="-505" y="-50" width="1010" height="100" rx="50" fill="#fff" opacity=".95" stroke="${nm[1]}" stroke-width="7"/>

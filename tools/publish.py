@@ -84,11 +84,60 @@ def replace_links(desc, links):
     return "\n".join(lines)[:4900]
 
 
-def schedule(date, hour, now_flag):
-    when = dt.datetime.fromisoformat(date).replace(hour=hour, tzinfo=TR)
+def schedule(date, hour, now_flag, minute=0):
+    when = dt.datetime.fromisoformat(date).replace(hour=hour, minute=minute, tzinfo=TR)
     if now_flag or dt.datetime.now(TR) > when - dt.timedelta(minutes=15):
         return None  # hemen yayınla
     return when.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def baska_dil_ids(kok):
+    """İspanyolca sürümlerin video kimlikleri (episodes/es-*): Türkçe açıklamalara ve listelere karışmaz (kullanıcı, 2027-01-01)."""
+    out = set()
+    for d in os.listdir(kok):
+        pp = os.path.join(kok, d, "published.json")
+        if d.startswith("es-") and os.path.exists(pp):
+            out |= {v for v in json.load(open(pp)).values() if isinstance(v, str)}
+    return out
+
+
+def build_description_es(d, chapters, links, hashtags):
+    L = [f"¡Hola! {d['hook']} {d.get('greeting_emoji', '🌈')}"] + ([d["intro"]] if d.get("intro") else []) + ["", "🔔 Suscríbete con un clic: https://www.youtube.com/channel/UCGptFHf2vCEwt7xs3-o304Q?sub_confirmation=1", ""]
+    if d.get("method"):
+        L += [d["method"], ""]
+    L += d["bullets"] + ([d["question"]] if d.get("question") else []) + [""]
+    if chapters:
+        L += ["⏱️ Capítulos"] + [f"{'0:00' if i == 0 else ts(c['start'])} {c.get('ara') or c['title']}" for i, c in enumerate(chapters)] + [""]
+    L += [f"👨‍👩‍👧 Para los padres: {d['parent_note']}", ""]
+    for t, vid in links:
+        L += [f'👉 "{short_title(t)}": https://www.youtube.com/watch?v={vid}', ""]
+    L.append(" ".join("#" + h for h in hashtags))
+    return "\n".join(L)[:4900]
+
+
+def yayinla_es(ep, ep_dir, b, tl, state, state_f, now_flag):
+    """İspanyolca sürüm: saat EP["saat"] (19:00), Shorts 5 dk sonra; Türkçe videolarla bağlantı kurulmaz; yalnız kendi oynatma listesi."""
+    saat, sh = int(ep.get("saat", 19)), ep.get("short")
+    if "long" not in state:
+        v = Y.upload_video(os.path.join(b, "long.mp4"), ep["title"], build_description_es(ep["description"], tl["chapters"], [], ep["hashtags"]), ep["tags"],
+                           publish_at=schedule(ep["date"], saat, now_flag), dil="es")
+        state["long"] = v["id"]; json.dump(state, open(state_f, "w"), indent=1); print("Uzun video yüklendi:", v["id"])
+        try:
+            Y.set_thumbnail(v["id"], os.path.join(b, "thumbnail.jpg")); print("Kapak ayarlandı")
+        except SystemExit as e:
+            print("Kapak ayarlanamadı:", e)
+    if sh and "short" not in state and os.path.exists(os.path.join(b, "short.mp4")):
+        v = Y.upload_video(os.path.join(b, "short.mp4"), sh["title"], build_description_es(sh["description"], None, [(ep["title"], state["long"])], sh["hashtags"]),
+                           sh.get("tags", ep["tags"]), publish_at=schedule(ep["date"], saat, now_flag, 5), dil="es")
+        state["short"] = v["id"]; json.dump(state, open(state_f, "w"), indent=1); print("Shorts yüklendi:", v["id"])
+        ilgili_video_yaz(ep, sh, state)
+    if state.get("short"):
+        Y.update_description(state["long"], build_description_es(ep["description"], tl["chapters"], [(sh["title"], state["short"])], ep["hashtags"]))
+    try:
+        import playlists as PL
+        PL.add("espanol", [state["long"]] + ([state["short"]] if state.get("short") else []))
+    except SystemExit as e:
+        print("Oynatma listesi güncellenemedi:", e)
 
 
 def ilgili_video_yaz(ep, sh, state):
@@ -118,7 +167,11 @@ def main():
         state = {}
         os.remove(state_f)
 
-    existing = [v for v in Y.my_videos() if v["id"] not in state.values()]
+    if ep.get("dil") == "es":
+        return yayinla_es(ep, ep_dir, b, tl, state, state_f, now_flag)
+
+    yabanci = baska_dil_ids(os.path.dirname(ep_dir))
+    existing = [v for v in Y.my_videos() if v["id"] not in state.values() and v["id"] not in yabanci]
     live = [(v["snippet"]["title"], v["id"]) for v in existing
             if v["status"]["privacyStatus"] == "public" or v["status"].get("publishAt")]
 

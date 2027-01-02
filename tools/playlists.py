@@ -161,6 +161,8 @@ def audit():
                 member.setdefault(vid, set()).add(k)
     topic_keys = set(KEYWORDS) | {k for k in c if k.startswith("konu_")}
     for v in Y.my_videos():
+        if "espanol" in member.get(v["id"], set()) or v["snippet"].get("defaultAudioLanguage") == "es":
+            continue  # İspanyolca sürüm yalnız kendi listesinde durur
         if v["status"]["privacyStatus"] != "public" and not v["status"].get("publishAt"):
             continue
         m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"]["duration"])
