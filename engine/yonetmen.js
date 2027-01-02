@@ -37,15 +37,15 @@ function oyna(seg, n, T0, W, H) {
   const S = O.map(() => []);
   O.forEach(o => {
     const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
-    let act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
+    let ust = 0, act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
     let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false, kem = a0.kemer ? 1 : 0, kt = null;
     let jb = false, sonJoy = -99;
     for (let f = 0; f < n; f++) {
       const t = T0 + f / FPS;
       while (li + 1 < L.length && L[li + 1].start <= t) {
         li++; const l = L[li], d = l.do && (l.do[i] || l.do[String(i)]);
-        if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
-        if (mv) { x = mv.x1; y = mv.y1; mv = null; }
+        if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; if (mv.yk !== undefined) ust += mv.yk; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
+        if (mv) { x = mv.x1; y = mv.y1; if (mv.yk !== undefined) ust += mv.yk * clamp((t - mv.a) / Math.max(.3, mv.b - mv.a)); mv = null; }
         if (d.kemer !== undefined) kt = [l.start + (d.bekle || 0), kem, +d.kemer, d.kemer_sn || .9];   // emniyet kemeri: 1 takar, 0 çözer (oyuncuda otur=True gerekir)
         if (d.act) { act = d.act; jt = l.start + (d.bekle || 0); js = d.sure || 3.4; yeni = true; } if (d.size)   // bekle: hareket replikten kaç sn sonra başlar; sure: sevinç kaç sn sürer
  size = d.size; if (d.x !== undefined) x = d.x;
@@ -58,7 +58,7 @@ function oyna(seg, n, T0, W, H) {
       }
       const l = L[li], suan = l && t < l.end + .15, d = suan && l.do && (l.do[i] || l.do[String(i)]);
       let ax = x, ay = y, giden = false; if (mv) { const q = mv.yk !== undefined ? clamp((t - mv.a) / Math.max(.3, mv.b - mv.a)) : EF.yol((t - mv.a) / Math.max(.3, mv.b - mv.a)); ax = lerp(mv.x0, mv.x1, q); ay = mv.ucus ? mv.y0 : lerp(mv.y0, mv.y1, q); giden = t >= mv.a && t < mv.b; }
-      let [wx, wy, wz] = yer(o, ax, ay, size);
+      let [wx, wy, wz] = yer(o, ax, ay, size); wy += ust;   // yürüyen merdivenle çıkılan kat yüksekliği kalır
       if (mv && mv.ucus) { const q = mv.yk !== undefined ? clamp((t - mv.a) / (mv.b - mv.a)) : yum((t - mv.a) / (mv.b - mv.a)); wy += (mv.yk ?? 3.4) * q; }
       if (mv && mv.hop && t < mv.b) { const q = Math.sin(Math.PI * clamp((t - mv.a) / (mv.b - mv.a))); wy += .75 * mv.hop * q; wz += 1.25 * mv.hop * q; }   // hop=1: koltuktan koltuğa, öne doğru kavisli zıplar
       if (mv && mv.cik && o.tur === 'hayvan') wz = lerp(wz, -.75, yum((t - mv.a) / (mv.b - mv.a)));   // eve/kapıya doğru girer
