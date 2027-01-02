@@ -92,7 +92,7 @@ for ci, ch in enumerate(EP["chapters"]):
             if model == CHEAP:
                 say = re.sub(r"\[[^\]]*\]\s*", "", say).strip()  # hızlı model etiketleri sesli okur; çıkar
             out.append({"id": lid, "who": who, "text": text, "say": say, "model": model, **flags})
-            if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")):
+            if not os.path.exists(os.path.join(ep_dir, "audio", lid + ".mp3")) and not mantik_denetim.SAYIM.match(text.lower()):   # geri sayım sabit kayıttan (assets/sayim)
                 jobs.append({"id": lid, "voice_id": VOICES[who], "model_id": model, "prompt": say})
         sc["lines"] = out
 import mevsim, arka_oyku

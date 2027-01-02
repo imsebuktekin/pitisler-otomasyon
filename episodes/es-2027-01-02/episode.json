@@ -169,9 +169,9 @@
        "do": {
         "1": {
          "act": "run",
+         "say": "¡Corriendo!",
          "yol": 0.16,
-         "dur": 1.2,
-         "say": "¡Corriendo!"
+         "dur": 1.2
         }
        }
       },
@@ -479,19 +479,22 @@
        "do": {
         "1": {
          "act": "walk",
-         "yol": 1.34,
+         "yol": 1.4,
+         "yan": -0.55,
          "dur": 1.4,
          "bekle": 1.2
         },
         "2": {
          "act": "walk",
-         "yol": 1.18,
+         "yol": 1.05,
+         "yan": 0.3,
          "dur": 1.4,
          "bekle": 1.5
         },
         "0": {
          "act": "walk",
-         "yol": 1.02,
+         "yol": 1.22,
+         "yan": -0.3,
          "dur": 1.4,
          "bekle": 1.8
         }
@@ -517,7 +520,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": 1.22,
+        "yan": -0.3
        },
        {
         "e": "@uras3_kis",
@@ -525,7 +530,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
@@ -533,11 +540,13 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.8,
+        "x": 0.5,
         "y": 0.8,
         "size": 1400
        }
@@ -675,6 +684,8 @@
         "z": -1.1,
         "size": 715,
         "face": "right",
+        "yol": 1.22,
+        "yan": -0.3,
         "hidden": true
        },
        {
@@ -683,7 +694,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
@@ -691,14 +704,15 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400,
-        "hidden": true
+        "size": 1400
        }
       ]
      },
@@ -770,6 +784,8 @@
         "z": -1.1,
         "size": 715,
         "face": "right",
+        "yol": 1.22,
+        "yan": -0.3,
         "hidden": true
        },
        {
@@ -778,7 +794,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
@@ -786,14 +804,15 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400,
-        "hidden": true
+        "size": 1400
        }
       ]
      },
@@ -865,6 +884,8 @@
         "z": -1.1,
         "size": 715,
         "face": "right",
+        "yol": 1.22,
+        "yan": -0.3,
         "hidden": true
        },
        {
@@ -873,7 +894,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
@@ -881,14 +904,15 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400,
-        "hidden": true
+        "size": 1400
        }
       ]
      },
@@ -959,7 +983,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": 1.22,
+        "yan": -0.3
        },
        {
         "e": "@uras3_kis",
@@ -967,7 +993,9 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
@@ -975,14 +1003,15 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
         "x": 0.5,
         "y": 0.8,
-        "size": 1400,
-        "hidden": true
+        "size": 1400
        }
       ],
       "kalkis": false
@@ -1036,31 +1065,37 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.14,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": 1.22,
+        "yan": -0.3
        },
        {
         "e": "@uras3_kis",
-        "x": 0.4,
+        "x": 0.62,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 1.4,
+        "yan": -0.55
        },
        {
         "e": "@ada3_kis",
-        "x": 0.29,
+        "x": 0.5,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": 1.05,
+        "yan": 0.3
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.8,
+        "x": 0.5,
         "y": 0.8,
         "size": 1400
        }

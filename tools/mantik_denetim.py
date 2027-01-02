@@ -93,8 +93,53 @@ def sahne(sc, yer, H):
             if o.pop("cik", 0): o["vis"] = False
 
 
+SAYIM = re.compile(r"(üç|tres)\W+(iki|dos)\W+(bir|uno)\W*$")
+
+
+def yukseklik(bolumler, H):
+    """ÇIKAN YUKARIDA KALIR (kullanıcı, 2027-01-02: "platformun tepesine çıkınca bir anda kendilerini aşağıda buluyorlar").
+    Yürüyen merdivende herkes "yol" ile biner (s=0 alt, 1 üst); üst platforma çıkan, inişi gösterilmedikçe sonraki her sahnede yukarıda durur."""
+    tepede = {}
+    for ci, ch in enumerate(bolumler):
+        for si, sc in enumerate(ch["scenes"]):
+            sh = sc.get("show") or {}
+            if sh.get("type") != "story" or sc.get("mantik_gec") or sh.get("mantik_gec"): continue
+            A = sh.get("actors") or []; yer = f"c{ci}s{si}l0"
+            merdiven = any(sade(a.get("e")) == "yuruyen_merdiven" and not a.get("hidden") for a in A)
+            yol = {}
+            for i, a in enumerate(A):
+                ad = sade(a.get("e"))
+                if ad not in AILE or a.get("hidden"): continue
+                yol[i] = a.get("yol")
+                if tepede.get(ad) and (yol[i] is None or yol[i] < .95 or not merdiven): H.append((yer, "YÜKSEKLİK", f"{ad} önceki sahnede üst platformdaydı, burada aşağıda: yol={tepede[ad]:.2f} ver ve merdiveni görünür bırak (ya da inişi göster)"))
+                if merdiven and yol[i] is None: H.append((yer, "MERDİVEN", f"{ad} yürüyen merdiven sahnesinde \"yol\" olmadan duruyor: yan panelin içinde kalır"))
+            for li, ln in enumerate(sc.get("lines", [])):
+                ek = ln if isinstance(ln, dict) else ln[2] if len(ln) > 2 else {}
+                for i, d in (ek.get("do") or {}).items():
+                    i = int(i)
+                    if i in yol and "yol" in d: yol[i] = d["yol"]
+                    if merdiven and i in yol and ("to" in d or "yukari" in d): H.append((f"c{ci}s{si}l{li}", "MERDİVEN", "yürüyen merdiven sahnesinde to/yukari kullanılmaz: yol ile yürüt"))
+            for i, v in yol.items():
+                ad = sade(A[i].get("e"))
+                if v is not None: tepede[ad] = v if v >= .95 else None
+
+
+def sayim(bolumler, H):
+    """3-2-1 CEVAPTAN ÖNCE (kullanıcı, 2027-01-02): her soru kartında cevabın hemen öncesi geri sayım repliğidir; sesi build.py sabit kayıttan koyar."""
+    for ci, ch in enumerate(bolumler):
+        for si, sc in enumerate(ch["scenes"]):
+            if (sc.get("show") or {}).get("type") != "choice" or sc.get("mantik_gec"): continue
+            onceki = ""
+            for li, ln in enumerate(sc.get("lines", [])):
+                d = ln if isinstance(ln, dict) else {"text": ln[1], **(ln[2] if len(ln) > 2 else {})}
+                m = re.sub(r"\[[^\]]*\]|\*", "", d["text"]).strip().lower()
+                if d.get("answer") and (sc["show"].get("countdown", True)) and not SAYIM.match(onceki): H.append((f"c{ci}s{si}l{li}", "SAYIM", "cevaptan önceki replik \"Üç... iki... bir...\" değil (cevap sayım bitmeden verilir)"))
+                onceki = m
+
+
 def denetle(bolumler):
     H = []
+    yukseklik(bolumler, H); sayim(bolumler, H)
     for ci, ch in enumerate(bolumler):
         for si, sc in enumerate(ch["scenes"]): sahne(sc, f"c{ci}s{si}", H)
         renk(ch, ci, H)

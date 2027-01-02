@@ -304,6 +304,8 @@ Kredi sınırlı; ayın sonuna kadar yetmesi gerekiyor. Her sabah ilk iş:
   Anne över ve doğru cevabı tekrar eder ("Bravo! Kâğıt, mavi kutuya."). İlk sahnede Anne "Şimdi sıra sende! Sana N soru
   soracağım. Hazır mısın?" der; son sahnede "N soruyu da bildin. Aferin sana!" (`cheer`). Soru türlerini karıştır: eşleştirme,
   sayma (`2️⃣ 3️⃣ 4️⃣`), doğru davranış (ör. "Yere mi, çöp kutusuna mı?"). 2-3 seçenek; doğru cevap her zaman ilk sırada olmasın.
+- **Yürüyen merdiven / yüksek yer:** oyuncular `yol` (0 alt basamak, 1 üst, >1 üst platform) ile yürür; `to`/`yukari` kullanılmaz. Üste çıkan sonraki sahnelerde de `yol` ile yukarıda başlar (örnek: `episodes/2027-01-02/sahne.py`). Denetim: "YÜKSEKLİK" / "MERDİVEN".
+- **Geri sayım (kullanıcı, 2027-01-02):** replik tam olarak "Üç... iki... bir..." (İspanyolca "Tres... dos... uno...") olur, ses üretilmez; `build.py` `assets/sayim/` kaydını koyar, rakam ve tık sese kilitlenir. Cevaptan önce bu replik yoksa `mantik_denetim.py` durur.
 - **Kredi tasarrufu:** videoda aynen geçen bir replik soruda da kullanılacaksa (geri sayım, aynı soru, aynı cevap) yeni ses ÜRETME;
   `audio/<eski id>.mp3`'yi yeni replik kimliğine kopyala (metin birebir aynı olmalı). Örnek: `episodes/2026-12-10/source.py`
   (8 yeni replik, ~425 kredi).

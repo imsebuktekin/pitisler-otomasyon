@@ -144,7 +144,7 @@ function drawShow(seg, t) {
     });
     if (sh.konu) { const kk = pop(t, seg.start + 0.1, 0.4) * (ans && sh.countdown !== false ? 1 - clamp((t - (tAns - 2.6)) / 0.2) : 1); if (kk > 0) s += `<g transform="translate(${x},${y - (VERT ? 330 : 300) + 20 * Math.sin(t * 3)}) scale(${kk})">${emoji(0, 0, sh.konu, VERT ? 260 : 230)}</g>`; }   // soru kartında sorulan nesne (ör. "Domates ne renk?" → @domates), 2026-12-28 denetçi
     if (sh.countdown !== false && ans) [3, 2, 1].forEach((num, i) => {
-      const tc = tAns - 2.4 + i * 0.8;
+      const sayan = seg.lines.find(l => l.sayim), tc = sayan ? sayan.sayim[i] : tAns - 2.4 + i * 0.8;   // rakam, ses o sayıyı söylerken çıkar
       if (t >= tc && t < tc + 0.75) {
         const k = (t - tc) / 0.75;
         s += `<g transform="translate(${x},${y - (VERT ? 330 : 300)}) scale(${0.6 + ease(k) * 0.5})" opacity="${1 - Math.max(0, k - 0.6) / 0.4}"><circle r="90" fill="#7B4DE0" stroke="#fff" stroke-width="10"/>${bubble(0, 46, String(num), 130, '#3B1F7A')}</g>`;

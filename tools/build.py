@@ -361,6 +361,14 @@ def song_timing(ep_dir, scene, t0):
     return {"lyric_times": times, "vocal": [[round(a, 2), round(b, 2)] for a, b in vocal], "flow": flow}
 
 
+SAYIM = re.compile(r"(üç|tres)\W+(iki|dos)\W+(bir|uno)\W*$")
+
+
+def sayim_tik(lines, ans):
+    """Tık sesleri söylenen sayılarla aynı anda; geri sayım repliği yoksa eski sabit zaman."""
+    return next((l["sayim"] for l in reversed(lines) if l.get("sayim")), [ans["start"] - 2.4 + i * 0.8 for i in range(3)])
+
+
 def bekleme(ln):
     p = float(ln.get("pause", 0))
     if p >= YAPIM_SAHNESI or ln.get("wait"):
@@ -381,9 +389,14 @@ def scene_lines(ep_dir, scene, t, tempo=SPEECH_TEMPO, gap=None, tail=0.15):
         return [], clips, t + d + 0.4, [(t, t + d)]
     for ln in scene["lines"]:
         src = os.path.join(ep_dir, "audio", ln["id"] + ".mp3")
-        f = trim(src, os.path.join(ep_dir, "build", "trim", ln["id"] + ".wav"))
+        sy = SAYIM.match(ln.get("text", "").strip().lower())   # geri sayım: her bölümde aynı sabit kayıt (tools/sayim.py)
+        if sy:
+            src = os.path.join(ROOT, "assets/sayim", "sayim_es.mp3" if sy.group(1) == "tres" else "sayim.mp3")
+        f = trim(src, os.path.join(ep_dir, "build", "trim", ln["id"] + ("_sayim" if sy else "") + ".wav"))
         ham = dur(f)
         hiz = round(max(0.9, min(tempo, HARF_SINIR * ham / max(1, len(ln.get("text", ""))))), 3)
+        if sy:
+            ln = {**ln, "sayim": [round(t + (.03 + i * .8) / hiz, 3) for i in range(3)]}
         d = ham / hiz
         lines.append({**ln, "start": round(t, 3), "end": round(t + d, 3)})
         clips.append((f, t, hiz))
@@ -435,7 +448,7 @@ def build_long(ep_dir, ep):
             if show.get("type") == "choice":
                 ans = next((l for l in lines if l.get("answer")), None)
                 if ans:
-                    sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
+                    sfx += [("tick", x) for x in sayim_tik(lines, ans)] + [("ding", ans["start"])]
     for p0 in promo:
         sfx += promo_sfx(p0)
     af, ast, ad, oseg = ada_outro(t, ep.get("dil", ""))
@@ -482,7 +495,7 @@ def build_short(ep_dir, ep):
         if show.get("type") == "choice":
             ans = next((l for l in lines if l.get("answer")), None)
             if ans:
-                sfx += [("tick", ans["start"] - 2.4 + i * 0.8) for i in range(3)] + [("ding", ans["start"])]
+                sfx += [("tick", x) for x in sayim_tik(lines, ans)] + [("ding", ans["start"])]
     promo = [1.2] if t > 12 else []  # kapak karesinden hemen sonra
     for p0 in promo:
         sfx += promo_sfx(p0)
