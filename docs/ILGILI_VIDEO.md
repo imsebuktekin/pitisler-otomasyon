@@ -1,6 +1,7 @@
 # Shorts → ilgili video (YouTube Studio'da elle seçilir)
 Bağlantıyı aç → "İlgili video" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.
 
+- [ ] 2027-01-02 [¡No Pises la Línea Amarilla! ⚠️ Escalera Mecánica](https://studio.youtube.com/video/wKDGKxHzI4A/edit) → **Escalera Mecánica ⚠️ ¡No Pises la Línea Amarilla!** (https://youtu.be/mzmxqRRzMCg)
 - [ ] 2027-01-02 [Sarı Çizgiye Basma! ⚠️ Yürüyen Merdiven](https://studio.youtube.com/video/vrd9tBDKrxQ/edit) → **Yürüyen Merdiven ⚠️ Sarı Çizgiye Basma!** (https://youtu.be/kH-1v-0tJdE)
 - [ ] 2027-01-02 [Sarı Çizgiye Basma! ⚠️ Yürüyen Merdiven](https://studio.youtube.com/video/9tpBAlK-dYk/edit) → **Yürüyen Merdiven ⚠️ Sarı Çizgiye Basma!** (https://youtu.be/hWwYr69rpfQ)
 - [ ] 2027-01-01 [Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri](https://studio.youtube.com/video/iZofCqcvSY4/edit) → **Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu?** (https://youtu.be/jkxlyebb7Nw)
