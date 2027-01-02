@@ -502,34 +502,31 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.85,
+        "x": 0.14,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "left",
-        "yuk": 2.8
+        "face": "right"
        },
        {
         "e": "@uras3_kis",
-        "x": 0.7,
+        "x": 0.4,
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "left",
-        "yuk": 2.8
+        "face": "right"
        },
        {
         "e": "@ada3_kis",
-        "x": 0.77,
+        "x": 0.29,
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "left",
-        "yuk": 2.8
+        "face": "right"
        },
        {
         "e": "@yuruyen_merdiven",
-        "x": 0.5,
+        "x": 0.8,
         "y": 0.8,
         "size": 1400
        }
@@ -542,7 +539,7 @@
        "text": "Bir oyun! Burada sarı olan başka ne var?",
        "say": "[playful] Bir oyun! Burada SARI olan başka ne var?",
        "model": "eleven_v4",
-       "cam": "kus",
+       "cam": "genis",
        "pause": 3.0,
        "do": {
         "1": {
@@ -559,7 +556,7 @@
        "text": "Basamakların ucundaki çizgiler de sarı!",
        "say": "[excited] Basamakların ucundaki çizgiler de SARI!",
        "model": "eleven_v4",
-       "cam": "kus",
+       "cam": "genis",
        "do": {
         "3": {
          "act": "idle"
@@ -572,7 +569,7 @@
        "text": "Anne'nin beresi de sarı!",
        "say": "[happy] Anne'nin beresi de SARI!",
        "model": "eleven_v4",
-       "cam": "kus",
+       "cam": "genis",
        "do": {
         "0": {
          "act": "happy"
@@ -589,7 +586,7 @@
        "text": "Senin üstünde sarı bir şey var mı? Göster!",
        "say": "[warmly] Senin üstünde sarı bir şey var mı? GÖSTER!",
        "model": "eleven_v4",
-       "cam": "kus",
+       "cam": "genis",
        "pause": 3.0,
        "do": {
         "1": {
@@ -662,7 +659,7 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.16,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
@@ -755,7 +752,7 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.16,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
@@ -848,7 +845,7 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.16,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
@@ -941,7 +938,7 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.16,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
@@ -1021,7 +1018,7 @@
       "actors": [
        {
         "e": "@anne3_kis",
-        "x": 0.16,
+        "x": 0.12,
         "y": 0.84,
         "z": -1.1,
         "size": 715,
