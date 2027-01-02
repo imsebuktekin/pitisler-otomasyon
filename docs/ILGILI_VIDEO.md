@@ -1,6 +1,7 @@
 # Shorts → ilgili video (YouTube Studio'da elle seçilir)
 Bağlantıyı aç → "İlgili video" → sağdaki uzun videoyu seç → Kaydet. Yapınca kutuyu işaretle.
 
+- [ ] 2027-01-02 [Sarı Çizgiye Basma! ⚠️ Yürüyen Merdiven](https://studio.youtube.com/video/vrd9tBDKrxQ/edit) → **Yürüyen Merdiven ⚠️ Sarı Çizgiye Basma!** (https://youtu.be/kH-1v-0tJdE)
 - [ ] 2027-01-02 [Sarı Çizgiye Basma! ⚠️ Yürüyen Merdiven](https://studio.youtube.com/video/9tpBAlK-dYk/edit) → **Yürüyen Merdiven ⚠️ Sarı Çizgiye Basma!** (https://youtu.be/hWwYr69rpfQ)
 - [ ] 2027-01-01 [Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri](https://studio.youtube.com/video/iZofCqcvSY4/edit) → **Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu?** (https://youtu.be/jkxlyebb7Nw)
 - [ ] 2027-01-01 [Mor Renk Nerede Saklandı? 🌈 Gökkuşağı Renkleri](https://studio.youtube.com/video/svFd_gGbW4k/edit) → **Gökkuşağı Renkleri 🌈 Renkler Nereye Kayboldu?** (https://youtu.be/uakTEJSQHT8)
