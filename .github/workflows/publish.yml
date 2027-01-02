@@ -161,7 +161,7 @@ jobs:
         run: |
           D="${{ steps.ep.outputs.dir }}"; T=$(mktemp -d); G=$(basename "$D")
           git fetch -q --depth 1 origin denetim && git worktree add -q --detach "$T/w" FETCH_HEAD || git worktree add -q --detach "$T/w"
-          mkdir "$T/k"; ls -d "$T/w/"20*/ 2>/dev/null | tail -4 | xargs -r -I{} cp -r {} "$T/k/"; rm -rf "$T/k/$G"; cp -r "$D/build/denetim" "$T/k/$G"
+          mkdir "$T/k"; ls -d "$T/w/"20*/ "$T/w/"es-*/ 2>/dev/null | tail -6 | xargs -r -I{} cp -r {} "$T/k/"; rm -rf "$T/k/$G"; cp -r "$D/build/denetim" "$T/k/$G"
           cd "$T/k"; git init -q -b denetim; git config user.name "pitisler-bot"; git config user.email "actions@users.noreply.github.com"; git add -A; git commit -qm "Denetim: $G"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" denetim
 
