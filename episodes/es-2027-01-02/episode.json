@@ -14,16 +14,16 @@
   "scene": [
    {
     "e": "@yuruyen_merdiven",
-    "x": 0.56,
+    "x": 0.62,
     "ayak": 0.94,
-    "size": 480,
+    "size": 560,
     "z": 1
    },
    {
     "e": "@uras3_kis",
-    "x": 0.36,
+    "x": 0.45,
     "ayak": 0.985,
-    "size": 500,
+    "size": 600,
     "z": 5,
     "act": "korku"
    }
@@ -40,7 +40,7 @@
   "bullets": [
    "🟡 La línea amarilla del borde: ¡no la pises!",
    "👣 Los pies en el centro del escalón",
-   "🚫 En la escalera mecánica no se corre ni se sienta",
+   "🚫 En la escalera mecánica no corremos ni nos sentamos",
    "⬆️ Al final, un paso con cuidado",
    "🧠 4 preguntas: ¡contesta antes del 3-2-1!"
   ],
@@ -84,7 +84,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": -0.25
        },
        {
         "e": "@uras3_kis",
@@ -92,7 +93,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": -0.11
        },
        {
         "e": "@ada3_kis",
@@ -100,7 +102,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": -0.4
        },
        {
         "e": "@yuruyen_merdiven",
@@ -166,8 +169,8 @@
        "do": {
         "1": {
          "act": "run",
-         "to": 0.36,
-         "dur": 1.0,
+         "yol": 0.16,
+         "dur": 1.2,
          "say": "¡Corriendo!"
         }
        }
@@ -182,7 +185,7 @@
        "do": {
         "0": {
          "act": "walk",
-         "to": 0.24,
+         "yol": -0.14,
          "dur": 1.2
         },
         "1": {
@@ -201,9 +204,12 @@
        "do": {
         "1": {
          "act": "walk",
-         "to": 0.34,
-         "dur": 1.0,
+         "yol": -0.1,
+         "dur": 1.1,
          "face": "left"
+        },
+        "0": {
+         "act": "idle"
         }
        }
       }
@@ -227,7 +233,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": -0.2
        },
        {
         "e": "@uras3_kis",
@@ -235,7 +242,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": 0.02
        },
        {
         "e": "@ada3_kis",
@@ -243,7 +251,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": -0.36
        },
        {
         "e": "@yuruyen_merdiven",
@@ -291,8 +300,9 @@
        "do": {
         "1": {
          "act": "walk",
-         "to": 0.37,
-         "dur": 1.2
+         "yol": -0.04,
+         "yan": 0.55,
+         "dur": 1.4
         }
        }
       },
@@ -302,12 +312,13 @@
        "text": "¡No!, dijo Mamá. Los pies van en el centro.",
        "say": "[gasps] ¡No!, dijo Mamá. [warmly] Los pies van en el CENTRO.",
        "model": "eleven_v4",
-       "cam": "genis",
+       "cam": "kus",
        "do": {
         "1": {
          "act": "walk",
-         "to": 0.34,
-         "dur": 0.8
+         "yan": 0.0,
+         "dur": 1.0,
+         "bekle": 1.6
         },
         "0": {
          "act": "talk",
@@ -321,7 +332,7 @@
        "text": "¡Sí! ¡Mis pies en el centro!",
        "say": "[happy] ¡Sí! ¡Mis pies en el CENTRO!",
        "model": "eleven_v4",
-       "cam": "genis",
+       "cam": "kus",
        "do": {
         "1": {
          "act": "happy",
@@ -349,7 +360,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "yol": -0.38
        },
        {
         "e": "@uras3_kis",
@@ -357,7 +369,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 520,
-        "face": "right"
+        "face": "right",
+        "yol": -0.08
        },
        {
         "e": "@ada3_kis",
@@ -365,7 +378,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 433,
-        "face": "right"
+        "face": "right",
+        "yol": -0.22
        },
        {
         "e": "@yuruyen_merdiven",
@@ -384,21 +398,21 @@
        "model": "eleven_v4",
        "cam": "kus",
        "do": {
-        "2": {
-         "act": "walk",
-         "to": 0.31,
-         "dur": 1.6
-        },
         "1": {
          "act": "walk",
-         "to": 0.23,
-         "dur": 1.6,
+         "yol": 0.18,
+         "dur": 1.8
+        },
+        "2": {
+         "act": "walk",
+         "yol": 0.03,
+         "dur": 1.8,
          "bekle": 0.5
         },
         "0": {
          "act": "walk",
-         "to": 0.14,
-         "dur": 1.6,
+         "yol": -0.13,
+         "dur": 1.8,
          "bekle": 1.0
         }
        }
@@ -412,25 +426,23 @@
        "cam": "kus",
        "pause": 4.0,
        "do": {
-        "2": {
-         "act": "idle",
-         "to": 0.7,
-         "yukari": 2.8,
-         "dur": 8.0
-        },
         "1": {
          "act": "idle",
-         "to": 0.62,
-         "yukari": 2.8,
-         "dur": 8.0,
-         "bekle": 1.0
+         "yol": 0.66,
+         "dur": 11.0,
+         "tasi": 1
+        },
+        "2": {
+         "act": "idle",
+         "yol": 0.51,
+         "dur": 11.0,
+         "tasi": 1
         },
         "0": {
          "act": "idle",
-         "to": 0.53,
-         "yukari": 2.8,
-         "dur": 8.0,
-         "bekle": 2.0
+         "yol": 0.35,
+         "dur": 11.0,
+         "tasi": 1
         }
        }
       },
@@ -440,7 +452,8 @@
        "text": "No corremos ni nos sentamos. Nos quedamos quietos.",
        "say": "[warmly] No corremos ni nos sentamos. Nos quedamos QUIETOS.",
        "model": "eleven_v4",
-       "cam": "kus"
+       "cam": "kus",
+       "do": {}
       },
       {
        "id": "c2s0l3",
@@ -462,25 +475,25 @@
        "text": "Al final damos un paso con cuidado. ¡Hop! ¡Llegamos!",
        "say": "[excited] Al final damos un paso con cuidado. ¡Hop! ¡LLEGAMOS!",
        "model": "eleven_v4",
-       "cam": "kus",
+       "cam": "genis",
        "do": {
-        "2": {
-         "act": "walk",
-         "to": 0.86,
-         "dur": 0.8,
-         "bekle": 1.6
-        },
         "1": {
          "act": "walk",
-         "to": 0.79,
-         "dur": 0.8,
-         "bekle": 1.9
+         "yol": 1.34,
+         "dur": 1.4,
+         "bekle": 1.2
+        },
+        "2": {
+         "act": "walk",
+         "yol": 1.18,
+         "dur": 1.4,
+         "bekle": 1.5
         },
         "0": {
          "act": "walk",
-         "to": 0.72,
-         "dur": 0.8,
-         "bekle": 2.2
+         "yol": 1.02,
+         "dur": 1.4,
+         "bekle": 1.8
         }
        }
       }
@@ -554,7 +567,7 @@
        "text": "¡Las rayas de los escalones son amarillas!",
        "say": "[excited] ¡Las rayas de los escalones son AMARILLAS!",
        "model": "eleven_v4",
-       "cam": "genis",
+       "cam": "kus",
        "do": {
         "3": {
          "act": "idle"
@@ -661,7 +674,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -755,7 +769,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -794,7 +809,7 @@
        "do": {
         "2": {
          "act": "happy",
-         "say": "¡No!"
+         "say": "¡En el centro!"
         }
        }
       }
@@ -849,7 +864,8 @@
         "y": 0.84,
         "z": -1.1,
         "size": 715,
-        "face": "right"
+        "face": "right",
+        "hidden": true
        },
        {
         "e": "@uras3_kis",
@@ -968,7 +984,8 @@
         "size": 1400,
         "hidden": true
        }
-      ]
+      ],
+      "kalkis": false
      },
      "lines": [
       {
@@ -982,7 +999,7 @@
        "do": {
         "2": {
          "act": "happy",
-         "say": "¡Al centro!"
+         "say": "¡En el centro!"
         }
        }
       },

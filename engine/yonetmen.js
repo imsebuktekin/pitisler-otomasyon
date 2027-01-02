@@ -33,18 +33,24 @@ function oyna(seg, n, T0, W, H) {
     if (YOLLU && o.tur === 'arac') { z = -2.75 + clamp((y - .75) * 1.5, -.5, .35); yy = .085; }   // araçlar yolda gider
     return [(x - .5) * GEN, o.a0.yuk ?? yy, o.a0.z ?? z];
   };
+  // Yürüyen merdiven yolu (2027-01-02 denetçi: binenler yan panelin içinde kalıyordu). Yalnız a0.yol verilen oyuncuda: s=0 alt basamak, 1 üst basamak, <0 alt ve >1 üst sahanlık; yan = basamakta enine konum (model birimi, ±.52 kenar).
+  const MD = O.find(o => o.a0.e === '@yuruyen_merdiven');
+  const yolda = (s, yan) => { const a = MD.a0, z0 = a.size || 260, [mx, my, mz] = yer(MD, a.x ?? .5, a.y ?? .7, z0), k = MD.boyut(z0), c = Math.cos(-.62), n = Math.sin(-.62), px = -1.75 + 3.5 * s, py = s < 0 ? .10 : .18 + 2.25 * clamp((s - .12) / .76);
+    return [mx + k * (px * c + yan * n), my + k * py, mz + k * (-px * n + yan * c)]; };
   // Üst üste duranlar (Bremen kulesi gibi): havadaki oyuncu altındakinin derinliğine alınır
   const S = O.map(() => []);
   O.forEach(o => {
     const { a0, i } = o; let sagda = a0.face ? a0.face === 'right' : !a0.flip, yon = sagda ? 1 : -1;
     let ust = 0, act = a0.act || 'idle', x = a0.x ?? .5, y = a0.y ?? .7, size = a0.size || 260, vis = !a0.hidden, t0 = -9, cik = null, mv = null, say = null;
     let yaw = o.tur === 'esya' || o.tur === 'duz' ? 0 : 1.02 * yon, dy = 0, faz = (i * .37) % 1, h = null, h2 = 'idle', f2 = 0, tc = -9, eski = null, li = -1, kay = 0, jt = -9, js = 3.4, yeni = false, kem = a0.kemer ? 1 : 0, kt = null;
-    let jb = false, sonJoy = -99;
+    let jb = false, sonJoy = -99, yl = MD ? a0.yol : undefined, yan = a0.yan || 0, ym = null;
     for (let f = 0; f < n; f++) {
       const t = T0 + f / FPS;
       while (li + 1 < L.length && L[li + 1].start <= t) {
         li++; const l = L[li], d = l.do && (l.do[i] || l.do[String(i)]);
-        if (!d) { if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; if (mv.yk !== undefined) ust += mv.yk; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
+        if (!d) { if (ym && t >= ym.b) { yl = ym.s1; yan = ym.n1; ym = null; if (act === 'run' || act === 'walk') act = 'idle'; } if (mv && t >= mv.b) { x = mv.x1; y = mv.y1; if (mv.yk !== undefined) ust += mv.yk; mv = null; if (act === 'run' || act === 'walk') act = 'idle'; } continue; }
+        if (ym) { yl = ym.s1; yan = ym.n1; ym = null; }
+        if (yl !== undefined && (d.yol !== undefined || d.yan !== undefined)) { const b0 = d.bekle || 0, s1 = d.yol ?? yl; ym = { s0: yl, s1, n0: yan, n1: d.yan ?? yan, a: l.start + b0, b: l.start + b0 + (d.dur || Math.max(.6, l.end - l.start - b0)), tasi: !!d.tasi }; if (d.yol !== undefined && !d.face && Math.abs(s1 - yl) > .02) yon = s1 > yl ? 1 : -1; }
         if (mv) { x = mv.x1; y = mv.y1; if (mv.yk !== undefined) ust += mv.yk * clamp((t - mv.a) / Math.max(.3, mv.b - mv.a)); mv = null; }
         if (d.kemer !== undefined) kt = [l.start + (d.bekle || 0), kem, +d.kemer, d.kemer_sn || .9];   // emniyet kemeri: 1 takar, 0 çözer (oyuncuda otur=True gerekir)
         if (d.act) { act = d.act; jt = l.start + (d.bekle || 0); js = d.sure || 3.4; yeni = true; } if (d.size)   // bekle: hareket replikten kaç sn sonra başlar; sure: sevinç kaç sn sürer
@@ -64,9 +70,10 @@ function oyna(seg, n, T0, W, H) {
       if (mv && mv.cik && o.tur === 'hayvan') wz = lerp(wz, -.75, yum((t - mv.a) / (mv.b - mv.a)));   // eve/kapıya doğru girer
       const ol = o.boyut(size); let k = vis ? (t0 < 0 ? 1 : EF.yay(t - t0)) : 0; if (cik) k *= 1 - yum((t - cik[0]) / cik[1]);
       const konusan = suan && t < l.end && (l.actor === i || (d && d.say && l.actor === undefined)), hiz = eski ? Math.hypot(wx - eski[0], wz - eski[2]) * FPS : 0; eski = [wx, wy, wz];
+      let yolS; if (yl !== undefined) { let s = yl, n = yan; if (ym) { const u = clamp((t - ym.a) / Math.max(.3, ym.b - ym.a)), q = ym.tasi ? u : EF.yol(u); s = lerp(ym.s0, ym.s1, q); n = lerp(ym.n0, ym.n1, q); giden = t >= ym.a && t < ym.b && !ym.tasi; } [wx, wy, wz] = yolda(s, n); yolS = s; }
       // hareket seçimi
       let act1 = act; if (o.tur !== 'arac' && giden && act === 'idle' && !(mv && mv.yk !== undefined)) act1 = 'walk';   // yürüyen merdivende durarak taşınır if (o.tur === 'arac' && giden && ['idle', 'walk'].includes(act)) act1 = 'drive';
-      if (!giden && mv && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
+      if (!giden && (mv || ym) && ['walk', 'run'].includes(act)) act1 = 'idle';                                    // vardı: durur
       let yh = o.kat ? SP.sec(o.kat, act1, konusan && !['jump', 'happy', 'cheer', 'spin'].includes(act1)) : 'idle';
       if (GEZEGEN.has(o.k)) yh = act1 === 'talk' || konusan ? 'talk' : ['happy', 'cheer', 'jump'].includes(act1) ? 'joy' : act1 === 'sad' ? 'sad' : 'idle';   // Konuşan Gezegenler (pazartesi serisi)
       if (o.tur === 'hayvan' && ['happy', 'cheer', 'jump', 'spin'].includes(act1) && l && (t < jt || (t > Math.max(l.start, jt) + js && !konusan))) yh = 'idle';  // sevinç kısa sürer, sonra soluklanır
@@ -81,7 +88,7 @@ function oyna(seg, n, T0, W, H) {
       const sn = SN[h] || 2.6; let df = 1 / (sn * FPS); if (ADIM[h] && hiz > .05) df = Math.min(df * 2.1, hiz / FPS / (ADIM[h] * ol)); else if (h === 'drive') { kay += 3.2 / FPS * yon; }
       faz += df; f2 += 1 / ((SN[h2] || 2.6) * FPS);
       if (o.tur === 'arac' || a0.surus) h2 = h;   // teker dönerken iki poz karıştırılmaz (teker büzülür)
-      S[i].push({ kem, ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
+      S[i].push({ yolS, kem, ax, ay, wx, wy, wz, ol, k, h, faz, h2, f2, kar: clamp((t - tc) / .26), yon, konusan, giden, hiz, act: act1, say, boy: o.boy(size) * 1, kay, donus: act === 'spin' && o.tur === 'esya' && mv ? (t - mv.a) : 0, tit: ['shake', 'stuck'].includes(act) ? 1 : 0, uc: act === 'fly', girdi: t - t0, l: li, ozne: !!d || konusan, yazar: !!(d && (d.face || d.flip !== undefined)) });
     }
   });
   // Kule: aynı x'te duran ve y'si daha küçük olan hayvan alttakinin sırtına çıkar (alttan üste sırayla). Çıkış ve iniş yumuşak bir zıplamadır.
@@ -112,6 +119,7 @@ function oyna(seg, n, T0, W, H) {
         const on = S.findIndex((r, j) => j !== i && O[j].tur !== 'esya' && r[f].k > .5 && (r[f].konusan || (r[f].giden && r[f].hiz > .3)));
         const y0 = on >= 0 && !q.konusan ? S[on][f] : q.konusan && !q.yazar ? S.map(r => r[f]).filter((r, j) => j !== i && O[j].tur === 'hayvan' && r.k > .5).sort((a, b) => Math.abs(a.wx - q.wx) - Math.abs(b.wx - q.wx))[0] : null;
         if (y0 && !q.ust && Math.abs(y0.wx - q.wx) > .25) hed = Math.sign(y0.wx - q.wx) * 1.0; if (q.konusan) hed *= .72; if (q.h === 'joy') hed *= .55; } }
+      if (q.yolS !== undefined && q.yolS > -.05 && q.yolS < 1.02) hed = (q.yon > 0 ? .95 : -1.2) * (q.konusan ? .75 : 1);   // basamaktaki gideceği yöne bakar, yüz yüze dönmez
       y1 += (hed - y1) * .16; y2 += (y1 - y2) * .22; q.yaw = y2; } });
   // tut=<oyuncu no>: nesne (trompet, davul, kepçe…) o oyuncunun elinde/önünde durur, onunla yürür ve zıplar. do içinde tut=<no> alır, tut=-1 bırakır.
   O.forEach((o, i) => { let kim = o.a0.tut ?? -1, li = -1, g = null, bek = null; for (let f = 0; f < n; f++) { const q = S[i][f], t = T0 + f / FPS;
@@ -135,7 +143,7 @@ function oyna(seg, n, T0, W, H) {
 // ---------- Kamera ----------
 function cek(seg, n, T0, W, H, { O, S }, giris) {
   const dik = H > W, L = seg.lines, sh = seg.scene.show, ic = IC.has(ARKA.coz(seg.scene.bg)[0]), aile = !!sh.family, yk = H / W;
-  const son = L.length ? L[L.length - 1].end : seg.start, bit = T0 + n / FPS, kalk = ic || bit - son < .6 ? 99 : Math.max(son + .15, bit - .95) - T0;
+  const son = L.length ? L[L.length - 1].end : seg.start, bit = T0 + n / FPS, kalk = ic || seg.scene.show.kalkis === false || bit - son < .6 ? 99 : Math.max(son + .15, bit - .95) - T0;
   const gor = (f, sec) => S.map((s, i) => ({ q: s[f], o: O[i], i })).filter(r => r.q.k > .35 && Math.abs(r.q.wx) < (dik ? 3.7 : 5.4) && (!sec || sec(r)));
   const kadraj = (R, pay, ek = {}) => { if (!R.length) return null; let x0 = 99, x1 = -99, y1 = 0, y0 = 99, z = 0, boy = 0; for (const { q } of R) { const g = q.boy * .55; x0 = Math.min(x0, q.wx - g); x1 = Math.max(x1, q.wx + g); y0 = Math.min(y0, q.wy); y1 = Math.max(y1, q.wy + q.boy); z += q.wz / R.length; boy = Math.max(boy, q.boy); }
     const yks = y1 - y0, gen = Math.max((x1 - x0) + boy * pay, R.length > 1 ? yks * 1.56 / yk * (dik ? .6 : 1) : 0, (y1 - Math.min(y0, y1)) * pay * 1.2 / yk * (dik ? .8 : .72)), gh = gen * yk; return { x: (x0 + x1) / 2, y: dik ? Math.max(y1 * .5, y1 - gh * .06) : R.length > 1 ? Math.min(y1 - gh * .27, y0 + gh * .41) : y1 - gh * (ek.bas ?? .27), z, gen, nx: R[0].q.wx, ny: R[0].q.wy + R[0].q.boy * .6, nz: R[0].q.wz + R[0].q.boy * .3 }; };
@@ -169,7 +177,7 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     if (l) { if (l.zoom) K.gen *= 1.35 / l.zoom; if (l.cam === 'alcak') el = .01; if (l.cam === 'kus') { el = .55; K.gen *= 1.15; } if (l.cam === 'genis' || l.cam === 'wide') K.gen *= 1.12; }
     K.gen *= 1 - .07 * p; az += .05 * tt * p;                                                             // sakin yaklaşma, çok hafif dönüş
     K.gen = clamp(K.gen, dik ? 1.5 : 2.3, dik ? 7.5 : 11.5); if (aile) { K.gen = clamp(K.gen * 1.25, dik ? 4.6 : 7.6, dik ? 7.5 : 11); K.x *= .55; K.y = Math.max(K.y, dik ? .4 : 1.35); az *= .45; el = .11; diy *= .4; }
-    if (!dik && R.length !== 1 && l && ['genis', 'wide'].includes(l.cam)) K.y = Math.min(K.y, .40 * K.gen * yk);   // geniş planda ayaklar kesilmez
+    if (!dik && R.length !== 1 && l && ['genis', 'wide'].includes(l.cam) && !S.some(x => x[ff].yolS > .5)) K.y = Math.min(K.y, .40 * K.gen * yk);   // geniş planda ayaklar kesilmez
     if (dik) el *= .6;
     if (ic) { az = clamp(az, -.25, .25); K.gen = Math.min(K.gen, dik ? 5.2 : 9.2); }
     if (!l || l.cam !== 'yakin') sigdir(K, az, el, ff, P.tur === 'genis' || P.tur === 'grup');
@@ -180,7 +188,7 @@ function cek(seg, n, T0, W, H, { O, S }, giris) {
     S.forEach((x, i) => { if (O[i].a0.otur || (O[i].tur !== 'hayvan' && !INSAN.has(O[i].k))) return; for (const g of [f, Math.min(n - 1, f + 12)]) if (x[g].k > .35 && Math.abs(x[g].wx) < 6) V.push(x[g]); }); if (!V.length) return;
     const sinir = dik ? (ic ? 6.2 : 7.5) : 11.6; 
     for (let k = 0; k < 14; k++) { const uzk = K.gen / (2 * Math.tan(acik(K.gen) / 2)), kam = { goz: [ic ? clamp(K.x + uzk * Math.sin(az) * Math.cos(el), -8, 8) : K.x + uzk * Math.sin(az) * Math.cos(el), Math.min(ic ? 4.8 : 99, Math.max(.32, K.y + uzk * Math.sin(el))), K.z + uzk * Math.cos(az) * Math.cos(el)], hed: [K.x, K.y, K.z], gen: K.gen };
-      let alt = -9, ust = 9, ol = 1, sol = 9, sag = -9; for (const q of V) { const a = izdus(kam, [q.wx, q.ust || q.uc ? q.wy : 0, q.wz + .25], W), b = izdus(kam, [q.wx, Math.max(q.wy, 0) + q.boy * (q.h === 'joy' ? 1.38 : 1.08), q.wz], W), g = q.boy * .24 * a[2]; if (a[1] / H > alt) { alt = a[1] / H; ol = a[2]; } ust = Math.min(ust, b[1] / H); sol = Math.min(sol, (a[0] - g) / W); sag = Math.max(sag, (a[0] + g) / W); }
+      let alt = -9, ust = 9, ol = 1, sol = 9, sag = -9; for (const q of V) { const a = izdus(kam, [q.wx, q.ust || q.uc || q.yolS > .05 ? q.wy : 0, q.wz + .25], W), b = izdus(kam, [q.wx, Math.max(q.wy, 0) + q.boy * (q.h === 'joy' ? 1.38 : 1.08), q.wz], W), g = q.boy * .24 * a[2]; if (a[1] / H > alt) { alt = a[1] / H; ol = a[2]; } ust = Math.min(ust, b[1] / H); sol = Math.min(sol, (a[0] - g) / W); sag = Math.max(sag, (a[0] + g) / W); }
       const boy = alt - ust, en = hepsi && !dik ? sag - sol : 0, bol = Math.max(boy / .90, en / .95); if (bol > 1.004 && K.gen < sinir) { K.gen = Math.min(sinir, K.gen * bol * 1.01); continue; }          // sığmıyor: geri çekil
       const kay = alt > .45 ? alt - .45 : ust < -.45 && alt < .44 ? Math.max(ust + .45, alt - .44) : 0, yan = !hepsi || dik ? 0 : sol < .02 ? sol - .02 : sag > .98 ? sag - .98 : 0;
       if (Math.abs(kay) < .003 && Math.abs(yan) < .003) break; K.y -= kay * H / ol; K.x += yan * W / ol; }
