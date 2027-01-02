@@ -100,6 +100,7 @@ def ayni_kapak(D):
     import datetime as dt
     kok, ad = os.path.split(os.path.abspath(D)); oku = lambda d: json.load(open(os.path.join(kok, d, "episode.json"))).get("thumbnail") or {}
     def iz(t): return str(t.get("title", "")).replace("|", " ").strip(), (str(t.get("bg")).split("@")[0], tuple(sorted(str(a.get("e")) for a in t.get("scene") or [] if str(a.get("e")) not in ("☂", "✨"))))
+    if ad.startswith("es-"): return None   # İspanyolca sürüm aynı günün Türkçe videosunun sahnesini bilerek kullanır
     yazi, sahne = iz(oku(ad))
     for d in sorted(os.listdir(kok), reverse=True):
         if d == ad or not d[:4].isdigit() or not os.path.exists(os.path.join(kok, d, "episode.json")): continue
